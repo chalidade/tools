@@ -124,6 +124,35 @@ Di [appstoreconnect.apple.com](https://appstoreconnect.apple.com) → **Apps →
 > ("toowl") to open it in the matching tool, and save results through the
 > share sheet. To try: Files → long-press a PDF → Share → toowl.
 
+## Build tanpa Mac (Codemagic)
+
+Langkah 1–4 dan 6 butuh Mac. Kalau tidak ada Mac, `codemagic.yaml` di root repo
+membangun app di Mac milik [Codemagic](https://codemagic.io) dan mengirimnya
+langsung ke TestFlight. Paket gratisnya cukup untuk beberapa build sebulan.
+
+Sekali saja:
+
+1. **Kunci API App Store Connect**: [Users and Access → Integrations →
+   App Store Connect API](https://appstoreconnect.apple.com/access/integrations/api)
+   → **+** (Team Key), nama `codemagic`, akses **App Manager**. Catat
+   **Issuer ID** dan **Key ID**, lalu unduh file `.p8` (hanya bisa sekali).
+2. Masuk ke Codemagic dengan GitHub, **Add application** → repo
+   `chalidade/tools` → pilih *codemagic.yaml*.
+3. **Team settings → Team integrations → Developer Portal → Connect**: nama
+   **`toowl-asc`** (harus persis, dipakai di `codemagic.yaml`), isi Issuer ID,
+   Key ID, dan file `.p8`.
+4. Buat kunci untuk sertifikat distribusi (di terminal mana saja):
+   `ssh-keygen -t rsa -b 2048 -m PEM -f toowl_cert_key -q -N ""`.
+   Di aplikasi toowl di Codemagic → **Environment variables**: nama
+   `CERTIFICATE_PRIVATE_KEY`, isinya seluruh teks file `toowl_cert_key`, grup
+   **`ios_signing`**, centang *Secret*. Simpan file kunci itu baik-baik: kunci
+   yang sama dipakai ulang untuk sertifikat yang sama.
+
+Setiap rilis: **Start new build** → branch `main` → workflow
+**iOS → TestFlight**. Codemagic membuat sertifikat dan profil kalau belum ada,
+menaikkan nomor build otomatis, lalu mengunggah ke TestFlight. Lanjutkan dari
+langkah 6 nomor 3 (pilih build di halaman versi, **Add for Review**).
+
 ## 7. In-App Purchase (freemium)
 
 Kodenya sudah siap, tapi **belum ada tool yang dikunci**. Saran: terbitkan 1.0
