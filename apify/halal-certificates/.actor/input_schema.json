@@ -2,23 +2,78 @@
   "title": "Halal Certificate Checker input",
   "type": "object",
   "schemaVersion": 1,
-  "required": ["searches"],
+  "required": [
+    "searches"
+  ],
   "properties": {
     "searches": {
       "title": "Searches",
       "type": "array",
       "description": "One search per line: product names, company names or certificate numbers (pick which below). Each line is searched on its own.",
       "editor": "stringList",
-      "prefill": ["kopi susu", "bakmi apin"]
+      "prefill": [
+        "kopi susu",
+        "bakmi apin"
+      ]
     },
     "searchBy": {
       "title": "Search by",
       "type": "string",
       "editor": "select",
-      "enum": ["produk", "produsen", "sertifikat"],
-      "enumTitles": ["Product name", "Company (pelaku usaha)", "Certificate number"],
+      "enum": [
+        "produk",
+        "produsen",
+        "sertifikat"
+      ],
+      "enumTitles": [
+        "Product name",
+        "Company (pelaku usaha)",
+        "Certificate number"
+      ],
       "default": "produk",
       "description": "What the search lines are. Certificate numbers look like ID32110020463611024."
+    },
+    "output": {
+      "title": "Output",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "products",
+        "businesses"
+      ],
+      "enumTitles": [
+        "One row per product",
+        "One row per business (UMKM list)"
+      ],
+      "default": "products",
+      "description": "Businesses mode groups every matching product under its company: brands, products, certificates and outlet/factory locations, one row per business. Handy for finding UMKM suppliers."
+    },
+    "skalaUsaha": {
+      "title": "Business scale",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "mikro",
+          "kecil",
+          "menengah",
+          "besar"
+        ],
+        "enumTitles": [
+          "Mikro (micro)",
+          "Kecil (small)",
+          "Menengah (medium)",
+          "Besar (large)"
+        ]
+      },
+      "description": "Keep only businesses of these scales, e.g. mikro + kecil for UMKM. Empty = all."
+    },
+    "provinces": {
+      "title": "Provinces",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Keep only businesses with a factory or outlet in these provinces, e.g. Jawa Barat, DI Yogyakarta, Bali. Empty = all of Indonesia."
     },
     "maxItems": {
       "title": "Max products",
@@ -26,7 +81,7 @@
       "editor": "number",
       "minimum": 1,
       "default": 100,
-      "description": "Stop after this many products in total. Broad words like \"kopi\" match hundreds of thousands of products."
+      "description": "Stop after this many products (or businesses in businesses mode) in total. Broad words like \"kopi\" match hundreds of thousands of products."
     },
     "maxItemsPerSearch": {
       "title": "Max products per search",
@@ -35,13 +90,33 @@
       "minimum": 1,
       "description": "Optional cap per line, so one broad search doesn't use the whole run."
     },
+    "maxPagesPerSearch": {
+      "title": "Max pages per search",
+      "type": "integer",
+      "editor": "number",
+      "minimum": 1,
+      "default": 100,
+      "description": "Scale and province filters work on our side (the registry only searches by text), so a filtered search reads pages until it has enough matches. This caps it: 100 pages = 1,000 products read."
+    },
     "proxyConfiguration": {
       "title": "Proxy",
       "type": "object",
       "editor": "proxy",
       "description": "Indonesian government sites often block non-Indonesian server IPs, so the default is Apify residential proxy in Indonesia (ID). Turn it off only if you run from an Indonesian IP.",
-      "prefill": { "useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"], "apifyProxyCountry": "ID" },
-      "default": { "useApifyProxy": true, "apifyProxyGroups": ["RESIDENTIAL"], "apifyProxyCountry": "ID" }
+      "prefill": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ],
+        "apifyProxyCountry": "ID"
+      },
+      "default": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": [
+          "RESIDENTIAL"
+        ],
+        "apifyProxyCountry": "ID"
+      }
     }
   }
 }
