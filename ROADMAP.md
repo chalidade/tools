@@ -522,11 +522,11 @@ sesudahnya.
 
 ## Hari 44 — 2026-11-30 · Dokumen kantor
 
-- [ ] **Kompres Word & PowerPoint** (`#/compress-office`): kecilkan gambar di
+- [x] **Kompres Word & PowerPoint** (`#/compress-office`): kecilkan gambar di
   dalam `.docx`/`.pptx` (folder `media/` di ZIP-nya) dengan kualitas dan lebar
   maksimum yang bisa dipilih, tanpa menyentuh isi dokumen. Tampilkan ukuran
   sebelum/sesudah dengan `SizeResult`.
-- [ ] **Hapus Metadata PDF & Office** (`#/strip-metadata`): tampilkan lalu
+- [x] **Hapus Metadata PDF & Office** (`#/strip-metadata`): tampilkan lalu
   hapus penulis, perusahaan, software, tanggal, komentar, dan riwayat revisi
   dari PDF, DOCX, XLSX, dan PPTX sebelum dikirim. PDF lewat pdf-lib (Info dan
   XMP), Office dengan menyunting `docProps/` di dalam ZIP-nya. Pasangan dari

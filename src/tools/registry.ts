@@ -2278,6 +2278,34 @@ const ALL_TOOLS: Tool[] = [
       { q: 'Bagaimana mengambil foto dari file PDF?', a: 'Buka PDF-nya; semua gambar tertanam muncul sebagai daftar. Unduh satu per satu atau semuanya sebagai ZIP, dengan kualitas aslinya.' },
     ],
   },
+  {
+    slug: 'compress-office',
+    category: 'productivity',
+    keywords: ['kompres word', 'kompres powerpoint', 'kompres ppt', 'kompres docx', 'kecilkan docx', 'perkecil ukuran word', 'perkecil ppt', 'compress word', 'compress powerpoint', 'compress docx', 'compress pptx', 'reduce word size', 'gambar', 'email', 'xlsx'],
+    title: 'Kompres Word & PowerPoint',
+    description: 'Kecilkan gambar di dalam file .docx, .pptx, atau .xlsx dengan kualitas dan ukuran yang kamu pilih — isi dokumen tidak disentuh.',
+    icon: FileArchive,
+    formats: 'DOCX / PPTX / XLSX → DOCX / PPTX / XLSX',
+    badge: 'Baru',
+    component: lazy(() => import('./compress-office/CompressOffice')),
+    faq: [
+      { q: 'Bagaimana memperkecil ukuran file Word atau PowerPoint?', a: 'Hampir semua ukuran file Office datang dari gambarnya. Buka file, pilih tingkat kompresi, lalu unduh hasilnya; teks dan tata letak tidak berubah.' },
+    ],
+  },
+  {
+    slug: 'strip-metadata',
+    category: 'productivity',
+    keywords: ['metadata', 'hapus metadata', 'penulis', 'author', 'perusahaan', 'company', 'privasi', 'privacy', 'pdf', 'docx', 'xlsx', 'pptx', 'properti dokumen', 'document properties', 'riwayat revisi', 'remove metadata'],
+    title: 'Hapus Metadata PDF & Office',
+    description: 'Lihat lalu hapus penulis, perusahaan, software, tanggal, dan revisi dari PDF, Word, Excel, dan PowerPoint sebelum dikirim.',
+    icon: ShieldOff,
+    formats: 'PDF / DOCX / XLSX / PPTX → sama',
+    badge: 'Baru',
+    component: lazy(() => import('./strip-metadata/StripMetadata')),
+    faq: [
+      { q: 'Bagaimana menghapus nama penulis dari file Word atau PDF?', a: 'Buka filenya, lihat metadata yang ditemukan, lalu klik hapus dan unduh. Semua diproses di perangkatmu.' },
+    ],
+  },
 ]
 
 // Landing pages for the events people make twibbons for. Same tool, opened

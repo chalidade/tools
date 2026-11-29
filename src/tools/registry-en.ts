@@ -468,6 +468,8 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     ],
   },
   'pas-foto': { title: 'ID Photo', description: 'Crop to 2×3, 3×4 or 4×6, swap the background to red/blue/white, then lay it out on 4R or A4 paper ready to print.', keywords: ['passport', 'id photo', 'visa', 'print'] },
+  'compress-office': { title: 'Compress Word & PowerPoint', description: 'Shrink the pictures inside .docx, .pptx or .xlsx files with the quality and size you choose — the content is untouched.', keywords: ['compress word', 'compress powerpoint', 'reduce size', 'email', 'images'], faq: [{ q: 'How do I reduce the size of a Word or PowerPoint file?', a: 'Nearly all of an Office file’s size is its pictures. Open the file, pick a compression level and download the result; text and layout do not change.' }] },
+  'strip-metadata': { title: 'Remove PDF & Office Metadata', description: 'See, then remove author, company, software, dates and revisions from PDF, Word, Excel and PowerPoint files before sending.', keywords: ['metadata', 'author', 'company', 'privacy', 'document properties', 'revision'], faq: [{ q: 'How do I remove the author name from a Word file or PDF?', a: 'Open the file, review the metadata found, then remove it and download. Everything is processed on your device.' }] },
   'strip-exif': { title: 'Remove Photo Metadata', description: 'See a photo’s EXIF (camera, date, GPS location), then save it again without any metadata.', keywords: ['exif', 'gps', 'privacy', 'metadata'] },
   'remove-background': {
     title: 'Remove Background',
