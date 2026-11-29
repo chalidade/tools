@@ -10,6 +10,12 @@ Dua tool baru; total sekarang **151 tools**.
 - **Kalkulator Masa Subur & Haid** (`/masa-subur/`): isi hari pertama haid terakhir, atau beberapa tanggal haid untuk menghitung rata-rata dan rentang siklus (selisih di luar 15–60 hari dianggap tanggal yang terlewat), lalu lihat perkiraan ovulasi (14 hari sebelum haid berikutnya), jendela subur (5 hari sebelum sampai sehari sesudah ovulasi, Wilcox dkk. 2000), dan haid berikutnya dalam kalender tiga bulan. Hitungan tanggalnya berbagi `hpl.ts` dengan Hitung HPL. Tanggal tersimpan otomatis di perangkat saja dan bisa dihapus dengan satu tombol. Tertulis jelas bahwa ini perkiraan metode kalender, bukan kontrasepsi dan bukan nasihat medis. Ditandai tool khusus web.
 - **Tes Buta Warna** (`/tes-buta-warna/`): 10 pelat titik-titik yang digambar sendiri secara acak di canvas (bukan pelat Ishihara): satu pelat kontrol yang mudah, lima merah-hijau, dan empat biru-kuning; angka 2–9 terbentuk dari titik berwarna di sepanjang garis kebingungan warna dengan kecerahan diacak per titik. Hasil per sumbu (normal / kemungkinan gangguan / belum jelas) plus peringatan bila pelat kontrol salah. Disertai catatan bahwa layar yang belum dikalibrasi memengaruhi hasil dan ini bukan pengganti tes resmi untuk SIM atau kerja. Ditandai tool khusus web.
 
+## 2026-11-29 — toowl Pro di app iOS (1.1)
+
+- **toowl Pro** (pembelian sekali, `toowl.pro`) sekarang dijual di app iOS. Lima tool AI (Upscale Gambar, Transkrip, Noise Remover, Vocal Remover, Gambar ke SVG), tool foto RAW (ARW ke JPG, Gambar ke DNG) dan CAD (DWG ke PDF, PDF ke DWG) bisa dipakai gratis 1x simpan/salin per hari, lalu muncul paywall dengan harga dari App Store dan tombol **Pulihkan Pembelian**. Ikon mahkota di header membuka paywall dari halaman mana pun. Situs web tetap gratis tanpa batas.
+- Perbaikan: pengecekan pembelian saat app dibuka selalu gagal diam-diam, karena objek plugin Capacitor dijadikan hasil promise. Sekarang objeknya dibungkus.
+- Versi app naik ke 1.1.
+
 ## 2026-11-29 — Actor halal jadi pencari UMKM
 
 - **Indonesia Halal Certificate & UMKM Finder** (`apify/halal-certificates/`, nama Actor tetap): filter **skala usaha** (mikro/kecil/menengah/besar, dari kode `JU.1`–`JU.4` registri BPJPH: JU.1 = besar, JU.4 = mikro) dan **provinsi**, plus mode keluaran **satu baris per usaha** (merek, produk, sertifikat, lokasi pabrik/outlet digabung) dengan event baru `business-found`. Field baru `skalaUsaha` (label), `kodeSkalaUsaha`, `kategori`. Tanpa nomor HP/email pemilik.
