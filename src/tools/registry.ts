@@ -301,6 +301,7 @@ const ALL_TOOLS: Tool[] = [
   },
   {
     slug: 'dwg-to-pdf',
+    pro: true,
     category: 'to-pdf',
     keywords: ['dwg', 'dxf', 'autocad', 'cad', 'gambar teknik', 'denah', 'arsitek', 'plot', 'cetak', 'konversi'],
     title: 'DWG ke PDF',
@@ -368,6 +369,7 @@ const ALL_TOOLS: Tool[] = [
   },
   {
     slug: 'pdf-to-dwg',
+    pro: true,
     category: 'from-pdf',
     keywords: ['dwg', 'dxf', 'autocad', 'cad', 'gambar teknik', 'denah', 'arsitek', 'vektor', 'konversi'],
     title: 'PDF ke DWG',
@@ -963,6 +965,7 @@ const ALL_TOOLS: Tool[] = [
   },
   {
     slug: 'arw-to-jpg',
+    pro: true,
     category: 'media',
     keywords: ['arw', 'raw', 'sony', 'arw ke jpg', 'arw to jpg', 'arw ke png', 'cr2', 'cr3', 'canon', 'nef', 'nikon', 'raf', 'fujifilm', 'orf', 'rw2', 'dng', 'kamera', 'camera', 'foto', 'jpg', 'png'],
     title: 'ARW ke JPG',
@@ -984,6 +987,7 @@ const ALL_TOOLS: Tool[] = [
   },
   {
     slug: 'image-to-dng',
+    pro: true,
     category: 'media',
     keywords: ['dng', 'raw', 'jpg ke dng', 'png ke dng', 'jpg to dng', 'image to dng', 'jpg ke raw', 'jpg ke arw', 'png ke arw', 'image to arw', 'jpg to arw', 'arw', 'cr2', 'nef', 'lightroom', 'photoshop', 'camera raw', 'snapseed', 'preset', 'foto', 'gambar'],
     title: 'Gambar ke DNG',
