@@ -76,7 +76,10 @@ function addBusiness(row, term) {
 }
 
 for (const term of terms) {
-  if (stop) break
+  if (stop) {
+    searches.push({ search: term, skipped: 'Max items reached before this search ran.' })
+    continue
+  }
   let page = 1
   let got = 0
   let scanned = 0
@@ -131,6 +134,7 @@ for (const term of terms) {
   }
   if (page > maxPages && total != null && scanned < total) log.info(`"${term}": stopped after ${maxPages} pages (raise "Max pages per search" to look further).`)
   searches.push({ search: term, [mode === 'businesses' ? 'newBusinesses' : 'saved']: got, scanned, totalOnSite: total })
+  if (!got && scanned && (skalaWanted.size || provWanted.length)) log.info(`"${term}": none of the ${scanned} products read matched the scale/province filters. Raise "Max pages per search" or use a narrower search word.`)
   log.info(`✓ "${term}": ${got} ${mode === 'businesses' ? 'new businesses' : 'products'} from ${scanned} scanned${total != null ? ` (${total} on the site)` : ''}`)
 }
 
@@ -147,8 +151,9 @@ if (mode === 'businesses') {
         nib: b.nib,
         skalaUsaha: b.skalaUsaha,
         kodeSkalaUsaha: b.kodeSkalaUsaha,
-        provinsi: b.provinsi,
-        kota: [...new Set(lokasi.map((p) => p.kodeKabKota).filter(Boolean))],
+        provinsi: [...new Set(lokasi.map((p) => p.provinsi).filter(Boolean))],
+        kodeKabKota: [...new Set(lokasi.map((p) => p.kodeKabKota).filter(Boolean))],
+        kabKota: [...new Set(lokasi.map((p) => p.kabKota).filter(Boolean))],
         merek: [...b.merek],
         jumlahProduk: b.produk.size,
         produk: [...b.produk].slice(0, 50),
@@ -165,6 +170,8 @@ if (mode === 'businesses') {
 }
 
 await Actor.setValue('SUMMARY', { [mode]: saved, searchBy: by, filters: { skalaUsaha: [...skalaWanted], provinces: input.provinces ?? [] }, searches, failed })
+const skipped = searches.filter((x) => x.skipped).map((x) => x.search)
+if (skipped.length) log.info(`Not searched (limit reached first): ${skipped.join(', ')}. Raise "Max products" or set "Max products per search".`)
 log.info(`Done: ${saved} ${mode} saved.`)
 if (!saved && failed.length) await Actor.fail(`Nothing scraped. First error: ${failed[0].error}`)
 await Actor.exit()

@@ -120,16 +120,22 @@ export function parseResults(html) {
 }
 
 const s = (v) => (v == null ? null : String(v).trim() || null)
+const title = (v) => {
+  const t = s(v)
+  return t && t === t.toUpperCase() ? t.toLowerCase().replace(/(^|[\s-])\p{L}/gu, (c) => c.toUpperCase()) : t
+}
 
 export function tidy(item) {
   const pabrik = (item.pabrik ?? []).map((p) => ({
     nama: s(p.nama),
     alamat: s(p.alamat),
-    kodeKabKota: s(p.kab_kota),
+    // Micro businesses carry a BPS code ("3206"); big firms a name ("PURWAKARTA").
+    kodeKabKota: /^\d+$/.test(String(p.kab_kota ?? '').trim()) ? s(p.kab_kota) : null,
+    kabKota: /^\d+$/.test(String(p.kab_kota ?? '').trim()) ? null : title(p.kab_kota),
     kodeProvinsi: s(p.provinsi),
     provinsi: PROVINSI[Number(p.provinsi)] ?? null,
     kodePos: s(p.kode_pos),
-    negara: s(p.negara),
+    negara: title(p.negara),
     jenisFasilitas: p.fasil_id === 'FAPAB' ? 'pabrik' : p.fasil_id === 'FAOUT' ? 'outlet' : s(p.fasil_id),
   }))
   return {
@@ -137,7 +143,8 @@ export function tidy(item) {
     tanggalTerbit: s(item.sertifikat?.tgl_terbit_sertifikat),
     tanggalTerbitIso: isoDate(item.sertifikat?.tgl_terbit_sertifikat),
     namaProduk: s(item.nama_produk),
-    merek: s(item.merek_dagang),
+    // "Terlampir" (= "see attachment") is a placeholder, not a brand.
+    merek: /^terlampir$/i.test(String(item.merek_dagang ?? '').trim()) ? null : s(item.merek_dagang),
     pelakuUsaha: s(item.pelaku_usaha?.nama_pelaku_usaha),
     nib: s(item.pelaku_usaha?.nib),
     skalaUsaha: SKALA[s(item.skala_usaha)] ?? null,

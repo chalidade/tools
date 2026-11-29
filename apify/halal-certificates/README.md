@@ -33,18 +33,19 @@ The halal registry is also Indonesia's biggest public list of food & drink **UMK
   "pelakuUsaha": "CONTOH SNACK BAROKAH",
   "nib": "1234567890123",
   "skalaUsaha": "mikro",
-  "provinsi": "Jawa Barat",
-  "kota": ["3273"],
+  "provinsi": ["Jawa Barat"],
+  "kodeKabKota": ["3273"],
+  "kabKota": [],
   "merek": ["KERIPIK BAROKAH"],
   "jumlahProduk": 3,
   "produk": ["Keripik Singkong Balado", "Keripik Singkong Original", "Keripik Pisang"],
   "sertifikat": [{ "noSertifikat": "ID32110000000000000", "tanggalTerbit": "2025-03-14" }],
-  "lokasi": [{ "nama": "…", "alamat": "…", "provinsi": "Jawa Barat", "kodeKabKota": "3273", "kodePos": "40123", "jenisFasilitas": "pabrik" }],
+  "lokasi": [{ "nama": "…", "alamat": "…", "provinsi": "Jawa Barat", "kodeKabKota": "3273", "kabKota": null, "kodePos": "40123", "jenisFasilitas": "pabrik" }],
   "ditemukanLewat": ["keripik"]
 }
 ```
 
-The registry publishes the scale as a code (JU.1 = besar, JU.3 = kecil, JU.4 = mikro; JU.2 = menengah); labels are ours, read from known companies. The scale is the applicant's, so a hotel or hospital kitchen can also be listed as mikro. Only business data the registry publishes is returned: no phone numbers, emails or owner contact details. Scale and province filters run on our side, so a filtered search reads more pages than it returns rows (capped by **Max pages per search**).
+The registry publishes the scale as a code (JU.1 = besar, JU.3 = kecil, JU.4 = mikro; JU.2 = menengah); labels are ours, read from known companies. The scale is the applicant's, so a hotel or hospital kitchen can also be listed as mikro. Only business data the registry publishes is returned: no phone numbers, emails or owner contact details. Scale and province filters run on our side, so a filtered search reads more pages than it returns rows (capped by **Max pages per search**); rare combinations need more pages or a narrower word. Regencies come as a BPS code (`kodeKabKota`, micro businesses) or a name (`kabKota`, big firms), as the registry stores them.
 
 ## Input
 
@@ -78,7 +79,7 @@ One dataset row per certified product:
   "jenisProduk": "A0016",
   "provinsi": "Jawa Barat",
   "pabrik": [
-    { "nama": "BAKMI APIN", "alamat": "JALAN SUKAJADI 170", "kodeKabKota": "3273", "kodeProvinsi": "32", "provinsi": "Jawa Barat", "kodePos": "40161", "negara": "Indonesia", "jenisFasilitas": "pabrik" }
+    { "nama": "BAKMI APIN", "alamat": "JALAN SUKAJADI 170", "kodeKabKota": "3273", "kabKota": null, "kodeProvinsi": "32", "provinsi": "Jawa Barat", "kodePos": "40161", "negara": "Indonesia", "jenisFasilitas": "pabrik" }
   ],
   "scrapedAt": "2026-11-28T11:00:00.000Z"
 }

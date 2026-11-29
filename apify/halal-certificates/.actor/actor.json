@@ -83,7 +83,8 @@
                 "label": "Scale"
               },
               "provinsi": {
-                "label": "Province"
+                "label": "Provinces",
+                "format": "array"
               },
               "merek": {
                 "label": "Brands",
