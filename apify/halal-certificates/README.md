@@ -1,4 +1,4 @@
-# Indonesia Halal Certificate Checker (BPJPH)
+# Indonesia Halal Certificate & UMKM Finder (BPJPH)
 
 Check and export products from **Indonesia's official halal registry**, run by BPJPH (Badan Penyelenggara Jaminan Produk Halal) at [bpjph.halal.go.id](https://bpjph.halal.go.id/cari/sertifikat). Search by **product name, company or certificate number** and get clean JSON, CSV or Excel.
 
@@ -8,9 +8,43 @@ Made for importers, distributors, retailers and marketplaces verifying suppliers
 
 - **Three ways to search**: product name (`kopi susu`), company (`PT Contoh Pangan`) or certificate number (`ID32110020463611024`)
 - **Bulk**: one search per line, as many lines as you like
-- **Per product**: certificate number, issue date (as printed and as ISO `YYYY-MM-DD`), product name, brand, company, NIB (when published), business scale code, service and product type codes
+- **Two outputs**: one row per product, or one row per business (UMKM list) with all its brands, products, certificates and locations
+- **Filters**: business scale (mikro, kecil, menengah, besar) and province
+- **Per product**: certificate number, issue date (as printed and as ISO `YYYY-MM-DD`), product name, brand, company, NIB (when published), business scale (mikro/kecil/menengah/besar, plus the raw code), service and product type codes
 - **Factories and outlets** listed on the certificate: name, address, province (name + BPS code), regency/city BPS code, postal code
 - **Caps** in total and per search, so a broad word doesn't run away
+
+## Find UMKM suppliers
+
+The halal registry is also Indonesia's biggest public list of food & drink **UMKM** (micro, small and medium businesses). Search by product words, keep only the scale and provinces you want, and get **one row per business**:
+
+```json
+{
+  "searches": ["keripik", "sambal", "kopi bubuk"],
+  "output": "businesses",
+  "skalaUsaha": ["mikro", "kecil"],
+  "provinces": ["Jawa Barat", "DI Yogyakarta"],
+  "maxItems": 100
+}
+```
+
+```json
+{
+  "pelakuUsaha": "CONTOH SNACK BAROKAH",
+  "nib": "1234567890123",
+  "skalaUsaha": "mikro",
+  "provinsi": "Jawa Barat",
+  "kota": ["3273"],
+  "merek": ["KERIPIK BAROKAH"],
+  "jumlahProduk": 3,
+  "produk": ["Keripik Singkong Balado", "Keripik Singkong Original", "Keripik Pisang"],
+  "sertifikat": [{ "noSertifikat": "ID32110000000000000", "tanggalTerbit": "2025-03-14" }],
+  "lokasi": [{ "nama": "…", "alamat": "…", "provinsi": "Jawa Barat", "kodeKabKota": "3273", "kodePos": "40123", "jenisFasilitas": "pabrik" }],
+  "ditemukanLewat": ["keripik"]
+}
+```
+
+The registry publishes the scale as a code (JU.1 = besar, JU.3 = kecil, JU.4 = mikro; JU.2 = menengah); labels are ours, read from known companies. The scale is the applicant's, so a hotel or hospital kitchen can also be listed as mikro. Only business data the registry publishes is returned: no phone numbers, emails or owner contact details. Scale and province filters run on our side, so a filtered search reads more pages than it returns rows (capped by **Max pages per search**).
 
 ## Input
 
@@ -37,7 +71,9 @@ One dataset row per certified product:
   "merek": "BAKMI APIN",
   "pelakuUsaha": "SOEPANDHY PITRAJAYA",
   "nib": null,
-  "skalaUsaha": "JU.4",
+  "skalaUsaha": "mikro",
+  "kodeSkalaUsaha": "JU.4",
+  "kategori": "makanan & minuman",
   "jenisLayanan": "A0000",
   "jenisProduk": "A0016",
   "provinsi": "Jawa Barat",
@@ -52,7 +88,7 @@ To list every product on one certificate, search by certificate number, or group
 
 ## Pricing
 
-Pay per product saved. Failed searches are free. The run stops cleanly at your **Max cost per run**.
+Pay per product saved, or per business in businesses mode. Failed searches are free. The run stops cleanly at your **Max cost per run**.
 
 ## Good to know
 

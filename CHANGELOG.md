@@ -3,6 +3,10 @@
 Catatan harian apa yang berubah di [tools](https://toowl.my.id/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-11-29 — Actor halal jadi pencari UMKM
+
+- **Indonesia Halal Certificate & UMKM Finder** (`apify/halal-certificates/`, nama Actor tetap): filter **skala usaha** (mikro/kecil/menengah/besar, dari kode `JU.1`–`JU.4` registri BPJPH: JU.1 = besar, JU.4 = mikro) dan **provinsi**, plus mode keluaran **satu baris per usaha** (merek, produk, sertifikat, lokasi pabrik/outlet digabung) dengan event baru `business-found`. Field baru `skalaUsaha` (label), `kodeSkalaUsaha`, `kategori`. Tanpa nomor HP/email pemilik.
+
 ## 2026-11-28 — Lima Actor Apify baru tayang di Store
 
 - Tayang di Apify Store malam ini: **QR Code Generator**, **PDF to Word & Excel**, **HTML/URL/Markdown to PDF**, **PDF Compressor**, dan **AI Background Remover**. Kartu dan tautannya di halaman `/api/` sekarang aktif. Sisanya menyusul lima per hari (batas publish Apify).
