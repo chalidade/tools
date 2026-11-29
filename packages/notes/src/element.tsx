@@ -4,7 +4,7 @@
 //   <markdown-notes></markdown-notes>
 
 import { defineToolElement } from '../../_shared/define-element'
-import Notes from '@/tools/notes/Notes'
+import Notes from '@/tools/notes/Notes.tsx'
 import css from './element.css?inline'
 
 export const NotesElement = defineToolElement({

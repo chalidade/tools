@@ -554,7 +554,7 @@ const ALL_TOOLS: Tool[] = [
     icon: NotebookPen,
     formats: 'Teks → Markdown',
     badge: 'Baru',
-    component: lazy(() => import('./notes/Notes')),
+    component: lazy(() => import('./notes/Notes.tsx')),
     package: { name: '@chalidade/notes', element: 'markdown-notes', dir: 'notes', published: false },
   },
   {
@@ -650,7 +650,7 @@ const ALL_TOOLS: Tool[] = [
     icon: Coins,
     formats: 'Harta → Zakat',
     badge: 'Baru',
-    component: lazy(() => import('./zakat/Zakat')),
+    component: lazy(() => import('./zakat/Zakat.tsx')),
     package: { name: '@chalidade/zakat', element: 'zakat-calculator', dir: 'zakat', published: true },
   },
   {
@@ -685,7 +685,7 @@ const ALL_TOOLS: Tool[] = [
     icon: Type,
     formats: 'Angka → Teks',
     badge: 'Baru',
-    component: lazy(() => import('./terbilang/Terbilang')),
+    component: lazy(() => import('./terbilang/Terbilang.tsx')),
     package: { name: '@chalidade/terbilang', element: 'terbilang-converter', dir: 'terbilang', published: true },
   },
   {
@@ -697,7 +697,7 @@ const ALL_TOOLS: Tool[] = [
     icon: QrCode,
     formats: 'QRIS → QRIS + nominal',
     badge: 'Baru',
-    component: lazy(() => import('./qris/Qris')),
+    component: lazy(() => import('./qris/Qris.tsx')),
     package: { name: '@chalidade/qris', element: 'qris-amount', dir: 'qris', published: true },
   },
   {
@@ -786,7 +786,7 @@ const ALL_TOOLS: Tool[] = [
     icon: CalendarHeart,
     formats: 'Tanggal ↔ weton',
     badge: 'Baru',
-    component: lazy(() => import('./weton/Weton')),
+    component: lazy(() => import('./weton/Weton.tsx')),
   },
   {
     slug: 'cek-nik',
@@ -1137,7 +1137,7 @@ const ALL_TOOLS: Tool[] = [
     icon: Captions,
     formats: 'SRT ⇄ VTT',
     badge: 'Baru',
-    component: lazy(() => import('./subtitle/Subtitle')),
+    component: lazy(() => import('./subtitle/Subtitle.tsx')),
     faq: [
       {
         q: 'Bagaimana memperbaiki subtitle yang telat atau terlalu cepat?',
@@ -1223,7 +1223,7 @@ const ALL_TOOLS: Tool[] = [
     icon: AudioLines,
     formats: 'Video → MP4 · Audio → MP3 / M4A / WAV',
     badge: 'Baru',
-    component: lazy(() => import('./denoise/Denoise')),
+    component: lazy(() => import('./denoise/Denoise.tsx')),
   },
   {
     slug: 'add-music',
@@ -1617,7 +1617,7 @@ const ALL_TOOLS: Tool[] = [
     icon: Fingerprint,
     formats: 'Jumlah → UUID',
     badge: 'Baru',
-    component: lazy(() => import('./uuid/Uuid')),
+    component: lazy(() => import('./uuid/Uuid.tsx')),
     package: { name: '@chalidade/uuid', element: 'uuid-generator', dir: 'uuid', published: false },
   },
   {
@@ -1766,7 +1766,7 @@ const ALL_TOOLS: Tool[] = [
     icon: CalendarClock,
     formats: 'Cron → kalimat + jadwal',
     badge: 'Baru',
-    component: lazy(() => import('./cron/Cron')),
+    component: lazy(() => import('./cron/Cron.tsx')),
   },
   {
     slug: 'kontras-warna',
@@ -1888,7 +1888,7 @@ const ALL_TOOLS: Tool[] = [
     icon: Baby,
     formats: 'HPHT / USG → HPL',
     badge: 'Baru',
-    component: lazy(() => import('./hpl/Hpl')),
+    component: lazy(() => import('./hpl/Hpl.tsx')),
   },
   {
     slug: 'pesangon',
@@ -1929,7 +1929,7 @@ const ALL_TOOLS: Tool[] = [
     icon: HeartPulse,
     formats: 'Berat + Tinggi → BMI',
     badge: 'Baru',
-    component: lazy(() => import('./bmi/Bmi')),
+    component: lazy(() => import('./bmi/Bmi.tsx')),
   },
   {
     slug: 'sos',
@@ -2055,7 +2055,7 @@ const ALL_TOOLS: Tool[] = [
     icon: BarcodeIcon,
     formats: 'Nomor → PNG / SVG / PDF',
     badge: 'Baru',
-    component: lazy(() => import('./barcode/Barcode')),
+    component: lazy(() => import('./barcode/Barcode.tsx')),
     faq: [
       { q: 'Bagaimana membuat barcode EAN-13 untuk produk?', a: 'Pilih EAN-13, ketik 12 atau 13 angka (digit cek dihitung otomatis), lalu unduh PNG atau SVG. Untuk banyak produk, tulis satu nomor per baris dan unduh lembar label PDF.' },
     ],
@@ -2226,7 +2226,7 @@ const ALL_TOOLS: Tool[] = [
     icon: FileArchive,
     formats: 'File / folder ⇄ ZIP',
     badge: 'Baru',
-    component: lazy(() => import('./zip/Zip')),
+    component: lazy(() => import('./zip/Zip.tsx')),
     faq: [
       { q: 'Bagaimana membuat file ZIP dari banyak file atau folder?', a: 'Pilih “Buat ZIP”, tarik file atau pilih folder, atur nama dan tingkat pemampatan, lalu unduh. Tidak ada yang diunggah.' },
       { q: 'Bagaimana membuka file ZIP tanpa aplikasi?', a: 'Pilih “Buka ZIP”, buka filenya, lalu ambil isinya satu per satu.' },

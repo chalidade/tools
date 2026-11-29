@@ -4,7 +4,7 @@
 //   <uuid-generator></uuid-generator>
 
 import { defineToolElement } from '../../_shared/define-element'
-import Uuid from '@/tools/uuid/Uuid'
+import Uuid from '@/tools/uuid/Uuid.tsx'
 import css from './element.css?inline'
 
 export const UuidElement = defineToolElement({ tag: 'uuid-generator', css, render: () => <Uuid /> })
