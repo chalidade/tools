@@ -4,7 +4,9 @@ import { isNativeApp, saveNative } from '@/lib/native'
 export function downloadBlob(blob: Blob, fileName: string) {
   // The iOS app's web view ignores <a download>: save through the share sheet.
   if (isNativeApp()) {
-    void saveNative(blob, fileName).catch(() => {})
+    void saveNative(blob, fileName)
+      .then((saved) => saved && window.dispatchEvent(new Event('tools:saved')))
+      .catch(() => {})
     return
   }
   const url = URL.createObjectURL(blob)
@@ -16,6 +18,8 @@ export function downloadBlob(blob: Blob, fileName: string) {
   a.remove()
   // The site shows a one-time "buy me a coffee" note after a save (SupportToast); nothing listens inside an embed or package.
   window.dispatchEvent(new Event('tools:downloaded'))
+  // Any result taken away (a download here, a share-sheet save or a copy elsewhere): counts a Pro tool's free try (ProGate).
+  window.dispatchEvent(new Event('tools:saved'))
   // Revoke after the click has been handled, or some browsers cancel the save.
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

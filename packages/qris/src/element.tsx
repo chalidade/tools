@@ -4,7 +4,7 @@
 //   <qris-amount></qris-amount>
 
 import { defineToolElement } from '../../_shared/define-element'
-import Qris from '@/tools/qris/Qris'
+import Qris from '@/tools/qris/Qris.tsx'
 import css from './element.css?inline'
 
 export const QrisElement = defineToolElement({ tag: 'qris-amount', css, render: () => <Qris /> })

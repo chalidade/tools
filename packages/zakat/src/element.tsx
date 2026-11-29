@@ -4,7 +4,7 @@
 //   <zakat-calculator></zakat-calculator>
 
 import { defineToolElement } from '../../_shared/define-element'
-import Zakat from '@/tools/zakat/Zakat'
+import Zakat from '@/tools/zakat/Zakat.tsx'
 import css from './element.css?inline'
 
 export const ZakatElement = defineToolElement({ tag: 'zakat-calculator', css, render: () => <Zakat /> })

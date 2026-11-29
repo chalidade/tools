@@ -8,7 +8,10 @@ picture; the rules that matter when editing:
   processing APIs — the privacy promise on the homepage depends on it.
 - **One tool = one folder** `src/tools/<slug>/` with a default-exported
   component, registered once in `src/tools/registry.ts` (lazy-loaded) with a
-  `category` and search `keywords` (`src/tools/search.ts` matches word prefixes). Heavy
+  `category` and search `keywords` (`src/tools/search.ts` matches word prefixes). When a
+  folder has both `Foo.tsx` and `foo.ts`, import the component as `./foo/Foo.tsx`
+  (with the extension): on macOS's case-insensitive disk `./foo/Foo` resolves to
+  `foo.ts` and the iOS build (Mac/Codemagic) fails. Heavy
   libraries are dynamic `import()`s inside the tool, never top-level imports in
   shared code.
 - Tool UIs reuse `src/components/tool/` (`FileDrop`, `ErrorNote`, `Segmented`, `PasswordInput`, `IconButton`, `CopyButton`, `SizeResult`/`ProgressCard`) and
@@ -376,6 +379,12 @@ picture; the rules that matter when editing:
   `src/lib/premium.ts` only (`usePremium`, `buyPremium`, `restorePremium`;
   product `toowl.pro`), backed on iOS by the local StoreKit 2 plugin in
   `native/store/` (auto-registered by `cap sync`); the website sells nothing.
+  Tools with `pro: true` in the registry are wrapped in `ProGate` by
+  `ToolView`: in the app, without Pro, `FREE_PRO_SAVES` saves or copies a day
+  (counted on `tools:saved`, fired by `downloadBlob` and `CopyButton`), then
+  a locked card; `Paywall.tsx` (`openPaywall`, also from the header's crown)
+  sells and always offers Restore Purchases. Never resolve a promise with a
+  Capacitor plugin object (it is a Proxy that answers `then`): keep it boxed.
 - Link preview: `public/og.png` is rendered from `og/og.html` by
   `npm run og` (fonts and logo come from the repo, no network); meta tags
   live in `index.html` with absolute URLs.

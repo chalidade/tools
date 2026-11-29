@@ -1,0 +1,50 @@
+# iOS build in the cloud (Codemagic, macOS + Xcode), so the App Store build
+# does not need a Mac. Setup steps (Indonesian) are in docs/IOS.md, "Build
+# tanpa Mac (Codemagic)".
+#
+# Needs, in Codemagic (Settings):
+# - Integrations → Developer Portal: the App Store Connect API key
+#   "Covatom ASC" (role App Manager). It reads TestFlight and uploads.
+# - Code signing identities: the Apple Distribution certificate and the App
+#   Store profile `toowl-app-store` (bundle ID id.my.toowl). `ios_signing`
+#   below picks them up by bundle ID.
+workflows:
+  ios-testflight:
+    name: iOS → TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: Covatom ASC
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: id.my.toowl
+      vars:
+        BUNDLE_ID: id.my.toowl
+        APP_STORE_APPLE_ID: 6840513024
+        XCODE_PROJECT: ios/App/App.xcodeproj
+        XCODE_SCHEME: App
+      node: 22
+      # App Store uploads need the iOS 26 SDK (Xcode 26) or newer.
+      xcode: latest
+    scripts:
+      - name: Install
+        script: npm ci
+      - name: Build site and sync into the iOS project
+        script: npm run build:ios
+      - name: Use the App Store profile
+        script: xcode-project use-profiles
+      - name: Build number = last TestFlight build + 1
+        script: |
+          LAST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || true)
+          case "$LAST" in ''|*[!0-9]*) LAST=0 ;; esac
+          cd ios/App && agvtool new-version -all $((LAST + 1))
+      - name: Build IPA
+        script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

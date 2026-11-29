@@ -10,6 +10,12 @@ Dua tool baru; total sekarang **153 tools**.
 - **Kompres Word & PowerPoint** (`/compress-office/`): mengecilkan gambar JPG/PNG di folder `media/` dalam `.docx`, `.pptx`, dan `.xlsx` (JSZip, dimuat saat dipakai). Pilih Ringan/Sedang/Kuat atau atur sendiri kualitas JPEG dan sisi terpanjang maksimum; gambar hanya diganti kalau hasilnya lebih kecil, PNG hanya diperkecil bila melebihi batas, dan semua bagian dokumen lain tidak diubah. Ukuran sebelum/sesudah ditampilkan dengan `SizeResult`.
 - **Hapus Metadata PDF & Office** (`/strip-metadata/`): menampilkan penulis, perusahaan, software, tanggal, nomor revisi, properti kustom, dan gambar mini, lalu menghapusnya. PDF lewat pdf-lib (kamus Info dan XMP dibuang, bukan hanya dikosongkan); Office dengan menyunting `docProps/` di ZIP-nya (termasuk `[Content_Types].xml` dan `_rels/.rels`). Komentar dokumen dan track changes tidak dihapus, tetapi ditandai agar pengguna tahu. Pasangan Hapus Metadata Foto.
 
+## 2026-11-29 — toowl Pro di app iOS (1.1)
+
+- **toowl Pro** (pembelian sekali, `toowl.pro`) sekarang dijual di app iOS. Lima tool AI (Upscale Gambar, Transkrip, Noise Remover, Vocal Remover, Gambar ke SVG), tool foto RAW (ARW ke JPG, Gambar ke DNG) dan CAD (DWG ke PDF, PDF ke DWG) bisa dipakai gratis 1x simpan/salin per hari, lalu muncul paywall dengan harga dari App Store dan tombol **Pulihkan Pembelian**. Ikon mahkota di header membuka paywall dari halaman mana pun. Situs web tetap gratis tanpa batas.
+- Perbaikan: pengecekan pembelian saat app dibuka selalu gagal diam-diam, karena objek plugin Capacitor dijadikan hasil promise. Sekarang objeknya dibungkus.
+- Versi app naik ke 1.1.
+
 ## 2026-11-29 — Actor halal jadi pencari UMKM
 
 - **Indonesia Halal Certificate & UMKM Finder** (`apify/halal-certificates/`, nama Actor tetap): filter **skala usaha** (mikro/kecil/menengah/besar, dari kode `JU.1`–`JU.4` registri BPJPH: JU.1 = besar, JU.4 = mikro) dan **provinsi**, plus mode keluaran **satu baris per usaha** (merek, produk, sertifikat, lokasi pabrik/outlet digabung) dengan event baru `business-found`. Field baru `skalaUsaha` (label), `kodeSkalaUsaha`, `kategori`. Tanpa nomor HP/email pemilik.
