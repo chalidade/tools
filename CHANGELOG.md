@@ -3,6 +3,12 @@
 Catatan harian apa yang berubah di [tools](https://toowl.my.id/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-11-29 — toowl Pro di app iOS (1.1)
+
+- **toowl Pro** (pembelian sekali, `toowl.pro`) sekarang dijual di app iOS. Lima tool AI (Upscale Gambar, Transkrip, Noise Remover, Vocal Remover, Gambar ke SVG), tool foto RAW (ARW ke JPG, Gambar ke DNG) dan CAD (DWG ke PDF, PDF ke DWG) bisa dipakai gratis 1x simpan/salin per hari, lalu muncul paywall dengan harga dari App Store dan tombol **Pulihkan Pembelian**. Ikon mahkota di header membuka paywall dari halaman mana pun. Situs web tetap gratis tanpa batas.
+- Perbaikan: pengecekan pembelian saat app dibuka selalu gagal diam-diam, karena objek plugin Capacitor dijadikan hasil promise. Sekarang objeknya dibungkus.
+- Versi app naik ke 1.1.
+
 ## 2026-11-29 — Actor halal jadi pencari UMKM
 
 - **Indonesia Halal Certificate & UMKM Finder** (`apify/halal-certificates/`, nama Actor tetap): filter **skala usaha** (mikro/kecil/menengah/besar, dari kode `JU.1`–`JU.4` registri BPJPH: JU.1 = besar, JU.4 = mikro) dan **provinsi**, plus mode keluaran **satu baris per usaha** (merek, produk, sertifikat, lokasi pabrik/outlet digabung) dengan event baru `business-found`. Field baru `skalaUsaha` (label), `kodeSkalaUsaha`, `kategori`. Tanpa nomor HP/email pemilik.

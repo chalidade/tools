@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronLeft, Code2, Ellipsis, Github, LayoutGrid, Moon, Sun, Workflow } from 'lucide-react'
+import { ChevronLeft, Code2, Crown, Ellipsis, Github, LayoutGrid, Moon, Sun, Workflow } from 'lucide-react'
 import { InstallButton } from '@/components/InstallButton'
 import { Logo } from '@/components/Logo'
 import { useTheme } from '@/lib/use-theme'
@@ -9,6 +9,8 @@ import { toolText, type Tool } from '@/tools/registry'
 import { apifyProfileUrl } from '@/lib/apify'
 import { cn } from '@/lib/utils'
 import { isNativeApp } from '@/lib/native'
+import { store } from '@/lib/premium'
+import { openPaywall } from '@/components/Paywall'
 import { isPlayApp } from '@/lib/platform'
 
 const REPO = 'https://github.com/chalidade/tools'
@@ -53,6 +55,8 @@ export function Header({ tool }: { tool?: Tool }) {
   const [menu, setMenu] = useState(false)
   // The licenses page sells outside the stores: not linked inside the apps.
   const forSites = !isNativeApp() && !isPlayApp()
+  // Where a store sells toowl Pro (the iOS app): buy or restore from any page.
+  const sellsPro = store() !== null
   const ThemeIcon = theme === 'dark' ? Sun : Moon
   const themeLabel = theme === 'dark' ? t('Tema terang', 'Light theme') : t('Tema gelap', 'Dark theme')
 
@@ -88,6 +92,12 @@ export function Header({ tool }: { tool?: Tool }) {
                       {t('API untuk developer', 'API for developers')}
                     </a>
                   )}
+                  {sellsPro && (
+                    <button type="button" onClick={openPaywall} className="flex h-11 w-full items-center gap-3 rounded-xl px-3 active:bg-accent">
+                      <Crown className="size-4 text-brand-2" />
+                      toowl Pro
+                    </button>
+                  )}
                   <button type="button" onClick={() => switchLang(lang)} className="flex h-11 w-full items-center gap-3 rounded-xl px-3 active:bg-accent">
                     <span className="w-4 text-center font-mono text-[10px] text-muted-foreground">{lang === 'en' ? 'ID' : 'EN'}</span>
                     {lang === 'en' ? 'Bahasa Indonesia' : 'English'}
@@ -121,6 +131,12 @@ export function Header({ tool }: { tool?: Tool }) {
               <Workflow className="size-4" />
               <span>API</span>
             </a>
+          )}
+          {sellsPro && (
+            <button type="button" onClick={openPaywall} aria-label="toowl Pro" className={cn(item, 'gap-2 px-2.5 text-sm sm:px-3')}>
+              <Crown className="size-[18px] text-brand-2 sm:size-4" />
+              <span className="hidden sm:inline">Pro</span>
+            </button>
           )}
           <a href={pageUrl('all', lang)} aria-label={t('Semua tools', 'All tools')} className={cn(item, 'gap-2 px-2.5 text-sm sm:px-3')}>
             <LayoutGrid className="size-[18px] sm:size-4" />

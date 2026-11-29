@@ -22,6 +22,8 @@ export function CopyButton({
     try {
       await navigator.clipboard.writeText(text)
       setCopied(true)
+      // Taking a result away counts like a save for a Pro tool's free tries (ProGate).
+      window.dispatchEvent(new Event('tools:saved'))
       setTimeout(() => setCopied(false), 1500)
     } catch {
       // Clipboard blocked: the text stays selectable on the page.
