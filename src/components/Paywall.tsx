@@ -117,8 +117,8 @@ function Paywall({ onClose }: { onClose: () => void }) {
         <>
           <p className="mt-2 text-sm text-muted-foreground text-pretty">
             {t(
-              `Tool AI tanpa batas. Tanpa Pro, tiap tool di bawah bisa dipakai ${FREE_PRO_SAVES}x simpan per hari. Semua tool lain tetap gratis.`,
-              `AI tools without limits. Without Pro, the tools below give ${FREE_PRO_SAVES} saves a day. Every other tool stays free.`,
+              `Tool AI tanpa batas. Tanpa Pro, tool di bawah hanya bisa dipakai ${FREE_PRO_SAVES}x simpan per hari. Semua tool lain tetap gratis.`,
+              `AI tools without limits. Without Pro, the tools below give ${FREE_PRO_SAVES === 1 ? 'one free save' : `${FREE_PRO_SAVES} free saves`} a day. Every other tool stays free.`,
             )}
           </p>
           <ul className="mt-4 space-y-2 rounded-2xl border bg-card p-4 text-sm">

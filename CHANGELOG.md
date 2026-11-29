@@ -5,7 +5,7 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 ## 2026-11-29 — toowl Pro di app iOS (1.1)
 
-- **toowl Pro** (pembelian sekali, `toowl.pro`) sekarang dijual di app iOS. Lima tool AI (Upscale Gambar, Transkrip, Noise Remover, Vocal Remover, Gambar ke SVG) bisa dipakai 3x simpan/salin gratis per hari, lalu muncul paywall dengan harga dari App Store dan tombol **Pulihkan Pembelian**. Ikon mahkota di header membuka paywall dari halaman mana pun. Situs web tetap gratis tanpa batas.
+- **toowl Pro** (pembelian sekali, `toowl.pro`) sekarang dijual di app iOS. Lima tool AI (Upscale Gambar, Transkrip, Noise Remover, Vocal Remover, Gambar ke SVG) bisa dipakai gratis 1x simpan/salin per hari, lalu muncul paywall dengan harga dari App Store dan tombol **Pulihkan Pembelian**. Ikon mahkota di header membuka paywall dari halaman mana pun. Situs web tetap gratis tanpa batas.
 - Perbaikan: pengecekan pembelian saat app dibuka selalu gagal diam-diam, karena objek plugin Capacitor dijadikan hasil promise. Sekarang objeknya dibungkus.
 - Versi app naik ke 1.1.
 

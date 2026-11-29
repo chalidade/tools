@@ -36,7 +36,7 @@ export function ProGate({ pro, children }: { pro?: boolean; children: ReactNode 
         <p className="mt-1 text-sm text-muted-foreground text-pretty">
           {t(
             `Tool ini bagian dari toowl Pro. Besok ada ${FREE_PRO_SAVES}x simpan gratis lagi, atau buka tanpa batas dengan Pro.`,
-            `This tool is part of toowl Pro. You get ${FREE_PRO_SAVES} free saves again tomorrow, or unlock it without limits with Pro.`,
+            `This tool is part of toowl Pro. You get ${FREE_PRO_SAVES === 1 ? 'a free save' : `${FREE_PRO_SAVES} free saves`} again tomorrow, or unlock it without limits with Pro.`,
           )}
         </p>
         <Button className="mt-5 bg-brand-fill font-semibold text-brand-ink hover:bg-brand-fill/90" onClick={openPaywall}>

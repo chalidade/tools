@@ -155,7 +155,7 @@ langkah 6 nomor 3 (pilih build di halaman versi, **Add for Review**).
 
 Mulai 1.1: tool bertanda `pro: true` di `src/tools/registry.ts` (upscale-image,
 transkrip, denoise, vocal-remover, image-to-svg) bisa dipakai
-`FREE_PRO_SAVES` (3) kali simpan/salin per hari tanpa Pro, lalu `ProGate`
+`FREE_PRO_SAVES` (1) kali simpan/salin per hari (total untuk semua tool Pro) tanpa Pro, lalu `ProGate`
 menampilkan kartu terkunci yang membuka paywall (`src/components/Paywall.tsx`,
 harga dari StoreKit, tombol "Pulihkan Pembelian"). Paywall juga bisa dibuka dari
 ikon mahkota di header. Di situs web tidak ada yang dikunci. Untuk mengubah

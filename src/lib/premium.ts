@@ -123,8 +123,8 @@ export async function restorePremium(): Promise<boolean> {
 
 // ---------------------------------------------------------------- free tries
 
-/** Saves (downloads or copies) a free user gets from Pro tools each day. */
-export const FREE_PRO_SAVES = 3
+/** Saves (downloads or copies) a free user gets from all Pro tools together, each day. */
+export const FREE_PRO_SAVES = 1
 
 const TRIAL_KEY = 'tools:pro-trial'
 const today = () => new Date().toLocaleDateString('sv') // YYYY-MM-DD, local
