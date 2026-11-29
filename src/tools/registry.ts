@@ -161,6 +161,11 @@ export interface Tool {
    */
   webOnly?: boolean
   /**
+   * Part of toowl Pro where a store sells it (the iOS app): FREE_PRO_SAVES
+   * saves a day for free, then the paywall (ProGate). Free on the website.
+   */
+  pro?: boolean
+  /**
    * An extra landing page of another tool (e.g. twibbon-ramadan of twibbon):
    * it has its own address, title and FAQ for search engines, but is not
    * listed or counted as a tool of its own. The component reads the slug.
@@ -1082,6 +1087,7 @@ const ALL_TOOLS: Tool[] = [
   },
   {
     slug: 'upscale-image',
+    pro: true,
     category: 'media',
     keywords: ['upscale', 'perbesar', 'perjelas', 'hd', 'resolusi', 'tajam', 'pecah', 'blur', 'foto lama', 'ai', 'super resolution', 'enhance'],
     title: 'Upscale Gambar',
@@ -1187,6 +1193,7 @@ const ALL_TOOLS: Tool[] = [
   },
   {
     slug: 'transkrip',
+    pro: true,
     category: 'media',
     keywords: ['transkrip', 'transcribe', 'transcript', 'suara ke teks', 'audio ke teks', 'video ke teks', 'vn ke teks', 'voice note', 'rekaman', 'speech to text', 'dikte', 'notulen', 'rapat', 'wawancara', 'kuliah', 'subtitle otomatis', 'caption', 'srt', 'whisper', 'ai'],
     title: 'Transkrip Suara ke Teks',
@@ -1216,6 +1223,7 @@ const ALL_TOOLS: Tool[] = [
   },
   {
     slug: 'denoise',
+    pro: true,
     category: 'media',
     keywords: ['noise', 'bising', 'derau', 'desis', 'dengung', 'jernihkan', 'bersihkan', 'suara', 'audio', 'video', 'rekaman', 'podcast', 'rnnoise', 'deepfilternet', 'ai'],
     title: 'Peredam Noise',
@@ -1453,6 +1461,7 @@ const ALL_TOOLS: Tool[] = [
   },
   {
     slug: 'vocal-remover',
+    pro: true,
     category: 'music',
     keywords: [
       'hapus vokal', 'penghapus vokal', 'pisah vokal', 'pemisah vokal', 'karaoke', 'minus one', 'instrumental', 'acapella',
@@ -2142,6 +2151,7 @@ const ALL_TOOLS: Tool[] = [
   },
   {
     slug: 'image-to-svg',
+    pro: true,
     category: 'media',
     keywords: ['svg', 'vektor', 'vector', 'vectorizer', 'vectorize', 'jiplak', 'trace', 'tracing', 'png ke svg', 'jpg ke svg', 'gambar ke svg', 'logo', 'ikon', 'icon', 'stiker', 'cutting sticker', 'sablon', 'bordir', 'cricut', 'vtracer', 'image to svg', 'png to svg', 'raster to vector'],
     title: 'Gambar ke SVG',

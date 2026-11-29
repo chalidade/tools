@@ -4,6 +4,7 @@ import { InstallCard, INSTALL_CARD_ID } from '@/components/InstallCard'
 import { ToolAbout } from '@/components/ToolAbout'
 import { ToolExtras } from '@/components/ToolExtras'
 import { ToolBoundary } from '@/components/tool/ToolBoundary'
+import { ProGate } from '@/components/tool/ProGate'
 import { categoryText, toolText, type Tool } from '@/tools/registry'
 import { useLang, useT } from '@/lib/i18n'
 import { isNativeApp } from '@/lib/native'
@@ -139,11 +140,13 @@ export function ToolView({ tool, embed = false }: { tool: Tool; embed?: boolean 
       </div>
 
       <div className="lg:mt-8">
-        <ToolBoundary key={tool.slug}>
-          <Suspense fallback={loading}>
-            <Component key={tool.slug} />
-          </Suspense>
-        </ToolBoundary>
+        <ProGate pro={tool.pro}>
+          <ToolBoundary key={tool.slug}>
+            <Suspense fallback={loading}>
+              <Component key={tool.slug} />
+            </Suspense>
+          </ToolBoundary>
+        </ProGate>
       </div>
 
       {/* What we sell (embed, API) stays in sight; the rest folds away below. */}

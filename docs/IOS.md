@@ -153,9 +153,13 @@ langkah 6 nomor 3 (pilih build di halaman versi, **Add for Review**).
 
 ## 7. In-App Purchase (freemium)
 
-Kodenya sudah siap, tapi **belum ada tool yang dikunci**. Saran: terbitkan 1.0
-gratis dulu tanpa produk. Review pertama jadi lebih sederhana, dan premium
-masuk di 1.1 setelah jelas apa isinya.
+Mulai 1.1: tool bertanda `pro: true` di `src/tools/registry.ts` (upscale-image,
+transkrip, denoise, vocal-remover, image-to-svg) bisa dipakai
+`FREE_PRO_SAVES` (3) kali simpan/salin per hari tanpa Pro, lalu `ProGate`
+menampilkan kartu terkunci yang membuka paywall (`src/components/Paywall.tsx`,
+harga dari StoreKit, tombol "Pulihkan Pembelian"). Paywall juga bisa dibuka dari
+ikon mahkota di header. Di situs web tidak ada yang dikunci. Untuk mengubah
+daftar tool Pro cukup pindahkan `pro: true` di registry.
 
 Saat premium mau diaktifkan:
 

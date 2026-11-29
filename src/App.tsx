@@ -7,6 +7,7 @@ import { ToolView } from '@/components/ToolView'
 import { Footer } from '@/components/Footer'
 import { SearchHome } from '@/components/SearchHome'
 import { SupportToast } from '@/components/SupportToast'
+import { PaywallHost } from '@/components/Paywall'
 import { EmbedPage } from '@/components/EmbedPage'
 import { ApiPage } from '@/components/ApiPage'
 import { routeQuery, useLinkNavigation, useRoute } from '@/lib/route'
@@ -67,6 +68,7 @@ function App() {
       {/* The home page's search bar is fixed to the bottom of a phone's screen: leave room for it. */}
       <Footer quiet={!!tool} className={!tool && route.slug === '' ? 'max-lg:pb-24' : undefined} />
       <SupportToast />
+      <PaywallHost />
     </div>
   )
 }
