@@ -4,7 +4,7 @@
 //   <terbilang-converter></terbilang-converter>
 
 import { defineToolElement } from '../../_shared/define-element'
-import Terbilang from '@/tools/terbilang/Terbilang'
+import Terbilang from '@/tools/terbilang/Terbilang.tsx'
 import css from './element.css?inline'
 
 export const TerbilangElement = defineToolElement({ tag: 'terbilang-converter', css, render: () => <Terbilang /> })

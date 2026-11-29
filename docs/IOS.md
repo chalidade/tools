@@ -124,6 +124,33 @@ Di [appstoreconnect.apple.com](https://appstoreconnect.apple.com) → **Apps →
 > ("toowl") to open it in the matching tool, and save results through the
 > share sheet. To try: Files → long-press a PDF → Share → toowl.
 
+## Build tanpa Mac (Codemagic)
+
+Langkah 1–4 dan 6 butuh Mac. Kalau tidak ada Mac, `codemagic.yaml` di root repo
+membangun app di Mac milik [Codemagic](https://codemagic.io) dan mengirimnya
+langsung ke TestFlight. Paket gratisnya cukup untuk beberapa build sebulan.
+
+Sekali saja (sudah dikerjakan untuk akun ini, Nov 2026):
+
+1. **Kunci API App Store Connect** ([Users and Access → Integrations →
+   App Store Connect API](https://appstoreconnect.apple.com/access/integrations/api),
+   akses **App Manager**) dipasang di Codemagic: *Settings → Integrations →
+   Developer Portal*, dengan nama **`Covatom ASC`** (nama ini dipakai di
+   `codemagic.yaml`).
+2. Sertifikat **Apple Distribution** ada di Codemagic: *Settings → Code
+   signing identities → iOS certificates*.
+3. Profil **App Store** `toowl-app-store` untuk `id.my.toowl` dibuat di
+   [developer.apple.com → Profiles](https://developer.apple.com/account/resources/profiles/list)
+   dengan sertifikat itu, lalu diambil ke Codemagic lewat *iOS provisioning
+   profiles → Fetch profiles*. Profil ini berlaku sampai November 2027. Kalau
+   sudah habis, buat profil baru dengan cara yang sama.
+4. Di Codemagic: **Add application** → repo `chalidade/tools` →
+   *codemagic.yaml*.
+
+Setiap rilis: **Start new build** → branch `main` → workflow
+**iOS → TestFlight**. Codemagic menandatangani app dengan profil itu, menaikkan nomor build otomatis, lalu mengunggah ke TestFlight. Lanjutkan dari
+langkah 6 nomor 3 (pilih build di halaman versi, **Add for Review**).
+
 ## 7. In-App Purchase (freemium)
 
 Kodenya sudah siap, tapi **belum ada tool yang dikunci**. Saran: terbitkan 1.0

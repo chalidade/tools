@@ -8,7 +8,10 @@ picture; the rules that matter when editing:
   processing APIs — the privacy promise on the homepage depends on it.
 - **One tool = one folder** `src/tools/<slug>/` with a default-exported
   component, registered once in `src/tools/registry.ts` (lazy-loaded) with a
-  `category` and search `keywords` (`src/tools/search.ts` matches word prefixes). Heavy
+  `category` and search `keywords` (`src/tools/search.ts` matches word prefixes). When a
+  folder has both `Foo.tsx` and `foo.ts`, import the component as `./foo/Foo.tsx`
+  (with the extension): on macOS's case-insensitive disk `./foo/Foo` resolves to
+  `foo.ts` and the iOS build (Mac/Codemagic) fails. Heavy
   libraries are dynamic `import()`s inside the tool, never top-level imports in
   shared code.
 - Tool UIs reuse `src/components/tool/` (`FileDrop`, `ErrorNote`, `Segmented`, `PasswordInput`, `IconButton`, `CopyButton`, `SizeResult`/`ProgressCard`) and
