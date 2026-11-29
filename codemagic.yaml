@@ -2,23 +2,23 @@
 # does not need a Mac. Setup steps (Indonesian) are in docs/IOS.md, "Build
 # tanpa Mac (Codemagic)".
 #
-# Needs, in Codemagic:
-# - Team integration "Developer Portal" named `toowl-asc` (App Store Connect
-#   API key, role App Manager). It signs the CLI calls below and the upload.
-# - Environment group `ios_signing` with CERTIFICATE_PRIVATE_KEY: an RSA key
-#   (ssh-keygen -t rsa -b 2048 -m PEM) that Codemagic uses to create or reuse
-#   the Apple Distribution certificate. Keep it: the same key reuses the same
-#   certificate on every build.
+# Needs, in Codemagic (Settings):
+# - Integrations → Developer Portal: the App Store Connect API key
+#   "Covatom ASC" (role App Manager). It reads TestFlight and uploads.
+# - Code signing identities: the Apple Distribution certificate and the App
+#   Store profile `toowl-app-store` (bundle ID id.my.toowl). `ios_signing`
+#   below picks them up by bundle ID.
 workflows:
   ios-testflight:
     name: iOS → TestFlight
     instance_type: mac_mini_m2
     max_build_duration: 60
     integrations:
-      app_store_connect: toowl-asc
+      app_store_connect: Covatom ASC
     environment:
-      groups:
-        - ios_signing
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: id.my.toowl
       vars:
         BUNDLE_ID: id.my.toowl
         APP_STORE_APPLE_ID: 6840513024
@@ -27,21 +27,17 @@ workflows:
       node: 22
       # App Store uploads need the iOS 26 SDK (Xcode 26) or newer.
       xcode: latest
-    triggers: []
     scripts:
       - name: Install
         script: npm ci
       - name: Build site and sync into the iOS project
         script: npm run build:ios
-      - name: Signing files (certificate + App Store profile, created if missing)
-        script: |
-          keychain initialize
-          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
-          keychain add-certificates
-          xcode-project use-profiles
+      - name: Use the App Store profile
+        script: xcode-project use-profiles
       - name: Build number = last TestFlight build + 1
         script: |
-          LAST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          LAST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || true)
+          case "$LAST" in ''|*[!0-9]*) LAST=0 ;; esac
           cd ios/App && agvtool new-version -all $((LAST + 1))
       - name: Build IPA
         script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"

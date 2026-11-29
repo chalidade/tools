@@ -130,27 +130,25 @@ Langkah 1–4 dan 6 butuh Mac. Kalau tidak ada Mac, `codemagic.yaml` di root rep
 membangun app di Mac milik [Codemagic](https://codemagic.io) dan mengirimnya
 langsung ke TestFlight. Paket gratisnya cukup untuk beberapa build sebulan.
 
-Sekali saja:
+Sekali saja (sudah dikerjakan untuk akun ini, Nov 2026):
 
-1. **Kunci API App Store Connect**: [Users and Access → Integrations →
-   App Store Connect API](https://appstoreconnect.apple.com/access/integrations/api)
-   → **+** (Team Key), nama `codemagic`, akses **App Manager**. Catat
-   **Issuer ID** dan **Key ID**, lalu unduh file `.p8` (hanya bisa sekali).
-2. Masuk ke Codemagic dengan GitHub, **Add application** → repo
-   `chalidade/tools` → pilih *codemagic.yaml*.
-3. **Team settings → Team integrations → Developer Portal → Connect**: nama
-   **`toowl-asc`** (harus persis, dipakai di `codemagic.yaml`), isi Issuer ID,
-   Key ID, dan file `.p8`.
-4. Buat kunci untuk sertifikat distribusi (di terminal mana saja):
-   `ssh-keygen -t rsa -b 2048 -m PEM -f toowl_cert_key -q -N ""`.
-   Di aplikasi toowl di Codemagic → **Environment variables**: nama
-   `CERTIFICATE_PRIVATE_KEY`, isinya seluruh teks file `toowl_cert_key`, grup
-   **`ios_signing`**, centang *Secret*. Simpan file kunci itu baik-baik: kunci
-   yang sama dipakai ulang untuk sertifikat yang sama.
+1. **Kunci API App Store Connect** ([Users and Access → Integrations →
+   App Store Connect API](https://appstoreconnect.apple.com/access/integrations/api),
+   akses **App Manager**) dipasang di Codemagic: *Settings → Integrations →
+   Developer Portal*, dengan nama **`Covatom ASC`** (nama ini dipakai di
+   `codemagic.yaml`).
+2. Sertifikat **Apple Distribution** ada di Codemagic: *Settings → Code
+   signing identities → iOS certificates*.
+3. Profil **App Store** `toowl-app-store` untuk `id.my.toowl` dibuat di
+   [developer.apple.com → Profiles](https://developer.apple.com/account/resources/profiles/list)
+   dengan sertifikat itu, lalu diambil ke Codemagic lewat *iOS provisioning
+   profiles → Fetch profiles*. Profil ini berlaku sampai November 2027. Kalau
+   sudah habis, buat profil baru dengan cara yang sama.
+4. Di Codemagic: **Add application** → repo `chalidade/tools` →
+   *codemagic.yaml*.
 
 Setiap rilis: **Start new build** → branch `main` → workflow
-**iOS → TestFlight**. Codemagic membuat sertifikat dan profil kalau belum ada,
-menaikkan nomor build otomatis, lalu mengunggah ke TestFlight. Lanjutkan dari
+**iOS → TestFlight**. Codemagic menandatangani app dengan profil itu, menaikkan nomor build otomatis, lalu mengunggah ke TestFlight. Lanjutkan dari
 langkah 6 nomor 3 (pilih build di halaman versi, **Add for Review**).
 
 ## 7. In-App Purchase (freemium)
