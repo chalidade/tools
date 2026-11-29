@@ -22,6 +22,27 @@ const PROVINSI = {
   82: 'Maluku Utara', 91: 'Papua Barat', 92: 'Papua Barat Daya', 94: 'Papua', 95: 'Papua Selatan', 96: 'Papua Tengah', 97: 'Papua Pegunungan',
 }
 
+// skala_usaha codes on the registry. No official labels are published; read
+// from known companies (2026-11): JU.1 = Indofood, Garudafood, Sido Muncul
+// (besar), JU.3 = small CVs/bakeries (kecil), JU.4 = individuals selling home
+// snacks (mikro). JU.2 had no sample; menengah by elimination. Note the scale is
+// the applicant's, so a hotel or hospital kitchen can also show as JU.4.
+export const SKALA = { 'JU.1': 'besar', 'JU.2': 'menengah', 'JU.3': 'kecil', 'JU.4': 'mikro' }
+
+// jenis_layanan groups, read from samples (not official labels).
+const LAYANAN = { A0000: 'makanan & minuman', B0000: 'barang gunaan', C0000: 'obat & suplemen', D0000: 'kosmetik' }
+
+export function provinsiName(code) {
+  return PROVINSI[Number(code)] ?? null
+}
+
+export const foldName = (v) =>
+  String(v ?? '')
+    .toLowerCase()
+    .replace(/^(prov(insi)?\.?)\s+/, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 let last = 0
 
@@ -99,16 +120,22 @@ export function parseResults(html) {
 }
 
 const s = (v) => (v == null ? null : String(v).trim() || null)
+const title = (v) => {
+  const t = s(v)
+  return t && t === t.toUpperCase() ? t.toLowerCase().replace(/(^|[\s-])\p{L}/gu, (c) => c.toUpperCase()) : t
+}
 
 export function tidy(item) {
   const pabrik = (item.pabrik ?? []).map((p) => ({
     nama: s(p.nama),
     alamat: s(p.alamat),
-    kodeKabKota: s(p.kab_kota),
+    // Micro businesses carry a BPS code ("3206"); big firms a name ("PURWAKARTA").
+    kodeKabKota: /^\d+$/.test(String(p.kab_kota ?? '').trim()) ? s(p.kab_kota) : null,
+    kabKota: /^\d+$/.test(String(p.kab_kota ?? '').trim()) ? null : title(p.kab_kota),
     kodeProvinsi: s(p.provinsi),
     provinsi: PROVINSI[Number(p.provinsi)] ?? null,
     kodePos: s(p.kode_pos),
-    negara: s(p.negara),
+    negara: title(p.negara),
     jenisFasilitas: p.fasil_id === 'FAPAB' ? 'pabrik' : p.fasil_id === 'FAOUT' ? 'outlet' : s(p.fasil_id),
   }))
   return {
@@ -116,11 +143,14 @@ export function tidy(item) {
     tanggalTerbit: s(item.sertifikat?.tgl_terbit_sertifikat),
     tanggalTerbitIso: isoDate(item.sertifikat?.tgl_terbit_sertifikat),
     namaProduk: s(item.nama_produk),
-    merek: s(item.merek_dagang),
+    // "Terlampir" (= "see attachment") is a placeholder, not a brand.
+    merek: /^terlampir$/i.test(String(item.merek_dagang ?? '').trim()) ? null : s(item.merek_dagang),
     pelakuUsaha: s(item.pelaku_usaha?.nama_pelaku_usaha),
     nib: s(item.pelaku_usaha?.nib),
-    skalaUsaha: s(item.skala_usaha),
+    skalaUsaha: SKALA[s(item.skala_usaha)] ?? null,
+    kodeSkalaUsaha: s(item.skala_usaha),
     jenisLayanan: s(item.pengajuan?.jenis_layanan),
+    kategori: LAYANAN[s(item.pengajuan?.jenis_layanan)] ?? null,
     jenisProduk: s(item.pengajuan?.jenis_produk),
     provinsi: pabrik.find((p) => p.provinsi)?.provinsi ?? null,
     pabrik,
