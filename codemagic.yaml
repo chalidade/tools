@@ -47,4 +47,7 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        submit_to_testflight: true
+        # Uploads only. Internal testers (group "Tim toowl") get each build
+        # without Beta App Review; submitting for external testing would need
+        # the TestFlight test information filled in first.
+        submit_to_testflight: false
