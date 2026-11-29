@@ -10,6 +10,10 @@ Dua tool baru; total sekarang **153 tools**.
 - **Kompres Word & PowerPoint** (`/compress-office/`): mengecilkan gambar JPG/PNG di folder `media/` dalam `.docx`, `.pptx`, dan `.xlsx` (JSZip, dimuat saat dipakai). Pilih Ringan/Sedang/Kuat atau atur sendiri kualitas JPEG dan sisi terpanjang maksimum; gambar hanya diganti kalau hasilnya lebih kecil, PNG hanya diperkecil bila melebihi batas, dan semua bagian dokumen lain tidak diubah. Ukuran sebelum/sesudah ditampilkan dengan `SizeResult`.
 - **Hapus Metadata PDF & Office** (`/strip-metadata/`): menampilkan penulis, perusahaan, software, tanggal, nomor revisi, properti kustom, dan gambar mini, lalu menghapusnya. PDF lewat pdf-lib (kamus Info dan XMP dibuang, bukan hanya dikosongkan); Office dengan menyunting `docProps/` di ZIP-nya (termasuk `[Content_Types].xml` dan `_rels/.rels`). Komentar dokumen dan track changes tidak dihapus, tetapi ditandai agar pengguna tahu. Pasangan Hapus Metadata Foto.
 
+## 2026-11-29 — Actor halal jadi pencari UMKM
+
+- **Indonesia Halal Certificate & UMKM Finder** (`apify/halal-certificates/`, nama Actor tetap): filter **skala usaha** (mikro/kecil/menengah/besar, dari kode `JU.1`–`JU.4` registri BPJPH: JU.1 = besar, JU.4 = mikro) dan **provinsi**, plus mode keluaran **satu baris per usaha** (merek, produk, sertifikat, lokasi pabrik/outlet digabung) dengan event baru `business-found`. Field baru `skalaUsaha` (label), `kodeSkalaUsaha`, `kategori`. Tanpa nomor HP/email pemilik.
+
 ## 2026-11-28 — Kesehatan
 
 Dua tool baru; total sekarang **151 tools**.
