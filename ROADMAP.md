@@ -1201,6 +1201,48 @@ bermain anak.
   acak, dek dengan/ tanpa joker; botol putar dengan nama pemain. Kartu
   digambar sendiri.
 
+## Hari 45ac — 2026-12-29 · Harian: ibadah & belajar
+
+- [ ] **Al-Qur'an & Dzikir Harian** (`#/quran`, `#/dzikir`): mushaf offline
+  (teks Arab Uthmani dari sumber yang lisensinya membolehkan, mis. Tanzil:
+  patuhi syarat atribusi dan larangan mengubah teks; font Arab berlisensi OFL
+  dari situs sendiri), per surah/juz/halaman, penanda terakhir baca dan
+  bookmark, cari surah/ayat, terhubung ke Target Khatam. Terjemahan hanya
+  bila lisensinya jelas membolehkan (cek dulu terjemahan Kemenag; kalau tidak
+  jelas, rilis tanpa terjemahan). Dzikir pagi/petang dan doa harian dengan
+  penghitung (mesin `tasbih`), sumber tiap bacaan disebut. Teks dimuat per
+  bagian, tidak sekaligus.
+- [ ] **Jadwal Imsakiyah Siap Cetak** (`#/imsakiyah`): jadwal Ramadan
+  sebulan per kota (mesin `jadwal-sholat`, metode Kemenag, imsak = subuh −
+  10 menit), tanggal awal Ramadan bisa digeser (pemerintah/Muhammadiyah),
+  logo dan nama masjid/usaha, beberapa desain; unduh PDF A4 dan gambar untuk
+  WA/IG. Harus rilis paling lambat akhir Januari 2027 (Ramadan sekitar
+  pertengahan Februari 2027).
+- [ ] **Flashcard Hafalan** (`#/flashcard`): dek kartu tanya–jawab (teks,
+  gambar), pengulangan berjarak (algoritme SM-2 sederhana), impor/ekspor
+  Excel/CSV, mode balik kartu dan pilihan ganda, statistik harian dan streak;
+  di perangkat dengan backup file. Dek contoh buatan sendiri (kosakata
+  Inggris dasar, tabel perkalian).
+- [ ] **Jadwal Pelajaran & Kuliah** (`#/jadwal-pelajaran`): jadwal mingguan
+  berwarna (mata pelajaran, jam, ruang, guru/dosen), beberapa tema, ekspor
+  gambar ukuran wallpaper HP dan PDF cetak, tersimpan di perangkat.
+
+## Hari 45ad — 2026-12-30 · Harian: catatan pribadi
+
+- [ ] **Jurnal Harian Terkunci** (`#/jurnal`): catatan per tanggal dengan
+  mood, foto, dan tag; terenkripsi dengan kata sandi lewat mesin `brankas`
+  (tanpa kata sandi = data tidak bisa dipulihkan, tulis jelas); kalender dan
+  "hari ini tahun lalu", ekspor PDF dan backup terenkripsi.
+- [ ] **Hitung Kalori Harian** (`#/kalori`): catat makanan dari tabel
+  makanan Indonesia (TKPI Kemenkes; cek izin pakai datanya, sebut sumber dan
+  tahun) dengan ukuran rumah tangga (centong, potong, mangkuk), target kalori
+  dari BMR di `bmi`, ringkasan harian/mingguan, makanan favorit. Bukan
+  nasihat medis; tandai `webOnly`.
+- [ ] **Daftar Belanja** (`#/daftar-belanja`): daftar per toko/kategori,
+  jumlah dan perkiraan harga dengan total, centang saat belanja (layar tetap
+  menyala), barang yang sering dibeli, bagikan lewat link (data di `#`
+  alamat) atau teks WA. Menerima daftar dari Buku Resep.
+
 ## Hari 46 — 2026-12-02 · Audio & suara
 
 - [x] **Teks ke Suara** (`#/text-to-speech`, dirilis lebih awal 2026-11-28):
