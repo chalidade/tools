@@ -868,6 +868,72 @@ ID/EN di satu file data per game, tanpa nama atau aset dari game tertentu.
   silang dari daftar kata + petunjuk sendiri, dan cari kata. Semua dibangkitkan
   sendiri, unduh PDF.
 
+## Hari 45o — 2026-12-15 · Hiburan: kamera, suara & papan
+
+- [ ] **Photobooth** (`#/photobooth`): kamera depan/belakang, hitung mundur
+  dengan kilat layar, 1/3/4 jepretan disusun jadi strip atau grid dengan
+  bingkai, warna, teks acara, tanggal, dan stiker buatan sendiri; filter dari
+  Edit Foto & Preset; unduh atau cetak 4R/2R, mode kios layar penuh untuk
+  acara (kembali otomatis ke awal).
+- [ ] **Pengubah Suara** (`#/pengubah-suara`): rekam atau buka audio/video →
+  robot, chipmunk, raksasa, gema, radio/telepon, gua, terbalik; pratinjau
+  langsung, simpan MP3/WAV atau ganti audio video. Pakai ulang `TimeStretch`/
+  `Resample` dari Ubah Kecepatan dan node Web Audio.
+- [ ] **Permainan Tradisional & Papan** (`#/permainan-papan`): congklak
+  (aturan umum Indonesia, animasi biji), ular tangga (papan buatan sendiri),
+  catur (aturan lengkap: rokade, en passant, promosi, skak mat/remis), dam,
+  dan tic-tac-toe; dua pemain di satu perangkat, lawan komputer sederhana
+  bila mudah. Gambar papan dan bidak sendiri.
+- [ ] **Kartu Memori** (`#/kartu-memori`): cocokkan pasangan, ukuran 4×3
+  sampai 6×6, gambar ikon bawaan atau foto sendiri, satu atau dua pemain,
+  waktu dan jumlah langkah, rekor di perangkat.
+
+## Hari 45p — 2026-12-16 · Developer: jaringan & kode
+
+- [ ] **JWT Decoder** (halaman varian `jwt-decoder` dari `encode-decode`,
+  yang sudah bisa membaca JWT): tambahkan status kedaluwarsa (`exp`, `nbf`,
+  `iat` dalam waktu lokal dan "x menit lagi"), sorot klaim umum, dan verifikasi
+  tanda tangan HS256/RS256/ES256 dengan secret/kunci publik (Web Crypto).
+- [ ] **Basis Bilangan & Subnet IP** (`#/basis-bilangan`, `#/subnet`):
+  bin/oct/dec/hex (dan basis 2–36, BigInt, bilangan negatif two's complement
+  8–64 bit); kalkulator IPv4 CIDR (netmask, wildcard, network, broadcast,
+  range host, jumlah host, bagi subnet) dan IPv6 dasar.
+- [ ] **JSON ke Tipe Kode** (`#/json-to-types`): JSON → TypeScript
+  interface/type, Zod, Go struct (tag json), Python dataclass/Pydantic,
+  Kotlin data class, C#; nama tipe dari kunci, gabung tipe array, opsi
+  opsional/nullable.
+- [ ] **cURL ⇄ Kode & Parser URL** (`#/curl`, `#/url-parser`): perintah
+  cURL → fetch, axios, Python requests, Go, PHP (parser argumen sendiri), dan
+  sebaliknya; URL dipecah jadi protokol/host/path/query (tabel query bisa
+  diedit, encode/decode) lalu disusun ulang.
+- [ ] **Bcrypt** di `#/hash`: buat hash bcrypt (cost 4–14) dan cek password
+  terhadap hash, pakai `bcryptjs` (MIT) di worker. Kekuatan password sudah
+  ada di Generator Password.
+- [ ] **chmod & HTTP Status** (`#/chmod`, `#/http-status`): kalkulator izin
+  Unix (centang ⇄ 755 ⇄ rwxr-xr-x, plus setuid/setgid/sticky dan perintah
+  siap salin); referensi kode status HTTP ID/EN dengan penjelasan, contoh
+  kasus, dan pencarian.
+
+## Hari 45q — 2026-12-17 · Developer: web & desain
+
+- [ ] **Generator CSS** (`#/css-generator`): gradient (linear/radial/
+  conic, banyak titik warna), box-shadow berlapis, border-radius (termasuk
+  bentuk blob), glassmorphism, dan palet warna (harmoni, shade/tint, cek
+  kontras dengan `kontras-warna`), pratinjau langsung, salin CSS/Tailwind.
+- [ ] **Optimasi SVG** (`#/optimize-svg`): SVGO (MIT) di browser, preset
+  aman/agresif, pratinjau sebelum/sesudah, ukuran dengan `SizeResult`,
+  banyak file sekaligus, salin sebagai data URI atau komponen JSX.
+- [ ] **Meta Tag & Pratinjau Link** (`#/meta-tag`): isi judul, deskripsi,
+  gambar, URL → pratinjau hasil Google, WhatsApp, X, Facebook, LinkedIn,
+  Telegram (digambar sendiri, tanpa aset merek), peringatan panjang teks dan
+  ukuran gambar, salin tag HTML (title, description, OG, Twitter card,
+  canonical); generator robots.txt dan sitemap.xml dari daftar URL.
+- [ ] **Playground HTML/CSS/JS** (`#/playground`): tiga panel editor
+  (CodeMirror 6, MIT, dimuat dinamis) dengan pratinjau langsung di iframe
+  `sandbox` (tanpa akses ke halaman toowl), konsol tertangkap, beberapa
+  proyek tersimpan di perangkat, unduh ZIP atau satu file HTML. Tanpa
+  memuat library dari CDN secara bawaan.
+
 ## Hari 46 — 2026-12-02 · Audio & suara
 
 - [x] **Teks ke Suara** (`#/text-to-speech`, dirilis lebih awal 2026-11-28):
