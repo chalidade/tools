@@ -1243,6 +1243,27 @@ bermain anak.
   menyala), barang yang sering dibeli, bagikan lewat link (data di `#`
   alamat) atau teks WA. Menerima daftar dari Buku Resep.
 
+## Hari 45ae — 2026-12-31 · Aksesibilitas: Braille & bahasa isyarat
+
+- [ ] **Penerjemah Braille** (`#/braille`): teks Indonesia/Inggris ⇄ Braille
+  dalam karakter Unicode (⠁⠃⠉), mengikuti aturan huruf, angka (tanda angka
+  ⠼), huruf kapital, dan tanda baca. Untuk Indonesia, Braille Indonesia
+  Kemendikbud (sebut sumbernya). Untuk Inggris, Grade 1, dan Grade 2
+  (kontraksi) bila liblouis wasm (LGPL-2.1) lolos cek lisensi dan ukuran.
+  Ada pratinjau titik sel besar untuk belajar, salin teks Unicode, unduh BRF
+  untuk embosser, dan cetak PDF "titik timbul" berukuran standar (2,5 mm
+  antartitik) untuk kertas tebal. Arah sebaliknya: ketik pola titik dengan
+  6 tombol (S-D-F-J-K-L, seperti Perkins) → teks.
+- [ ] **Bahasa Isyarat BISINDO & SIBI** (`#/bahasa-isyarat`): kamus abjad
+  jari A–Z, angka, dan ±100 kata dasar sehari-hari (salam, keluarga, angka,
+  waktu, kebutuhan darurat) dengan ilustrasi/animasi SVG buatan sendiri (tanpa
+  video pihak lain; minta tinjauan teman Tuli/organisasi Gerkatin sebelum
+  rilis). Ketik kata → dieja dengan abjad jari, kuis tebak isyarat. Mode
+  kamera: MediaPipe Hand Landmarker (Apache-2.0, model dibundel, jalan di
+  perangkat) mengenali abjad jari statis dan menulis hurufnya. Tulis jelas
+  bahwa tool ini alat belajar, bukan penerjemah kalimat penuh, dan bahwa
+  BISINDO dan SIBI berbeda (BISINDO = bahasa komunitas Tuli).
+
 ## Hari 46 — 2026-12-02 · Audio & suara
 
 - [x] **Teks ke Suara** (`#/text-to-speech`, dirilis lebih awal 2026-11-28):
