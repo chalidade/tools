@@ -496,21 +496,6 @@ sesudahnya.
   file data. Grafik kurva dengan titik pengukuran, riwayat tersimpan di
   perangkat. Tulis jelas bahwa ini skrining, bukan diagnosis.
 
-## Hari 42 — 2026-11-28 · Kesehatan
-
-- [x] **Kalkulator Masa Subur & Haid** (`#/masa-subur`): dari hari pertama
-  haid terakhir dan panjang siklus (atau beberapa tanggal haid untuk
-  menghitung rata-rata dan rentangnya) → perkiraan ovulasi, jendela subur,
-  dan haid berikutnya dalam kalender tiga bulan. Berbagi hitungan tanggal
-  dengan Hitung HPL. Riwayat hanya tersimpan di perangkat dan bisa dihapus
-  dengan satu tombol. Tulis jelas bahwa ini perkiraan metode kalender, bukan
-  alat kontrasepsi dan bukan nasihat medis, dan sebut sumber rumusnya.
-- [x] **Tes Buta Warna** (`#/tes-buta-warna`): pelat titik-titik berwarna
-  yang dibuat sendiri secara prosedural (bukan salinan pelat Ishihara yang
-  berhak cipta), untuk merah-hijau dan biru-kuning, dengan hasil perkiraan
-  di akhir. Tulis jelas bahwa layar yang belum dikalibrasi memengaruhi hasil
-  dan ini bukan pengganti tes resmi untuk SIM atau kerja.
-
 ## Hari 43 — 2026-11-29 · Dokumen
 
 - [x] **Gabung & Pisah Excel/CSV** (`#/merge-excel`): gabung banyak file atau
@@ -532,7 +517,76 @@ sesudahnya.
   XMP), Office dengan menyunting `docProps/` di dalam ZIP-nya. Pasangan dari
   Hapus Metadata Foto.
 
-## Hari 45 — 2026-12-01 · Video & nada
+## Hari 45 — 2026-12-01 · Kalkulator sehari-hari
+
+Didahulukan dari batch Video & nada (digeser sehari). Semua angka tarif,
+koefisien, dan aturan di satu file data per tool, dengan sumber dan
+tanggalnya, supaya mudah diperbarui saat aturan berubah.
+
+- [ ] **Kalkulator BBM & Pajak Kendaraan** (`#/bbm-kendaraan`): biaya bensin
+  per perjalanan (jarak, konsumsi km/L, harga per liter dengan pilihan jenis
+  BBM yang harganya bisa diubah, dibagi beberapa orang), plus perkiraan pajak
+  tahunan STNK dari NJKB (PKB progresif per kepemilikan, SWDKLLJ) dan biaya
+  ganti pelat 5 tahunan. Tulis jelas bahwa tarif PKB berbeda per provinsi dan
+  hasilnya perkiraan.
+- [ ] **Kalkulator Bahan Bangunan** (`#/bahan-bangunan`): dari ukuran
+  ruangan → kebutuhan keramik (per dus, dengan sisa potong), cat (liter per
+  lapis dikali jumlah lapis), bata/hebel, dan semen-pasir plesteran. Angka
+  koefisien dan sumbernya di satu file data, persen cadangan bisa diatur, dan
+  ada catatan bahwa ini perkiraan untuk belanja awal.
+- [ ] **Kalkulator Pinjaman & Bunga Asli** (`#/bunga-pinjaman`): bongkar
+  bunga flat menjadi bunga efektif per tahun (APR) untuk pinjol, kredit
+  motor, dan kartu kredit; biaya admin/provisi dipotong di depan ikut
+  dihitung; tabel angsuran; bandingkan dua tawaran; peringatan bila melewati
+  batas bunga harian OJK (sebut aturan dan tanggalnya).
+- [ ] **Dana Darurat & Pensiun** (`#/dana-darurat`): target dana darurat
+  (3–12 kali pengeluaran bulanan sesuai status lajang/menikah/anak) dan
+  berapa bulan lagi tercapai; target dana pensiun dari usia, pengeluaran,
+  inflasi, dan imbal hasil, lalu setoran bulanan yang dibutuhkan. Pakai ulang
+  rumus bunga majemuk dari Kalkulator Tabungan (`savings.ts`).
+- [ ] **Kalkulator PPN & Pajak UMKM** (`#/pajak-umkm`): tambah atau pisahkan
+  PPN dari harga (tarif efektif yang berlaku, bisa diubah), PPh final UMKM
+  0,5% dari omzet dengan batas omzet bebas pajak untuk orang pribadi, dan
+  rekap per bulan. Catatan bahwa ini bukan konsultasi pajak.
+- [ ] **Kalkulator Masa Subur & Haid** (`#/masa-subur`): dari hari pertama
+  haid terakhir dan panjang siklus (atau beberapa tanggal haid untuk
+  menghitung rata-rata dan rentangnya) → perkiraan ovulasi, jendela subur,
+  dan haid berikutnya dalam kalender tiga bulan. Berbagi hitungan tanggal
+  dengan Hitung HPL. Riwayat hanya tersimpan di perangkat dan bisa dihapus
+  dengan satu tombol. Tulis jelas bahwa ini perkiraan metode kalender, bukan
+  alat kontrasepsi dan bukan nasihat medis, dan sebut sumber rumusnya. Tandai `webOnly` (aturan fitur medis Play Store).
+- [ ] **Nilai Rapor & Rata-rata** (`#/nilai-rapor`): rata-rata biasa dan
+  berbobot (tugas, UTS, UAS), nilai yang dibutuhkan di ujian akhir agar
+  mencapai target/KKM, dan rata-rata rapor per semester untuk syarat SNBP.
+  Pelengkap Hitung IPK.
+
+## Hari 45b — 2026-12-02 · Pilihan: latihan, file, layar penuh
+
+Dipilih untuk didahulukan; batch Video & nada digeser ke 2026-12-03.
+
+- [ ] **Tes Mengetik** (`#/tes-mengetik`): tes 15/30/60 detik dengan kata
+  umum bahasa Indonesia atau Inggris (daftar kata di satu file data), hasil
+  kata per menit dan akurasi, kesalahan disorot saat mengetik, riwayat dan
+  rekor tersimpan di perangkat. Waktu dihitung dari jam, bukan interval.
+- [ ] **Ganti Nama Banyak File** (`#/batch-rename`): pola nama dengan nomor
+  urut, teks, tanggal file, atau tanggal foto dari EXIF, pratinjau nama baru,
+  lalu unduh sebagai ZIP (pakai tool ZIP dari Hari 36).
+- [ ] **Cari Foto Duplikat** (`#/duplicate-photos`): pilih banyak foto atau
+  satu folder, kelompokkan yang sama/mirip dengan perceptual hash (dHash) di Web
+  Worker, lalu pilih mana yang disimpan. Tool tidak bisa menghapus file di
+  perangkat; yang dipilih diunduh sebagai ZIP.
+- [ ] **Papan Skor** (`#/papan-skor`): dua tim (atau lebih) dengan nama dan
+  warna, ketuk untuk menambah dan geser untuk mengurangi, set/babak, dan
+  pengatur waktu. Layar penuh lewat `Stage`, Wake Lock, dan skor tersimpan di
+  perangkat kalau tab tertutup. Untuk futsal, bulu tangkis, voli, atau lomba
+  17-an.
+- [ ] **Teleprompter** (`#/teleprompter`): teks bergulir dengan kecepatan,
+  ukuran huruf, dan margin yang bisa diatur, mode cermin untuk kaca
+  teleprompter, hitung mundur sebelum mulai, dan kontrol lewat ketuk atau
+  keyboard. Layar penuh lewat `Stage`, Wake Lock, teks tersimpan di
+  perangkat.
+
+## Hari 45c — 2026-12-03 · Video & nada
 
 - [x] **Edit Video Ringan** (`#/edit-video`): putar 90°, crop, hapus suara,
   dan gabung beberapa klip jadi satu MP4. Pakai Mediabunny lewat
@@ -543,6 +597,651 @@ sesudahnya.
   Ubah Kecepatan (ubah nada = regangkan waktu lalu resample). Pratinjau
   sebelum disimpan, tampilkan kunci baru bila kunci asal dikenali oleh
   Deteksi BPM & Kunci Lagu, simpan MP3/WAV (`ensureAudioEncoder` untuk MP3).
+
+## Hari 45d — 2026-12-04 · Stiker, kalender & edit foto
+
+- [ ] **Stiker WhatsApp** (`#/stiker-wa`): foto jadi stiker 512×512 WebP
+  (latar dihapus dengan mesin `remove-background`, garis tepi putih dan
+  bayangan opsional, teks di atas/bawah), ukuran file di bawah batas WhatsApp
+  (100 KB statis), banyak foto sekaligus diunduh sebagai ZIP. Tulis cara
+  memasukkannya ke WhatsApp (lewat aplikasi pembuat paket stiker) dengan jujur.
+- [ ] **Kalender 2027 Siap Cetak** (`#/kalender`): kalender setahun atau per
+  bulan (A4/A3, potret/lanskap), libur nasional dan cuti bersama dari SKB
+  terbaru (data di `date-calculator/holidays.json`, sebut sumber dan
+  tanggalnya), opsi tanggal Hijriah dan pasaran Jawa, logo/foto sendiri di
+  kepala halaman, unduh PDF. Tahun bisa dipilih. Versi interaktifnya di batch Tool dasar.
+- [ ] **Edit Foto & Preset** (`#/edit-foto`): kecerahan, kontras, eksposur,
+  highlight/shadow, saturasi, kehangatan, ketajaman, grain, vinyet, putar dan
+  balik, dengan pratinjau langsung dan tombol bandingkan sebelum/sesudah.
+  **Preset siap pakai** (sekitar 20: film, vintage, hangat, dingin, hitam
+  putih, matte, kuliner, pantai, dan sejenisnya, dengan nama sendiri, bukan
+  meniru merek aplikasi lain), kekuatan preset bisa diatur 0–100%, simpan
+  setelan sendiri jadi preset (di perangkat, bisa ekspor/impor JSON), dan buka
+  LUT `.cube` milik sendiri. Terapkan satu preset ke banyak foto sekaligus
+  (ZIP). Hitungan piksel sendiri (dan LUT 3D) supaya hasil sama di semua
+  browser. Pakai `decodeImage`/`canvasBlob`.
+
+## Hari 45e — 2026-12-05 · Teks di foto & cetak usaha
+
+- [ ] **Tulis Teks di Foto & Meme** (`#/teks-foto`): beberapa kotak teks yang
+  bisa digeser, ukuran, warna, outline tebal (gaya meme), bayangan, dan latar
+  teks; templat atas/bawah untuk meme. Hanya foto milik pengguna, tanpa
+  kumpulan gambar meme bawaan.
+- [ ] **Invoice** (`#/invoice`): faktur untuk freelancer dan UMKM: logo,
+  data penjual dan pembeli, item dengan jumlah dan harga, diskon, PPN, uang
+  muka, jatuh tempo, rekening/QRIS, nomor otomatis, terbilang (pakai ulang
+  `terbilang`), mata uang rupiah atau lainnya. Data usaha disimpan di
+  perangkat, unduh PDF. Pasangan dari Kwitansi.
+- [ ] **Daftar Hadir & Jadwal Piket** (`#/daftar-hadir`): daftar hadir dari
+  daftar nama (tempel atau CSV) dengan kolom tanggal/tanda tangan, dan jadwal
+  piket yang membagi nama ke hari secara rata atau acak. Judul, logo, dan
+  ukuran kertas bisa diatur, unduh PDF atau Excel.
+
+## Hari 45f — 2026-12-06 · Persiapan tes kerja
+
+Untuk orang yang menghadapi rekrutmen kerja, CPNS, atau BUMN. Semua soal
+buatan sendiri dan diacak, skor disimpan hanya di perangkat. Jangan pernah
+menampilkan "skor IQ": tanpa soal baku dan norma populasi, angka itu
+menyesatkan.
+
+- [ ] **Latihan Tes Kraepelin / Pauli** (`#/kraepelin`): kolom angka acak,
+  jumlahkan dua angka bersebelahan dan tulis digit terakhirnya, pindah kolom
+  tiap 15–30 detik (bisa diatur), mode Kraepelin (dari bawah ke atas) dan
+  Pauli (dari atas ke bawah). Input dengan papan angka besar di HP. Hasil:
+  grafik jumlah per kolom, kecepatan, ketelitian (salah), keajegan (naik turun
+  grafik), dan ketahanan, dengan penjelasan arti tiap aspek. Riwayat latihan
+  di perangkat.
+- [ ] **Latihan Soal Psikotes** (`#/latihan-psikotes`): deret angka dan
+  huruf, padanan/sinonim/antonim kata, analogi, silogisme, hitung cepat, dan
+  pola gambar (dibuat prosedural). Soal dibangkitkan atau dari bank soal
+  buatan sendiri di satu file data, diacak tiap sesi, dengan timer per
+  subtes, pembahasan tiap jawaban, dan skor benar/salah serta waktu. Bukan
+  skor IQ.
+- [ ] **Tes Kepribadian Big Five** (`#/big-five`): butir IPIP (domain
+  publik; sebut sumbernya, pakai versi 50 butir) dengan terjemahan Indonesia
+  kita sendiri, skala 1–5, hasil lima dimensi (keterbukaan, kehati-hatian,
+  ekstraversi, keramahan, stabilitas emosi) dengan grafik dan penjelasan.
+  Tulis jelas bahwa ini untuk mengenal diri, bukan diagnosis atau alat seleksi.
+  Jangan memakai nama atau tipe MBTI (merek dagang).
+
+## Hari 45g — 2026-12-07 · Tes ringan
+
+- [ ] **Tes Waktu Reaksi & Daya Ingat** (`#/tes-reaksi`): waktu reaksi
+  (layar berubah warna → ketuk, rata-rata 5 kali dalam ms), ingatan angka
+  (digit span), ingatan urutan kotak, dan ingatan visual. Pakai
+  `performance.now()`, tulis bahwa layar dan perangkat ikut memengaruhi hasil.
+  Rekor tersimpan di perangkat, hasil bisa dibagikan sebagai gambar.
+- [ ] **Tes Buta Warna** (`#/tes-buta-warna`): pelat titik-titik berwarna
+  yang dibuat sendiri secara prosedural (bukan salinan pelat Ishihara yang
+  berhak cipta), untuk merah-hijau dan biru-kuning, dengan hasil perkiraan
+  di akhir. Tulis jelas bahwa layar yang belum dikalibrasi memengaruhi hasil
+  dan ini bukan pengganti tes resmi untuk SIM atau kerja. Tandai `webOnly`.
+- [ ] **Tes Pendengaran** (`#/tes-pendengaran`): nada murni dari 125 Hz
+  sampai 16 kHz per telinga kiri/kanan (Web Audio), naikkan pelan sampai
+  terdengar, hasil grafik sederhana; sekalian cek headset kiri/kanan.
+  Peringatan volume di awal, catatan bahwa ini bukan audiometri dan headset
+  memengaruhi hasil. Tandai `webOnly` bersama Tes Buta Warna (aturan fitur
+  medis Play Store).
+
+## Hari 45h — 2026-12-08 · Tes lainnya
+
+- [ ] **Tes Kecepatan Membaca** (`#/tes-membaca`): teks bacaan Indonesia/
+  Inggris buatan sendiri (beberapa tingkat), hitung kata per menit, lalu soal
+  pemahaman → kecepatan efektif (WPM × % benar). Pasangan dari Tes Mengetik.
+- [ ] **Tes Gaya Belajar** (`#/gaya-belajar`): kuesioner visual, auditori,
+  kinestetik (soal buatan sendiri; jangan menyalin VARK yang berhak cipta),
+  hasil persen per gaya dengan tips belajar. Tulis bahwa gaya belajar
+  bukan ukuran kemampuan dan bukti ilmiahnya terbatas.
+- [ ] **Tes Stres, Cemas & Depresi** (`#/dass-21`): DASS-21 (bebas dipakai;
+  sebut sumbernya dan versi Indonesia yang tervalidasi), skor per skala dengan
+  kategori normal sampai sangat berat. Skrining, bukan diagnosis; selalu
+  tampilkan kontak bantuan (layanan kesehatan jiwa 119 ext 8 dan sejenisnya,
+  cek nomornya saat dibuat) dan saran ke psikolog bila skor tinggi. Tidak ada
+  yang tersimpan kecuali pengguna memilih. Tandai `webOnly`.
+- [ ] **Tes Pendengaran Musik** (`#/tes-nada`): mana nada yang lebih tinggi
+  (selisih makin kecil sampai batas kemampuan, dalam cent), tebak interval,
+  dan ulangi ritme. Pakai `src/lib/music.ts` (`pluck()`). Hasil per bagian.
+- [ ] **Tes Kecepatan Klik & Aim** (`#/tes-klik`): klik per detik (5/10/30
+  detik), target aim yang muncul acak (waktu dan akurasi), dan tes ketuk di
+  HP. Rekor di perangkat, hasil bisa dibagikan sebagai gambar.
+- [ ] **Tes Layar** di `#/cek-perangkat`: Cek HP/Laptop Bekas sudah punya
+  dead pixel; tambahkan backlight bleed (layar hitam penuh), gradasi warna
+  (banding), keseragaman abu-abu, ketajaman teks, dan uji sentuh banyak jari,
+  semua layar penuh. Buat halaman varian `tes-layar` (`variantOf:
+  'cek-perangkat'`) yang langsung membuka bagian layar.
+
+## Hari 45i — 2026-12-09 · Catatan harian
+
+Tool yang dibuka setiap hari. Data hanya di perangkat (IndexedDB, foto
+ikut), dengan backup/pulihkan ke satu file, peringatan untuk mencadangkan
+secara berkala (hapus data browser = data hilang), dan ekspor Excel/PDF.
+
+- [ ] **Catatan Keuangan** (`#/catatan-keuangan`): pemasukan dan pengeluaran
+  dengan kategori (bisa diubah), dompet/rekening, budget bulanan per kategori
+  dengan peringatan, grafik per bulan dan per kategori, cari dan filter.
+  **Foto nota**: potret atau pilih foto struk → luruskan (pakai ulang
+  deteksi tepi dari Scan Dokumen) → OCR dengan mesin `ocr` (Tesseract, data
+  `ind`+`eng` yang sudah dibundel) → tebak nama toko (baris atas), tanggal
+  (pola tanggal Indonesia), dan total (baris TOTAL/JUMLAH/GRAND TOTAL/TUNAI,
+  angka format 12.500 / 12,500), opsional baris item. Hasil selalu tampil
+  sebagai isian yang bisa dikoreksi sebelum disimpan, foto nota tersimpan
+  bersama transaksinya. Uji dengan kumpulan struk asli (minimarket, SPBU,
+  restoran, struk pudar) dan catat akurasinya.
+- [ ] **Buku Resep** (`#/buku-resep`): resep dengan foto, bahan (jumlah +
+  satuan, diparse dari teks tempelan), dan langkah. Skala porsi otomatis
+  (pecahan dan satuan dirapikan), mode masak: layar tetap menyala (Wake
+  Lock), satu langkah per layar, timer per langkah yang dideteksi dari teks
+  ("rebus 10 menit"). Daftar belanja dari beberapa resep sekaligus,
+  digabung per bahan, bisa dibagikan ke WA. Bagikan resep sebagai gambar/PDF.
+- [ ] **Catatan Utang Piutang** (`#/utang-piutang`): per orang: dipinjam,
+  dicicil, sisa, jatuh tempo; ringkasan total piutang dan utang; tombol tagih
+  lewat link WA (`link-wa`) dengan beberapa templat pesan sopan; riwayat
+  pembayaran dan bukti foto.
+- [ ] **Kas RT, Kas Kelas & Arisan** (`#/kas`): anggota, iuran per periode
+  (centang yang sudah bayar), pemasukan/pengeluaran kas, saldo, laporan bulan
+  siap dibagikan ke grup WA (teks rapi dan gambar/PDF). Mode arisan: kocok
+  pemenang dari yang belum dapat (pakai ulang `undian`), riwayat putaran.
+- [ ] **Pelacak Kebiasaan & Target Khatam** (`#/kebiasaan`): kebiasaan
+  harian/mingguan dengan centang, streak, dan kalender panas; pengingat lewat
+  notifikasi bila diizinkan. Rencana khatam Al-Qur'an: dari halaman/juz
+  sekarang dan tanggal target → halaman per hari atau per salat, catat
+  bacaan, sisa, dan perkiraan khatam. Preset Ramadan (khatam 1/2/3 kali).
+
+## Hari 45j — 2026-12-10 · Ucapan & hitung mundur
+
+- [ ] **Hitung Mundur Acara** (`#/hitung-mundur`): acara dengan tanggal dan
+  jam (nikah, ulang tahun, lebaran/Ramadan dari kalender `hijriah`, tahun
+  baru), tampilan hari-jam-menit-detik layar penuh, beberapa acara tersimpan
+  di perangkat, bagikan sebagai gambar atau link (data acara di parameter
+  URL, tanpa server).
+- [ ] **Kartu Ucapan & Undangan Digital** (`#/kartu-ucapan`): templat buatan
+  sendiri untuk ulang tahun, nikah, lebaran, Natal, tahun baru, dan
+  undangan acara (nama, tanggal, tempat, peta sebagai teks/link, foto
+  sendiri). Unduh gambar ukuran story/feed atau PDF, plus teks siap tempel ke
+  WA. Font dari situs sendiri, tanpa aset berhak cipta.
+
+## Hari 45k — 2026-12-11 · Musik: DJ, beat & karaoke
+
+Web Audio dan DSP sendiri seperti tool musik lain (`src/lib/music.ts`);
+lagu dari file pengguna, tanpa sampel atau lagu berhak cipta bawaan.
+
+- [ ] **DJ Mixer** (`#/dj-mixer`): dua deck (buka file, waveform berjalan,
+  play/cue, pitch/tempo ±8–50% dengan pengunci nada pakai `TimeStretch`),
+  crossfader, EQ tiga band dan filter per deck, sync BPM dan beatgrid dari
+  analisis `bpm-key` (di worker), loop 1/2/4/8 ketukan, hot cue, efek (echo,
+  flanger, reverb), dan rekam hasil mix ke MP3/WAV. Tampilan lanskap layar
+  penuh lewat `Stage`; kontrol sentuh di HP.
+- [ ] **Beat Maker / Launchpad** (`#/beat-maker`): grid 4×4/8×8 pad yang
+  memutar loop dan one-shot sinkron ke tempo, sampel dibuat sendiri
+  (sintesis drum dari `drums/sound.ts`, bass dan synth sederhana) atau
+  direkam/dibuka pengguna; mode rekam pola, simpan proyek di perangkat, ekspor
+  MP3/WAV. Layar penuh lewat `Stage`.
+- [ ] **Karaoke** (`#/karaoke`): buka lagu → hapus vokal dengan mesin
+  `vocal-remover` (opsional, WebGPU), ubah nada (dari Ubah Nada Lagu), lirik
+  `.lrc` berjalan (buka file atau tempel lalu ketuk untuk menandai waktu),
+  rekam suara dari mikrofon di atas musik dengan kompensasi latensi, unduh
+  hasil campuran. Tanpa lirik bawaan (berhak cipta).
+
+## Hari 45l — 2026-12-12 · Musik: alat musik
+
+- [ ] **Angklung & Gamelan** (`#/angklung`, `#/gamelan`): angklung satu
+  tombol per nada (diatonis/kromatis, getar berulang selama ditahan, mode
+  kelas: tiap HP memegang satu nada dan dipandu nomor/warna), dan gamelan
+  (saron, bonang, gong, kendang) laras slendro dan pelog dengan notasi angka.
+  Suara sintesis modal sendiri; sebut sumber frekuensi laras yang dipakai.
+  Lagu latihan dari lagu daerah/domain publik.
+- [ ] **Kalimba** (`#/kalimba`): 17 bilah (C mayor, bisa disetel ulang),
+  suara modal yang ditalakan sendiri, tampilan bilah seperti aslinya, notasi
+  angka dan lagu latihan domain publik, rekam ke MP3. Layar penuh lewat
+  `Stage`.
+- [ ] **Biola, Suling & Ukulele** (`#/biola`): ukulele dengan `pluck()`
+  (kunci dan strum seperti Gitar), suling dan biola dengan sintesis (waveguide
+  atau aditif dengan vibrato dan envelope gesek). Tulis jujur bahwa suara
+  biola sintesis untuk latihan nada; kalau suatu saat ada sampel rekaman
+  sendiri yang bebas lisensi, ganti. Papan jari biola menampilkan posisi
+  nada.
+
+## Hari 45m — 2026-12-13 · Musik: vokal, notasi & visual
+
+- [ ] **Latihan Vokal** (`#/latihan-vokal`): nyanyi ke mikrofon → grafik
+  nada suara berjalan dibanding nada target (tangga nada, interval, atau
+  melodi notasi angka), skor ketepatan dalam cent; tes jangkauan suara
+  (nada terendah–tertinggi → sopran/alto/tenor/bariton/bass). Pakai ulang
+  deteksi nada dari `guitar-tuner/pitch.ts`.
+- [ ] **Notasi Angka ⇄ Not Balok** (`#/not-angka`): tulis not angka (1–7,
+  titik oktaf, garis nilai, tanda kres/mol, birama, do = C…B) → diputar
+  dengan suara piano, ditampilkan sebagai not balok (renderer SVG sendiri,
+  tanpa library GPL), transpos, dan cetak/PDF rapi ala buku lagu. Juga arah
+  sebaliknya untuk melodi sederhana. Lagu contoh domain publik.
+- [ ] **Visualizer Audio ke Video** (`#/audio-visualizer`): lagu/podcast +
+  cover → video MP4 dengan waveform, batang spektrum, atau lingkaran bergerak,
+  judul dan nama artis, ukuran 9:16/1:1/16:9. Dirender per frame di canvas
+  dan di-encode lewat `src/lib/media.ts` (WebCodecs), audio ikut di-mux.
+- [ ] **Loop Station** (`#/loop-station`): 4 track rekam lapis demi lapis
+  yang berputar sinkron (panjang loop dari rekaman pertama atau jumlah
+  ketukan + metronom), overdub, undo, mute, volume per track, kompensasi
+  latensi rekam, ekspor MP3/WAV.
+- [ ] **Soundboard** (`#/soundboard`): tombol efek suara dari rekaman atau
+  file sendiri (plus beberapa bunyi sintesis bawaan: bel, tepuk, drumroll,
+  buzzer benar/salah), warna dan nama per tombol, mode tahan/sekali/loop,
+  pintasan keyboard, layar penuh. Tersimpan di perangkat.
+- [ ] **Spektrum & Generator Nada** (`#/spektrum`): spektrum frekuensi dan
+  spektrogram live dari mikrofon (atau file), nada dominan; generator nada
+  sinus/kotak/gergaji, sapuan frekuensi, white/pink noise, dan tes kiri/kanan
+  dan fase untuk speaker. Peringatan volume.
+
+## Hari 45n — 2026-12-14 · Kategori baru: Hiburan & Permainan
+
+Buat kategori `fun` (Hiburan & Permainan / Fun & Games) di `CATEGORIES` dan
+`CATEGORIES_EN`, lalu pindahkan ke sana tool yang memang hiburan (Panggilan
+Palsu, Weton, dan yang serupa; cek dulu dampaknya ke URL kategori dan
+`POPULAR`). Semua game dimainkan beramai-ramai di satu perangkat, mekanik
+umum dengan konten (kartu, kata, peran) yang kita tulis sendiri dalam
+ID/EN di satu file data per game, tanpa nama atau aset dari game tertentu.
+
+- [ ] **Jujur atau Tantangan** (`#/truth-or-dare`): kartu pertanyaan dan
+  tantangan per level (keluarga, teman, pasangan, kantor; semuanya sopan
+  secara bawaan), giliran pemain dengan nama, lewati, dan kartu buatan
+  sendiri tersimpan di perangkat.
+- [ ] **Tebak Kata di Dahi** (`#/tebak-kata`): HP di dahi, miringkan ke bawah
+  = benar, ke atas = lewati (sensor orientasi; di iPhone minta izin), timer
+  60/90 detik, bunyi dan getar, kategori kata Indonesia (makanan, daerah,
+  hewan, profesi, film/lagu lokal yang umum) plus daftar kata sendiri,
+  rekap skor per ronde. Layar penuh lanskap lewat `Stage`, Wake Lock.
+- [ ] **Pembagi Peran Werewolf / Mafia** (`#/bagi-peran`): jumlah pemain dan
+  peran (serigala, warga, peramal, dokter, dan peran tambahan), HP diedarkan
+  dan tiap orang membuka perannya diam-diam lalu menutupnya, panduan narator
+  per malam/siang dengan timer diskusi, dan suara narator opsional lewat
+  Teks ke Suara.
+- [ ] **Dadu, Koin & "Siapa yang Bayar?"** (`#/dadu`): 1–6 dadu (d4–d20),
+  lempar koin, batu-gunting-kertas lawan HP, dan roda/jari "siapa yang bayar"
+  (semua jari di layar, satu terpilih). Acak dari `crypto.getRandomValues`.
+  Roda berbagi komponen dengan Roda Putar di `#/undian`.
+- [ ] **Kuis Buatan Sendiri** (`#/kuis`): tulis soal pilihan ganda/benar-
+  salah/isian (atau impor dari Excel/CSV), tampil di layar besar dengan timer,
+  skor per tim, papan peringkat, dan suara; mode presentasi dengan `Stage`.
+  Bagikan kuis sebagai file. Tanpa server, jadi semua peserta menjawab
+  lewat tim/pembawa acara, bukan HP masing-masing.
+- [ ] **Bingo & Teka-Teki** (`#/bingo`, `#/teka-teki`): kartu bingo (angka
+  1–75 atau kata/gambar sendiri) sebanyak yang diminta, siap cetak, plus
+  pemanggil bingo; sudoku (tingkat kesulitan, dengan solusi), teka-teki
+  silang dari daftar kata + petunjuk sendiri, dan cari kata. Semua dibangkitkan
+  sendiri, unduh PDF.
+
+## Hari 45o — 2026-12-15 · Hiburan: kamera, suara & papan
+
+- [ ] **Photobooth** (`#/photobooth`): kamera depan/belakang, hitung mundur
+  dengan kilat layar, 1/3/4 jepretan disusun jadi strip atau grid dengan
+  bingkai, warna, teks acara, tanggal, dan stiker buatan sendiri; filter dari
+  Edit Foto & Preset; unduh atau cetak 4R/2R, mode kios layar penuh untuk
+  acara (kembali otomatis ke awal).
+- [ ] **Pengubah Suara** (`#/pengubah-suara`): rekam atau buka audio/video →
+  robot, chipmunk, raksasa, gema, radio/telepon, gua, terbalik; pratinjau
+  langsung, simpan MP3/WAV atau ganti audio video. Pakai ulang `TimeStretch`/
+  `Resample` dari Ubah Kecepatan dan node Web Audio.
+- [ ] **Permainan Tradisional & Papan** (`#/permainan-papan`): congklak
+  (aturan umum Indonesia, animasi biji), ular tangga (papan buatan sendiri),
+  catur (aturan lengkap: rokade, en passant, promosi, skak mat/remis), dam,
+  dan tic-tac-toe; dua pemain di satu perangkat, lawan komputer sederhana
+  bila mudah. Gambar papan dan bidak sendiri.
+- [ ] **Kartu Memori** (`#/kartu-memori`): cocokkan pasangan, ukuran 4×3
+  sampai 6×6, gambar ikon bawaan atau foto sendiri, satu atau dua pemain,
+  waktu dan jumlah langkah, rekor di perangkat.
+
+## Hari 45p — 2026-12-16 · Developer: jaringan & kode
+
+- [ ] **JWT Decoder** (halaman varian `jwt-decoder` dari `encode-decode`,
+  yang sudah bisa membaca JWT): tambahkan status kedaluwarsa (`exp`, `nbf`,
+  `iat` dalam waktu lokal dan "x menit lagi"), sorot klaim umum, dan verifikasi
+  tanda tangan HS256/RS256/ES256 dengan secret/kunci publik (Web Crypto).
+- [ ] **Basis Bilangan & Subnet IP** (`#/basis-bilangan`, `#/subnet`):
+  bin/oct/dec/hex (dan basis 2–36, BigInt, bilangan negatif two's complement
+  8–64 bit); kalkulator IPv4 CIDR (netmask, wildcard, network, broadcast,
+  range host, jumlah host, bagi subnet) dan IPv6 dasar.
+- [ ] **JSON ke Tipe Kode** (`#/json-to-types`): JSON → TypeScript
+  interface/type, Zod, Go struct (tag json), Python dataclass/Pydantic,
+  Kotlin data class, C#; nama tipe dari kunci, gabung tipe array, opsi
+  opsional/nullable.
+- [ ] **cURL ⇄ Kode & Parser URL** (`#/curl`, `#/url-parser`): perintah
+  cURL → fetch, axios, Python requests, Go, PHP (parser argumen sendiri), dan
+  sebaliknya; URL dipecah jadi protokol/host/path/query (tabel query bisa
+  diedit, encode/decode) lalu disusun ulang.
+- [ ] **Bcrypt** di `#/hash`: buat hash bcrypt (cost 4–14) dan cek password
+  terhadap hash, pakai `bcryptjs` (MIT) di worker. Kekuatan password sudah
+  ada di Generator Password.
+- [ ] **chmod & HTTP Status** (`#/chmod`, `#/http-status`): kalkulator izin
+  Unix (centang ⇄ 755 ⇄ rwxr-xr-x, plus setuid/setgid/sticky dan perintah
+  siap salin); referensi kode status HTTP ID/EN dengan penjelasan, contoh
+  kasus, dan pencarian.
+
+## Hari 45q — 2026-12-17 · Developer: web & desain
+
+- [ ] **Generator CSS** (`#/css-generator`): gradient (linear/radial/
+  conic, banyak titik warna), box-shadow berlapis, border-radius (termasuk
+  bentuk blob), glassmorphism, dan palet warna (harmoni, shade/tint, cek
+  kontras dengan `kontras-warna`), pratinjau langsung, salin CSS/Tailwind.
+- [ ] **Optimasi SVG** (`#/optimize-svg`): SVGO (MIT) di browser, preset
+  aman/agresif, pratinjau sebelum/sesudah, ukuran dengan `SizeResult`,
+  banyak file sekaligus, salin sebagai data URI atau komponen JSX.
+- [ ] **Meta Tag & Pratinjau Link** (`#/meta-tag`): isi judul, deskripsi,
+  gambar, URL → pratinjau hasil Google, WhatsApp, X, Facebook, LinkedIn,
+  Telegram (digambar sendiri, tanpa aset merek), peringatan panjang teks dan
+  ukuran gambar, salin tag HTML (title, description, OG, Twitter card,
+  canonical); generator robots.txt dan sitemap.xml dari daftar URL.
+- [ ] **Playground HTML/CSS/JS** (`#/playground`): tiga panel editor
+  (CodeMirror 6, MIT, dimuat dinamis) dengan pratinjau langsung di iframe
+  `sandbox` (tanpa akses ke halaman toowl), konsol tertangkap, beberapa
+  proyek tersimpan di perangkat, unduh ZIP atau satu file HTML. Tanpa
+  memuat library dari CDN secara bawaan.
+
+## Hari 45r — 2026-12-18 · Fotografer & desainer
+
+- [ ] **Satu Gambar ke Semua Ukuran Sosmed** (`#/ukuran-sosmed`): satu
+  gambar → IG feed 1:1 dan 4:5, story/reels 9:16, TikTok, thumbnail YouTube,
+  sampul Facebook, banner LinkedIn dan X, foto profil; tiap ukuran bisa
+  digeser titik fokusnya (crop) atau diberi latar blur/warna (tanpa crop),
+  centang yang diperlukan, unduh ZIP. Daftar ukuran dan tanggal ceknya di
+  satu file data.
+- [ ] **Palet Warna dari Foto** (`#/palet-warna`): 5–8 warna dominan
+  (kuantisasi median cut/k-means sendiri, di worker untuk foto besar), nama
+  HEX/RGB/OKLCH, urutkan dan kunci warna, ekspor CSS variables, Tailwind,
+  ASE, JSON, dan gambar kartu palet untuk dibagikan. Tautkan ke Color Picker
+  dan Cek Kontras.
+- [ ] **Mesh Gradient & Pola** (`#/mesh-gradient`): mesh gradient dengan
+  titik warna yang bisa digeser, noise/grain, dan pola titik, garis, kotak,
+  gelombang, geometris; acak dengan satu tombol, ukuran wallpaper HP/desktop
+  atau bebas, ekspor PNG, SVG (untuk pola), dan CSS bila memungkinkan.
+- [ ] **Slider Sebelum/Sesudah** (`#/sebelum-sesudah`): dua foto (ukuran
+  disamakan) → video MP4 atau GIF dengan garis geser otomatis (kiri-kanan
+  atau atas-bawah, kecepatan dan label "Before/After" bisa diatur), juga
+  gambar berdampingan. Encode lewat `src/lib/media.ts`; GIF lewat gifenc.
+- [ ] **Galeri Proofing untuk Klien** (`#/proofing`): banyak foto →
+  contact sheet PDF (kolom dan ukuran kertas bisa diatur) dengan nomor atau
+  nama file di bawah tiap foto, watermark (pakai ulang `watermark-foto`),
+  kop studio dan logo, resolusi diturunkan supaya tidak bisa dicetak besar.
+  Juga ZIP foto kecil berwatermark dan daftar nomor untuk dicentang klien.
+
+## Hari 45s — 2026-12-19 · Sosmed: video
+
+- [ ] **Caption Otomatis ke Video** (`#/caption-video`): transkrip dengan
+  mesin `transkrip` (Whisper base, stempel waktu per kata dari token waktu
+  atau perataan sederhana) → sunting teks dan waktu → gaya caption (kata per
+  kata disorot, 1–3 kata per layar, font, warna, outline, posisi aman) →
+  dibakar ke video lewat canvas + `src/lib/media.ts`. Juga ekspor SRT. Tulis
+  jujur soal lama proses di HP dan akurasi bahasa Indonesia; teks selalu bisa
+  dikoreksi sebelum dirender.
+- [ ] **Video ke 9:16** (`#/video-vertikal`): landscape/persegi → 9:16 (juga
+  1:1, 4:5) dengan latar blur, warna, atau crop yang titik fokusnya bisa
+  digeser; overlay "safe zone" Reels/TikTok/Shorts (digambar sendiri, ukuran
+  di satu file data dengan tanggal cek) saat pratinjau. Variasi halaman:
+  `video-ke-reels`, `video-ke-tiktok`.
+- [ ] **Hapus Jeda Diam** (`#/hapus-jeda`): deteksi bagian hening dari
+  `audioPeaks`/RMS (ambang dan durasi minimum bisa diatur, sisakan jeda
+  kecil), tampilkan di timeline yang bisa dikoreksi, lalu potong dan gabung
+  ulang video/audio. Tampilkan durasi sebelum/sesudah.
+
+## Hari 45t — 2026-12-20 · Sosmed: gambar
+
+- [ ] **Carousel Maker** (`#/carousel-maker`): tulis judul dan poin (satu
+  blok per slide, atau tempel teks lalu dipecah otomatis) → slide 1:1/4:5
+  dengan templat buatan sendiri, nomor slide, penanda geser, foto profil dan
+  nama akun, warna merek; unduh PNG per slide (ZIP) atau PDF untuk LinkedIn.
+- [ ] **Foto Profil Maker** (`#/foto-profil`): hapus latar (mesin
+  `remove-background`), latar warna/gradient/pola, cincin warna atau gradient
+  di sekeliling, bayangan, zoom dan posisi wajah, pratinjau bulat di beberapa
+  ukuran, unduh PNG persegi.
+- [ ] **Kartu Kutipan** (`#/kartu-kutipan`): teks → gambar story/feed dengan
+  templat tipografi, latar warna, gradient, atau foto sendiri, nama penulis
+  dan akun. Hanya gaya milik sendiri: jangan meniru tampilan postingan
+  platform (tweet/chat palsu).
+- [ ] **Thumbnail YouTube Maker** (`#/thumbnail-youtube`): 1280×720, foto
+  (dengan hapus latar dan garis tepi), teks tebal ber-outline, panah,
+  lingkaran, emoji; cek keterbacaan di ukuran kecil dan area yang tertutup
+  durasi; unduh JPG di bawah 2 MB.
+
+## Hari 45u — 2026-12-21 · Sosmed: alat kreator
+
+- [ ] **Halaman Bio Link** (`#/bio-link`): nama, foto, bio, daftar tautan,
+  ikon sosial, tema → halaman yang datanya ada di bagian `#` alamatnya
+  (dikompres), jadi bisa dibagikan tanpa server; penampilnya halaman ringan
+  di `/l/`. Karena alamatnya panjang, sediakan juga unduh satu file HTML untuk
+  di-host sendiri dan QR. Foto diperkecil agar muat.
+- [ ] **Engagement Rate & Rate Card** (`#/engagement-rate`): followers,
+  like, komentar, share, simpan, tayangan (diisi sendiri) → ER per metode
+  (per followers / per jangkauan), kategori nano–mega, dan perkiraan tarif
+  endorse sebagai rentang dengan rumus yang dijelaskan. Tulis jelas bahwa
+  tarif hanya patokan kasar.
+- [ ] **Kalender Konten** (`#/kalender-konten`): rencana posting mingguan/
+  bulanan per platform, status (ide, produksi, terjadwal, tayang), caption
+  dan hashtag, seret antar tanggal; tersimpan di perangkat, ekspor Excel/PDF
+  dan backup file.
+- [ ] **Pemilih Pemenang Giveaway** (halaman varian dari `#/undian`): tempel
+  daftar komentar/username, saring duplikat dan syarat (kata kunci, jumlah
+  mention), undi beberapa pemenang plus cadangan dengan animasi yang bisa
+  direkam, dan bukti (daftar peserta + waktu + hash) untuk transparansi.
+- [ ] **Penghitung Karakter & Perapi Caption** (`#/caption`): hitung
+  karakter dengan batas per platform (X, IG, TikTok, YouTube, LinkedIn,
+  Threads; di satu file data), baris kosong yang bertahan di IG, set hashtag
+  tersimpan di perangkat, dan tautan ke Tulisan Keren.
+
+## Hari 45v — 2026-12-22 · Kantor: dokumen massal
+
+Data dari Excel/CSV dibaca dengan `merge-excel/io.ts` (`readFile`); kolom
+dipetakan ke isian templat; hasil banyak file diunduh sebagai ZIP atau satu
+PDF gabungan.
+
+- [ ] **Sertifikat & Surat Massal** (`#/mail-merge`): desain sertifikat
+  (gambar/PDF latar sendiri atau templat buatan sendiri) dengan kotak teks
+  yang ditaruh di posisinya (nama, peran, nomor, tanggal, QR verifikasi
+  opsional berisi teks) + daftar dari Excel → satu PDF per baris. Mode surat:
+  templat teks/DOCX dengan `{{kolom}}`. Pratinjau per baris, nama file dari
+  kolom, font disematkan (pdf-lib). Halaman varian `sertifikat-massal`.
+- [ ] **Slip Gaji Massal** (`#/slip-gaji`): Excel gaji (templat bisa
+  diunduh) → slip PDF per karyawan dengan logo dan data perusahaan,
+  pendapatan dan potongan (BPJS, PPh 21 dihitung dengan `gaji-bersih/
+  payroll.ts` atau diisi dari Excel), terbilang, dan tanda tangan; ZIP atau
+  satu PDF. Opsi kata sandi per slip (qpdf) dari kolom, mis. tanggal lahir.
+- [ ] **ID Card & Kartu Nama Massal** (`#/id-card`): templat depan/belakang
+  (CR80 dan kartu nama 9×5,5 cm), foto dicocokkan dari nama file di kolom,
+  QR/barcode dari kolom (pakai `qr`/`barcode`), disusun di A4 dengan garis
+  potong, atau satu kartu per halaman untuk percetakan.
+
+## Hari 45w — 2026-12-23 · Kantor: data & dokumen
+
+- [ ] **Bersihkan & Olah Data Excel** (`#/olah-excel`): hapus duplikat
+  (per kolom pilihan), rapikan spasi dan huruf besar/kecil, format nomor HP
+  (08… ⇄ +62…), NIK/angka panjang tetap teks, pecah/gabung kolom, isi sel
+  kosong, saring baris, dan "VLOOKUP tanpa rumus": gabung dua tabel dari
+  kolom kunci (kiri/dalam, laporan baris yang tidak cocok). Tiap langkah
+  berpratinjau dan bisa dibatalkan; unduh XLSX/CSV.
+- [ ] **Bandingkan Dokumen** (`#/bandingkan-dokumen`): dua versi DOCX, PDF,
+  atau teks → perbedaan disorot berdampingan atau menyatu (per kata, per
+  paragraf), ringkasan jumlah perubahan, ekspor laporan PDF. Teks PDF dari
+  `src/lib/pdf-text.ts`, DOCX lewat pembaca `doc-to-pdf`; algoritme diff dari
+  Bandingkan Teks. PDF hasil scan diarahkan ke OCR dulu.
+- [ ] **Cap PDF** (`#/cap-pdf`): stempel teks (LUNAS, RAHASIA, COPY, DRAFT,
+  DISETUJUI + tanggal/nama) dengan bingkai, warna, kemiringan; stempel gambar
+  milik sendiri; penomoran dokumen berurutan (awalan + nomor per halaman
+  atau per file). Lewat `src/lib/pdf-doc.ts`. Tidak menyediakan templat cap
+  instansi atau meterai.
+- [ ] **Form Reimburse & Perjalanan Dinas** (`#/reimburse`): daftar biaya
+  (tanggal, kategori, keterangan, jumlah) dengan foto nota dan OCR dari
+  Catatan Keuangan, uang harian dan transport perjalanan dinas, → satu PDF
+  rekap + lampiran nota, kolom tanda tangan pemohon/atasan/keuangan.
+
+## Hari 45x — 2026-12-24 · Kantor: rapat & perencanaan
+
+- [ ] **Notulen Rapat** (`#/notulen`): templat (judul, waktu, tempat,
+  peserta, agenda, pembahasan, keputusan, tindak lanjut dengan PIC dan
+  tenggat) → PDF/DOCX; rekam rapat dan transkrip lewat `transkrip` sebagai
+  bahan (ditaruh di samping untuk disalin; tanpa ringkasan otomatis). Daftar
+  tindak lanjut bisa disalin ke WA.
+- [ ] **Jadwal Shift Karyawan** (`#/jadwal-shift`): karyawan, jenis shift
+  dan kebutuhan per hari, aturan (libur per minggu, tidak malam lalu pagi,
+  permintaan libur) → jadwal bulanan yang dibagi rata (pemecah sederhana
+  dengan perbaikan lokal), bisa disunting manual dengan peringatan pelanggaran
+  aturan, rekap jam per orang, cetak dan ekspor Excel.
+- [ ] **Bagan Organisasi & Flowchart** (`#/bagan`): bagan organisasi dari
+  teks berindentasi atau Excel (nama, jabatan, atasan) dengan tata letak
+  pohon otomatis dan foto opsional; flowchart sederhana dari teks (langkah,
+  keputusan ya/tidak) dengan tata letak otomatis. Ekspor PNG/SVG/PDF.
+  Tata letak ditulis sendiri atau pakai library MIT (dagre).
+- [ ] **Gantt Chart** (`#/gantt`): tugas dengan mulai, durasi/selesai,
+  penanggung jawab, progres, ketergantungan, dan milestone → diagram Gantt
+  (skala hari/minggu/bulan, hari libur dari `holidays.json` dilewati), seret
+  untuk menggeser, impor/ekspor Excel, ekspor PNG/PDF.
+- [ ] **Zona Waktu & Jadwal Rapat** (`#/zona-waktu`): beberapa kota
+  berdampingan (basis data `Intl`, tanpa library zona waktu), geser jam untuk
+  mencari waktu yang masuk jam kerja semua pihak, salin undangan teks dan
+  file `.ics`; WIB/WITA/WIT cepat. Timer agenda rapat (per mata acara, layar
+  penuh, bunyi saat habis).
+
+## Hari 45y — 2026-12-25 · Tool dasar: waktu & layar
+
+- [ ] **Kalender** (`#/kalender`, satu tool dengan Kalender Siap Cetak):
+  kalender bulan/tahun interaktif dengan libur nasional dan cuti bersama
+  (`holidays.json`), tanggal Hijriah dan pasaran Jawa, nomor minggu, catatan
+  dan acara per tanggal (di perangkat, impor/ekspor `.ics`), lompat ke
+  tanggal, lalu tombol cetak/PDF dari tampilan yang sama.
+- [ ] **Jam, Alarm & Jam Dunia** (`#/jam`): jam layar penuh (digital/analog,
+  detik, tanggal, Wake Lock, tema redup untuk malam), alarm dan pengingat
+  selama tab terbuka (bunyi + notifikasi bila diizinkan; tulis jelas batasnya
+  kalau tab ditutup atau HP tidur), dan jam beberapa kota. Satu keluarga
+  dengan Stopwatch & Timer dan Pomodoro.
+- [ ] **To-Do List & Pengingat** (`#/todo`): tugas dengan tenggat,
+  prioritas, daftar/tag, subtugas, berulang; tampilan hari ini/minggu ini;
+  tersimpan di perangkat, backup file, ekspor teks untuk WA. Pengingat dengan
+  batas yang sama seperti alarm.
+- [ ] **Penghitung** (halaman varian `penghitung` dari `tasbih`): beberapa
+  hitungan bernama sekaligus (+/−, langkah, batas, reset), ketuk di mana saja,
+  getar, riwayat; untuk hitung orang, stok, atau skor.
+- [ ] **Penggaris Layar & Busur** (`#/penggaris`): penggaris cm/inci yang
+  dikalibrasi sekali dengan kartu ATM (85,6 mm) atau uang kertas, busur
+  derajat, dan pengukur sudut dari kamera. Kalibrasi tersimpan per perangkat.
+- [ ] **Senter & Lampu Layar** (`#/senter`): senter (modul torch yang sama
+  dengan SOS), layar penuh warna terang dengan suhu warna dan kecerahan
+  (ring light selfie/video call), strobo dengan peringatan fotosensitif, dan
+  lampu baca redup. Wake Lock.
+
+## Hari 45z — 2026-12-26 · Tool dasar: suara, kamera & teks
+
+- [ ] **Volume Booster & Equalizer** (`#/volume-booster`): keraskan atau
+  kecilkan suara file audio/video (dB, dengan limiter supaya tidak pecah),
+  normalisasi ke −14/−16 LUFS (pengukur loudness sendiri), bass boost dan EQ
+  10 band dengan pratinjau langsung, lalu simpan (video: gambar disalin,
+  audio di-encode ulang; `ensureAudioEncoder`). Tulis jelas bahwa volume HP
+  sendiri tidak bisa diatur dari browser.
+- [ ] **Kamera & Cermin** (`#/kamera`): foto dan video dari webcam/kamera HP
+  (pilih kamera dan resolusi), mode cermin, timer, grid, foto beruntun, filter
+  ringan; hasil langsung ke Edit Foto atau Potong Video. Halaman varian
+  `cermin` dan `tes-webcam`.
+- [ ] **Kaca Pembesar** (`#/kaca-pembesar`): kamera belakang dengan zoom
+  (zoom optik lewat `MediaStreamTrack` bila ada, lalu digital), senter,
+  bekukan gambar, kontras tinggi/negatif untuk membaca, dan simpan foto.
+- [ ] **Pemutar Musik & Video** (`#/pemutar`): buka file atau folder lokal,
+  playlist, acak/ulang, kecepatan tanpa mengubah nada, loop A–B, subtitle
+  SRT/VTT, picture-in-picture, Media Session (kontrol dari layar kunci);
+  format yang tidak bisa diputar browser diarahkan ke Ubah Format Video/
+  Audio.
+- [ ] **Angka & Pilihan Acak** (`#/acak`): angka acak (rentang, banyak
+  angka, tanpa ulang), ya/tidak, pilih dari daftar, acak urutan; dari
+  `crypto.getRandomValues`. Berbagi komponen dengan Undian dan Dadu.
+- [ ] **Papan Klip** (`#/papan-klip`): potongan teks tersimpan (alamat,
+  rekening, templat balasan) dengan label dan grup, salin sekali ketuk, isian
+  `{{nama}}` yang ditanya saat menyalin; di perangkat, backup file. Ingatkan
+  untuk tidak menyimpan kata sandi di sini (arahkan ke Brankas).
+
+## Hari 45aa — 2026-12-27 · Hiburan: anak & keluarga
+
+Masuk kategori Hiburan & Permainan. Semua gambar, soal, dan data buatan
+sendiri atau domain publik; tanpa iklan dan tanpa tautan keluar di layar
+bermain anak.
+
+- [ ] **Buku Mewarnai** (`#/mewarnai`): gambar garis SVG buatan sendiri
+  (hewan, kendaraan, buah, huruf, angka, motif batik sederhana), isi warna
+  dengan ketukan (flood fill per bidang) atau kuas, palet besar, batalkan,
+  simpan PNG dan cetak halaman kosongnya. Bisa juga dari foto sendiri yang
+  dijadikan garis (deteksi tepi).
+- [ ] **Puzzle dari Foto Sendiri** (`#/puzzle-foto`): foto → jigsaw (bentuk
+  potongan dibangkitkan sendiri, 3×3–8×8, seret dan menempel) atau puzzle
+  geser; gambar contoh bawaan buatan sendiri, timer, dan jumlah langkah.
+- [ ] **Hitung Cepat & Belajar Baca** (`#/hitung-cepat`): latihan + − × ÷
+  per tingkat dengan waktu dan bintang, tabel perkalian; kenal huruf, angka,
+  dan suku kata dengan suara (Teks ke Suara) untuk TK/SD awal. Rekor di
+  perangkat.
+- [ ] **Kuis Indonesia** (`#/kuis-indonesia`): tebak provinsi dari peta
+  (peta digambar dari data batas wilayah berlisensi terbuka; sebut sumbernya),
+  ibu kota, bendera negara (SVG domain publik), pahlawan nasional, dan lagu
+  daerah (judul ⇄ asal). Data di satu file dengan sumber; mode belajar dan
+  mode kuis berwaktu.
+
+## Hari 45ab — 2026-12-28 · Hiburan: kreatif & klasik
+
+- [ ] **Pixel Art Maker** (`#/pixel-art`): kanvas 8×8–128×128, pensil,
+  penghapus, ember, garis, cermin, palet (bawaan dan sendiri), lapisan
+  sederhana dan frame animasi; ekspor PNG diperbesar tanpa blur dan GIF
+  (gifenc).
+- [ ] **Avatar Maker** (`#/avatar`): wajah kartun dari bagian SVG buatan
+  sendiri (bentuk wajah, kulit, rambut, mata, alis, mulut, kacamata, hijab,
+  peci, baju, latar), acak dengan satu tombol, unduh PNG/SVG persegi atau
+  bulat.
+- [ ] **Generator Nama** (`#/generator-nama`): nama bayi dengan arti dan
+  asal bahasa (data disusun sendiri di satu file, saring huruf awal/jumlah
+  suku kata/asal), rangkai dua–tiga kata; nama tim/grup, username, dan nama
+  usaha dari kata kunci dan pola. Simpan favorit.
+- [ ] **Solitaire, Ranjau & Ular** (`#/game-klasik`): Klondike solitaire,
+  ranjau (ukuran dan jumlah ranjau, ketukan pertama aman), dan ular; kartu,
+  papan, dan suara buatan sendiri, kontrol sentuh, rekor di perangkat.
+- [ ] **Susun Kata & Anagram** (`#/susun-kata`): huruf acak → sebanyak
+  mungkin kata bahasa Indonesia; daftar kata dari sumber berlisensi terbuka
+  (cek lisensi, sebut sumber) yang disaring dari kata kasar; mode berwaktu
+  dan pemecah anagram.
+- [ ] **Kartu Remi Virtual & Putar Botol** (`#/kartu-remi`): kocok dan bagi
+  kartu ke N pemain (tiap pemain melihat tangannya bergantian), tarik kartu
+  acak, dek dengan/ tanpa joker; botol putar dengan nama pemain. Kartu
+  digambar sendiri.
+
+## Hari 45ac — 2026-12-29 · Harian: ibadah & belajar
+
+- [ ] **Al-Qur'an & Dzikir Harian** (`#/quran`, `#/dzikir`): mushaf offline
+  (teks Arab Uthmani dari sumber yang lisensinya membolehkan, mis. Tanzil:
+  patuhi syarat atribusi dan larangan mengubah teks; font Arab berlisensi OFL
+  dari situs sendiri), per surah/juz/halaman, penanda terakhir baca dan
+  bookmark, cari surah/ayat, terhubung ke Target Khatam. Terjemahan hanya
+  bila lisensinya jelas membolehkan (cek dulu terjemahan Kemenag; kalau tidak
+  jelas, rilis tanpa terjemahan). Dzikir pagi/petang dan doa harian dengan
+  penghitung (mesin `tasbih`), sumber tiap bacaan disebut. Teks dimuat per
+  bagian, tidak sekaligus.
+- [ ] **Jadwal Imsakiyah Siap Cetak** (`#/imsakiyah`): jadwal Ramadan
+  sebulan per kota (mesin `jadwal-sholat`, metode Kemenag, imsak = subuh −
+  10 menit), tanggal awal Ramadan bisa digeser (pemerintah/Muhammadiyah),
+  logo dan nama masjid/usaha, beberapa desain; unduh PDF A4 dan gambar untuk
+  WA/IG. Harus rilis paling lambat akhir Januari 2027 (Ramadan sekitar
+  pertengahan Februari 2027).
+- [ ] **Flashcard Hafalan** (`#/flashcard`): dek kartu tanya–jawab (teks,
+  gambar), pengulangan berjarak (algoritme SM-2 sederhana), impor/ekspor
+  Excel/CSV, mode balik kartu dan pilihan ganda, statistik harian dan streak;
+  di perangkat dengan backup file. Dek contoh buatan sendiri (kosakata
+  Inggris dasar, tabel perkalian).
+- [ ] **Jadwal Pelajaran & Kuliah** (`#/jadwal-pelajaran`): jadwal mingguan
+  berwarna (mata pelajaran, jam, ruang, guru/dosen), beberapa tema, ekspor
+  gambar ukuran wallpaper HP dan PDF cetak, tersimpan di perangkat.
+
+## Hari 45ad — 2026-12-30 · Harian: catatan pribadi
+
+- [ ] **Jurnal Harian Terkunci** (`#/jurnal`): catatan per tanggal dengan
+  mood, foto, dan tag; terenkripsi dengan kata sandi lewat mesin `brankas`
+  (tanpa kata sandi = data tidak bisa dipulihkan, tulis jelas); kalender dan
+  "hari ini tahun lalu", ekspor PDF dan backup terenkripsi.
+- [ ] **Hitung Kalori Harian** (`#/kalori`): catat makanan dari tabel
+  makanan Indonesia (TKPI Kemenkes; cek izin pakai datanya, sebut sumber dan
+  tahun) dengan ukuran rumah tangga (centong, potong, mangkuk), target kalori
+  dari BMR di `bmi`, ringkasan harian/mingguan, makanan favorit. Bukan
+  nasihat medis; tandai `webOnly`.
+- [ ] **Daftar Belanja** (`#/daftar-belanja`): daftar per toko/kategori,
+  jumlah dan perkiraan harga dengan total, centang saat belanja (layar tetap
+  menyala), barang yang sering dibeli, bagikan lewat link (data di `#`
+  alamat) atau teks WA. Menerima daftar dari Buku Resep.
 
 ## Hari 46 — 2026-12-02 · Audio & suara
 
@@ -563,10 +1262,6 @@ sesudahnya.
   (animasi CSS, hasil tetap dari angka acak aman yang dipilih lebih dulu) dan
   mode bagi kelompok (jumlah kelompok atau jumlah orang per kelompok, bisa
   diacak ulang dan disalin). Cocok untuk guru dan acara kantor.
-- [ ] **Tes Mengetik** (`#/tes-mengetik`): tes 15/30/60 detik dengan kata
-  umum bahasa Indonesia atau Inggris (daftar kata di satu file data), hasil
-  kata per menit dan akurasi, kesalahan disorot saat mengetik, riwayat dan
-  rekor tersimpan di perangkat. Waktu dihitung dari jam, bukan interval.
 
 ## Hari 49 — 2026-12-05 · Waktu
 
@@ -586,16 +1281,9 @@ sesudahnya.
   library sebelum dipakai: potrace berlisensi GPL sedangkan repo ini MIT,
   jadi pilih yang lisensinya cocok atau tulis sendiri. Jelaskan bahwa foto
   biasa tidak cocok dijiplak.
-- [ ] **Cari Foto Duplikat** (`#/duplicate-photos`): pilih banyak foto atau
-  satu folder, kelompokkan yang sama/mirip dengan perceptual hash (dHash) di Web
-  Worker, lalu pilih mana yang disimpan. Tool tidak bisa menghapus file di
-  perangkat; yang dipilih diunduh sebagai ZIP.
 
 ## Hari 51 — 2026-12-07 · Utilitas
 
-- [ ] **Ganti Nama Banyak File** (`#/batch-rename`): pola nama dengan nomor
-  urut, teks, tanggal file, atau tanggal foto dari EXIF, pratinjau nama baru,
-  lalu unduh sebagai ZIP (pakai tool ZIP dari Hari 36).
 - [ ] **Tulisan Keren** (`#/tulisan-keren`): ubah teks ke huruf Unicode
   bergaya (tebal, miring, script, double-struck, bulat, dan lainnya) untuk bio
   IG/TikTok, salin dengan satu ketukan. Beri tahu bahwa pembaca layar dan
@@ -671,11 +1359,6 @@ sesudahnya.
   bagian tiap ahli waris menurut faraid, termasuk hijab, 'aul, dan radd.
   Sebut sumber rumusnya (KHI dan fikih yang dipakai), uji dengan kasus contoh
   yang diketahui, dan sarankan berkonsultasi ke ahli atau Pengadilan Agama.
-- [ ] **Kalkulator Bahan Bangunan** (`#/bahan-bangunan`): dari ukuran
-  ruangan → kebutuhan keramik (per dus, dengan sisa potong), cat (liter per
-  lapis dikali jumlah lapis), bata/hebel, dan semen-pasir plesteran. Angka
-  koefisien dan sumbernya di satu file data, persen cadangan bisa diatur, dan
-  ada catatan bahwa ini perkiraan untuk belanja awal.
 
 ## Hari 57 — 2026-12-13 · Darurat: arah & pesan
 
@@ -718,19 +1401,6 @@ sesudahnya.
   selimut, pembalut, popok, dan lainnya menurut standar Sphere / BNPB (sumber
   dan angka di satu file data). Hasil bisa dicetak atau disalin sebagai daftar
   kebutuhan untuk penggalangan donasi.
-
-## Hari 60 — 2026-12-16 · Layar penuh
-
-- [ ] **Papan Skor** (`#/papan-skor`): dua tim (atau lebih) dengan nama dan
-  warna, ketuk untuk menambah dan geser untuk mengurangi, set/babak, dan
-  pengatur waktu. Layar penuh lewat `Stage`, Wake Lock, dan skor tersimpan di
-  perangkat kalau tab tertutup. Untuk futsal, bulu tangkis, voli, atau lomba
-  17-an.
-- [ ] **Teleprompter** (`#/teleprompter`): teks bergulir dengan kecepatan,
-  ukuran huruf, dan margin yang bisa diatur, mode cermin untuk kaca
-  teleprompter, hitung mundur sebelum mulai, dan kontrol lewat ketuk atau
-  keyboard. Layar penuh lewat `Stage`, Wake Lock, teks tersimpan di
-  perangkat.
 
 ## Hari 61 — 2026-12-17 · Sensor & konversi
 

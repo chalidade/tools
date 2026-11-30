@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useRoute } from '@/lib/route'
 import { Check, Download, Loader2, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ErrorNote } from '@/components/tool/ErrorNote'
@@ -28,7 +29,8 @@ export default function PdfToImage() {
   ]
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
   const [file, setFile] = useState<File | null>(null)
-  const [format, setFormat] = useState<ImageFormat>('png')
+  // The "PDF ke JPG" landing page starts with JPG picked.
+  const [format, setFormat] = useState<ImageFormat>(useRoute().slug === 'pdf-to-jpg' ? 'jpg' : 'png')
   const [dpi, setDpi] = useState(150)
   const [selected, setSelected] = useState<Set<number>>(new Set())
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null)
