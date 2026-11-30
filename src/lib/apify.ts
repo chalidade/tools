@@ -115,7 +115,7 @@ export const APIFY_CATALOG: ApifyActor[] = [
   },
   {
     name: 'pdf-toolkit',
-    published: false,
+    published: true,
     title: ['PDF Toolkit: gabung, pisah, putar', 'PDF Toolkit: merge, split, rotate'],
     blurb: [
       'Gabung banyak PDF, pisah per halaman atau rentang, ambil/hapus halaman, putar, buka kunci.',
@@ -139,7 +139,7 @@ export const APIFY_CATALOG: ApifyActor[] = [
   },
   {
     name: 'image-compressor',
-    published: false,
+    published: true,
     title: ['Kompres gambar (alternatif TinyPNG)', 'Image Compressor (TinyPNG alternative)'],
     blurb: [
       'JPG, PNG, WebP, AVIF, HEIC. Target ukuran KB, batas lebar, tidak pernah lebih besar dari aslinya.',
@@ -205,7 +205,7 @@ export const APIFY_CATALOG: ApifyActor[] = [
   },
   {
     name: 'image-to-pdf',
-    published: false,
+    published: true,
     title: ['Gambar ke PDF', 'Image to PDF'],
     blurb: [
       'Banyak foto atau scan jadi satu PDF (atau satu PDF per gambar): A4/Letter/ukuran gambar, orientasi otomatis, rotasi EXIF.',
@@ -256,7 +256,7 @@ export const APIFY_CATALOG: ApifyActor[] = [
   },
   {
     name: 'video-compressor',
-    published: false,
+    published: true,
     title: ['Kompres & ubah video', 'Video Compressor & Converter'],
     blurb: ['MP4, WebM, MOV, MKV, GIF. 1080p sampai 360p, potong durasi, tanpa suara.', 'MP4, WebM, MOV, MKV, GIF. 1080p down to 360p, trim, mute.'],
     price: 0.03,
@@ -319,7 +319,7 @@ export const APIFY_CATALOG: ApifyActor[] = [
   },
   {
     name: 'ai-object-remover',
-    published: false,
+    published: true,
     title: ['Hapus objek dari foto (AI)', 'AI Object Remover'],
     blurb: [
       'Hapus orang, teks, logo atau kabel lewat mask atau kotak. Sisa foto tetap resolusi penuh.',
