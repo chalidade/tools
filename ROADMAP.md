@@ -801,6 +801,35 @@ lagu dari file pengguna, tanpa sampel atau lagu berhak cipta bawaan.
   sendiri yang bebas lisensi, ganti. Papan jari biola menampilkan posisi
   nada.
 
+## Hari 45m — 2026-12-13 · Musik: vokal, notasi & visual
+
+- [ ] **Latihan Vokal** (`#/latihan-vokal`): nyanyi ke mikrofon → grafik
+  nada suara berjalan dibanding nada target (tangga nada, interval, atau
+  melodi notasi angka), skor ketepatan dalam cent; tes jangkauan suara
+  (nada terendah–tertinggi → sopran/alto/tenor/bariton/bass). Pakai ulang
+  deteksi nada dari `guitar-tuner/pitch.ts`.
+- [ ] **Notasi Angka ⇄ Not Balok** (`#/not-angka`): tulis not angka (1–7,
+  titik oktaf, garis nilai, tanda kres/mol, birama, do = C…B) → diputar
+  dengan suara piano, ditampilkan sebagai not balok (renderer SVG sendiri,
+  tanpa library GPL), transpos, dan cetak/PDF rapi ala buku lagu. Juga arah
+  sebaliknya untuk melodi sederhana. Lagu contoh domain publik.
+- [ ] **Visualizer Audio ke Video** (`#/audio-visualizer`): lagu/podcast +
+  cover → video MP4 dengan waveform, batang spektrum, atau lingkaran bergerak,
+  judul dan nama artis, ukuran 9:16/1:1/16:9. Dirender per frame di canvas
+  dan di-encode lewat `src/lib/media.ts` (WebCodecs), audio ikut di-mux.
+- [ ] **Loop Station** (`#/loop-station`): 4 track rekam lapis demi lapis
+  yang berputar sinkron (panjang loop dari rekaman pertama atau jumlah
+  ketukan + metronom), overdub, undo, mute, volume per track, kompensasi
+  latensi rekam, ekspor MP3/WAV.
+- [ ] **Soundboard** (`#/soundboard`): tombol efek suara dari rekaman atau
+  file sendiri (plus beberapa bunyi sintesis bawaan: bel, tepuk, drumroll,
+  buzzer benar/salah), warna dan nama per tombol, mode tahan/sekali/loop,
+  pintasan keyboard, layar penuh. Tersimpan di perangkat.
+- [ ] **Spektrum & Generator Nada** (`#/spektrum`): spektrum frekuensi dan
+  spektrogram live dari mikrofon (atau file), nada dominan; generator nada
+  sinus/kotak/gergaji, sapuan frekuensi, white/pink noise, dan tes kiri/kanan
+  dan fase untuk speaker. Peringatan volume.
+
 ## Hari 46 — 2026-12-02 · Audio & suara
 
 - [x] **Teks ke Suara** (`#/text-to-speech`, dirilis lebih awal 2026-11-28):
