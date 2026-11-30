@@ -618,11 +618,16 @@ Dipilih untuk didahulukan; batch Video & nada digeser ke 2026-12-03.
   terbaru (data di `date-calculator/holidays.json`, sebut sumber dan
   tanggalnya), opsi tanggal Hijriah dan pasaran Jawa, logo/foto sendiri di
   kepala halaman, unduh PDF. Tahun bisa dipilih.
-- [ ] **Edit Foto** (`#/edit-foto`): kecerahan, kontras, saturasi,
-  kehangatan, ketajaman, vinyet, beberapa filter siap pakai, putar dan balik,
-  dengan pratinjau langsung dan tombol bandingkan sebelum/sesudah. Canvas
-  `filter` untuk pratinjau, hitungan piksel sendiri untuk hasil akhir supaya
-  sama di semua browser. Pakai `decodeImage`/`canvasBlob`.
+- [ ] **Edit Foto & Preset** (`#/edit-foto`): kecerahan, kontras, eksposur,
+  highlight/shadow, saturasi, kehangatan, ketajaman, grain, vinyet, putar dan
+  balik, dengan pratinjau langsung dan tombol bandingkan sebelum/sesudah.
+  **Preset siap pakai** (sekitar 20: film, vintage, hangat, dingin, hitam
+  putih, matte, kuliner, pantai, dan sejenisnya, dengan nama sendiri, bukan
+  meniru merek aplikasi lain), kekuatan preset bisa diatur 0–100%, simpan
+  setelan sendiri jadi preset (di perangkat, bisa ekspor/impor JSON), dan buka
+  LUT `.cube` milik sendiri. Terapkan satu preset ke banyak foto sekaligus
+  (ZIP). Hitungan piksel sendiri (dan LUT 3D) supaya hasil sama di semua
+  browser. Pakai `decodeImage`/`canvasBlob`.
 
 ## Hari 45e — 2026-12-05 · Teks di foto & cetak usaha
 
