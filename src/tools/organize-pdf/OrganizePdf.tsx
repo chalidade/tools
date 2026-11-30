@@ -53,6 +53,7 @@ export default function OrganizePdf() {
       const copy = { ...l[index], id: nextId.current++ }
       return [...l.slice(0, index + 1), copy, ...l.slice(index + 1)]
     })
+  const rotateAll = (by: 90 | -90) => setItems((l) => l.map((i) => ({ ...i, turn: rotateBy(i.turn, by) })))
   const remove = (id: number) => setItems((l) => l.filter((i) => i.id !== id))
 
   async function save() {
@@ -91,6 +92,14 @@ export default function OrganizePdf() {
             <Button variant="outline" disabled={saving || !changed} onClick={reset}>
               <Undo2 />
               {t('Kembalikan', 'Reset')}
+            </Button>
+            <Button variant="outline" disabled={saving || !items.length} onClick={() => rotateAll(-90)}>
+              <RotateCcw />
+              {t('Putar semua kiri', 'Rotate all left')}
+            </Button>
+            <Button variant="outline" disabled={saving || !items.length} onClick={() => rotateAll(90)}>
+              <RotateCw />
+              {t('Putar semua kanan', 'Rotate all right')}
             </Button>
             <Button variant="ghost" disabled={saving} onClick={() => setStatus({ kind: 'idle' })}>
               <RotateCcw />
