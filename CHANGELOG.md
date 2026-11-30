@@ -16,6 +16,7 @@ Dua tool baru; total sekarang **153 tools**.
 
 - **Kompres Word & PowerPoint** (`/compress-office/`): mengecilkan gambar JPG/PNG di folder `media/` dalam `.docx`, `.pptx`, dan `.xlsx` (JSZip, dimuat saat dipakai). Pilih Ringan/Sedang/Kuat atau atur sendiri kualitas JPEG dan sisi terpanjang maksimum; gambar hanya diganti kalau hasilnya lebih kecil, PNG hanya diperkecil bila melebihi batas, dan semua bagian dokumen lain tidak diubah. Ukuran sebelum/sesudah ditampilkan dengan `SizeResult`.
 - **Hapus Metadata PDF & Office** (`/strip-metadata/`): menampilkan penulis, perusahaan, software, tanggal, nomor revisi, properti kustom, dan gambar mini, lalu menghapusnya. PDF lewat pdf-lib (kamus Info dan XMP dibuang, bukan hanya dikosongkan); Office dengan menyunting `docProps/` di ZIP-nya (termasuk `[Content_Types].xml` dan `_rels/.rels`). Komentar dokumen dan track changes tidak dihapus, tetapi ditandai agar pengguna tahu. Pasangan Hapus Metadata Foto.
+
 ## 2026-11-30 — Kompres PDF ke ukuran target & halaman PDF baru
 
 - **Kompres PDF → Target ukuran**: pilih maksimal 100 KB, 200 KB, 300 KB, 500 KB, 1 MB, 2 MB, atau isi sendiri. Foto di dalam PDF dikecilkan bertahap (pencarian biner dari tajam ke kasar) dan dipilih kualitas tertinggi yang masih muat, jadi teks tetap bisa diseleksi. Kalau belum cukup, halaman bisa dirender jadi gambar JPEG seperti hasil scan (opsional, tercentang default, dan diberi tahu di hasil). `compressToSize` di `src/tools/compress-pdf/compress.ts`, `rasterize.ts`; `compressPdf` sekarang juga menerima `{ maxSide, quality }`.
