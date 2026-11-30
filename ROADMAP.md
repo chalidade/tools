@@ -498,13 +498,6 @@ sesudahnya.
 
 ## Hari 42 — 2026-11-28 · Kesehatan
 
-- [ ] **Kalkulator Masa Subur & Haid** (`#/masa-subur`): dari hari pertama
-  haid terakhir dan panjang siklus (atau beberapa tanggal haid untuk
-  menghitung rata-rata dan rentangnya) → perkiraan ovulasi, jendela subur,
-  dan haid berikutnya dalam kalender tiga bulan. Berbagi hitungan tanggal
-  dengan Hitung HPL. Riwayat hanya tersimpan di perangkat dan bisa dihapus
-  dengan satu tombol. Tulis jelas bahwa ini perkiraan metode kalender, bukan
-  alat kontrasepsi dan bukan nasihat medis, dan sebut sumber rumusnya.
 - [ ] **Tes Buta Warna** (`#/tes-buta-warna`): pelat titik-titik berwarna
   yang dibuat sendiri secara prosedural (bukan salinan pelat Ishihara yang
   berhak cipta), untuk merah-hijau dan biru-kuning, dengan hasil perkiraan
@@ -522,7 +515,7 @@ sesudahnya.
 
 ## Hari 44 — 2026-11-30 · Dokumen kantor
 
-- [ ] **Kompres Word & PowerPoint** (`#/compress-office`): kecilkan gambar di
+- [x] **Kompres Word & PowerPoint** (`#/compress-office`): kecilkan gambar di
   dalam `.docx`/`.pptx` (folder `media/` di ZIP-nya) dengan kualitas dan lebar
   maksimum yang bisa dipilih, tanpa menyentuh isi dokumen. Tampilkan ukuran
   sebelum/sesudah dengan `SizeResult`.
@@ -532,7 +525,50 @@ sesudahnya.
   XMP), Office dengan menyunting `docProps/` di dalam ZIP-nya. Pasangan dari
   Hapus Metadata Foto.
 
-## Hari 45 — 2026-12-01 · Video & nada
+## Hari 45 — 2026-12-01 · Kalkulator sehari-hari
+
+Didahulukan dari batch Video & nada (digeser sehari). Semua angka tarif,
+koefisien, dan aturan di satu file data per tool, dengan sumber dan
+tanggalnya, supaya mudah diperbarui saat aturan berubah.
+
+- [ ] **Kalkulator BBM & Pajak Kendaraan** (`#/bbm-kendaraan`): biaya bensin
+  per perjalanan (jarak, konsumsi km/L, harga per liter dengan pilihan jenis
+  BBM yang harganya bisa diubah, dibagi beberapa orang), plus perkiraan pajak
+  tahunan STNK dari NJKB (PKB progresif per kepemilikan, SWDKLLJ) dan biaya
+  ganti pelat 5 tahunan. Tulis jelas bahwa tarif PKB berbeda per provinsi dan
+  hasilnya perkiraan.
+- [ ] **Kalkulator Bahan Bangunan** (`#/bahan-bangunan`): dari ukuran
+  ruangan → kebutuhan keramik (per dus, dengan sisa potong), cat (liter per
+  lapis dikali jumlah lapis), bata/hebel, dan semen-pasir plesteran. Angka
+  koefisien dan sumbernya di satu file data, persen cadangan bisa diatur, dan
+  ada catatan bahwa ini perkiraan untuk belanja awal.
+- [ ] **Kalkulator Pinjaman & Bunga Asli** (`#/bunga-pinjaman`): bongkar
+  bunga flat menjadi bunga efektif per tahun (APR) untuk pinjol, kredit
+  motor, dan kartu kredit; biaya admin/provisi dipotong di depan ikut
+  dihitung; tabel angsuran; bandingkan dua tawaran; peringatan bila melewati
+  batas bunga harian OJK (sebut aturan dan tanggalnya).
+- [ ] **Dana Darurat & Pensiun** (`#/dana-darurat`): target dana darurat
+  (3–12 kali pengeluaran bulanan sesuai status lajang/menikah/anak) dan
+  berapa bulan lagi tercapai; target dana pensiun dari usia, pengeluaran,
+  inflasi, dan imbal hasil, lalu setoran bulanan yang dibutuhkan. Pakai ulang
+  rumus bunga majemuk dari Kalkulator Tabungan (`savings.ts`).
+- [ ] **Kalkulator PPN & Pajak UMKM** (`#/pajak-umkm`): tambah atau pisahkan
+  PPN dari harga (tarif efektif yang berlaku, bisa diubah), PPh final UMKM
+  0,5% dari omzet dengan batas omzet bebas pajak untuk orang pribadi, dan
+  rekap per bulan. Catatan bahwa ini bukan konsultasi pajak.
+- [ ] **Kalkulator Masa Subur & Haid** (`#/masa-subur`): dari hari pertama
+  haid terakhir dan panjang siklus (atau beberapa tanggal haid untuk
+  menghitung rata-rata dan rentangnya) → perkiraan ovulasi, jendela subur,
+  dan haid berikutnya dalam kalender tiga bulan. Berbagi hitungan tanggal
+  dengan Hitung HPL. Riwayat hanya tersimpan di perangkat dan bisa dihapus
+  dengan satu tombol. Tulis jelas bahwa ini perkiraan metode kalender, bukan
+  alat kontrasepsi dan bukan nasihat medis, dan sebut sumber rumusnya. Tandai `webOnly` (aturan fitur medis Play Store).
+- [ ] **Nilai Rapor & Rata-rata** (`#/nilai-rapor`): rata-rata biasa dan
+  berbobot (tugas, UTS, UAS), nilai yang dibutuhkan di ujian akhir agar
+  mencapai target/KKM, dan rata-rata rapor per semester untuk syarat SNBP.
+  Pelengkap Hitung IPK.
+
+## Hari 45b — 2026-12-02 · Video & nada
 
 - [ ] **Edit Video Ringan** (`#/edit-video`): putar 90°, crop, hapus suara,
   dan gabung beberapa klip jadi satu MP4. Pakai Mediabunny lewat
@@ -671,11 +707,6 @@ sesudahnya.
   bagian tiap ahli waris menurut faraid, termasuk hijab, 'aul, dan radd.
   Sebut sumber rumusnya (KHI dan fikih yang dipakai), uji dengan kasus contoh
   yang diketahui, dan sarankan berkonsultasi ke ahli atau Pengadilan Agama.
-- [ ] **Kalkulator Bahan Bangunan** (`#/bahan-bangunan`): dari ukuran
-  ruangan → kebutuhan keramik (per dus, dengan sisa potong), cat (liter per
-  lapis dikali jumlah lapis), bata/hebel, dan semen-pasir plesteran. Angka
-  koefisien dan sumbernya di satu file data, persen cadangan bisa diatur, dan
-  ada catatan bahwa ini perkiraan untuk belanja awal.
 
 ## Hari 57 — 2026-12-13 · Darurat: arah & pesan
 
