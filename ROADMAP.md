@@ -1024,6 +1024,78 @@ ID/EN di satu file data per game, tanpa nama atau aset dari game tertentu.
   Threads; di satu file data), baris kosong yang bertahan di IG, set hashtag
   tersimpan di perangkat, dan tautan ke Tulisan Keren.
 
+## Hari 45v — 2026-12-22 · Kantor: dokumen massal
+
+Data dari Excel/CSV dibaca dengan `merge-excel/io.ts` (`readFile`); kolom
+dipetakan ke isian templat; hasil banyak file diunduh sebagai ZIP atau satu
+PDF gabungan.
+
+- [ ] **Sertifikat & Surat Massal** (`#/mail-merge`): desain sertifikat
+  (gambar/PDF latar sendiri atau templat buatan sendiri) dengan kotak teks
+  yang ditaruh di posisinya (nama, peran, nomor, tanggal, QR verifikasi
+  opsional berisi teks) + daftar dari Excel → satu PDF per baris. Mode surat:
+  templat teks/DOCX dengan `{{kolom}}`. Pratinjau per baris, nama file dari
+  kolom, font disematkan (pdf-lib). Halaman varian `sertifikat-massal`.
+- [ ] **Slip Gaji Massal** (`#/slip-gaji`): Excel gaji (templat bisa
+  diunduh) → slip PDF per karyawan dengan logo dan data perusahaan,
+  pendapatan dan potongan (BPJS, PPh 21 dihitung dengan `gaji-bersih/
+  payroll.ts` atau diisi dari Excel), terbilang, dan tanda tangan; ZIP atau
+  satu PDF. Opsi kata sandi per slip (qpdf) dari kolom, mis. tanggal lahir.
+- [ ] **ID Card & Kartu Nama Massal** (`#/id-card`): templat depan/belakang
+  (CR80 dan kartu nama 9×5,5 cm), foto dicocokkan dari nama file di kolom,
+  QR/barcode dari kolom (pakai `qr`/`barcode`), disusun di A4 dengan garis
+  potong, atau satu kartu per halaman untuk percetakan.
+
+## Hari 45w — 2026-12-23 · Kantor: data & dokumen
+
+- [ ] **Bersihkan & Olah Data Excel** (`#/olah-excel`): hapus duplikat
+  (per kolom pilihan), rapikan spasi dan huruf besar/kecil, format nomor HP
+  (08… ⇄ +62…), NIK/angka panjang tetap teks, pecah/gabung kolom, isi sel
+  kosong, saring baris, dan "VLOOKUP tanpa rumus": gabung dua tabel dari
+  kolom kunci (kiri/dalam, laporan baris yang tidak cocok). Tiap langkah
+  berpratinjau dan bisa dibatalkan; unduh XLSX/CSV.
+- [ ] **Bandingkan Dokumen** (`#/bandingkan-dokumen`): dua versi DOCX, PDF,
+  atau teks → perbedaan disorot berdampingan atau menyatu (per kata, per
+  paragraf), ringkasan jumlah perubahan, ekspor laporan PDF. Teks PDF dari
+  `src/lib/pdf-text.ts`, DOCX lewat pembaca `doc-to-pdf`; algoritme diff dari
+  Bandingkan Teks. PDF hasil scan diarahkan ke OCR dulu.
+- [ ] **Cap PDF** (`#/cap-pdf`): stempel teks (LUNAS, RAHASIA, COPY, DRAFT,
+  DISETUJUI + tanggal/nama) dengan bingkai, warna, kemiringan; stempel gambar
+  milik sendiri; penomoran dokumen berurutan (awalan + nomor per halaman
+  atau per file). Lewat `src/lib/pdf-doc.ts`. Tidak menyediakan templat cap
+  instansi atau meterai.
+- [ ] **Form Reimburse & Perjalanan Dinas** (`#/reimburse`): daftar biaya
+  (tanggal, kategori, keterangan, jumlah) dengan foto nota dan OCR dari
+  Catatan Keuangan, uang harian dan transport perjalanan dinas, → satu PDF
+  rekap + lampiran nota, kolom tanda tangan pemohon/atasan/keuangan.
+
+## Hari 45x — 2026-12-24 · Kantor: rapat & perencanaan
+
+- [ ] **Notulen Rapat** (`#/notulen`): templat (judul, waktu, tempat,
+  peserta, agenda, pembahasan, keputusan, tindak lanjut dengan PIC dan
+  tenggat) → PDF/DOCX; rekam rapat dan transkrip lewat `transkrip` sebagai
+  bahan (ditaruh di samping untuk disalin; tanpa ringkasan otomatis). Daftar
+  tindak lanjut bisa disalin ke WA.
+- [ ] **Jadwal Shift Karyawan** (`#/jadwal-shift`): karyawan, jenis shift
+  dan kebutuhan per hari, aturan (libur per minggu, tidak malam lalu pagi,
+  permintaan libur) → jadwal bulanan yang dibagi rata (pemecah sederhana
+  dengan perbaikan lokal), bisa disunting manual dengan peringatan pelanggaran
+  aturan, rekap jam per orang, cetak dan ekspor Excel.
+- [ ] **Bagan Organisasi & Flowchart** (`#/bagan`): bagan organisasi dari
+  teks berindentasi atau Excel (nama, jabatan, atasan) dengan tata letak
+  pohon otomatis dan foto opsional; flowchart sederhana dari teks (langkah,
+  keputusan ya/tidak) dengan tata letak otomatis. Ekspor PNG/SVG/PDF.
+  Tata letak ditulis sendiri atau pakai library MIT (dagre).
+- [ ] **Gantt Chart** (`#/gantt`): tugas dengan mulai, durasi/selesai,
+  penanggung jawab, progres, ketergantungan, dan milestone → diagram Gantt
+  (skala hari/minggu/bulan, hari libur dari `holidays.json` dilewati), seret
+  untuk menggeser, impor/ekspor Excel, ekspor PNG/PDF.
+- [ ] **Zona Waktu & Jadwal Rapat** (`#/zona-waktu`): beberapa kota
+  berdampingan (basis data `Intl`, tanpa library zona waktu), geser jam untuk
+  mencari waktu yang masuk jam kerja semua pihak, salin undangan teks dan
+  file `.ics`; WIB/WITA/WIT cepat. Timer agenda rapat (per mata acara, layar
+  penuh, bunyi saat habis).
+
 ## Hari 46 — 2026-12-02 · Audio & suara
 
 - [x] **Teks ke Suara** (`#/text-to-speech`, dirilis lebih awal 2026-11-28):
