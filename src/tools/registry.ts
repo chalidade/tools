@@ -4,6 +4,7 @@ import { CATEGORIES_EN, TOOLS_EN } from './registry-en'
 import {
   FileOutput,
   TableProperties,
+  Archive,
   ArrowLeftRight,
   Dices,
   Vault,
@@ -507,6 +508,22 @@ const ALL_TOOLS: Tool[] = [
         q: 'Bagaimana membuat PDF jadi buku yang dilipat?',
         a: 'Pilih “Buku (lipat)”, cetak bolak-balik dengan balik di sisi pendek, lalu lipat dua tumpukan kertasnya.',
       },
+    ],
+  },
+  {
+    slug: 'pdf-to-pdfa',
+    category: 'pdf',
+    keywords: ['pdf/a', 'pdfa', 'pdf a', 'arsip', 'archive', 'e-court', 'ecourt', 'pengadilan', 'lpse', 'tender', 'iso 19005', 'validasi'],
+    title: 'PDF ke PDF/A',
+    description: 'Ubah PDF jadi PDF/A-2b untuk arsip, e-Court, dan e-tender: metadata, profil warna, dan font diperiksa; teks tetap teks bila bisa.',
+    icon: Archive,
+    formats: 'PDF → PDF/A-2b',
+    badge: 'Baru',
+    component: lazy(() => import('./pdf-to-pdfa/PdfToPdfa')),
+    faq: [
+      { q: 'Apa itu PDF/A?', a: 'Versi PDF untuk arsip jangka panjang (ISO 19005): semua font dan warna tersimpan di dalam file, tanpa skrip atau tautan ke file luar, jadi tampilannya sama di mana pun dan kapan pun. Sering diminta untuk e-Court, e-tender, dan arsip instansi.' },
+      { q: 'Kenapa hasilnya berupa gambar?', a: 'PDF/A mewajibkan semua font tertanam. Kalau PDF aslinya memakai font yang tidak tertanam atau warna CMYK, halaman dirender jadi gambar supaya tetap lolos validasi. Teksnya tidak bisa diseleksi; jalankan OCR kalau perlu.' },
+      { q: 'Apakah file saya di-upload?', a: 'Tidak. Semua proses berjalan di browsermu.' },
     ],
   },
   {
@@ -1724,7 +1741,18 @@ const ALL_TOOLS: Tool[] = [
     formats: 'YAML ⇄ JSON',
     badge: 'Baru',
     component: lazy(() => import('./yaml-json/YamlJson')),
+  },  {
+    slug: 'json-xml',
+    category: 'dev',
+    keywords: ['xml', 'json', 'konversi', 'convert', 'xml to json', 'json to xml', 'soap', 'rss', 'sitemap', 'efaktur', 'api'],
+    title: 'XML ⇄ JSON',
+    description: 'Ubah XML jadi JSON dan sebaliknya: atribut jadi "@nama", elemen berulang jadi array, dengan pesan kesalahan yang jelas.',
+    icon: Braces,
+    formats: 'XML ⇄ JSON',
+    badge: 'Baru',
+    component: lazy(() => import('./json-xml/JsonXml')),
   },
+
   {
     slug: 'sql-formatter',
     category: 'dev',
@@ -2254,14 +2282,30 @@ const ALL_TOOLS: Tool[] = [
   {
     slug: 'markdown-to-pdf',
     category: 'to-pdf',
-    keywords: ['markdown', 'md', 'txt', 'teks', 'text', 'docx', 'word', 'pdf', 'catatan', 'readme', 'konversi', 'convert', 'notes'],
-    title: 'Markdown & Teks ke PDF / Word',
-    description: 'Tulis atau buka Markdown/TXT, lihat pratinjau halaman, lalu unduh PDF atau DOCX.',
+    keywords: ['markdown', 'md', 'txt', 'teks', 'text', 'html', 'htm', 'docx', 'word', 'pdf', 'catatan', 'readme', 'konversi', 'convert', 'notes', 'html to pdf'],
+    title: 'Markdown, Teks & HTML ke PDF',
+    description: 'Tulis atau buka Markdown, TXT, atau HTML, lihat pratinjau halaman, lalu unduh PDF (atau DOCX untuk Markdown).',
     icon: FileOutput,
-    formats: 'MD / TXT → PDF / DOCX',
+    formats: 'MD / TXT / HTML → PDF / DOCX',
     badge: 'Baru',
     component: lazy(() => import('./markdown-to-pdf/MarkdownToPdf')),
+  },  {
+    slug: 'epub-to-pdf',
+    category: 'to-pdf',
+    keywords: ['epub', 'ebook', 'e-book', 'buku', 'novel', 'odt', 'libreoffice', 'openoffice', 'opendocument', 'konversi', 'convert', 'baca', 'cetak'],
+    title: 'EPUB & ODT ke PDF',
+    description: 'Ubah e-book EPUB atau dokumen ODT (LibreOffice) jadi PDF yang bisa dicetak atau dibaca di mana saja, lengkap dengan gambarnya.',
+    icon: BookOpenText,
+    formats: 'EPUB / ODT → PDF',
+    badge: 'Baru',
+    component: lazy(() => import('./epub-to-pdf/EpubToPdf')),
+    faq: [
+      { q: 'Bagaimana mengubah EPUB jadi PDF?', a: 'Buka file .epub-nya, pilih ukuran kertas dan huruf, lalu tekan “Cetak / Simpan PDF” dan pilih “Simpan sebagai PDF”. Teksnya tetap bisa diseleksi.' },
+      { q: 'EPUB dari toko buku tidak bisa dibuka?', a: 'EPUB yang dikunci DRM hanya bisa dibuka di aplikasi tokonya. Tool ini membaca EPUB bebas DRM.' },
+      { q: 'Apakah file saya di-upload?', a: 'Tidak. Semua proses berjalan di browsermu.' },
+    ],
   },
+
   {
     slug: 'zip',
     category: 'productivity',
@@ -2348,6 +2392,9 @@ const CONVERTERS = {
   'convert-video': { category: 'media', icon: Clapperboard, component: lazy(() => import('./convert-video/ConvertVideo')) },
   'gif-mp4': { category: 'media', icon: Film, component: lazy(() => import('./gif-mp4/GifMp4')) },
   'convert-excel': { category: 'productivity', icon: ArrowLeftRight, component: lazy(() => import('./convert-excel/ConvertExcel')) },
+  'markdown-to-pdf': { category: 'to-pdf', icon: FileOutput, component: lazy(() => import('./markdown-to-pdf/MarkdownToPdf')) },
+  'epub-to-pdf': { category: 'to-pdf', icon: BookOpenText, component: lazy(() => import('./epub-to-pdf/EpubToPdf')) },
+  'json-xml': { category: 'dev', icon: Braces, component: lazy(() => import('./json-xml/JsonXml')) },
 } as const
 const convertPage = (
   variantOf: keyof typeof CONVERTERS,
@@ -2362,6 +2409,10 @@ const convertPage = (
 const NO_UPLOAD = { q: 'Apakah file saya di-upload?', a: 'Tidak. Konversi berjalan di browsermu sendiri; file tidak pernah dikirim ke server.' }
 
 const VARIANTS: Tool[] = [
+  convertPage('markdown-to-pdf', 'html-to-pdf', 'HTML ke PDF', 'HTML → PDF', 'Ubah file atau kode HTML jadi PDF: tempel HTML-nya, lihat pratinjau halaman A4, lalu simpan. Gaya inline ikut; skrip dan gambar dari internet tidak dimuat. Tanpa upload.', ['html ke pdf', 'html to pdf', 'web ke pdf', 'invoice html', 'kode html'], [{ q: 'Bisa mengubah halaman web (URL) jadi PDF?', a: 'Buka halamannya di browser, lalu Ctrl+P → Simpan sebagai PDF. Tool ini untuk file atau kode HTML yang kamu punya, supaya tidak ada yang diambil dari internet.' }, NO_UPLOAD]),
+  convertPage('markdown-to-pdf', 'txt-to-pdf', 'TXT ke PDF', 'TXT → PDF', 'Ubah file teks (.txt) jadi PDF rapi dengan ukuran kertas, margin, dan huruf pilihanmu. Baris baru tetap seperti aslinya. Tanpa upload.', ['txt ke pdf', 'txt to pdf', 'teks ke pdf', 'notepad ke pdf'], [{ q: 'Baris baru di file TXT tetap?', a: 'Ya. Di halaman ini “Enter = baris baru” sudah aktif, jadi setiap baris tetap di tempatnya.' }, NO_UPLOAD]),
+  convertPage('epub-to-pdf', 'odt-to-pdf', 'ODT ke PDF', 'ODT → PDF', 'Ubah dokumen ODT dari LibreOffice atau OpenOffice jadi PDF: judul, paragraf, daftar, tabel, dan gambar ikut. Tanpa upload.', ['odt ke pdf', 'odt to pdf', 'libreoffice', 'openoffice', 'opendocument', 'writer'], [{ q: 'Apakah tata letaknya sama persis?', a: 'Isinya ikut (judul, paragraf, tebal/miring, daftar, tabel, gambar), tapi huruf dan tata letak halaman diatur ulang ke A4/Letter.' }, NO_UPLOAD]),
+  convertPage('json-xml', 'json-to-xml', 'JSON ke XML', 'JSON → XML', 'Ubah JSON jadi XML yang rapi: kunci "@nama" jadi atribut, array jadi elemen berulang. Tanpa upload.', ['json ke xml', 'json to xml', 'xml'], [NO_UPLOAD]),
   convertPage('convert-image', 'heic-to-jpg', 'HEIC ke JPG', 'HEIC → JPG', 'Ubah foto HEIC dari iPhone jadi JPG yang bisa dibuka di mana saja: Windows, Android, WhatsApp, dan formulir online. Banyak foto sekaligus, tanpa upload.', ['heic ke jpg', 'heic to jpg', 'foto iphone', 'heif', 'buka heic'], [{ q: 'Kenapa foto iPhone tidak bisa dibuka di Windows atau formulir online?', a: 'iPhone menyimpan foto dalam format HEIC yang belum didukung banyak aplikasi. Ubah ke JPG di sini; kualitasnya bisa diatur dan semua foto diproses sekaligus.' }, NO_UPLOAD]),
   convertPage('convert-image', 'webp-to-jpg', 'WebP ke JPG', 'WebP → JPG', 'Ubah gambar WebP (dari web atau WhatsApp) jadi JPG yang bisa dipakai di aplikasi apa pun. Banyak gambar sekaligus, tanpa upload.', ['webp ke jpg', 'webp to jpg', 'gambar webp', 'ubah webp'], [{ q: 'Kenapa gambar yang saya simpan dari web berformat WebP?', a: 'Banyak situs memakai WebP karena lebih ringan. Beberapa aplikasi lama tidak bisa membukanya; ubah ke JPG di sini.' }, NO_UPLOAD]),
   convertPage('convert-image', 'webp-to-png', 'WebP ke PNG', 'WebP → PNG', 'Ubah WebP jadi PNG tanpa kehilangan kualitas, dengan latar transparan tetap transparan. Tanpa upload.', ['webp ke png', 'webp to png', 'transparan'], [{ q: 'Latar transparan WebP tetap transparan?', a: 'Ya. PNG menyimpan transparansi, jadi latar yang bening tetap bening.' }, NO_UPLOAD]),

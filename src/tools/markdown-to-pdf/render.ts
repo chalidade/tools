@@ -1,7 +1,7 @@
 // Markdown → sanitized HTML laid out as a paper page, ready for the Word-to-PDF
 // engine (doc-to-pdf/convert.ts): downloadPdf snapshots each `section.docx`,
 // printDocx prints it for a text PDF. Remote images are dropped — the file
-// never makes the browser fetch anything.
+// never makes the browser fetch anything. HTML files go through renderHtml.
 
 export type PageKind = 'a4' | 'letter'
 export type FontKind = 'sans' | 'serif'
@@ -17,9 +17,8 @@ export interface PageOptions {
 export const PAGE_PX: Record<PageKind, [number, number]> = { a4: [794, 1123], letter: [816, 1056] }
 const mmToPx = (mm: number) => Math.round((mm * 96) / 25.4)
 
-export async function renderMarkdown(source: string, breaks: boolean): Promise<string> {
-  const [{ marked }, { default: DOMPurify }] = await Promise.all([import('marked'), import('dompurify')])
-  const raw = marked.parse(source, { gfm: true, breaks, async: false })
+/** Drops what would make the browser fetch something (remote images, url() in styles) and unsafe links. */
+function addHook(DOMPurify: typeof import('dompurify').default) {
   DOMPurify.addHook('afterSanitizeAttributes', (node) => {
     if (node instanceof HTMLImageElement) {
       const src = node.getAttribute('src') ?? ''
@@ -28,7 +27,9 @@ export async function renderMarkdown(source: string, breaks: boolean): Promise<s
         const span = document.createElement('em')
         span.textContent = alt ? `[${alt}]` : ''
         node.replaceWith(span)
+        return
       }
+      node.removeAttribute('srcset')
     } else if (node instanceof HTMLAnchorElement) {
       const href = node.getAttribute('href') ?? ''
       if (!/^(https?:|mailto:|#)/i.test(href)) node.removeAttribute('href')
@@ -37,9 +38,41 @@ export async function renderMarkdown(source: string, breaks: boolean): Promise<s
         node.setAttribute('target', '_blank')
       }
     }
+    if (node instanceof Element) {
+      const style = node.getAttribute('style')
+      // Inline styles may stay (HTML mode), but never load anything or escape the page.
+      if (style) {
+        const clean = style.replace(/url\s*\([^)]*\)/gi, 'none').replace(/position\s*:\s*(fixed|sticky)/gi, 'position:static')
+        node.setAttribute('style', clean)
+      }
+      node.removeAttribute('background')
+    }
   })
+}
+
+const FORBID_TAGS = ['style', 'link', 'form', 'input', 'button', 'iframe', 'object', 'embed', 'video', 'audio', 'source', 'svg', 'math']
+
+export async function renderMarkdown(source: string, breaks: boolean): Promise<string> {
+  const [{ marked }, { default: DOMPurify }] = await Promise.all([import('marked'), import('dompurify')])
+  const raw = marked.parse(source, { gfm: true, breaks, async: false })
+  addHook(DOMPurify)
   try {
-    return DOMPurify.sanitize(raw, { FORBID_TAGS: ['style', 'form', 'input', 'button', 'iframe', 'svg', 'math'], FORBID_ATTR: ['style'] })
+    return DOMPurify.sanitize(raw, { FORBID_TAGS, FORBID_ATTR: ['style'] })
+  } finally {
+    DOMPurify.removeHook('afterSanitizeAttributes')
+  }
+}
+
+/**
+ * An HTML file or snippet → the same sanitized page body. Inline styles are kept
+ * (minus url()), <style> sheets are not: they would restyle this whole site.
+ */
+export async function renderHtml(source: string): Promise<string> {
+  const { default: DOMPurify } = await import('dompurify')
+  const body = new DOMParser().parseFromString(source, 'text/html').body.innerHTML
+  addHook(DOMPurify)
+  try {
+    return DOMPurify.sanitize(body, { FORBID_TAGS })
   } finally {
     DOMPurify.removeHook('afterSanitizeAttributes')
   }

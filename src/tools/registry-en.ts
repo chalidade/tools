@@ -90,6 +90,12 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'How do I make a PDF into a folded booklet?', a: 'Pick “Booklet (fold)”, print double-sided flipping on the short edge, then fold the stack in half.' },
     ],
   },
+  'pdf-to-pdfa': {
+    title: 'PDF to PDF/A',
+    description: 'Convert a PDF to PDF/A-2b for archiving, e-court and e-tender portals: metadata, colour profile and fonts are checked; text stays text when possible.',
+    keywords: ['archive', 'archival', 'iso 19005', 'validation'],
+    faq: [{ q: 'Why did the pages become images?', a: 'PDF/A requires every font to be embedded. When the original uses fonts that are not embedded, or CMYK colour, the pages are rendered as images so the file still passes validation.' }],
+  },
   'compress-pdf': { title: 'Compress PDF', description: 'Shrink a PDF by downsizing the photos inside — text stays sharp.', keywords: ['shrink', 'reduce', 'smaller'] },
   'pdf-to-markdown': { title: 'PDF to Markdown', description: 'Turn a PDF into Markdown: headings, bold/italic, lists and tables.', keywords: ['text', 'notes'] },
   'protect-pdf': { title: 'Protect PDF', description: 'Lock a PDF with a password (AES-256) and restrict printing, copying or editing.', keywords: ['lock', 'encrypt', 'password'] },
@@ -718,6 +724,37 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'JSON → XLSX',
     faq: [{ q: 'Is my file uploaded?', a: 'No. The conversion runs in your own browser; the file never goes to a server.' }],
   },
+  'epub-to-pdf': {
+    title: 'EPUB & ODT to PDF',
+    description: 'Turn EPUB e-books or ODT (LibreOffice) documents into a PDF you can print or read anywhere, pictures included.',
+    keywords: ['ebook', 'book', 'novel', 'libreoffice', 'opendocument'],
+    faq: [{ q: 'How do I convert EPUB to PDF?', a: 'Open the .epub, pick the paper size and font, then press “Print / Save PDF” and choose “Save as PDF”. The text stays selectable.' }],
+  },
+  'json-xml': {
+    title: 'XML ⇄ JSON',
+    description: 'Convert XML to JSON and back: attributes become "@name", repeated elements become arrays, with clear error messages.',
+  },
+  'html-to-pdf': {
+    title: 'HTML to PDF',
+    description: 'Turn an HTML file or snippet into a PDF: paste the HTML, preview the A4 page, then save. Inline styles are kept; scripts and web images are not loaded. No upload.',
+    formats: 'HTML → PDF',
+    faq: [{ q: 'Can I turn a web page (URL) into a PDF?', a: 'Open the page in your browser and press Ctrl+P → Save as PDF. This tool is for HTML you have, so nothing is fetched from the internet.' }],
+  },
+  'txt-to-pdf': {
+    title: 'TXT to PDF',
+    description: 'Turn a text file (.txt) into a tidy PDF with your choice of paper, margins and font. Line breaks stay as they are. No upload.',
+    formats: 'TXT → PDF',
+  },
+  'odt-to-pdf': {
+    title: 'ODT to PDF',
+    description: 'Convert ODT documents from LibreOffice or OpenOffice to PDF: headings, paragraphs, lists, tables and pictures come along. No upload.',
+    formats: 'ODT → PDF',
+  },
+  'json-to-xml': {
+    title: 'JSON to XML',
+    description: 'Convert JSON to tidy XML: "@name" keys become attributes, arrays become repeated elements. No upload.',
+    formats: 'JSON → XML',
+  },
   'twibbon-17-agustus': {
     title: 'Indonesian Independence Day Twibbon (17 August)',
     description: 'A free red-and-white 17 August twibbon: put your photo in the frame, edit the texts and your name, and download it for your status or profile picture.',
@@ -1035,9 +1072,9 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     keywords: ['combine', 'join', 'divide', 'workbook'],
   },
   'markdown-to-pdf': {
-    title: 'Markdown & Text to PDF / Word',
-    description: 'Write or open Markdown/TXT, preview the page, then download a PDF or DOCX.',
-    formats: 'MD / TXT → PDF / DOCX',
+    title: 'Markdown, Text & HTML to PDF',
+    description: 'Write or open Markdown, TXT or HTML, preview the page, then download a PDF (or DOCX for Markdown).',
+    formats: 'MD / TXT / HTML → PDF / DOCX',
     keywords: ['convert', 'document', 'readme'],
   },
   zip: {

@@ -3,6 +3,13 @@
 Catatan harian apa yang berubah di [tools](https://toowl.my.id/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-11-30 — PDF/A, EPUB & ODT ke PDF, HTML ke PDF, XML ⇄ JSON
+
+- **PDF ke PDF/A** (`#/pdf-to-pdfa`): PDF/A-2b untuk arsip, e-Court, dan e-tender. Mode otomatis mempertahankan teks bila semua font tertanam dan tidak ada warna CMYK: menambah XMP yang cocok dengan Info, output intent sRGB (profil LittleCMS 588 byte, di-inline), dan file ID; membuang JavaScript/aksi, file lampiran, XFA, Interpolate, transfer function, dan anotasi tanpa appearance. Kalau tidak bisa, halaman dirender jadi JPEG 150 dpi (selalu lolos). Diuji dengan veraPDF 1.28 (profil PDF/A-2B): PDF cetakan Chrome (teks tetap), PDF dengan font tidak tertanam, PDF CMYK, PDF foto, mode gambar — semua PASS.
+- **EPUB & ODT ke PDF** (`#/epub-to-pdf`, landing `odt-to-pdf`): EPUB dibaca dari spine OPF (gambar jadi data: URL, CSS/skrip/gambar remote dibuang), ODT dari `content.xml` (judul, paragraf tebal/miring/garis bawah, daftar, tabel, gambar). Halaman lewat penata halaman Markdown ke PDF; bab panjang dipecah per 8 halaman supaya html2canvas tidak melewati batas tinggi canvas. "Cetak / Simpan PDF" untuk teks yang bisa diseleksi.
+- **HTML ke PDF**: Markdown ke PDF sekarang punya mode HTML (buka .html atau tempel kode). Gaya inline ikut tanpa `url()`; `<style>`, skrip, formulir, media, dan gambar remote dibuang. Landing `html-to-pdf` dan `txt-to-pdf` (Enter = baris baru aktif).
+- **XML ⇄ JSON** (`#/json-xml`, landing `json-to-xml`): atribut jadi `@nama`, teks campuran jadi `#text`, elemen berulang jadi array; angka dan true/false opsional jadi tipe aslinya ("0812" tetap teks).
+
 ## 2026-11-30 — Converter file: video, Excel ⇄ CSV ⇄ JSON, dan 17 halaman converter
 
 - **Ubah Format Video** (`#/convert-video`): MP4, MOV, WebM, MKV ⇄ MP4, WebM, MOV, MKV, dengan pilihan resolusi (asli sampai 360p), kualitas, dan hapus suara. Kalau codec sumber cocok dengan wadah baru dan resolusinya tetap, video disalin tanpa encode ulang (MOV/MKV iPhone → MP4 dalam hitungan detik, kualitas sama). MP4/MOV hanya menyalin H.264/HEVC + AAC/MP3; VP9/Opus di-encode ulang ke H.264/AAC supaya bisa diputar di iPhone, WhatsApp, dan TV.
