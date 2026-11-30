@@ -961,6 +961,69 @@ ID/EN di satu file data per game, tanpa nama atau aset dari game tertentu.
   kop studio dan logo, resolusi diturunkan supaya tidak bisa dicetak besar.
   Juga ZIP foto kecil berwatermark dan daftar nomor untuk dicentang klien.
 
+## Hari 45s — 2026-12-19 · Sosmed: video
+
+- [ ] **Caption Otomatis ke Video** (`#/caption-video`): transkrip dengan
+  mesin `transkrip` (Whisper base, stempel waktu per kata dari token waktu
+  atau perataan sederhana) → sunting teks dan waktu → gaya caption (kata per
+  kata disorot, 1–3 kata per layar, font, warna, outline, posisi aman) →
+  dibakar ke video lewat canvas + `src/lib/media.ts`. Juga ekspor SRT. Tulis
+  jujur soal lama proses di HP dan akurasi bahasa Indonesia; teks selalu bisa
+  dikoreksi sebelum dirender.
+- [ ] **Video ke 9:16** (`#/video-vertikal`): landscape/persegi → 9:16 (juga
+  1:1, 4:5) dengan latar blur, warna, atau crop yang titik fokusnya bisa
+  digeser; overlay "safe zone" Reels/TikTok/Shorts (digambar sendiri, ukuran
+  di satu file data dengan tanggal cek) saat pratinjau. Variasi halaman:
+  `video-ke-reels`, `video-ke-tiktok`.
+- [ ] **Hapus Jeda Diam** (`#/hapus-jeda`): deteksi bagian hening dari
+  `audioPeaks`/RMS (ambang dan durasi minimum bisa diatur, sisakan jeda
+  kecil), tampilkan di timeline yang bisa dikoreksi, lalu potong dan gabung
+  ulang video/audio. Tampilkan durasi sebelum/sesudah.
+
+## Hari 45t — 2026-12-20 · Sosmed: gambar
+
+- [ ] **Carousel Maker** (`#/carousel-maker`): tulis judul dan poin (satu
+  blok per slide, atau tempel teks lalu dipecah otomatis) → slide 1:1/4:5
+  dengan templat buatan sendiri, nomor slide, penanda geser, foto profil dan
+  nama akun, warna merek; unduh PNG per slide (ZIP) atau PDF untuk LinkedIn.
+- [ ] **Foto Profil Maker** (`#/foto-profil`): hapus latar (mesin
+  `remove-background`), latar warna/gradient/pola, cincin warna atau gradient
+  di sekeliling, bayangan, zoom dan posisi wajah, pratinjau bulat di beberapa
+  ukuran, unduh PNG persegi.
+- [ ] **Kartu Kutipan** (`#/kartu-kutipan`): teks → gambar story/feed dengan
+  templat tipografi, latar warna, gradient, atau foto sendiri, nama penulis
+  dan akun. Hanya gaya milik sendiri: jangan meniru tampilan postingan
+  platform (tweet/chat palsu).
+- [ ] **Thumbnail YouTube Maker** (`#/thumbnail-youtube`): 1280×720, foto
+  (dengan hapus latar dan garis tepi), teks tebal ber-outline, panah,
+  lingkaran, emoji; cek keterbacaan di ukuran kecil dan area yang tertutup
+  durasi; unduh JPG di bawah 2 MB.
+
+## Hari 45u — 2026-12-21 · Sosmed: alat kreator
+
+- [ ] **Halaman Bio Link** (`#/bio-link`): nama, foto, bio, daftar tautan,
+  ikon sosial, tema → halaman yang datanya ada di bagian `#` alamatnya
+  (dikompres), jadi bisa dibagikan tanpa server; penampilnya halaman ringan
+  di `/l/`. Karena alamatnya panjang, sediakan juga unduh satu file HTML untuk
+  di-host sendiri dan QR. Foto diperkecil agar muat.
+- [ ] **Engagement Rate & Rate Card** (`#/engagement-rate`): followers,
+  like, komentar, share, simpan, tayangan (diisi sendiri) → ER per metode
+  (per followers / per jangkauan), kategori nano–mega, dan perkiraan tarif
+  endorse sebagai rentang dengan rumus yang dijelaskan. Tulis jelas bahwa
+  tarif hanya patokan kasar.
+- [ ] **Kalender Konten** (`#/kalender-konten`): rencana posting mingguan/
+  bulanan per platform, status (ide, produksi, terjadwal, tayang), caption
+  dan hashtag, seret antar tanggal; tersimpan di perangkat, ekspor Excel/PDF
+  dan backup file.
+- [ ] **Pemilih Pemenang Giveaway** (halaman varian dari `#/undian`): tempel
+  daftar komentar/username, saring duplikat dan syarat (kata kunci, jumlah
+  mention), undi beberapa pemenang plus cadangan dengan animasi yang bisa
+  direkam, dan bukti (daftar peserta + waktu + hash) untuk transparansi.
+- [ ] **Penghitung Karakter & Perapi Caption** (`#/caption`): hitung
+  karakter dengan batas per platform (X, IG, TikTok, YouTube, LinkedIn,
+  Threads; di satu file data), baris kosong yang bertahan di IG, set hashtag
+  tersimpan di perangkat, dan tautan ke Tulisan Keren.
+
 ## Hari 46 — 2026-12-02 · Audio & suara
 
 - [x] **Teks ke Suara** (`#/text-to-speech`, dirilis lebih awal 2026-11-28):
