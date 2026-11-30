@@ -568,7 +568,33 @@ tanggalnya, supaya mudah diperbarui saat aturan berubah.
   mencapai target/KKM, dan rata-rata rapor per semester untuk syarat SNBP.
   Pelengkap Hitung IPK.
 
-## Hari 45b — 2026-12-02 · Video & nada
+## Hari 45b — 2026-12-02 · Pilihan: latihan, file, layar penuh
+
+Dipilih untuk didahulukan; batch Video & nada digeser ke 2026-12-03.
+
+- [ ] **Tes Mengetik** (`#/tes-mengetik`): tes 15/30/60 detik dengan kata
+  umum bahasa Indonesia atau Inggris (daftar kata di satu file data), hasil
+  kata per menit dan akurasi, kesalahan disorot saat mengetik, riwayat dan
+  rekor tersimpan di perangkat. Waktu dihitung dari jam, bukan interval.
+- [ ] **Ganti Nama Banyak File** (`#/batch-rename`): pola nama dengan nomor
+  urut, teks, tanggal file, atau tanggal foto dari EXIF, pratinjau nama baru,
+  lalu unduh sebagai ZIP (pakai tool ZIP dari Hari 36).
+- [ ] **Cari Foto Duplikat** (`#/duplicate-photos`): pilih banyak foto atau
+  satu folder, kelompokkan yang sama/mirip dengan perceptual hash (dHash) di Web
+  Worker, lalu pilih mana yang disimpan. Tool tidak bisa menghapus file di
+  perangkat; yang dipilih diunduh sebagai ZIP.
+- [ ] **Papan Skor** (`#/papan-skor`): dua tim (atau lebih) dengan nama dan
+  warna, ketuk untuk menambah dan geser untuk mengurangi, set/babak, dan
+  pengatur waktu. Layar penuh lewat `Stage`, Wake Lock, dan skor tersimpan di
+  perangkat kalau tab tertutup. Untuk futsal, bulu tangkis, voli, atau lomba
+  17-an.
+- [ ] **Teleprompter** (`#/teleprompter`): teks bergulir dengan kecepatan,
+  ukuran huruf, dan margin yang bisa diatur, mode cermin untuk kaca
+  teleprompter, hitung mundur sebelum mulai, dan kontrol lewat ketuk atau
+  keyboard. Layar penuh lewat `Stage`, Wake Lock, teks tersimpan di
+  perangkat.
+
+## Hari 45c — 2026-12-03 · Video & nada
 
 - [ ] **Edit Video Ringan** (`#/edit-video`): putar 90°, crop, hapus suara,
   dan gabung beberapa klip jadi satu MP4. Pakai Mediabunny lewat
@@ -599,10 +625,6 @@ tanggalnya, supaya mudah diperbarui saat aturan berubah.
   (animasi CSS, hasil tetap dari angka acak aman yang dipilih lebih dulu) dan
   mode bagi kelompok (jumlah kelompok atau jumlah orang per kelompok, bisa
   diacak ulang dan disalin). Cocok untuk guru dan acara kantor.
-- [ ] **Tes Mengetik** (`#/tes-mengetik`): tes 15/30/60 detik dengan kata
-  umum bahasa Indonesia atau Inggris (daftar kata di satu file data), hasil
-  kata per menit dan akurasi, kesalahan disorot saat mengetik, riwayat dan
-  rekor tersimpan di perangkat. Waktu dihitung dari jam, bukan interval.
 
 ## Hari 49 — 2026-12-05 · Waktu
 
@@ -622,16 +644,9 @@ tanggalnya, supaya mudah diperbarui saat aturan berubah.
   library sebelum dipakai: potrace berlisensi GPL sedangkan repo ini MIT,
   jadi pilih yang lisensinya cocok atau tulis sendiri. Jelaskan bahwa foto
   biasa tidak cocok dijiplak.
-- [ ] **Cari Foto Duplikat** (`#/duplicate-photos`): pilih banyak foto atau
-  satu folder, kelompokkan yang sama/mirip dengan perceptual hash (dHash) di Web
-  Worker, lalu pilih mana yang disimpan. Tool tidak bisa menghapus file di
-  perangkat; yang dipilih diunduh sebagai ZIP.
 
 ## Hari 51 — 2026-12-07 · Utilitas
 
-- [ ] **Ganti Nama Banyak File** (`#/batch-rename`): pola nama dengan nomor
-  urut, teks, tanggal file, atau tanggal foto dari EXIF, pratinjau nama baru,
-  lalu unduh sebagai ZIP (pakai tool ZIP dari Hari 36).
 - [ ] **Tulisan Keren** (`#/tulisan-keren`): ubah teks ke huruf Unicode
   bergaya (tebal, miring, script, double-struck, bulat, dan lainnya) untuk bio
   IG/TikTok, salin dengan satu ketukan. Beri tahu bahwa pembaca layar dan
@@ -749,19 +764,6 @@ tanggalnya, supaya mudah diperbarui saat aturan berubah.
   selimut, pembalut, popok, dan lainnya menurut standar Sphere / BNPB (sumber
   dan angka di satu file data). Hasil bisa dicetak atau disalin sebagai daftar
   kebutuhan untuk penggalangan donasi.
-
-## Hari 60 — 2026-12-16 · Layar penuh
-
-- [ ] **Papan Skor** (`#/papan-skor`): dua tim (atau lebih) dengan nama dan
-  warna, ketuk untuk menambah dan geser untuk mengurangi, set/babak, dan
-  pengatur waktu. Layar penuh lewat `Stage`, Wake Lock, dan skor tersimpan di
-  perangkat kalau tab tertutup. Untuk futsal, bulu tangkis, voli, atau lomba
-  17-an.
-- [ ] **Teleprompter** (`#/teleprompter`): teks bergulir dengan kecepatan,
-  ukuran huruf, dan margin yang bisa diatur, mode cermin untuk kaca
-  teleprompter, hitung mundur sebelum mulai, dan kontrol lewat ketuk atau
-  keyboard. Layar penuh lewat `Stage`, Wake Lock, teks tersimpan di
-  perangkat.
 
 ## Hari 61 — 2026-12-17 · Sensor & konversi
 
