@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
-import { ChevronDown, ChevronRight, Loader2, ShieldCheck } from 'lucide-react'
+import { Check, ChevronDown, ChevronRight, Loader2, Share2, ShieldCheck } from 'lucide-react'
 import { InstallCard, INSTALL_CARD_ID } from '@/components/InstallCard'
 import { ToolAbout } from '@/components/ToolAbout'
 import { ToolExtras } from '@/components/ToolExtras'
@@ -14,6 +14,7 @@ import { applyAccent, checkLicense, licenseEnabled, parseAccent } from '@/lib/li
 import { rememberTool } from '@/lib/recent'
 import { cn } from '@/lib/utils'
 import { absoluteUrl, applyHead, toolMeta } from '@/lib/seo'
+import { shareTool } from '@/lib/share'
 
 function NoUploadBadge({ className }: { className?: string }) {
   const t = useT()
@@ -22,6 +23,27 @@ function NoUploadBadge({ className }: { className?: string }) {
       <ShieldCheck className="size-3.5 text-brand-2" />
       {t('File tidak di-upload', 'Nothing is uploaded')}
     </p>
+  )
+}
+
+/** Laptop: pass the tool on (share sheet where the browser has one, else its link is copied). */
+function ShareButton({ tool }: { tool: Tool }) {
+  const t = useT()
+  const lang = useLang()
+  const [copied, setCopied] = useState(false)
+  return (
+    <button
+      type="button"
+      onClick={async () => {
+        if ((await shareTool(tool, lang)) !== 'copied') return
+        setCopied(true)
+        setTimeout(() => setCopied(false), 1800)
+      }}
+      className="inline-flex items-center gap-1.5 rounded-full border bg-card px-2.5 py-1 text-xs whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
+    >
+      {copied ? <Check className="size-3.5 text-brand-2" /> : <Share2 className="size-3.5" />}
+      {copied ? t('Link disalin', 'Link copied') : t('Bagikan', 'Share')}
+    </button>
   )
 }
 
@@ -132,7 +154,10 @@ export function ToolView({ tool, embed = false }: { tool: Tool; embed?: boolean 
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
               <h1 className="text-4xl leading-none font-semibold tracking-[-0.04em]">{text.title}</h1>
-              <NoUploadBadge className="rounded-full border bg-card px-2.5 py-1" />
+              <div className="flex items-center gap-2">
+                <ShareButton tool={tool} />
+                <NoUploadBadge className="rounded-full border bg-card px-2.5 py-1" />
+              </div>
             </div>
             {about}
           </div>

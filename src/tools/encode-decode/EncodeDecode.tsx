@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useRoute } from '@/lib/route'
 import { ArrowDownUp } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { CopyButton } from '@/components/tool/CopyButton'
@@ -12,7 +13,9 @@ const area =
 
 export default function EncodeDecode() {
   const t = useT()
-  const [mode, setMode] = useState<Mode>('base64')
+  // Landing pages open on their own tab (url-encode, jwt-decoder).
+  const { slug } = useRoute()
+  const [mode, setMode] = useState<Mode>(slug === 'url-encode' ? 'url' : slug === 'jwt-decoder' ? 'jwt' : 'base64')
   const [decode, setDecode] = useState(false)
   const [urlSafe, setUrlSafe] = useState(false)
   const [wholeUrl, setWholeUrl] = useState(false)
