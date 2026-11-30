@@ -496,14 +496,6 @@ sesudahnya.
   file data. Grafik kurva dengan titik pengukuran, riwayat tersimpan di
   perangkat. Tulis jelas bahwa ini skrining, bukan diagnosis.
 
-## Hari 42 — 2026-11-28 · Kesehatan
-
-- [ ] **Tes Buta Warna** (`#/tes-buta-warna`): pelat titik-titik berwarna
-  yang dibuat sendiri secara prosedural (bukan salinan pelat Ishihara yang
-  berhak cipta), untuk merah-hijau dan biru-kuning, dengan hasil perkiraan
-  di akhir. Tulis jelas bahwa layar yang belum dikalibrasi memengaruhi hasil
-  dan ini bukan pengganti tes resmi untuk SIM atau kerja.
-
 ## Hari 43 — 2026-11-29 · Dokumen
 
 - [x] **Gabung & Pisah Excel/CSV** (`#/merge-excel`): gabung banyak file atau
@@ -644,6 +636,52 @@ Dipilih untuk didahulukan; batch Video & nada digeser ke 2026-12-03.
   daftar nama (tempel atau CSV) dengan kolom tanggal/tanda tangan, dan jadwal
   piket yang membagi nama ke hari secara rata atau acak. Judul, logo, dan
   ukuran kertas bisa diatur, unduh PDF atau Excel.
+
+## Hari 45f — 2026-12-06 · Persiapan tes kerja
+
+Untuk orang yang menghadapi rekrutmen kerja, CPNS, atau BUMN. Semua soal
+buatan sendiri dan diacak, skor disimpan hanya di perangkat. Jangan pernah
+menampilkan "skor IQ": tanpa soal baku dan norma populasi, angka itu
+menyesatkan.
+
+- [ ] **Latihan Tes Kraepelin / Pauli** (`#/kraepelin`): kolom angka acak,
+  jumlahkan dua angka bersebelahan dan tulis digit terakhirnya, pindah kolom
+  tiap 15–30 detik (bisa diatur), mode Kraepelin (dari bawah ke atas) dan
+  Pauli (dari atas ke bawah). Input dengan papan angka besar di HP. Hasil:
+  grafik jumlah per kolom, kecepatan, ketelitian (salah), keajegan (naik turun
+  grafik), dan ketahanan, dengan penjelasan arti tiap aspek. Riwayat latihan
+  di perangkat.
+- [ ] **Latihan Soal Psikotes** (`#/latihan-psikotes`): deret angka dan
+  huruf, padanan/sinonim/antonim kata, analogi, silogisme, hitung cepat, dan
+  pola gambar (dibuat prosedural). Soal dibangkitkan atau dari bank soal
+  buatan sendiri di satu file data, diacak tiap sesi, dengan timer per
+  subtes, pembahasan tiap jawaban, dan skor benar/salah serta waktu. Bukan
+  skor IQ.
+- [ ] **Tes Kepribadian Big Five** (`#/big-five`): butir IPIP (domain
+  publik; sebut sumbernya, pakai versi 50 butir) dengan terjemahan Indonesia
+  kita sendiri, skala 1–5, hasil lima dimensi (keterbukaan, kehati-hatian,
+  ekstraversi, keramahan, stabilitas emosi) dengan grafik dan penjelasan.
+  Tulis jelas bahwa ini untuk mengenal diri, bukan diagnosis atau alat seleksi.
+  Jangan memakai nama atau tipe MBTI (merek dagang).
+
+## Hari 45g — 2026-12-07 · Tes ringan
+
+- [ ] **Tes Waktu Reaksi & Daya Ingat** (`#/tes-reaksi`): waktu reaksi
+  (layar berubah warna → ketuk, rata-rata 5 kali dalam ms), ingatan angka
+  (digit span), ingatan urutan kotak, dan ingatan visual. Pakai
+  `performance.now()`, tulis bahwa layar dan perangkat ikut memengaruhi hasil.
+  Rekor tersimpan di perangkat, hasil bisa dibagikan sebagai gambar.
+- [ ] **Tes Buta Warna** (`#/tes-buta-warna`): pelat titik-titik berwarna
+  yang dibuat sendiri secara prosedural (bukan salinan pelat Ishihara yang
+  berhak cipta), untuk merah-hijau dan biru-kuning, dengan hasil perkiraan
+  di akhir. Tulis jelas bahwa layar yang belum dikalibrasi memengaruhi hasil
+  dan ini bukan pengganti tes resmi untuk SIM atau kerja. Tandai `webOnly`.
+- [ ] **Tes Pendengaran** (`#/tes-pendengaran`): nada murni dari 125 Hz
+  sampai 16 kHz per telinga kiri/kanan (Web Audio), naikkan pelan sampai
+  terdengar, hasil grafik sederhana; sekalian cek headset kiri/kanan.
+  Peringatan volume di awal, catatan bahwa ini bukan audiometri dan headset
+  memengaruhi hasil. Tandai `webOnly` bersama Tes Buta Warna (aturan fitur
+  medis Play Store).
 
 ## Hari 46 — 2026-12-02 · Audio & suara
 
