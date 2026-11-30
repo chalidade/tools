@@ -710,6 +710,56 @@ menyesatkan.
   semua layar penuh. Buat halaman varian `tes-layar` (`variantOf:
   'cek-perangkat'`) yang langsung membuka bagian layar.
 
+## Hari 45i — 2026-12-09 · Catatan harian
+
+Tool yang dibuka setiap hari. Data hanya di perangkat (IndexedDB, foto
+ikut), dengan backup/pulihkan ke satu file, peringatan untuk mencadangkan
+secara berkala (hapus data browser = data hilang), dan ekspor Excel/PDF.
+
+- [ ] **Catatan Keuangan** (`#/catatan-keuangan`): pemasukan dan pengeluaran
+  dengan kategori (bisa diubah), dompet/rekening, budget bulanan per kategori
+  dengan peringatan, grafik per bulan dan per kategori, cari dan filter.
+  **Foto nota**: potret atau pilih foto struk → luruskan (pakai ulang
+  deteksi tepi dari Scan Dokumen) → OCR dengan mesin `ocr` (Tesseract, data
+  `ind`+`eng` yang sudah dibundel) → tebak nama toko (baris atas), tanggal
+  (pola tanggal Indonesia), dan total (baris TOTAL/JUMLAH/GRAND TOTAL/TUNAI,
+  angka format 12.500 / 12,500), opsional baris item. Hasil selalu tampil
+  sebagai isian yang bisa dikoreksi sebelum disimpan, foto nota tersimpan
+  bersama transaksinya. Uji dengan kumpulan struk asli (minimarket, SPBU,
+  restoran, struk pudar) dan catat akurasinya.
+- [ ] **Buku Resep** (`#/buku-resep`): resep dengan foto, bahan (jumlah +
+  satuan, diparse dari teks tempelan), dan langkah. Skala porsi otomatis
+  (pecahan dan satuan dirapikan), mode masak: layar tetap menyala (Wake
+  Lock), satu langkah per layar, timer per langkah yang dideteksi dari teks
+  ("rebus 10 menit"). Daftar belanja dari beberapa resep sekaligus,
+  digabung per bahan, bisa dibagikan ke WA. Bagikan resep sebagai gambar/PDF.
+- [ ] **Catatan Utang Piutang** (`#/utang-piutang`): per orang: dipinjam,
+  dicicil, sisa, jatuh tempo; ringkasan total piutang dan utang; tombol tagih
+  lewat link WA (`link-wa`) dengan beberapa templat pesan sopan; riwayat
+  pembayaran dan bukti foto.
+- [ ] **Kas RT, Kas Kelas & Arisan** (`#/kas`): anggota, iuran per periode
+  (centang yang sudah bayar), pemasukan/pengeluaran kas, saldo, laporan bulan
+  siap dibagikan ke grup WA (teks rapi dan gambar/PDF). Mode arisan: kocok
+  pemenang dari yang belum dapat (pakai ulang `undian`), riwayat putaran.
+- [ ] **Pelacak Kebiasaan & Target Khatam** (`#/kebiasaan`): kebiasaan
+  harian/mingguan dengan centang, streak, dan kalender panas; pengingat lewat
+  notifikasi bila diizinkan. Rencana khatam Al-Qur'an: dari halaman/juz
+  sekarang dan tanggal target → halaman per hari atau per salat, catat
+  bacaan, sisa, dan perkiraan khatam. Preset Ramadan (khatam 1/2/3 kali).
+
+## Hari 45j — 2026-12-10 · Ucapan & hitung mundur
+
+- [ ] **Hitung Mundur Acara** (`#/hitung-mundur`): acara dengan tanggal dan
+  jam (nikah, ulang tahun, lebaran/Ramadan dari kalender `hijriah`, tahun
+  baru), tampilan hari-jam-menit-detik layar penuh, beberapa acara tersimpan
+  di perangkat, bagikan sebagai gambar atau link (data acara di parameter
+  URL, tanpa server).
+- [ ] **Kartu Ucapan & Undangan Digital** (`#/kartu-ucapan`): templat buatan
+  sendiri untuk ulang tahun, nikah, lebaran, Natal, tahun baru, dan
+  undangan acara (nama, tanggal, tempat, peta sebagai teks/link, foto
+  sendiri). Unduh gambar ukuran story/feed atau PDF, plus teks siap tempel ke
+  WA. Font dari situs sendiri, tanpa aset berhak cipta.
+
 ## Hari 46 — 2026-12-02 · Audio & suara
 
 - [x] **Teks ke Suara** (`#/text-to-speech`, dirilis lebih awal 2026-11-28):
