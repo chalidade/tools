@@ -606,6 +606,40 @@ Dipilih untuk didahulukan; batch Video & nada digeser ke 2026-12-03.
   sebelum disimpan, tampilkan kunci baru bila kunci asal dikenali oleh
   Deteksi BPM & Kunci Lagu, simpan MP3/WAV (`ensureAudioEncoder` untuk MP3).
 
+## Hari 45d — 2026-12-04 · Stiker, kalender & edit foto
+
+- [ ] **Stiker WhatsApp** (`#/stiker-wa`): foto jadi stiker 512×512 WebP
+  (latar dihapus dengan mesin `remove-background`, garis tepi putih dan
+  bayangan opsional, teks di atas/bawah), ukuran file di bawah batas WhatsApp
+  (100 KB statis), banyak foto sekaligus diunduh sebagai ZIP. Tulis cara
+  memasukkannya ke WhatsApp (lewat aplikasi pembuat paket stiker) dengan jujur.
+- [ ] **Kalender 2027 Siap Cetak** (`#/kalender`): kalender setahun atau per
+  bulan (A4/A3, potret/lanskap), libur nasional dan cuti bersama dari SKB
+  terbaru (data di `date-calculator/holidays.json`, sebut sumber dan
+  tanggalnya), opsi tanggal Hijriah dan pasaran Jawa, logo/foto sendiri di
+  kepala halaman, unduh PDF. Tahun bisa dipilih.
+- [ ] **Edit Foto** (`#/edit-foto`): kecerahan, kontras, saturasi,
+  kehangatan, ketajaman, vinyet, beberapa filter siap pakai, putar dan balik,
+  dengan pratinjau langsung dan tombol bandingkan sebelum/sesudah. Canvas
+  `filter` untuk pratinjau, hitungan piksel sendiri untuk hasil akhir supaya
+  sama di semua browser. Pakai `decodeImage`/`canvasBlob`.
+
+## Hari 45e — 2026-12-05 · Teks di foto & cetak usaha
+
+- [ ] **Tulis Teks di Foto & Meme** (`#/teks-foto`): beberapa kotak teks yang
+  bisa digeser, ukuran, warna, outline tebal (gaya meme), bayangan, dan latar
+  teks; templat atas/bawah untuk meme. Hanya foto milik pengguna, tanpa
+  kumpulan gambar meme bawaan.
+- [ ] **Invoice** (`#/invoice`): faktur untuk freelancer dan UMKM: logo,
+  data penjual dan pembeli, item dengan jumlah dan harga, diskon, PPN, uang
+  muka, jatuh tempo, rekening/QRIS, nomor otomatis, terbilang (pakai ulang
+  `terbilang`), mata uang rupiah atau lainnya. Data usaha disimpan di
+  perangkat, unduh PDF. Pasangan dari Kwitansi.
+- [ ] **Daftar Hadir & Jadwal Piket** (`#/daftar-hadir`): daftar hadir dari
+  daftar nama (tempel atau CSV) dengan kolom tanggal/tanda tangan, dan jadwal
+  piket yang membagi nama ke hari secara rata atau acak. Judul, logo, dan
+  ukuran kertas bisa diatur, unduh PDF atau Excel.
+
 ## Hari 46 — 2026-12-02 · Audio & suara
 
 - [x] **Teks ke Suara** (`#/text-to-speech`, dirilis lebih awal 2026-11-28):
