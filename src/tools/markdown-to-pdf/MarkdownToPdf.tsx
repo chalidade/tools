@@ -6,9 +6,10 @@ import { FileDrop } from '@/components/tool/FileDrop'
 import { Segmented } from '@/components/tool/Segmented'
 import { downloadBlob, withExtension } from '@/lib/download'
 import { useT } from '@/lib/i18n'
+import { useRoute } from '@/lib/route'
 import { downloadPdf, printDocx } from '../doc-to-pdf/convert'
 import { markdownToDocx } from './docx'
-import { PAGE_CSS, pageHtml, renderMarkdown, type FontKind, type PageKind } from './render'
+import { PAGE_CSS, pageHtml, renderHtml, renderMarkdown, type FontKind, type PageKind } from './render'
 
 const SAMPLE_ID = `# Judul dokumen
 
@@ -47,16 +48,30 @@ Write or paste **Markdown** here. The page preview appears below.
 > A short quote.
 `
 
+const SAMPLE_HTML = `<h1>Invoice #001</h1>
+<p>Kepada: <strong>PT Contoh</strong></p>
+<table>
+  <tr><th>Item</th><th style="text-align:right">Harga</th></tr>
+  <tr><td>Desain logo</td><td style="text-align:right">Rp1.500.000</td></tr>
+  <tr><td>Kartu nama</td><td style="text-align:right">Rp350.000</td></tr>
+</table>
+<p style="color:#555">Terima kasih.</p>
+`
+
 type Busy = null | 'pdf' | 'docx'
+type Kind = 'md' | 'html'
+const isHtmlFile = (f: File) => /\.x?html?$/i.test(f.name) || f.type === 'text/html'
 
 export default function MarkdownToPdf() {
   const t = useT()
+  const route = useRoute()
+  const [kind, setKind] = useState<Kind>(route.slug === 'html-to-pdf' ? 'html' : 'md')
   const [text, setText] = useState('')
   const [name, setName] = useState('dokumen')
   const [page, setPage] = useState<PageKind>('a4')
   const [margin, setMargin] = useState(20)
   const [font, setFont] = useState<FontKind>('sans')
-  const [breaks, setBreaks] = useState(false)
+  const [breaks, setBreaks] = useState(route.slug === 'txt-to-pdf')
   const [html, setHtml] = useState('')
   const [busy, setBusy] = useState<Busy>(null)
   const [progress, setProgress] = useState('')
@@ -68,11 +83,11 @@ export default function MarkdownToPdf() {
 
   useEffect(() => {
     let live = true
-    void renderMarkdown(deferred, breaks).then((h) => live && setHtml(h))
+    void (kind === 'html' ? renderHtml(deferred) : renderMarkdown(deferred, breaks)).then((h) => live && setHtml(h))
     return () => {
       live = false
     }
-  }, [deferred, breaks])
+  }, [deferred, breaks, kind])
 
   const sections = () => Array.from(bodyRef.current?.querySelectorAll<HTMLElement>('section.docx') ?? [])
   const hasText = text.trim().length > 0
@@ -84,6 +99,7 @@ export default function MarkdownToPdf() {
       return
     }
     setText(await file.text())
+    setKind(isHtmlFile(file) ? 'html' : 'md')
     setName(file.name.replace(/\.[^.]+$/, '') || 'dokumen')
     // Plain text keeps its line breaks; Markdown follows its own rules.
     setBreaks(/\.txt$/i.test(file.name))
@@ -116,8 +132,8 @@ export default function MarkdownToPdf() {
     <div className="space-y-6">
       {!hasText && (
         <FileDrop
-          accept=".md,.markdown,.txt,text/markdown,text/plain"
-          label={t('Tarik file .md atau .txt ke sini', 'Drag a .md or .txt file here')}
+          accept=".md,.markdown,.txt,.html,.htm,text/markdown,text/plain,text/html"
+          label={t('Tarik file .md, .txt, atau .html ke sini', 'Drag a .md, .txt or .html file here')}
           onFiles={([f]) => void open(f)}
         />
       )}
@@ -126,7 +142,7 @@ export default function MarkdownToPdf() {
         <span className="flex items-center justify-between text-xs font-medium text-muted-foreground">
           {t('Tulis atau tempel di sini', 'Write or paste here')}
           {!hasText && (
-            <button type="button" className="underline underline-offset-2 hover:text-foreground" onClick={() => setText(t(SAMPLE_ID, SAMPLE_EN))}>
+            <button type="button" className="underline underline-offset-2 hover:text-foreground" onClick={() => setText(kind === 'html' ? SAMPLE_HTML : t(SAMPLE_ID, SAMPLE_EN))}>
               {t('Isi contoh', 'Fill with an example')}
             </button>
           )}
@@ -135,12 +151,21 @@ export default function MarkdownToPdf() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           spellCheck={false}
-          placeholder="# Judul"
+          placeholder={kind === 'html' ? '<h1>Judul</h1>' : '# Judul'}
           className="block h-56 w-full resize-y rounded-xl border bg-card p-3 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
       </label>
 
       <div className="flex flex-wrap gap-x-6 gap-y-4 rounded-2xl border bg-card p-4">
+        <Segmented
+          label={t('Isi berupa', 'Content is')}
+          value={kind}
+          onChange={setKind}
+          options={[
+            { value: 'md', label: t('Markdown / teks', 'Markdown / text') },
+            { value: 'html', label: 'HTML' },
+          ]}
+        />
         <Segmented label={t('Kertas', 'Paper')} value={page} onChange={setPage} options={[{ value: 'a4', label: 'A4' }, { value: 'letter', label: 'Letter' }]} />
         <Segmented
           label={t('Margin', 'Margin')}
@@ -153,7 +178,7 @@ export default function MarkdownToPdf() {
           ]}
         />
         <Segmented label={t('Huruf', 'Font')} value={font} onChange={setFont} options={[{ value: 'sans', label: 'Sans' }, { value: 'serif', label: 'Serif' }]} />
-        <label className="flex items-end gap-2 pb-1.5 text-sm">
+        <label className={kind === 'html' ? 'hidden' : 'flex items-end gap-2 pb-1.5 text-sm'}>
           <input type="checkbox" checked={breaks} onChange={(e) => setBreaks(e.target.checked)} className="size-4 accent-primary" />
           {t('Enter = baris baru', 'Enter = new line')}
         </label>
@@ -167,7 +192,7 @@ export default function MarkdownToPdf() {
             {busy === 'pdf' ? <Loader2 className="animate-spin" /> : <Download />}
             {busy === 'pdf' ? t(`Membuat PDF… ${progress}`, `Creating PDF… ${progress}`) : t('Unduh PDF', 'Download PDF')}
           </Button>
-          <Button variant="outline" onClick={() => void saveDocx()} disabled={busy !== null}>
+          <Button variant="outline" className={kind === 'html' ? 'hidden' : undefined} onClick={() => void saveDocx()} disabled={busy !== null}>
             {busy === 'docx' ? <Loader2 className="animate-spin" /> : <FileText />}
             {t('Unduh DOCX', 'Download DOCX')}
           </Button>
@@ -196,6 +221,12 @@ export default function MarkdownToPdf() {
           )}{' '}
           <strong className="font-medium text-foreground">{t('Cetak / Simpan PDF', 'Print / Save PDF')}</strong>{' '}
           {t('lalu pilih “Simpan sebagai PDF”. Gambar dari internet tidak dimuat; hanya gambar data: yang tampil.', 'and choose “Save as PDF”. Images from the web are not loaded; only data: images show.')}
+          {kind === 'html' &&
+            ' ' +
+              t(
+                'HTML: gaya inline (style="…") ikut, tapi <style>, skrip, dan formulir dibuang.',
+                'HTML: inline styles (style="…") are kept, but <style>, scripts and forms are removed.',
+              )}
         </p>
       )}
 
