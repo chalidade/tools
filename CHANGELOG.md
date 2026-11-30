@@ -5,7 +5,7 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 ## 2026-11-30 — Video & nada
 
-Dua tool baru; total sekarang **155 tools**.
+Dua tool baru; total sekarang **161 tools**.
 
 - **Edit Video Ringan** (`/edit-video/`): putar 90°/180°/270°, crop bagian tengah ke rasio 1:1, 16:9, 9:16, 4:3, atau 4:5, hapus suara, dan gabung beberapa klip berurutan jadi satu MP4. Frame dibaca Mediabunny (`CanvasSink`), digambar ke satu canvas lalu di-encode (`CanvasSource`), jadi klip yang ukuran atau orientasinya beda tetap bisa digabung (tanpa crop, klip diberi pinggiran hitam). Suara tiap klip dialirkan ke satu encoder AAC, dengan jeda senyap bila ada klip tanpa suara supaya tetap sinkron.
 - **Ubah Nada Lagu** (`/ubah-nada/`): naik atau turunkan kunci −12 sampai +12 semiton tanpa mengubah tempo, memakai ulang `TimeStretch` dan `Resample` dari Ubah Kecepatan (regangkan waktu sebesar rasio nada, lalu resample dengan rasio yang sama). Pratinjau 20 detik dari bagian tengah lagu sebelum disimpan; kunci asal dan kunci baru ditampilkan bila Deteksi BPM & Kunci Lagu cukup yakin. Hasil MP3, M4A, atau WAV.
@@ -16,6 +16,27 @@ Dua tool baru; total sekarang **153 tools**.
 
 - **Kompres Word & PowerPoint** (`/compress-office/`): mengecilkan gambar JPG/PNG di folder `media/` dalam `.docx`, `.pptx`, dan `.xlsx` (JSZip, dimuat saat dipakai). Pilih Ringan/Sedang/Kuat atau atur sendiri kualitas JPEG dan sisi terpanjang maksimum; gambar hanya diganti kalau hasilnya lebih kecil, PNG hanya diperkecil bila melebihi batas, dan semua bagian dokumen lain tidak diubah. Ukuran sebelum/sesudah ditampilkan dengan `SizeResult`.
 - **Hapus Metadata PDF & Office** (`/strip-metadata/`): menampilkan penulis, perusahaan, software, tanggal, nomor revisi, properti kustom, dan gambar mini, lalu menghapusnya. PDF lewat pdf-lib (kamus Info dan XMP dibuang, bukan hanya dikosongkan); Office dengan menyunting `docProps/` di ZIP-nya (termasuk `[Content_Types].xml` dan `_rels/.rels`). Komentar dokumen dan track changes tidak dihapus, tetapi ditandai agar pengguna tahu. Pasangan Hapus Metadata Foto.
+
+## 2026-11-30 — Tool kompres lengkap: Office, GIF, video ke ukuran target, 13 halaman kompres
+
+- **Kompres Word, PowerPoint & Excel** (`#/compress-office`): gambar di `word/media`, `ppt/media`, `xl/media` (dan `Pictures/` untuk ODT/ODP/ODS) dikecilkan dengan nama dan format yang sama, jadi relasi, content type, dan tata letak tidak berubah; ZIP disusun ulang dengan DEFLATE level 9. Uji: PPTX 11,1 MB → 3,1 MB, DOCX 3,2 MB → 0,6 MB, keduanya tetap terbuka di python-pptx/python-docx.
+- **Kompres GIF** (`#/compress-gif`): frame dibaca lewat `ImageDecoder` (sudah tersusun), lalu ditulis ulang dengan gifenc: lebar, 256/128/64/32 warna, dan ambil ½ atau ⅓ frame (durasinya digabung). Transparansi tetap (rgba4444).
+- **Kompres Video → Target ukuran**: 10/16/25/50/100 MB atau isi sendiri. `planForSize` menghitung bitrate video dari durasi (audio AAC 64/128 kbps, margin 6%) dan resolusi terbesar yang masih ≥ 0,045 bit/piksel; kalau hasil masih kelewat, satu pass lagi dengan bitrate disesuaikan. Uji: 1080p 30 dtk 45,8 MB → 15,8 MB.
+- **Kompres Gambar**: target 50 KB ditambahkan; PNG → PNG di tool ini sekarang dikurangi ke palet 256/128/64 warna dengan UPNG.js (MIT, seperti TinyPNG, transparansi tetap). Opsi `pngPalette` hanya dipakai situs; plugin WordPress dan paket tetap seperti sebelumnya.
+- Halaman baru (`variantOf`): **Kompres Foto 50/100/200/500 KB** (JPG, target terpilih, untuk CPNS/PPDB/lamaran), **Kompres JPG**, **Kompres PNG**, **Kompres Video WhatsApp**, **Kompres Video ke 10/16/25 MB**, **Kompres Word**, **Kompres PowerPoint**, **Kompres Excel**.
+
+## 2026-11-30 — PDF/A, EPUB & ODT ke PDF, HTML ke PDF, XML ⇄ JSON
+
+- **PDF ke PDF/A** (`#/pdf-to-pdfa`): PDF/A-2b untuk arsip, e-Court, dan e-tender. Mode otomatis mempertahankan teks bila semua font tertanam dan tidak ada warna CMYK: menambah XMP yang cocok dengan Info, output intent sRGB (profil LittleCMS 588 byte, di-inline), dan file ID; membuang JavaScript/aksi, file lampiran, XFA, Interpolate, transfer function, dan anotasi tanpa appearance. Kalau tidak bisa, halaman dirender jadi JPEG 150 dpi (selalu lolos). Diuji dengan veraPDF 1.28 (profil PDF/A-2B): PDF cetakan Chrome (teks tetap), PDF dengan font tidak tertanam, PDF CMYK, PDF foto, mode gambar — semua PASS.
+- **EPUB & ODT ke PDF** (`#/epub-to-pdf`, landing `odt-to-pdf`): EPUB dibaca dari spine OPF (gambar jadi data: URL, CSS/skrip/gambar remote dibuang), ODT dari `content.xml` (judul, paragraf tebal/miring/garis bawah, daftar, tabel, gambar). Halaman lewat penata halaman Markdown ke PDF; bab panjang dipecah per 8 halaman supaya html2canvas tidak melewati batas tinggi canvas. "Cetak / Simpan PDF" untuk teks yang bisa diseleksi.
+- **HTML ke PDF**: Markdown ke PDF sekarang punya mode HTML (buka .html atau tempel kode). Gaya inline ikut tanpa `url()`; `<style>`, skrip, formulir, media, dan gambar remote dibuang. Landing `html-to-pdf` dan `txt-to-pdf` (Enter = baris baru aktif).
+- **XML ⇄ JSON** (`#/json-xml`, landing `json-to-xml`): atribut jadi `@nama`, teks campuran jadi `#text`, elemen berulang jadi array; angka dan true/false opsional jadi tipe aslinya ("0812" tetap teks).
+
+## 2026-11-30 — Converter file: video, Excel ⇄ CSV ⇄ JSON, dan 17 halaman converter
+
+- **Ubah Format Video** (`#/convert-video`): MP4, MOV, WebM, MKV ⇄ MP4, WebM, MOV, MKV, dengan pilihan resolusi (asli sampai 360p), kualitas, dan hapus suara. Kalau codec sumber cocok dengan wadah baru dan resolusinya tetap, video disalin tanpa encode ulang (MOV/MKV iPhone → MP4 dalam hitungan detik, kualitas sama). MP4/MOV hanya menyalin H.264/HEVC + AAC/MP3; VP9/Opus di-encode ulang ke H.264/AAC supaya bisa diputar di iPhone, WhatsApp, dan TV.
+- **Excel ⇄ CSV ⇄ JSON** (`#/convert-excel`): semua sheet ikut (CSV banyak sheet jadi ZIP), pemisah koma/titik koma/tab, pratinjau 8 baris. Angka dari CSV jadi angka, tapi "0812…"/"007" tetap teks. JSON dibaca dari array objek, array baris, atau objek berisi array per sheet. Pakai ulang `readFile`/`buildWorkbook` dari Gabung Excel.
+- Halaman converter baru (`variantOf`, output sudah terpilih): **HEIC ke JPG, WebP ke JPG, WebP ke PNG, PNG ke JPG, JPG ke PNG, JPG ke WebP** (Ubah Format Gambar), **Video ke MP3, WAV ke MP3** (Kompres Audio, mulai 128 kbps), **MOV ke MP4, MKV ke MP4, WebM ke MP4, MP4 ke WebM** (Ubah Format Video), **Video ke GIF** (GIF ⇄ MP4), **Excel ke CSV, CSV ke Excel, Excel ke JSON, JSON ke Excel**.
 
 ## 2026-11-30 — Kompres PDF ke ukuran target & halaman PDF baru
 
