@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useRoute } from '@/lib/route'
 import { Printer } from 'lucide-react'
 import { Segmented } from '@/components/tool/Segmented'
 import { locale, useT, useLang } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
-import { DEFAULT_SPOT, LocationPicker, type Spot } from './Location'
+import { spotForPage, LocationPicker, type Spot } from './Location'
 import {
   clock,
   daysInMonth,
@@ -23,8 +24,9 @@ export default function JadwalSholat() {
   const t = useT()
   const lang = useLang()
   const idx = lang === 'en' ? 1 : 0
+  const { slug } = useRoute()
   const now = new Date()
-  const [spot, setSpot] = useState<Spot>(DEFAULT_SPOT)
+  const [spot, setSpot] = useState<Spot>(() => spotForPage(slug))
   const [view, setView] = useState<'day' | 'month'>('day')
   const [date, setDate] = useState(
     `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`,

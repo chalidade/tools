@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
+import { useRoute } from '@/lib/route'
 import { Download } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ErrorNote } from '@/components/tool/ErrorNote'
@@ -17,8 +18,10 @@ export default function PasFoto() {
   const [img, setImg] = useState<DecodedImage | null>(null)
   const [name, setName] = useState('pas-foto')
   const [error, setError] = useState(false)
-  const [sizeId, setSizeId] = useState('3x4')
-  const [bg, setBg] = useState<Bg>('red')
+  // Landing pages (pas-foto-4x6, background-biru) start with that size or background picked.
+  const { slug } = useRoute()
+  const [sizeId, setSizeId] = useState(() => /^pas-foto-(2x3|3x4|4x6)$/.exec(slug)?.[1] ?? '3x4')
+  const [bg, setBg] = useState<Bg>(slug === 'background-biru' ? 'blue' : 'red')
   const [tolerance, setTolerance] = useState(20)
   const [zoom, setZoom] = useState(1)
   const [pan, setPan] = useState({ ox: 0, oy: 0 })

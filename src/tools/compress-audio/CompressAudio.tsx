@@ -41,7 +41,7 @@ export default function CompressAudio() {
   const [format, setFormat] = useState<AudioFormat>('mp3')
   const route = useRoute()
   // The "… to MP3" landing pages are about converting, not shrinking: start at music quality.
-  const converting = ['video-to-mp3', 'wav-to-mp3'].includes(route.slug)
+  const converting = ['video-to-mp3', 'wav-to-mp3', 'opus-to-mp3', 'm4a-to-mp3'].includes(route.slug)
   const [bitrate, setBitrate] = useState(converting ? 128_000 : 96_000)
   const [mono, setMono] = useState(false)
   const [job, setJob] = useState<{ progress: number; startedAt: number } | null>(null)
