@@ -609,7 +609,7 @@ Dipilih untuk didahulukan; batch Video & nada digeser ke 2026-12-03.
   bulan (A4/A3, potret/lanskap), libur nasional dan cuti bersama dari SKB
   terbaru (data di `date-calculator/holidays.json`, sebut sumber dan
   tanggalnya), opsi tanggal Hijriah dan pasaran Jawa, logo/foto sendiri di
-  kepala halaman, unduh PDF. Tahun bisa dipilih.
+  kepala halaman, unduh PDF. Tahun bisa dipilih. Versi interaktifnya di batch Tool dasar.
 - [ ] **Edit Foto & Preset** (`#/edit-foto`): kecerahan, kontras, eksposur,
   highlight/shadow, saturasi, kehangatan, ketajaman, grain, vinyet, putar dan
   balik, dengan pratinjau langsung dan tombol bandingkan sebelum/sesudah.
@@ -1095,6 +1095,61 @@ PDF gabungan.
   mencari waktu yang masuk jam kerja semua pihak, salin undangan teks dan
   file `.ics`; WIB/WITA/WIT cepat. Timer agenda rapat (per mata acara, layar
   penuh, bunyi saat habis).
+
+## Hari 45y — 2026-12-25 · Tool dasar: waktu & layar
+
+- [ ] **Kalender** (`#/kalender`, satu tool dengan Kalender Siap Cetak):
+  kalender bulan/tahun interaktif dengan libur nasional dan cuti bersama
+  (`holidays.json`), tanggal Hijriah dan pasaran Jawa, nomor minggu, catatan
+  dan acara per tanggal (di perangkat, impor/ekspor `.ics`), lompat ke
+  tanggal, lalu tombol cetak/PDF dari tampilan yang sama.
+- [ ] **Jam, Alarm & Jam Dunia** (`#/jam`): jam layar penuh (digital/analog,
+  detik, tanggal, Wake Lock, tema redup untuk malam), alarm dan pengingat
+  selama tab terbuka (bunyi + notifikasi bila diizinkan; tulis jelas batasnya
+  kalau tab ditutup atau HP tidur), dan jam beberapa kota. Satu keluarga
+  dengan Stopwatch & Timer dan Pomodoro.
+- [ ] **To-Do List & Pengingat** (`#/todo`): tugas dengan tenggat,
+  prioritas, daftar/tag, subtugas, berulang; tampilan hari ini/minggu ini;
+  tersimpan di perangkat, backup file, ekspor teks untuk WA. Pengingat dengan
+  batas yang sama seperti alarm.
+- [ ] **Penghitung** (halaman varian `penghitung` dari `tasbih`): beberapa
+  hitungan bernama sekaligus (+/−, langkah, batas, reset), ketuk di mana saja,
+  getar, riwayat; untuk hitung orang, stok, atau skor.
+- [ ] **Penggaris Layar & Busur** (`#/penggaris`): penggaris cm/inci yang
+  dikalibrasi sekali dengan kartu ATM (85,6 mm) atau uang kertas, busur
+  derajat, dan pengukur sudut dari kamera. Kalibrasi tersimpan per perangkat.
+- [ ] **Senter & Lampu Layar** (`#/senter`): senter (modul torch yang sama
+  dengan SOS), layar penuh warna terang dengan suhu warna dan kecerahan
+  (ring light selfie/video call), strobo dengan peringatan fotosensitif, dan
+  lampu baca redup. Wake Lock.
+
+## Hari 45z — 2026-12-26 · Tool dasar: suara, kamera & teks
+
+- [ ] **Volume Booster & Equalizer** (`#/volume-booster`): keraskan atau
+  kecilkan suara file audio/video (dB, dengan limiter supaya tidak pecah),
+  normalisasi ke −14/−16 LUFS (pengukur loudness sendiri), bass boost dan EQ
+  10 band dengan pratinjau langsung, lalu simpan (video: gambar disalin,
+  audio di-encode ulang; `ensureAudioEncoder`). Tulis jelas bahwa volume HP
+  sendiri tidak bisa diatur dari browser.
+- [ ] **Kamera & Cermin** (`#/kamera`): foto dan video dari webcam/kamera HP
+  (pilih kamera dan resolusi), mode cermin, timer, grid, foto beruntun, filter
+  ringan; hasil langsung ke Edit Foto atau Potong Video. Halaman varian
+  `cermin` dan `tes-webcam`.
+- [ ] **Kaca Pembesar** (`#/kaca-pembesar`): kamera belakang dengan zoom
+  (zoom optik lewat `MediaStreamTrack` bila ada, lalu digital), senter,
+  bekukan gambar, kontras tinggi/negatif untuk membaca, dan simpan foto.
+- [ ] **Pemutar Musik & Video** (`#/pemutar`): buka file atau folder lokal,
+  playlist, acak/ulang, kecepatan tanpa mengubah nada, loop A–B, subtitle
+  SRT/VTT, picture-in-picture, Media Session (kontrol dari layar kunci);
+  format yang tidak bisa diputar browser diarahkan ke Ubah Format Video/
+  Audio.
+- [ ] **Angka & Pilihan Acak** (`#/acak`): angka acak (rentang, banyak
+  angka, tanpa ulang), ya/tidak, pilih dari daftar, acak urutan; dari
+  `crypto.getRandomValues`. Berbagi komponen dengan Undian dan Dadu.
+- [ ] **Papan Klip** (`#/papan-klip`): potongan teks tersimpan (alamat,
+  rekening, templat balasan) dengan label dan grup, salin sekali ketuk, isian
+  `{{nama}}` yang ditanya saat menyalin; di perangkat, backup file. Ingatkan
+  untuk tidak menyimpan kata sandi di sini (arahkan ke Brankas).
 
 ## Hari 46 — 2026-12-02 · Audio & suara
 
