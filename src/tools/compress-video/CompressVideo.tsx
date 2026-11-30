@@ -7,6 +7,7 @@ import { Segmented } from '@/components/tool/Segmented'
 import { ProgressCard, SizeResult } from '@/components/tool/SizeResult'
 import { downloadBlob } from '@/lib/download'
 import { tr, useT } from '@/lib/i18n'
+import { useRoute } from '@/lib/route'
 import {
   formatDuration,
   formatSize,
@@ -20,6 +21,7 @@ import {
   compressVideo,
   estimateSize,
   lowersFps,
+  planForSize,
   sizeProblem,
   targetFps,
   targetSize,
@@ -42,8 +44,23 @@ const AUDIO_OPTIONS: { value: 'keep' | 'drop'; label: readonly [string, string] 
   { value: 'drop', label: ['Hapus suara', 'Remove sound'] },
 ]
 
+type Mode = 'level' | 'target'
+/** Target sizes in MB: Discord free (10), WhatsApp's old limit that forms still use (16), email (25). */
+const TARGETS = [10, 16, 25, 50, 100] as const
+const VARIANT_TARGET: Record<string, number> = {
+  'compress-video-whatsapp': 16,
+  'compress-video-10mb': 10,
+  'compress-video-16mb': 16,
+  'compress-video-25mb': 25,
+}
+const MB = 1024 * 1024
+
 export default function CompressVideo() {
   const t = useT()
+  const route = useRoute()
+  const [mode, setMode] = useState<Mode>(() => (VARIANT_TARGET[route.slug] ? 'target' : 'level'))
+  const [targetMb, setTargetMb] = useState<number>(() => VARIANT_TARGET[route.slug] ?? 16)
+  const [customMb, setCustomMb] = useState('')
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
   const [file, setFile] = useState<File | null>(null)
   const [level, setLevel] = useState<Level>('medium')
@@ -113,18 +130,30 @@ export default function CompressVideo() {
     setError(null)
     setJob({ progress: 0, startedAt: Date.now() })
     try {
-      const blob = await compressVideo(
-        file,
-        info,
-        { level, resolution, fps, keepAudio },
-        (progress) => setJob((j) => (j ? { ...j, progress } : j)),
-        (cancel) => (cancelRef.current = cancel),
-      )
-      setResult(blob)
+      const progress = (p: number) => setJob((j) => (j ? { ...j, progress: p } : j))
+      const started = (cancel: () => void) => (cancelRef.current = cancel)
+      if (mode === 'target') {
+        const budget = targetMb * MB
+        const plan = planForSize(info, budget, keepAudio, fps)
+        if (!plan) throw new Error('budget')
+        const opts = { level, resolution: plan.resolution, fps, keepAudio, videoBitrate: plan.videoBitrate, audioBitrate: plan.audio || undefined }
+        let blob = await compressVideo(file, info, opts, progress, started)
+        // Encoders overshoot now and then: one more pass with the bitrate scaled down to fit.
+        if (blob.size > budget) {
+          setJob({ progress: 0, startedAt: Date.now() })
+          blob = await compressVideo(file, info, { ...opts, videoBitrate: Math.floor(plan.videoBitrate * (budget / blob.size) * 0.92) }, progress, started)
+        }
+        setResult(blob)
+      } else setResult(await compressVideo(file, info, { level, resolution, fps, keepAudio }, progress, started))
     } catch (e) {
       if ((e as Error)?.name === 'ConversionCanceledError' || /cancel/i.test(String(e))) return
       setError(
-        e instanceof NoEncoderError
+        (e as Error)?.message === 'budget'
+          ? t(
+              `Video ini terlalu panjang untuk muat di ${targetMb} MB dengan gambar yang masih layak. Potong videonya dulu (Potong Video & Audio) atau pilih ukuran lebih besar.`,
+              `This video is too long to fit in ${targetMb} MB and still look watchable. Trim it first (Trim Video & Audio) or pick a bigger size.`,
+            )
+          : e instanceof NoEncoderError
           ? t(
               'Browser ini tidak bisa meng-encode video di perangkat ini. Coba Chrome atau Edge versi terbaru.',
               "This browser can't encode video on this device. Try the latest Chrome or Edge.",
@@ -173,9 +202,10 @@ export default function CompressVideo() {
       { value: 0, label: `${t('Asli', 'Original')} (${sourceFps})` },
       ...([30, 24, 15] as const).filter((f) => lowersFps(v.fps || 30, f)).map((f) => ({ value: f, label: String(f) })),
     ]
-    const out = targetSize(v.width, v.height, resolution)
+    const plan = mode === 'target' ? planForSize(info, targetMb * MB, keepAudio, fps) : null
+    const out = targetSize(v.width, v.height, plan ? plan.resolution : resolution)
     // Rough size estimate: video bitrate + audio, over the duration.
-    const estimate = estimateSize(info, { level, resolution, fps, keepAudio })
+    const estimate = mode === 'target' ? targetMb * MB : estimateSize(info, { level, resolution, fps, keepAudio })
     const problem = sizeProblem(Math.min(estimate, file.size))
 
     return (
@@ -212,19 +242,68 @@ export default function CompressVideo() {
 
         <div className="flex flex-wrap items-end gap-x-8 gap-y-4 rounded-2xl border bg-card p-4">
           <Segmented
-            label={t('Kualitas', 'Quality')}
-            value={level}
-            options={LEVEL_OPTIONS.map((o) => ({ value: o.value, label: t(...o.label) }))}
+            label={t('Cara kompres', 'How to compress')}
+            value={mode}
+            options={[
+              { value: 'level', label: t('Pilih kualitas', 'Pick quality') },
+              { value: 'target', label: t('Target ukuran', 'Target size') },
+            ]}
             disabled={busy}
-            onChange={setLevel}
+            onChange={(m) => {
+              setMode(m)
+              setResult(null)
+            }}
           />
-          <Segmented
-            label={t('Resolusi', 'Resolution')}
-            value={resolution}
-            options={resolutionOptions}
-            disabled={busy}
-            onChange={setResolution}
-          />
+          {mode === 'target' ? (
+            <>
+              <Segmented
+                label={t('Maksimal', 'At most')}
+                value={customMb ? -1 : targetMb}
+                options={TARGETS.map((mb) => ({ value: mb as number, label: `${mb} MB` }))}
+                disabled={busy}
+                onChange={(mb) => {
+                  setTargetMb(mb)
+                  setCustomMb('')
+                  setResult(null)
+                }}
+              />
+              <label className="space-y-2">
+                <span className="block text-xs font-medium text-muted-foreground">{t('Atau isi sendiri (MB)', 'Or type it (MB)')}</span>
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min={1}
+                  placeholder="8"
+                  value={customMb}
+                  disabled={busy}
+                  onChange={(e) => {
+                    setCustomMb(e.target.value)
+                    const mb = Number(e.target.value)
+                    if (mb >= 1) setTargetMb(mb)
+                    setResult(null)
+                  }}
+                  className="h-9 w-24 rounded-lg border bg-background px-3 text-sm"
+                />
+              </label>
+            </>
+          ) : (
+            <>
+              <Segmented
+                label={t('Kualitas', 'Quality')}
+                value={level}
+                options={LEVEL_OPTIONS.map((o) => ({ value: o.value, label: t(...o.label) }))}
+                disabled={busy}
+                onChange={setLevel}
+              />
+              <Segmented
+                label={t('Resolusi', 'Resolution')}
+                value={resolution}
+                options={resolutionOptions}
+                disabled={busy}
+                onChange={setResolution}
+              />
+            </>
+          )}
           {fpsOptions.length > 1 && (
             <Segmented
               label={t('Frame rate (fps)', 'Frame rate (fps)')}
@@ -245,13 +324,25 @@ export default function CompressVideo() {
           )}
           <div className="ml-auto flex items-center gap-4">
             <p className="text-right text-xs text-muted-foreground">
-              {t('Hasil', 'Output')} {out.width}×{out.height} · {Math.round(targetFps(info, fps))} fps
-              <br />
-              {t('perkiraan', 'estimated')} <span className="font-mono text-foreground">~{formatSize(Math.min(estimate, file.size))}</span>
+              {mode === 'target' && file.size <= targetMb * MB ? (
+                t(`Video ini sudah di bawah ${targetMb} MB.`, `This video is already under ${targetMb} MB.`)
+              ) : mode === 'target' && !plan ? (
+                t(`Terlalu panjang untuk ${targetMb} MB — potong dulu atau pilih ukuran lebih besar.`, `Too long for ${targetMb} MB — trim it or pick a bigger size.`)
+              ) : (
+                <>
+                  {t('Hasil', 'Output')} {out.width}×{out.height} · {Math.round(targetFps(info, fps))} fps
+                  <br />
+                  {mode === 'target' ? t('maksimal', 'at most') : t('perkiraan', 'estimated')}{' '}
+                  <span className="font-mono text-foreground">{mode === 'target' ? '' : '~'}{formatSize(Math.min(estimate, file.size))}</span>
+                </>
+              )}
             </p>
-            <Button onClick={() => void run(info)} disabled={busy || problem !== null}>
+            <Button
+              onClick={() => void run(info)}
+              disabled={busy || problem !== null || (mode === 'target' && (!plan || file.size <= targetMb * MB))}
+            >
               <Sparkles />
-              {t('Kompres', 'Compress')}
+              {mode === 'target' ? t(`Kompres ke ${targetMb} MB`, `Compress to ${targetMb} MB`) : t('Kompres', 'Compress')}
             </Button>
           </div>
         </div>

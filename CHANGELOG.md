@@ -3,6 +3,14 @@
 Catatan harian apa yang berubah di [tools](https://toowl.my.id/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-11-30 — Tool kompres lengkap: Office, GIF, video ke ukuran target, 13 halaman kompres
+
+- **Kompres Word, PowerPoint & Excel** (`#/compress-office`): gambar di `word/media`, `ppt/media`, `xl/media` (dan `Pictures/` untuk ODT/ODP/ODS) dikecilkan dengan nama dan format yang sama, jadi relasi, content type, dan tata letak tidak berubah; ZIP disusun ulang dengan DEFLATE level 9. Uji: PPTX 11,1 MB → 3,1 MB, DOCX 3,2 MB → 0,6 MB, keduanya tetap terbuka di python-pptx/python-docx.
+- **Kompres GIF** (`#/compress-gif`): frame dibaca lewat `ImageDecoder` (sudah tersusun), lalu ditulis ulang dengan gifenc: lebar, 256/128/64/32 warna, dan ambil ½ atau ⅓ frame (durasinya digabung). Transparansi tetap (rgba4444).
+- **Kompres Video → Target ukuran**: 10/16/25/50/100 MB atau isi sendiri. `planForSize` menghitung bitrate video dari durasi (audio AAC 64/128 kbps, margin 6%) dan resolusi terbesar yang masih ≥ 0,045 bit/piksel; kalau hasil masih kelewat, satu pass lagi dengan bitrate disesuaikan. Uji: 1080p 30 dtk 45,8 MB → 15,8 MB.
+- **Kompres Gambar**: target 50 KB ditambahkan; PNG → PNG di tool ini sekarang dikurangi ke palet 256/128/64 warna dengan UPNG.js (MIT, seperti TinyPNG, transparansi tetap). Opsi `pngPalette` hanya dipakai situs; plugin WordPress dan paket tetap seperti sebelumnya.
+- Halaman baru (`variantOf`): **Kompres Foto 50/100/200/500 KB** (JPG, target terpilih, untuk CPNS/PPDB/lamaran), **Kompres JPG**, **Kompres PNG**, **Kompres Video WhatsApp**, **Kompres Video ke 10/16/25 MB**, **Kompres Word**, **Kompres PowerPoint**, **Kompres Excel**.
+
 ## 2026-11-30 — PDF/A, EPUB & ODT ke PDF, HTML ke PDF, XML ⇄ JSON
 
 - **PDF ke PDF/A** (`#/pdf-to-pdfa`): PDF/A-2b untuk arsip, e-Court, dan e-tender. Mode otomatis mempertahankan teks bila semua font tertanam dan tidak ada warna CMYK: menambah XMP yang cocok dengan Info, output intent sRGB (profil LittleCMS 588 byte, di-inline), dan file ID; membuang JavaScript/aksi, file lampiran, XFA, Interpolate, transfer function, dan anotasi tanpa appearance. Kalau tidak bisa, halaman dirender jadi JPEG 150 dpi (selalu lolos). Diuji dengan veraPDF 1.28 (profil PDF/A-2B): PDF cetakan Chrome (teks tetap), PDF dengan font tidak tertanam, PDF CMYK, PDF foto, mode gambar — semua PASS.
