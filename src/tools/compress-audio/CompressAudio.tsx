@@ -7,6 +7,7 @@ import { Segmented } from '@/components/tool/Segmented'
 import { ProgressCard, SizeResult } from '@/components/tool/SizeResult'
 import { downloadBlob } from '@/lib/download'
 import { useT } from '@/lib/i18n'
+import { useRoute } from '@/lib/route'
 import { formatDuration, formatSize, hasWebCodecs, probeMedia, type MediaInfo } from '@/lib/media'
 import { availableFormats, compressAudio, FORMATS, type AudioFormat } from './compress'
 
@@ -38,7 +39,10 @@ export default function CompressAudio() {
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
   const [file, setFile] = useState<File | null>(null)
   const [format, setFormat] = useState<AudioFormat>('mp3')
-  const [bitrate, setBitrate] = useState(96_000)
+  const route = useRoute()
+  // The "… to MP3" landing pages are about converting, not shrinking: start at music quality.
+  const converting = ['video-to-mp3', 'wav-to-mp3'].includes(route.slug)
+  const [bitrate, setBitrate] = useState(converting ? 128_000 : 96_000)
   const [mono, setMono] = useState(false)
   const [job, setJob] = useState<{ progress: number; startedAt: number } | null>(null)
   const [result, setResult] = useState<{ blob: Blob; format: AudioFormat } | null>(null)
@@ -77,8 +81,10 @@ export default function CompressAudio() {
       }
       if (!formats.includes(format)) setFormat(formats[0])
       // Do not offer a "compression" that raises the bitrate: start just below the source.
+      // Converting (WAV, video → MP3) starts at 128 kbps, or the source's rate if lower.
       const src = info.audio.bitrate
-      if (src) setBitrate(BITRATE_OPTIONS.filter((o) => o.value < src * 0.95).at(-1)?.value ?? 64_000)
+      if (converting) setBitrate(src ? (Math.min(128_000, BITRATE_OPTIONS.filter((o) => o.value <= Math.max(src * 1.05, 64_000)).at(-1)?.value ?? 64_000)) : 128_000)
+      else if (src) setBitrate(BITRATE_OPTIONS.filter((o) => o.value < src * 0.95).at(-1)?.value ?? 64_000)
       setStatus({ kind: 'ready', info, formats })
     } catch {
       setStatus({
