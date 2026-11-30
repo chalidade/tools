@@ -37,6 +37,13 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- Installable app (PWA): manifest + iOS home-screen hints. -->
     <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- One tool installed as its own app (?app=1, see src/lib/install.ts): its page's manifest, from the first byte. -->
+    <script>
+      if (/[?&]app=1(&|$)/.test(location.search)) {
+        var m = document.querySelector('link[rel="manifest"]')
+        if (m) m.href = location.pathname.replace(/[^/]*$/, '') + 'manifest.webmanifest'
+      }
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="toowl" />

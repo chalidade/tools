@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useRoute } from '@/lib/route'
 import { ArrowLeftRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { CopyButton } from '@/components/tool/CopyButton'
@@ -9,13 +10,23 @@ import { CATEGORIES, convert, formatResult, parseNumber, type CategoryId } from 
 const selectCls =
   'w-full rounded-lg border bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
+const PAGES: Record<string, [CategoryId, string, string]> = {
+  '': ['length', 'm', 'cm'],
+  'cm-ke-inci': ['length', 'cm', 'in'],
+  'km-ke-mil': ['length', 'km', 'mi'],
+  'kg-ke-pon': ['weight', 'kg', 'lb'],
+  'celsius-ke-fahrenheit': ['temperature', 'c', 'f'],
+}
+
 export default function UnitConverter() {
   const t = useT()
   const en = useLang() === 'en'
-  const [catId, setCatId] = useState<CategoryId>('length')
+  // Landing pages (cm-ke-inci, kg-ke-pon, …) start with their pair picked.
+  const start = PAGES[useRoute().slug] ?? PAGES['']
+  const [catId, setCatId] = useState<CategoryId>(start[0])
   const [input, setInput] = useState('1')
-  const [from, setFrom] = useState('m')
-  const [to, setTo] = useState('cm')
+  const [from, setFrom] = useState(start[1])
+  const [to, setTo] = useState(start[2])
 
   const cat = CATEGORIES.find((c) => c.id === catId)!
   const name = (n: [string, string]) => (en ? n[1] : n[0])

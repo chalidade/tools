@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { ChevronLeft, Code2, Crown, Ellipsis, Github, LayoutGrid, Moon, Sun, Workflow } from 'lucide-react'
-import { InstallButton } from '@/components/InstallButton'
+import { ChevronLeft, Code2, Crown, Ellipsis, Github, LayoutGrid, Moon, Share2, Sun, Workflow } from 'lucide-react'
+import { InstallButton, InstallHintCard, InstallRows, useInstallOffer } from '@/components/InstallButton'
+import { shareTool } from '@/lib/share'
 import { Logo } from '@/components/Logo'
 import { useTheme } from '@/lib/use-theme'
 import { setLang, useLang, useT, type Lang } from '@/lib/i18n'
@@ -57,11 +58,13 @@ export function Header({ tool }: { tool?: Tool }) {
   const forSites = !isNativeApp() && !isPlayApp()
   // Where a store sells toowl Pro (the iOS app): buy or restore from any page.
   const sellsPro = store() !== null
+  const installable = useInstallOffer(tool)
   const ThemeIcon = theme === 'dark' ? Sun : Moon
   const themeLabel = theme === 'dark' ? t('Tema terang', 'Light theme') : t('Tema gelap', 'Dark theme')
 
   return (
     <header className="header-line sticky top-0 z-40 border-b bg-background/85 backdrop-blur-lg">
+      <InstallHintCard tool={tool} />
       {tool && (
         <div className="flex h-14 items-center gap-3 px-3 lg:hidden">
           <a href={pageUrl('', lang)} aria-label={t('Kembali ke beranda', 'Back to home')} className={square}>
@@ -80,6 +83,11 @@ export function Header({ tool }: { tool?: Tool }) {
                     <LayoutGrid className="size-4 text-muted-foreground" />
                     {t('Semua tools', 'All tools')}
                   </a>
+                  <button type="button" onClick={() => void shareTool(tool, lang)} className="flex h-11 w-full items-center gap-3 rounded-xl px-3 active:bg-accent">
+                    <Share2 className="size-4 text-muted-foreground" />
+                    {t('Bagikan tool ini', 'Share this tool')}
+                  </button>
+                  {installable && <InstallRows tool={tool} row="flex h-11 w-full items-center gap-3 rounded-xl px-3 text-left active:bg-accent" />}
                   {forSites && (
                     <a href={pageUrl('embed', lang)} className="flex h-11 items-center gap-3 rounded-xl px-3 active:bg-accent">
                       <Code2 className="size-4 text-muted-foreground" />
@@ -119,7 +127,7 @@ export function Header({ tool }: { tool?: Tool }) {
         </a>
 
         <nav className="flex items-center gap-0.5 sm:gap-1">
-          <InstallButton />
+          <InstallButton tool={tool} />
           {forSites && (
             <a href={pageUrl('embed', lang)} aria-label={t('Untuk website', 'For websites')} className={cn(item, 'gap-2 px-2.5 text-sm sm:px-3')}>
               <Code2 className="size-[18px] sm:size-4" />
