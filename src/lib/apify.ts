@@ -91,7 +91,7 @@ export const APIFY_CATALOG: ApifyActor[] = [
   },
   {
     name: 'office-converter',
-    published: false,
+    published: true,
     title: ['Word, Excel & PowerPoint ke PDF', 'Word, Excel & PowerPoint to PDF'],
     blurb: [
       'DOCX, XLSX, PPTX, DOC, ODT, RTF, CSV ke PDF atau PDF/A, juga DOC ke DOCX dan Excel ke CSV per sheet.',
@@ -283,7 +283,7 @@ export const APIFY_CATALOG: ApifyActor[] = [
   },
   {
     name: 'speech-to-text-whisper',
-    published: false,
+    published: true,
     title: ['Transkrip suara & subtitle (Whisper)', 'Speech to Text & Subtitles (Whisper)'],
     blurb: [
       'Audio atau video jadi teks, SRT dan VTT. 99 bahasa termasuk Indonesia, deteksi otomatis.',
@@ -295,7 +295,7 @@ export const APIFY_CATALOG: ApifyActor[] = [
   },
   {
     name: 'ai-vocal-remover-stem-splitter',
-    published: false,
+    published: true,
     title: ['Pisah vokal & stem lagu (AI)', 'AI Vocal Remover & Stem Splitter'],
     blurb: [
       'Vokal + instrumental (karaoke), atau 4 stem: vokal, drum, bass, lainnya. Model SCNet.',
@@ -307,7 +307,7 @@ export const APIFY_CATALOG: ApifyActor[] = [
   },
   {
     name: 'text-to-speech-mp3',
-    published: false,
+    published: true,
     title: ['Teks ke suara MP3', 'Text to Speech MP3'],
     blurb: [
       'Suara neural bahasa Inggris yang natural, plus eSpeak untuk 100+ bahasa termasuk Indonesia.',

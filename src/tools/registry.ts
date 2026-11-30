@@ -2309,7 +2309,77 @@ const twibbon = (slug: string, title: string, description: string, keywords: str
   faq,
 })
 
+// Landing pages for searches a PDF tool already answers ("kompres pdf 200kb",
+// "putar pdf"): the tool opens preset by its slug (compress-pdf: target size).
+const pdfPage = (
+  variantOf: 'compress-pdf' | 'organize-pdf' | 'split-pdf',
+  slug: string,
+  title: string,
+  description: string,
+  keywords: string[],
+  faq: { q: string; a: string }[],
+): Tool => {
+  const base = {
+    'compress-pdf': { icon: FileArchive, formats: 'PDF → PDF', component: lazy(() => import('./compress-pdf/CompressPdf')) },
+    'organize-pdf': { icon: LayoutGrid, formats: 'PDF → PDF', component: lazy(() => import('./organize-pdf/OrganizePdf')) },
+    'split-pdf': { icon: Scissors, formats: 'PDF → PDF / ZIP', component: lazy(() => import('./split-pdf/SplitPdf')) },
+  }[variantOf]
+  return { slug, variantOf, category: 'pdf', keywords, title, description, faq, ...base }
+}
+
+const compressTo = (slug: string, size: string) =>
+  pdfPage(
+    'compress-pdf',
+    slug,
+    `Kompres PDF ke ${size}`,
+    `Kecilkan PDF sampai di bawah ${size} untuk upload CPNS, lamaran kerja, atau formulir online. Otomatis memilih kualitas terbaik yang muat, langsung di browser tanpa upload.`,
+    [`kompres pdf ${size.toLowerCase().replace(' ', '')}`, `pdf ${size.toLowerCase()}`, 'cpns', 'lamaran', 'perkecil pdf', 'compress pdf'],
+    [
+      { q: `Bagaimana cara mengecilkan PDF jadi ${size}?`, a: `Pilih PDF-nya; target ${size} sudah terpilih. Tekan Kompres: foto di dalamnya dikecilkan bertahap sampai ukurannya muat, dengan kualitas setinggi mungkin.` },
+      { q: `Kalau PDF masih di atas ${size} setelah dikompres?`, a: 'Biarkan pilihan “ubah halaman jadi gambar” tercentang: halaman dirender ulang jadi gambar yang lebih ringan, seperti hasil scan. Kalau tetap terlalu besar, pisahkan halamannya dengan Pisah PDF.' },
+      { q: 'Apakah file saya di-upload?', a: 'Tidak. Semua proses berjalan di browsermu, jadi aman untuk KTP, ijazah, dan dokumen lamaran.' },
+    ],
+  )
+
 const VARIANTS: Tool[] = [
+  compressTo('compress-pdf-100kb', '100 KB'),
+  compressTo('compress-pdf-200kb', '200 KB'),
+  compressTo('compress-pdf-300kb', '300 KB'),
+  compressTo('compress-pdf-500kb', '500 KB'),
+  compressTo('compress-pdf-1mb', '1 MB'),
+  pdfPage(
+    'organize-pdf',
+    'rotate-pdf',
+    'Putar PDF',
+    'Putar halaman PDF yang miring atau terbalik: semua sekaligus atau per halaman, 90° atau 180°, lalu simpan permanen. Tanpa upload.',
+    ['putar pdf', 'rotate pdf', 'pdf terbalik', 'pdf miring', 'landscape', 'portrait', 'balik halaman'],
+    [
+      { q: 'Bagaimana cara memutar PDF?', a: 'Pilih PDF-nya, tekan “Putar semua kanan/kiri” untuk semua halaman atau tombol putar di bawah satu halaman, lalu Simpan PDF.' },
+      { q: 'Apakah hasil putarannya permanen?', a: 'Ya. Halaman disimpan dengan arah barunya, jadi terbuka benar di aplikasi mana pun. Teks tetap bisa diseleksi.' },
+    ],
+  ),
+  pdfPage(
+    'organize-pdf',
+    'delete-pdf-pages',
+    'Hapus Halaman PDF',
+    'Buang halaman PDF yang tidak perlu (halaman kosong, iklan, lampiran) dengan melihat thumbnail-nya, lalu simpan PDF baru. Tanpa upload.',
+    ['hapus halaman pdf', 'delete pdf pages', 'buang halaman', 'remove pages', 'halaman kosong'],
+    [
+      { q: 'Bagaimana menghapus satu halaman dari PDF?', a: 'Pilih PDF-nya, tekan ikon tempat sampah di bawah halaman yang mau dibuang, lalu Simpan PDF.' },
+      { q: 'Salah hapus halaman?', a: 'Tekan “Kembalikan” untuk mengembalikan semua halaman seperti semula sebelum menyimpan.' },
+    ],
+  ),
+  pdfPage(
+    'split-pdf',
+    'extract-pdf-pages',
+    'Ekstrak Halaman PDF',
+    'Ambil halaman tertentu dari PDF jadi file baru: klik halamannya atau tulis rentangnya (mis. 1-3, 7). Tanpa upload.',
+    ['ekstrak halaman pdf', 'extract pdf pages', 'ambil halaman pdf', 'simpan halaman tertentu', 'potong pdf'],
+    [
+      { q: 'Bagaimana mengambil beberapa halaman saja dari PDF?', a: 'Pilih PDF-nya, klik halaman yang mau diambil (atau pakai mode rentang), lalu unduh. Halaman yang dipilih jadi satu PDF baru.' },
+      { q: 'Kualitasnya berubah?', a: 'Tidak. Halaman disalin apa adanya; teks dan gambar tetap sama seperti aslinya.' },
+    ],
+  ),
   twibbon(
     'twibbon-17-agustus',
     'Twibbon 17 Agustus',

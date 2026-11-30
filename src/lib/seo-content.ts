@@ -65,7 +65,7 @@ export const SEO_COPY: Record<string, Partial<Record<Lang, Copy>>> = {
       title: 'Kompres PDF Online Gratis — Perkecil Ukuran PDF Tanpa Upload',
       faq: [
         { q: 'Bagaimana cara memperkecil ukuran file PDF?', a: 'Pilih PDF-nya, pilih tingkat kompresi, lalu tekan Kompres. Foto di dalam PDF dikecilkan sementara teks tetap tajam, lalu ukuran sebelum dan sesudah ditampilkan.' },
-        { q: 'Bagaimana supaya PDF di bawah 1 MB atau 500 KB untuk upload lamaran/CPNS?', a: 'Pakai tingkat kompresi paling kuat. PDF hasil scan atau berisi banyak foto biasanya turun drastis; kalau masih terlalu besar, pisahkan halamannya dengan Pisah PDF.' },
+        { q: 'Bagaimana supaya PDF di bawah 1 MB atau 500 KB untuk upload lamaran/CPNS?', a: 'Pilih “Target ukuran”, lalu 1 MB, 500 KB, 200 KB, atau isi angkanya sendiri. Foto di dalam PDF dikecilkan sampai muat dengan kualitas setinggi mungkin; kalau belum cukup, halaman bisa diubah jadi gambar seperti hasil scan.' },
         { q: 'Apakah kompres PDF di sini aman untuk dokumen pribadi?', a: 'Aman. File tidak di-upload ke mana pun; seluruh proses berjalan di browsermu.' },
       ],
     },

@@ -581,6 +581,46 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'Why is my photo hidden behind the frame?', a: 'A twibbon frame has to be a PNG with a transparent window. A JPG, or a PNG without transparency, covers the photo; ask the organiser for the PNG.' },
     ],
   },
+  'compress-pdf-100kb': {
+    title: 'Compress PDF to 100 KB',
+    description: 'Shrink a PDF to under 100 KB for job applications or online forms. Picks the best quality that fits, right in your browser, no upload.',
+    faq: [{ q: 'How do I get a PDF under 100 KB?', a: 'Pick the PDF; the 100 KB target is already chosen. Press Compress: the photos inside are shrunk step by step until it fits, at the highest quality that does.' }],
+  },
+  'compress-pdf-200kb': {
+    title: 'Compress PDF to 200 KB',
+    description: 'Shrink a PDF to under 200 KB for job applications or online forms. Picks the best quality that fits, right in your browser, no upload.',
+    faq: [{ q: 'How do I get a PDF under 200 KB?', a: 'Pick the PDF; the 200 KB target is already chosen. Press Compress: the photos inside are shrunk step by step until it fits, at the highest quality that does.' }],
+  },
+  'compress-pdf-300kb': {
+    title: 'Compress PDF to 300 KB',
+    description: 'Shrink a PDF to under 300 KB for job applications or online forms. Picks the best quality that fits, right in your browser, no upload.',
+    faq: [{ q: 'How do I get a PDF under 300 KB?', a: 'Pick the PDF; the 300 KB target is already chosen. Press Compress: the photos inside are shrunk step by step until it fits, at the highest quality that does.' }],
+  },
+  'compress-pdf-500kb': {
+    title: 'Compress PDF to 500 KB',
+    description: 'Shrink a PDF to under 500 KB for job applications or online forms. Picks the best quality that fits, right in your browser, no upload.',
+    faq: [{ q: 'How do I get a PDF under 500 KB?', a: 'Pick the PDF; the 500 KB target is already chosen. Press Compress: the photos inside are shrunk step by step until it fits, at the highest quality that does.' }],
+  },
+  'compress-pdf-1mb': {
+    title: 'Compress PDF to 1 MB',
+    description: 'Shrink a PDF to under 1 MB for job applications or online forms. Picks the best quality that fits, right in your browser, no upload.',
+    faq: [{ q: 'How do I get a PDF under 1 MB?', a: 'Pick the PDF; the 1 MB target is already chosen. Press Compress: the photos inside are shrunk step by step until it fits, at the highest quality that does.' }],
+  },
+  'rotate-pdf': {
+    title: 'Rotate PDF',
+    description: 'Rotate sideways or upside-down PDF pages: all at once or one by one, 90° or 180°, saved for good. No upload.',
+    faq: [{ q: 'How do I rotate a PDF?', a: 'Pick the PDF, press “Rotate all right/left” or the rotate buttons under one page, then Save PDF.' }],
+  },
+  'delete-pdf-pages': {
+    title: 'Delete PDF Pages',
+    description: 'Remove pages you don’t need (blank pages, ads, attachments) by their thumbnails, then save a new PDF. No upload.',
+    faq: [{ q: 'How do I delete one page from a PDF?', a: 'Pick the PDF, press the bin icon under the page, then Save PDF.' }],
+  },
+  'extract-pdf-pages': {
+    title: 'Extract PDF Pages',
+    description: 'Take chosen pages out of a PDF into a new file: click them or type ranges (e.g. 1-3, 7). No upload.',
+    faq: [{ q: 'How do I keep only some pages of a PDF?', a: 'Pick the PDF, click the pages you want (or use ranges), then download. The chosen pages become one new PDF.' }],
+  },
   'twibbon-17-agustus': {
     title: 'Indonesian Independence Day Twibbon (17 August)',
     description: 'A free red-and-white 17 August twibbon: put your photo in the frame, edit the texts and your name, and download it for your status or profile picture.',
