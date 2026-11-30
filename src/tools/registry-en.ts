@@ -644,6 +644,8 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
   'sensor-foto': { title: 'Censor Photo', description: 'Cover ID numbers, faces, licence plates or addresses with a box or brush — black block, pixelate or blur.', keywords: ['censor', 'blur', 'redact', 'hide', 'pixelate', 'face', 'privacy'] },
   'extract-frames': { title: 'Extract Video Frames', description: 'Grab video frames as full-resolution images — one by one or every N seconds.', keywords: ['screenshot', 'frame', 'still'] },
   'change-speed': { title: 'Change Speed', description: 'Speed up or slow down video and audio (0.25×–4×) while keeping the pitch natural.', keywords: ['speed', 'slow motion', 'fast'] },
+  'edit-video': { title: 'Light Video Editor', description: 'Rotate 90°, crop to 1:1 / 9:16 / 16:9, remove the sound, and join several clips into one MP4.', formats: 'MP4 / MOV / WebM / MKV → MP4', keywords: ['rotate', 'crop', 'mute', 'merge video', 'join videos', 'sideways video'] },
+  'ubah-nada': { title: 'Song Key Changer', description: 'Raise or lower a song\'s key by semitones (−12 to +12) without changing the tempo, with a preview before saving.', formats: 'MP3 / M4A / WAV / OGG / FLAC → MP3 / M4A / WAV', keywords: ['pitch shift', 'key changer', 'transpose', 'semitone', 'karaoke', 'change key'] },
   transkrip: {
     title: 'Speech to Text Transcription',
     description: 'Turn recordings, voice notes, or videos into text with AI on your device — edit it, then download TXT, SRT, or VTT.',

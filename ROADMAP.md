@@ -534,10 +534,10 @@ sesudahnya.
 
 ## Hari 45 — 2026-12-01 · Video & nada
 
-- [ ] **Edit Video Ringan** (`#/edit-video`): putar 90°, crop, hapus suara,
+- [x] **Edit Video Ringan** (`#/edit-video`): putar 90°, crop, hapus suara,
   dan gabung beberapa klip jadi satu MP4. Pakai Mediabunny lewat
   `src/lib/media.ts` (`probeMedia`, `convertMedia`), sama seperti Potong Video.
-- [ ] **Ubah Nada Lagu** (`#/ubah-nada`): naik atau turunkan kunci per
+- [x] **Ubah Nada Lagu** (`#/ubah-nada`): naik atau turunkan kunci per
   semiton (−12 sampai +12) tanpa mengubah tempo, untuk karaoke atau latihan
   di kunci yang lebih nyaman. Pakai ulang `TimeStretch` dan `Resample` dari
   Ubah Kecepatan (ubah nada = regangkan waktu lalu resample). Pratinjau

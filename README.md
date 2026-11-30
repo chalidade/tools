@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-153 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+155 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-toowl.my.id-c8f031)](https://toowl.my.id/)
@@ -40,7 +40,7 @@ browser's own media encoders, and a library is downloaded only when you open the
 
 ## Tools
 
-All 153, grouped the way the site groups them. Each name links to the live tool.
+All 155, grouped the way the site groups them. Each name links to the live tool.
 
 **Open Documents**
 - [PDF Reader](https://toowl.my.id/en/pdf-reader/): pages drawn by pdf.js with its text layer on top (select, copy, Ctrl+F), working links, password-protected PDFs, zoom, page jump, full screen
@@ -110,6 +110,8 @@ Each reader opens the other three formats too.
 - [Split Photo for Grid & Carousel](https://toowl.my.id/en/grid-instagram/): one photo into 3, 6 or 9 Instagram tiles or seamless carousel slides, with upload order, JPG/PNG or ZIP
 - [GIF ⇄ MP4](https://toowl.my.id/en/gif-mp4/), [Extract Video Frames](https://toowl.my.id/en/extract-frames/)
 - [Change Speed](https://toowl.my.id/en/change-speed/): 0.25× to 4× with the pitch kept natural (a hand-written WSOLA time-stretch)
+- [Light Video Editor](https://toowl.my.id/en/edit-video/): rotate 90°, crop to 1:1 / 9:16 / 16:9 / 4:3 / 4:5, remove the sound, join several clips into one MP4
+- [Song Key Changer](https://toowl.my.id/en/ubah-nada/): −12 to +12 semitones without changing tempo (WSOLA stretch + resample), 20-second preview before saving
 - [Speech to Text](https://toowl.my.id/en/transkrip/): turns recordings, voice notes or videos into editable text with a self-hosted Whisper base model running on the device, exported as TXT, SRT or VTT
 - [Noise Remover](https://toowl.my.id/en/denoise/): removes background noise, hiss and hum from voices in video or audio with DeepFilterNet 3 or RNNoise (self-hosted wasm), latency compensated so lips stay in sync
 - [Add Music to Video](https://toowl.my.id/en/add-music/): background music under a video with volume, loop, fade and automatic ducking when someone talks
