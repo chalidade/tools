@@ -4,6 +4,7 @@ import { CATEGORIES_EN, TOOLS_EN } from './registry-en'
 import {
   FileOutput,
   TableProperties,
+  ArrowLeftRight,
   Dices,
   Vault,
   UsersRound,
@@ -938,7 +939,22 @@ const ALL_TOOLS: Tool[] = [
     badge: 'Baru',
     component: lazy(() => import('./compress-video/CompressVideo')),
     package: { name: '@chalidade/compress-video', element: 'compress-video', dir: 'compress-video', published: false },
+  },  {
+    slug: 'convert-video',
+    category: 'media',
+    keywords: ['ubah format video', 'konversi video', 'convert video', 'mov', 'mp4', 'webm', 'mkv', 'iphone', 'resolusi', 'video converter'],
+    title: 'Ubah Format Video',
+    description: 'Ubah video MOV, MKV, WebM, dan MP4 ke format lain. Kalau codec-nya cocok, disalin tanpa encode ulang — cepat dan kualitas sama.',
+    icon: Clapperboard,
+    formats: 'MP4 / MOV / WebM / MKV ⇄ MP4 / WebM / MOV / MKV',
+    badge: 'Baru',
+    component: lazy(() => import('./convert-video/ConvertVideo')),
+    faq: [
+      { q: 'Kenapa MOV ke MP4 di sini cepat sekali?', a: 'Video dari iPhone dan kamera biasanya sudah H.264/HEVC, codec yang juga dipakai MP4. Isinya cukup dipindah ke wadah MP4 tanpa encode ulang, jadi selesai dalam hitungan detik dan kualitasnya sama persis.' },
+      { q: 'Bisa mengecilkan resolusi sekalian?', a: 'Bisa. Pilih 1080p, 720p, 480p, atau 360p; videonya lalu di-encode ulang dengan kualitas yang kamu pilih.' },
+    ],
   },
+
   {
     slug: 'crop-resize-image',
     category: 'media',
@@ -2219,7 +2235,22 @@ const ALL_TOOLS: Tool[] = [
     formats: 'XLSX / CSV → XLSX / CSV / ZIP',
     badge: 'Baru',
     component: lazy(() => import('./merge-excel/MergeExcel')),
+  },  {
+    slug: 'convert-excel',
+    category: 'productivity',
+    keywords: ['excel', 'xlsx', 'csv', 'json', 'konversi', 'convert', 'ubah', 'spreadsheet', 'tabel', 'excel to csv', 'csv to excel', 'excel to json', 'json to excel'],
+    title: 'Excel ⇄ CSV ⇄ JSON',
+    description: 'Ubah Excel ke CSV atau JSON, dan CSV/JSON ke Excel. Semua sheet ikut; pilih pemisah koma atau titik koma.',
+    icon: ArrowLeftRight,
+    formats: 'XLSX / CSV / JSON ⇄ XLSX / CSV / JSON',
+    badge: 'Baru',
+    component: lazy(() => import('./convert-excel/ConvertExcel')),
+    faq: [
+      { q: 'CSV hasil ubahan berantakan saat dibuka di Excel?', a: 'Excel dengan pengaturan bahasa Indonesia memakai titik koma sebagai pemisah. Pilih “Titik koma ;” sebelum mengunduh.' },
+      { q: 'Nomor HP atau kode yang diawali 0 hilang nol-nya?', a: 'Tidak. Angka yang diawali 0 (0812…, 007) tetap disimpan sebagai teks; angka biasa jadi angka.' },
+    ],
   },
+
   {
     slug: 'markdown-to-pdf',
     category: 'to-pdf',
@@ -2309,7 +2340,45 @@ const compressTo = (slug: string, size: string) =>
     ],
   )
 
+// Landing pages for converter searches ("heic ke jpg", "mov ke mp4", "excel ke csv"):
+// the same tool, opened with that output picked (each reads useRoute().slug).
+const CONVERTERS = {
+  'convert-image': { category: 'media', icon: Repeat, component: lazy(() => import('./convert-image/ConvertImage')) },
+  'compress-audio': { category: 'media', icon: FileAudio, component: lazy(() => import('./compress-audio/CompressAudio')) },
+  'convert-video': { category: 'media', icon: Clapperboard, component: lazy(() => import('./convert-video/ConvertVideo')) },
+  'gif-mp4': { category: 'media', icon: Film, component: lazy(() => import('./gif-mp4/GifMp4')) },
+  'convert-excel': { category: 'productivity', icon: ArrowLeftRight, component: lazy(() => import('./convert-excel/ConvertExcel')) },
+} as const
+const convertPage = (
+  variantOf: keyof typeof CONVERTERS,
+  slug: string,
+  title: string,
+  formats: string,
+  description: string,
+  keywords: string[],
+  faq: { q: string; a: string }[],
+): Tool => ({ slug, variantOf, title, formats, description, keywords, faq, ...CONVERTERS[variantOf] })
+
+const NO_UPLOAD = { q: 'Apakah file saya di-upload?', a: 'Tidak. Konversi berjalan di browsermu sendiri; file tidak pernah dikirim ke server.' }
+
 const VARIANTS: Tool[] = [
+  convertPage('convert-image', 'heic-to-jpg', 'HEIC ke JPG', 'HEIC → JPG', 'Ubah foto HEIC dari iPhone jadi JPG yang bisa dibuka di mana saja: Windows, Android, WhatsApp, dan formulir online. Banyak foto sekaligus, tanpa upload.', ['heic ke jpg', 'heic to jpg', 'foto iphone', 'heif', 'buka heic'], [{ q: 'Kenapa foto iPhone tidak bisa dibuka di Windows atau formulir online?', a: 'iPhone menyimpan foto dalam format HEIC yang belum didukung banyak aplikasi. Ubah ke JPG di sini; kualitasnya bisa diatur dan semua foto diproses sekaligus.' }, NO_UPLOAD]),
+  convertPage('convert-image', 'webp-to-jpg', 'WebP ke JPG', 'WebP → JPG', 'Ubah gambar WebP (dari web atau WhatsApp) jadi JPG yang bisa dipakai di aplikasi apa pun. Banyak gambar sekaligus, tanpa upload.', ['webp ke jpg', 'webp to jpg', 'gambar webp', 'ubah webp'], [{ q: 'Kenapa gambar yang saya simpan dari web berformat WebP?', a: 'Banyak situs memakai WebP karena lebih ringan. Beberapa aplikasi lama tidak bisa membukanya; ubah ke JPG di sini.' }, NO_UPLOAD]),
+  convertPage('convert-image', 'webp-to-png', 'WebP ke PNG', 'WebP → PNG', 'Ubah WebP jadi PNG tanpa kehilangan kualitas, dengan latar transparan tetap transparan. Tanpa upload.', ['webp ke png', 'webp to png', 'transparan'], [{ q: 'Latar transparan WebP tetap transparan?', a: 'Ya. PNG menyimpan transparansi, jadi latar yang bening tetap bening.' }, NO_UPLOAD]),
+  convertPage('convert-image', 'png-to-jpg', 'PNG ke JPG', 'PNG → JPG', 'Ubah PNG jadi JPG yang jauh lebih kecil untuk dikirim atau di-upload. Atur kualitasnya, banyak gambar sekaligus, tanpa upload.', ['png ke jpg', 'png to jpg', 'perkecil png'], [{ q: 'Latar transparan PNG jadi apa di JPG?', a: 'JPG tidak punya transparansi, jadi latar bening diganti putih.' }, NO_UPLOAD]),
+  convertPage('convert-image', 'jpg-to-png', 'JPG ke PNG', 'JPG → PNG', 'Ubah foto JPG jadi PNG tanpa kompresi tambahan. Banyak gambar sekaligus, tanpa upload.', ['jpg ke png', 'jpg to png', 'jpeg ke png'], [{ q: 'Apakah JPG ke PNG membuat foto lebih tajam?', a: 'Tidak menambah detail, tapi tidak menambah kerusakan lagi saat diedit dan disimpan berulang kali.' }, NO_UPLOAD]),
+  convertPage('convert-image', 'jpg-to-webp', 'JPG ke WebP', 'JPG / PNG → WebP', 'Ubah JPG atau PNG jadi WebP yang lebih ringan untuk website. Banyak gambar sekaligus, tanpa upload.', ['jpg ke webp', 'png ke webp', 'to webp', 'website', 'seo'], [{ q: 'Kenapa WebP bagus untuk website?', a: 'Ukurannya biasanya 25–35% lebih kecil dari JPG dengan tampilan yang sama, jadi halaman lebih cepat dimuat.' }, NO_UPLOAD]),
+  convertPage('compress-audio', 'video-to-mp3', 'Video ke MP3', 'Video → MP3', 'Ambil suara dari video MP4, MOV, atau WebM jadi MP3 — untuk lagu, ceramah, atau rekaman rapat. Tanpa upload, tanpa batas ukuran.', ['video ke mp3', 'mp4 ke mp3', 'mp4 to mp3', 'video to mp3', 'ambil suara video', 'ekstrak audio'], [{ q: 'Bagaimana mengubah video jadi MP3?', a: 'Pilih videonya, MP3 dan 128 kbps sudah terpilih, lalu tekan Kompres dan unduh. Bisa juga pilih AAC (M4A) atau Opus.' }, NO_UPLOAD]),
+  convertPage('compress-audio', 'wav-to-mp3', 'WAV ke MP3', 'WAV / M4A / FLAC → MP3', 'Ubah WAV, M4A, FLAC, atau OGG jadi MP3 yang jauh lebih kecil, dengan bitrate yang bisa diatur. Tanpa upload.', ['wav ke mp3', 'wav to mp3', 'm4a ke mp3', 'flac ke mp3', 'ogg ke mp3', 'rekaman ke mp3'], [{ q: 'Berapa bitrate MP3 yang bagus?', a: '128 kbps sudah sulit dibedakan dari aslinya untuk musik; 64 kbps cukup untuk suara dan podcast.' }, NO_UPLOAD]),
+  convertPage('convert-video', 'mov-to-mp4', 'MOV ke MP4', 'MOV → MP4', 'Ubah video MOV dari iPhone atau kamera jadi MP4 yang bisa diputar di mana saja. Biasanya tanpa encode ulang: cepat dan kualitas sama. Tanpa upload.', ['mov ke mp4', 'mov to mp4', 'video iphone', 'quicktime'], [{ q: 'Apakah kualitas video turun?', a: 'Biasanya tidak sama sekali: video iPhone sudah H.264/HEVC, jadi cukup dipindah ke wadah MP4 tanpa encode ulang.' }, NO_UPLOAD]),
+  convertPage('convert-video', 'mkv-to-mp4', 'MKV ke MP4', 'MKV → MP4', 'Ubah video MKV jadi MP4 supaya bisa diputar di HP, TV, dan editor video. Tanpa upload.', ['mkv ke mp4', 'mkv to mp4', 'film', 'matroska'], [{ q: 'Kenapa MKV tidak bisa diputar di HP atau TV?', a: 'Banyak perangkat tidak mengenali wadah MKV meski isinya H.264. Pindahkan ke MP4 di sini; kalau codec-nya cocok, tidak perlu encode ulang.' }, NO_UPLOAD]),
+  convertPage('convert-video', 'webm-to-mp4', 'WebM ke MP4', 'WebM → MP4', 'Ubah video WebM (rekaman layar, unduhan web) jadi MP4 untuk WhatsApp, Instagram, dan editor video. Tanpa upload.', ['webm ke mp4', 'webm to mp4', 'rekaman layar'], [{ q: 'Kenapa WebM ke MP4 butuh waktu lebih lama?', a: 'WebM memakai codec VP8/VP9 yang tidak cocok untuk MP4 di banyak aplikasi, jadi videonya di-encode ulang ke H.264.' }, NO_UPLOAD]),
+  convertPage('convert-video', 'mp4-to-webm', 'MP4 ke WebM', 'MP4 → WebM', 'Ubah MP4 jadi WebM (VP9) yang ringan untuk website. Tanpa upload.', ['mp4 ke webm', 'mp4 to webm', 'video website', 'vp9'], [{ q: 'Kapan sebaiknya memakai WebM?', a: 'Untuk video di website: ukurannya sering lebih kecil dari MP4 dengan kualitas sama, dan didukung semua browser modern.' }, NO_UPLOAD]),
+  convertPage('gif-mp4', 'video-to-gif', 'Video ke GIF', 'Video → GIF', 'Ubah potongan video MP4, MOV, atau WebM jadi GIF animasi. Pilih bagian, ukuran, dan frame rate. Tanpa upload.', ['video ke gif', 'mp4 ke gif', 'mp4 to gif', 'buat gif', 'meme', 'stiker'], [{ q: 'Bagaimana membuat GIF dari video?', a: 'Pilih videonya, tentukan awal dan akhir potongan, atur lebar dan frame rate, lalu unduh GIF-nya.' }, NO_UPLOAD]),
+  convertPage('convert-excel', 'excel-to-csv', 'Excel ke CSV', 'XLSX → CSV', 'Ubah file Excel (.xlsx) jadi CSV, semua sheet sekaligus, dengan pemisah koma atau titik koma. Tanpa upload.', ['excel ke csv', 'xlsx ke csv', 'excel to csv', 'xlsx to csv'], [{ q: 'File punya beberapa sheet?', a: 'Tiap sheet jadi satu file CSV, dikumpulkan dalam satu ZIP.' }, NO_UPLOAD]),
+  convertPage('convert-excel', 'csv-to-excel', 'CSV ke Excel', 'CSV → XLSX', 'Ubah CSV jadi file Excel (.xlsx) yang rapi: judul kolom tebal dan dibekukan, angka tetap angka. Pemisah koma, titik koma, atau tab dikenali otomatis. Tanpa upload.', ['csv ke excel', 'csv ke xlsx', 'csv to excel', 'csv to xlsx'], [{ q: 'CSV saya pakai titik koma, bisa?', a: 'Bisa. Pemisah koma, titik koma, dan tab dikenali otomatis.' }, NO_UPLOAD]),
+  convertPage('convert-excel', 'excel-to-json', 'Excel ke JSON', 'XLSX / CSV → JSON', 'Ubah Excel atau CSV jadi JSON: baris pertama jadi nama kolom, tiap baris jadi satu objek. Untuk API, aplikasi, dan database. Tanpa upload.', ['excel ke json', 'excel to json', 'xlsx to json', 'spreadsheet json'], [{ q: 'Bentuk JSON-nya seperti apa?', a: 'Array objek, misalnya [{"Nama": "Ani", "Umur": 20}]. Kalau ada beberapa sheet, jadi objek dengan nama sheet sebagai kunci.' }, NO_UPLOAD]),
+  convertPage('convert-excel', 'json-to-excel', 'JSON ke Excel', 'JSON → XLSX', 'Ubah JSON (array objek) jadi tabel Excel: tiap kunci jadi kolom, tiap objek jadi satu baris. Tanpa upload.', ['json ke excel', 'json to excel', 'json to xlsx', 'json ke tabel'], [{ q: 'JSON seperti apa yang bisa dibuka?', a: 'Array objek ([{...}, {...}]), array baris ([[...], [...]]), atau objek berisi array per sheet. Objek bersarang ditulis sebagai teks JSON di selnya.' }, NO_UPLOAD]),
   compressTo('compress-pdf-100kb', '100 KB'),
   compressTo('compress-pdf-200kb', '200 KB'),
   compressTo('compress-pdf-300kb', '300 KB'),

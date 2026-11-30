@@ -7,6 +7,7 @@ import { Segmented } from '@/components/tool/Segmented'
 import { downloadBlob } from '@/lib/download'
 import { tr, useT } from '@/lib/i18n'
 import { formatBytes } from '@/lib/image'
+import { useRoute } from '@/lib/route'
 import { convertImage, targetName, type Converted, type Target } from './convert'
 import { isHeic } from './heic'
 
@@ -30,10 +31,21 @@ const FORMATS: { value: Target; label: string }[] = [
 
 let nextId = 0
 
+/** Landing pages (variantOf convert-image) open with their output picked. */
+const VARIANT_TARGET: Record<string, Target> = {
+  'heic-to-jpg': 'image/jpeg',
+  'webp-to-jpg': 'image/jpeg',
+  'png-to-jpg': 'image/jpeg',
+  'webp-to-png': 'image/png',
+  'jpg-to-png': 'image/png',
+  'jpg-to-webp': 'image/webp',
+}
+
 export default function ConvertImage() {
   const t = useT()
   const [items, setItems] = useState<Item[]>([])
-  const [target, setTarget] = useState<Target>('image/jpeg')
+  const route = useRoute()
+  const [target, setTarget] = useState<Target>(() => VARIANT_TARGET[route.slug] ?? 'image/jpeg')
   const [quality, setQuality] = useState(0.9)
   const [busy, setBusy] = useState(false)
   const addRef = useRef<HTMLInputElement>(null)

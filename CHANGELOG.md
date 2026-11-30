@@ -3,6 +3,12 @@
 Catatan harian apa yang berubah di [tools](https://toowl.my.id/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-11-30 — Converter file: video, Excel ⇄ CSV ⇄ JSON, dan 17 halaman converter
+
+- **Ubah Format Video** (`#/convert-video`): MP4, MOV, WebM, MKV ⇄ MP4, WebM, MOV, MKV, dengan pilihan resolusi (asli sampai 360p), kualitas, dan hapus suara. Kalau codec sumber cocok dengan wadah baru dan resolusinya tetap, video disalin tanpa encode ulang (MOV/MKV iPhone → MP4 dalam hitungan detik, kualitas sama). MP4/MOV hanya menyalin H.264/HEVC + AAC/MP3; VP9/Opus di-encode ulang ke H.264/AAC supaya bisa diputar di iPhone, WhatsApp, dan TV.
+- **Excel ⇄ CSV ⇄ JSON** (`#/convert-excel`): semua sheet ikut (CSV banyak sheet jadi ZIP), pemisah koma/titik koma/tab, pratinjau 8 baris. Angka dari CSV jadi angka, tapi "0812…"/"007" tetap teks. JSON dibaca dari array objek, array baris, atau objek berisi array per sheet. Pakai ulang `readFile`/`buildWorkbook` dari Gabung Excel.
+- Halaman converter baru (`variantOf`, output sudah terpilih): **HEIC ke JPG, WebP ke JPG, WebP ke PNG, PNG ke JPG, JPG ke PNG, JPG ke WebP** (Ubah Format Gambar), **Video ke MP3, WAV ke MP3** (Kompres Audio, mulai 128 kbps), **MOV ke MP4, MKV ke MP4, WebM ke MP4, MP4 ke WebM** (Ubah Format Video), **Video ke GIF** (GIF ⇄ MP4), **Excel ke CSV, CSV ke Excel, Excel ke JSON, JSON ke Excel**.
+
 ## 2026-11-30 — Kompres PDF ke ukuran target & halaman PDF baru
 
 - **Kompres PDF → Target ukuran**: pilih maksimal 100 KB, 200 KB, 300 KB, 500 KB, 1 MB, 2 MB, atau isi sendiri. Foto di dalam PDF dikecilkan bertahap (pencarian biner dari tajam ke kasar) dan dipilih kualitas tertinggi yang masih muat, jadi teks tetap bisa diseleksi. Kalau belum cukup, halaman bisa dirender jadi gambar JPEG seperti hasil scan (opsional, tercentang default, dan diberi tahu di hasil). `compressToSize` di `src/tools/compress-pdf/compress.ts`, `rasterize.ts`; `compressPdf` sekarang juga menerima `{ maxSide, quality }`.
