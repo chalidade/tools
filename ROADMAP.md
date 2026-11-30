@@ -1151,6 +1151,56 @@ PDF gabungan.
   `{{nama}}` yang ditanya saat menyalin; di perangkat, backup file. Ingatkan
   untuk tidak menyimpan kata sandi di sini (arahkan ke Brankas).
 
+## Hari 45aa — 2026-12-27 · Hiburan: anak & keluarga
+
+Masuk kategori Hiburan & Permainan. Semua gambar, soal, dan data buatan
+sendiri atau domain publik; tanpa iklan dan tanpa tautan keluar di layar
+bermain anak.
+
+- [ ] **Buku Mewarnai** (`#/mewarnai`): gambar garis SVG buatan sendiri
+  (hewan, kendaraan, buah, huruf, angka, motif batik sederhana), isi warna
+  dengan ketukan (flood fill per bidang) atau kuas, palet besar, batalkan,
+  simpan PNG dan cetak halaman kosongnya. Bisa juga dari foto sendiri yang
+  dijadikan garis (deteksi tepi).
+- [ ] **Puzzle dari Foto Sendiri** (`#/puzzle-foto`): foto → jigsaw (bentuk
+  potongan dibangkitkan sendiri, 3×3–8×8, seret dan menempel) atau puzzle
+  geser; gambar contoh bawaan buatan sendiri, timer, dan jumlah langkah.
+- [ ] **Hitung Cepat & Belajar Baca** (`#/hitung-cepat`): latihan + − × ÷
+  per tingkat dengan waktu dan bintang, tabel perkalian; kenal huruf, angka,
+  dan suku kata dengan suara (Teks ke Suara) untuk TK/SD awal. Rekor di
+  perangkat.
+- [ ] **Kuis Indonesia** (`#/kuis-indonesia`): tebak provinsi dari peta
+  (peta digambar dari data batas wilayah berlisensi terbuka; sebut sumbernya),
+  ibu kota, bendera negara (SVG domain publik), pahlawan nasional, dan lagu
+  daerah (judul ⇄ asal). Data di satu file dengan sumber; mode belajar dan
+  mode kuis berwaktu.
+
+## Hari 45ab — 2026-12-28 · Hiburan: kreatif & klasik
+
+- [ ] **Pixel Art Maker** (`#/pixel-art`): kanvas 8×8–128×128, pensil,
+  penghapus, ember, garis, cermin, palet (bawaan dan sendiri), lapisan
+  sederhana dan frame animasi; ekspor PNG diperbesar tanpa blur dan GIF
+  (gifenc).
+- [ ] **Avatar Maker** (`#/avatar`): wajah kartun dari bagian SVG buatan
+  sendiri (bentuk wajah, kulit, rambut, mata, alis, mulut, kacamata, hijab,
+  peci, baju, latar), acak dengan satu tombol, unduh PNG/SVG persegi atau
+  bulat.
+- [ ] **Generator Nama** (`#/generator-nama`): nama bayi dengan arti dan
+  asal bahasa (data disusun sendiri di satu file, saring huruf awal/jumlah
+  suku kata/asal), rangkai dua–tiga kata; nama tim/grup, username, dan nama
+  usaha dari kata kunci dan pola. Simpan favorit.
+- [ ] **Solitaire, Ranjau & Ular** (`#/game-klasik`): Klondike solitaire,
+  ranjau (ukuran dan jumlah ranjau, ketukan pertama aman), dan ular; kartu,
+  papan, dan suara buatan sendiri, kontrol sentuh, rekor di perangkat.
+- [ ] **Susun Kata & Anagram** (`#/susun-kata`): huruf acak → sebanyak
+  mungkin kata bahasa Indonesia; daftar kata dari sumber berlisensi terbuka
+  (cek lisensi, sebut sumber) yang disaring dari kata kasar; mode berwaktu
+  dan pemecah anagram.
+- [ ] **Kartu Remi Virtual & Putar Botol** (`#/kartu-remi`): kocok dan bagi
+  kartu ke N pemain (tiap pemain melihat tangannya bergantian), tarik kartu
+  acak, dek dengan/ tanpa joker; botol putar dengan nama pemain. Kartu
+  digambar sendiri.
+
 ## Hari 46 — 2026-12-02 · Audio & suara
 
 - [x] **Teks ke Suara** (`#/text-to-speech`, dirilis lebih awal 2026-11-28):
