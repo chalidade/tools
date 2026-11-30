@@ -4,6 +4,8 @@ import { CATEGORIES_EN, TOOLS_EN } from './registry-en'
 import {
   FileOutput,
   TableProperties,
+  ImageMinus,
+  FileStack,
   Archive,
   ArrowLeftRight,
   Dices,
@@ -536,7 +538,23 @@ const ALL_TOOLS: Tool[] = [
     formats: 'PDF → PDF',
     component: lazy(() => import('./compress-pdf/CompressPdf')),
     package: { name: '@chalidade/compress-pdf', element: 'compress-pdf', dir: 'compress-pdf', published: true },
+  },  {
+    slug: 'compress-office',
+    category: 'pdf',
+    keywords: ['kompres', 'perkecil', 'kecilkan', 'word', 'docx', 'powerpoint', 'ppt', 'pptx', 'excel', 'xlsx', 'odt', 'odp', 'presentasi', 'skripsi', 'makalah', 'compress', 'email'],
+    title: 'Kompres Word, PowerPoint & Excel',
+    description: 'Perkecil DOCX, PPTX, dan XLSX dengan mengecilkan gambar di dalamnya — teks dan tata letak tidak berubah.',
+    icon: FileStack,
+    formats: 'DOCX / PPTX / XLSX → sama, lebih kecil',
+    badge: 'Baru',
+    component: lazy(() => import('./compress-office/CompressOffice')),
+    faq: [
+      { q: 'Kenapa file PowerPoint atau Word saya besar sekali?', a: 'Hampir selalu karena foto di dalamnya: foto dari HP disimpan dengan resolusi penuh (4000 px atau lebih) meski tampil kecil di slide. Tool ini mengecilkan foto itu ke ukuran yang wajar tanpa mengubah posisinya.' },
+      { q: 'Apakah isi dan format dokumen berubah?', a: 'Tidak. Teks, tata letak, animasi, dan ukuran gambar di halaman tetap; hanya resolusi dan kompresi gambarnya yang dikurangi.' },
+      { q: 'Apakah file saya di-upload?', a: 'Tidak. Semua proses berjalan di browsermu.' },
+    ],
   },
+
   {
     slug: 'pdf-to-markdown',
     category: 'from-pdf',
@@ -1158,7 +1176,22 @@ const ALL_TOOLS: Tool[] = [
     badge: 'Baru',
     component: lazy(() => import('./compress-image/CompressImage')),
     package: { name: '@chalidade/compress-image', element: 'compress-image', dir: 'compress-image', published: true },
+  },  {
+    slug: 'compress-gif',
+    category: 'media',
+    keywords: ['gif', 'kompres', 'perkecil', 'kecilkan', 'animasi', 'stiker', 'meme', 'compress gif', 'optimize gif'],
+    title: 'Kompres GIF',
+    description: 'Perkecil GIF animasi: kurangi lebar, jumlah warna, atau frame — transparansi tetap.',
+    icon: ImageMinus,
+    formats: 'GIF → GIF',
+    badge: 'Baru',
+    component: lazy(() => import('./compress-gif/CompressGif')),
+    faq: [
+      { q: 'Cara paling ampuh mengecilkan GIF?', a: 'Kecilkan lebarnya dulu (mis. 320 px), lalu kurangi warna ke 64. Mengambil ½ frame juga memangkas ukuran hampir separuh, dengan gerakan sedikit kurang halus.' },
+      { q: 'Apakah file saya di-upload?', a: 'Tidak. Semua proses berjalan di browsermu.' },
+    ],
   },
+
   {
     slug: 'trim-media',
     category: 'media',
@@ -2392,6 +2425,9 @@ const CONVERTERS = {
   'convert-video': { category: 'media', icon: Clapperboard, component: lazy(() => import('./convert-video/ConvertVideo')) },
   'gif-mp4': { category: 'media', icon: Film, component: lazy(() => import('./gif-mp4/GifMp4')) },
   'convert-excel': { category: 'productivity', icon: ArrowLeftRight, component: lazy(() => import('./convert-excel/ConvertExcel')) },
+  'compress-image': { category: 'media', icon: ImageDown, component: lazy(() => import('./compress-image/CompressImage')) },
+  'compress-video': { category: 'media', icon: FileVideo, component: lazy(() => import('./compress-video/CompressVideo')) },
+  'compress-office': { category: 'pdf', icon: FileStack, component: lazy(() => import('./compress-office/CompressOffice')) },
   'markdown-to-pdf': { category: 'to-pdf', icon: FileOutput, component: lazy(() => import('./markdown-to-pdf/MarkdownToPdf')) },
   'epub-to-pdf': { category: 'to-pdf', icon: BookOpenText, component: lazy(() => import('./epub-to-pdf/EpubToPdf')) },
   'json-xml': { category: 'dev', icon: Braces, component: lazy(() => import('./json-xml/JsonXml')) },
@@ -2409,6 +2445,19 @@ const convertPage = (
 const NO_UPLOAD = { q: 'Apakah file saya di-upload?', a: 'Tidak. Konversi berjalan di browsermu sendiri; file tidak pernah dikirim ke server.' }
 
 const VARIANTS: Tool[] = [
+  convertPage('compress-image', 'compress-photo-50kb', 'Kompres Foto 50 KB', 'Foto → JPG ≤ 50 KB', 'Kecilkan foto jadi JPG di bawah 50 KB untuk upload CPNS, lamaran kerja, PPDB, atau formulir online. Kualitas terbaik yang muat dipilih otomatis; banyak foto sekaligus, tanpa upload.', ['kompres foto 50kb', 'foto 50 kb', 'perkecil foto 50kb', 'cpns', 'lamaran', 'ppdb', 'pas foto', 'compress photo 50kb'], [{ q: 'Bagaimana mengecilkan foto jadi di bawah 50 KB?', a: 'Pilih fotonya; target 50 KB dan format JPG sudah terpilih. Kualitas dicari otomatis sampai muat, dan kalau perlu ukuran foto ikut dikecilkan.' }, { q: 'Formatnya harus JPG?', a: 'Kebanyakan formulir (CPNS, PPDB, portal lowongan) meminta JPG/JPEG, jadi hasilnya JPG. Foto PNG atau HEIC dari iPhone ikut diubah ke JPG.' }, NO_UPLOAD]),
+  convertPage('compress-image', 'compress-photo-100kb', 'Kompres Foto 100 KB', 'Foto → JPG ≤ 100 KB', 'Kecilkan foto jadi JPG di bawah 100 KB untuk upload CPNS, lamaran kerja, PPDB, atau formulir online. Kualitas terbaik yang muat dipilih otomatis; banyak foto sekaligus, tanpa upload.', ['kompres foto 100kb', 'foto 100 kb', 'perkecil foto 100kb', 'cpns', 'lamaran', 'ppdb', 'pas foto', 'compress photo 100kb'], [{ q: 'Bagaimana mengecilkan foto jadi di bawah 100 KB?', a: 'Pilih fotonya; target 100 KB dan format JPG sudah terpilih. Kualitas dicari otomatis sampai muat, dan kalau perlu ukuran foto ikut dikecilkan.' }, { q: 'Formatnya harus JPG?', a: 'Kebanyakan formulir (CPNS, PPDB, portal lowongan) meminta JPG/JPEG, jadi hasilnya JPG. Foto PNG atau HEIC dari iPhone ikut diubah ke JPG.' }, NO_UPLOAD]),
+  convertPage('compress-image', 'compress-photo-200kb', 'Kompres Foto 200 KB', 'Foto → JPG ≤ 200 KB', 'Kecilkan foto jadi JPG di bawah 200 KB untuk upload CPNS, lamaran kerja, PPDB, atau formulir online. Kualitas terbaik yang muat dipilih otomatis; banyak foto sekaligus, tanpa upload.', ['kompres foto 200kb', 'foto 200 kb', 'perkecil foto 200kb', 'cpns', 'lamaran', 'ppdb', 'pas foto', 'compress photo 200kb'], [{ q: 'Bagaimana mengecilkan foto jadi di bawah 200 KB?', a: 'Pilih fotonya; target 200 KB dan format JPG sudah terpilih. Kualitas dicari otomatis sampai muat, dan kalau perlu ukuran foto ikut dikecilkan.' }, { q: 'Formatnya harus JPG?', a: 'Kebanyakan formulir (CPNS, PPDB, portal lowongan) meminta JPG/JPEG, jadi hasilnya JPG. Foto PNG atau HEIC dari iPhone ikut diubah ke JPG.' }, NO_UPLOAD]),
+  convertPage('compress-image', 'compress-photo-500kb', 'Kompres Foto 500 KB', 'Foto → JPG ≤ 500 KB', 'Kecilkan foto jadi JPG di bawah 500 KB untuk upload CPNS, lamaran kerja, PPDB, atau formulir online. Kualitas terbaik yang muat dipilih otomatis; banyak foto sekaligus, tanpa upload.', ['kompres foto 500kb', 'foto 500 kb', 'perkecil foto 500kb', 'cpns', 'lamaran', 'ppdb', 'pas foto', 'compress photo 500kb'], [{ q: 'Bagaimana mengecilkan foto jadi di bawah 500 KB?', a: 'Pilih fotonya; target 500 KB dan format JPG sudah terpilih. Kualitas dicari otomatis sampai muat, dan kalau perlu ukuran foto ikut dikecilkan.' }, { q: 'Formatnya harus JPG?', a: 'Kebanyakan formulir (CPNS, PPDB, portal lowongan) meminta JPG/JPEG, jadi hasilnya JPG. Foto PNG atau HEIC dari iPhone ikut diubah ke JPG.' }, NO_UPLOAD]),
+  convertPage('compress-image', 'compress-jpg', 'Kompres JPG', 'JPG → JPG', 'Perkecil file JPG/JPEG tanpa kehilangan kualitas yang terlihat: atur kualitas dan ukuran maksimum, metadata GPS ikut dihapus. Banyak foto sekaligus, tanpa upload.', ['kompres jpg', 'kompres jpeg', 'compress jpg', 'perkecil jpg'], [NO_UPLOAD]),
+  convertPage('compress-image', 'compress-png', 'Kompres PNG', 'PNG → PNG', 'Perkecil PNG sampai 60–80% dengan palet warna (seperti TinyPNG), transparansi tetap. Banyak gambar sekaligus, tanpa upload.', ['kompres png', 'compress png', 'perkecil png', 'tinypng', 'png transparan'], [{ q: 'Apakah latar transparan tetap?', a: 'Ya. PNG dikurangi jadi palet 256/128/64 warna dengan transparansi tetap; di kualitas 90%+ hanya dikompres ulang tanpa mengubah warna.' }, NO_UPLOAD]),
+  convertPage('compress-video', 'compress-video-whatsapp', 'Kompres Video WhatsApp', 'Video → MP4 ≤ 16 MB', 'Kecilkan video supaya muat dikirim lewat WhatsApp, status, atau grup tanpa gagal kirim: target 16 MB sudah terpilih, resolusi diatur otomatis. Tanpa upload.', ['kompres video wa', 'kompres video whatsapp', 'video wa', 'status wa', 'video 16mb'], [{ q: 'Kenapa 16 MB?', a: 'Itu batas lama WhatsApp yang masih dipakai banyak HP dan formulir. Kalau perlu lebih kecil atau lebih besar, pilih ukuran lain atau isi sendiri.' }, NO_UPLOAD]),
+  convertPage('compress-video', 'compress-video-10mb', 'Kompres Video ke 10 MB', 'Video → MP4 ≤ 10 MB', 'Kecilkan video sampai di bawah 10 MB untuk Discord gratis dan banyak formulir online. Bitrate dan resolusi dihitung dari durasi supaya hasilnya muat dengan kualitas terbaik. Tanpa upload.', ['kompres video 10mb', 'video 10 mb', 'compress video 10mb', 'perkecil video'], [{ q: 'Bagaimana kalau videonya terlalu panjang?', a: 'Semakin panjang video, semakin rendah kualitas yang muat di 10 MB. Kalau terlalu panjang, tool ini memberi tahu; potong dulu dengan Potong Video & Audio.' }, NO_UPLOAD]),
+  convertPage('compress-video', 'compress-video-16mb', 'Kompres Video ke 16 MB', 'Video → MP4 ≤ 16 MB', 'Kecilkan video sampai di bawah 16 MB untuk WhatsApp dan formulir online. Bitrate dan resolusi dihitung dari durasi supaya hasilnya muat dengan kualitas terbaik. Tanpa upload.', ['kompres video 16mb', 'video 16 mb', 'compress video 16mb', 'perkecil video'], [{ q: 'Bagaimana kalau videonya terlalu panjang?', a: 'Semakin panjang video, semakin rendah kualitas yang muat di 16 MB. Kalau terlalu panjang, tool ini memberi tahu; potong dulu dengan Potong Video & Audio.' }, NO_UPLOAD]),
+  convertPage('compress-video', 'compress-video-25mb', 'Kompres Video ke 25 MB', 'Video → MP4 ≤ 25 MB', 'Kecilkan video sampai di bawah 25 MB untuk lampiran email (Gmail, Outlook). Bitrate dan resolusi dihitung dari durasi supaya hasilnya muat dengan kualitas terbaik. Tanpa upload.', ['kompres video 25mb', 'video 25 mb', 'compress video 25mb', 'perkecil video'], [{ q: 'Bagaimana kalau videonya terlalu panjang?', a: 'Semakin panjang video, semakin rendah kualitas yang muat di 25 MB. Kalau terlalu panjang, tool ini memberi tahu; potong dulu dengan Potong Video & Audio.' }, NO_UPLOAD]),
+  convertPage('compress-office', 'compress-word', 'Kompres Word', 'DOCX → DOCX', 'Perkecil file Word dengan mengecilkan foto di dalamnya — teks, tata letak, dan isi tidak berubah. Cocok untuk dikirim lewat email atau WA. Tanpa upload.', ['kompres word', 'kompres docx', 'perkecil word', 'skripsi', 'makalah'], [NO_UPLOAD]),
+  convertPage('compress-office', 'compress-ppt', 'Kompres PowerPoint', 'PPTX → PPTX', 'Perkecil file PowerPoint dengan mengecilkan foto di dalamnya — teks, tata letak, dan isi tidak berubah. Cocok untuk dikirim lewat email atau WA. Tanpa upload.', ['kompres ppt', 'kompres pptx', 'kompres powerpoint', 'perkecil ppt', 'presentasi'], [NO_UPLOAD]),
+  convertPage('compress-office', 'compress-excel', 'Kompres Excel', 'XLSX → XLSX', 'Perkecil file Excel dengan mengecilkan foto di dalamnya — teks, tata letak, dan isi tidak berubah. Cocok untuk dikirim lewat email atau WA. Tanpa upload.', ['kompres excel', 'kompres xlsx', 'perkecil excel'], [NO_UPLOAD]),
   convertPage('markdown-to-pdf', 'html-to-pdf', 'HTML ke PDF', 'HTML → PDF', 'Ubah file atau kode HTML jadi PDF: tempel HTML-nya, lihat pratinjau halaman A4, lalu simpan. Gaya inline ikut; skrip dan gambar dari internet tidak dimuat. Tanpa upload.', ['html ke pdf', 'html to pdf', 'web ke pdf', 'invoice html', 'kode html'], [{ q: 'Bisa mengubah halaman web (URL) jadi PDF?', a: 'Buka halamannya di browser, lalu Ctrl+P → Simpan sebagai PDF. Tool ini untuk file atau kode HTML yang kamu punya, supaya tidak ada yang diambil dari internet.' }, NO_UPLOAD]),
   convertPage('markdown-to-pdf', 'txt-to-pdf', 'TXT ke PDF', 'TXT → PDF', 'Ubah file teks (.txt) jadi PDF rapi dengan ukuran kertas, margin, dan huruf pilihanmu. Baris baru tetap seperti aslinya. Tanpa upload.', ['txt ke pdf', 'txt to pdf', 'teks ke pdf', 'notepad ke pdf'], [{ q: 'Baris baru di file TXT tetap?', a: 'Ya. Di halaman ini “Enter = baris baru” sudah aktif, jadi setiap baris tetap di tempatnya.' }, NO_UPLOAD]),
   convertPage('epub-to-pdf', 'odt-to-pdf', 'ODT ke PDF', 'ODT → PDF', 'Ubah dokumen ODT dari LibreOffice atau OpenOffice jadi PDF: judul, paragraf, daftar, tabel, dan gambar ikut. Tanpa upload.', ['odt ke pdf', 'odt to pdf', 'libreoffice', 'openoffice', 'opendocument', 'writer'], [{ q: 'Apakah tata letaknya sama persis?', a: 'Isinya ikut (judul, paragraf, tebal/miring, daftar, tabel, gambar), tapi huruf dan tata letak halaman diatur ulang ke A4/Letter.' }, NO_UPLOAD]),

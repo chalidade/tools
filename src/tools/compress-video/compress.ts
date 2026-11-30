@@ -85,6 +85,10 @@ export interface Options {
   /** Defaults to 0, the original frame rate. */
   fps?: FrameRate
   keepAudio: boolean
+  /** Video bitrate in bits/s, overriding the level (target-size mode). */
+  videoBitrate?: number
+  /** Audio bitrate in bits/s; set, the sound is always re-encoded to AAC at it (target-size mode). */
+  audioBitrate?: number
 }
 
 /** MP4 can carry these audio codecs as they are; anything else is re-encoded to AAC. */
@@ -99,15 +103,17 @@ export async function compressVideo(
 ) {
   const v = info.video!
   const { width, height } = targetSize(v.width, v.height, opts.resolution)
-  const bitrate = targetBitrate(info, opts.level, opts.resolution, opts.fps)
-  const estimate = estimateSize(info, opts)
+  const bitrate = opts.videoBitrate ?? targetBitrate(info, opts.level, opts.resolution, opts.fps)
+  const estimate = opts.videoBitrate
+    ? ((opts.videoBitrate + (opts.audioBitrate ?? audioBitrate(info, opts.level, opts.keepAudio))) * info.duration) / 8
+    : estimateSize(info, opts)
 
   let audio: Parameters<typeof convertMedia>[0]['audio'] = { discard: true }
   if (opts.keepAudio && info.audio) {
-    const reencode = opts.level === 'strong' || !MP4_AUDIO.includes(info.audio.codec ?? '')
+    const reencode = opts.audioBitrate !== undefined || opts.level === 'strong' || !MP4_AUDIO.includes(info.audio.codec ?? '')
     audio = {}
     if (reencode && (await ensureAudioEncoder('aac')))
-      audio = { codec: 'aac', bitrate: opts.level === 'strong' ? 96_000 : 128_000 }
+      audio = { codec: 'aac', bitrate: opts.audioBitrate ?? (opts.level === 'strong' ? 96_000 : 128_000) }
   }
 
   // Big outputs go to a file on disk; a buffer that size would crash the tab.
@@ -145,4 +151,31 @@ export async function compressVideo(
     onProgress,
     onStart,
   })
+}
+
+/**
+ * Settings for "at most `bytes`": the video bitrate that fills the budget after
+ * the audio and a 6% container/overshoot margin, and the largest resolution
+ * that still gets a watchable bits-per-pixel at that bitrate.
+ * Null when even 240p would look like mush (the budget is too small for the length).
+ */
+export function planForSize(info: MediaInfo, bytes: number, keepAudio: boolean, frameRate: FrameRate = 0) {
+  const audio = keepAudio && info.audio ? (bytes * 8) / info.duration < 600_000 ? 64_000 : 128_000 : 0
+  const video = Math.floor((bytes * 8 * 0.94) / Math.max(1, info.duration) - audio)
+  if (video < 80_000) return null
+  const v = info.video!
+  const fps = Math.min(targetFps(info, frameRate), 60)
+  const short = Math.min(v.width, v.height)
+  // The largest size where each pixel still gets ≥ 0.045 bits per frame.
+  const options: Resolution[] = [0, 1080, 720, 480]
+  let resolution: Resolution = 480
+  for (const r of options) {
+    if (r && r >= short) continue
+    const { width, height } = targetSize(v.width, v.height, r)
+    if (video / (width * height * fps) >= 0.045) {
+      resolution = r
+      break
+    }
+  }
+  return { videoBitrate: Math.min(video, v.bitrate || Infinity), resolution, audio }
 }
