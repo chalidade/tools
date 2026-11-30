@@ -7,6 +7,7 @@
 //   dist/embed/index.html, dist/en/embed/index.html   for website owners (id, en)
 //   dist/api/index.html, dist/en/api/index.html       paid APIs on Apify (id, en)
 //   dist/<slug>/index.html, dist/en/<slug>/index.html each tool (id, en)
+//   dist/<slug>/manifest.webmanifest (+ en), app-icon-192/512.png   the tool as an app of its own
 //   dist/404.html                                     unknown paths load the app
 //   dist/sitemap.xml                                  every page, with hreflang
 //
@@ -20,6 +21,9 @@
 
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import sharp from 'sharp'
 import { createServer } from 'vite'
 
 const base = process.argv.find((a) => a.startsWith('--base='))?.slice(7) ?? '/'
@@ -168,6 +172,47 @@ function apiBody(lang) {
 ${soon ? `<h2 class="mt-8 text-lg font-semibold">${en ? 'Coming soon' : 'Segera hadir'}</h2><ul class="mt-3 space-y-1.5 text-sm text-muted-foreground">${soon}</ul>` : ''}
 <h2 class="mt-8 text-lg font-semibold">${en ? 'Questions' : 'Pertanyaan umum'}</h2><dl class="mt-3 text-sm">${faq}</dl>
 </main>`
+}
+
+// One tool installed as its own app (src/lib/install.ts): a manifest beside
+// each tool page, with the tool's name, its own `id` (so it installs next to
+// the whole of toowl, in either language) and an icon drawn from the tool's
+// registry icon in the site's colours. Scope stays the whole site, so links
+// to other tools open inside the app.
+const INK = '#09090a'
+const LIME = '#c6ff3a'
+async function appIcons(tool) {
+  const glyph = renderToStaticMarkup(createElement(tool.icon, { size: 24, color: LIME, strokeWidth: 2 }))
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="${INK}"/><g transform="translate(136 136) scale(10)">${glyph}</g></svg>`
+  for (const size of [192, 512]) {
+    const png = await sharp(Buffer.from(svg), { density: 144 }).resize(size, size).png({ compressionLevel: 9, palette: true }).toBuffer()
+    mkdirSync(join(DIST, tool.slug), { recursive: true })
+    writeFileSync(join(DIST, tool.slug, `app-icon-${size}.png`), png)
+  }
+}
+function appManifest(tool, lang) {
+  const text = toolText(tool, lang)
+  const icon = (size, purpose) => ({ src: `${base}${tool.slug}/app-icon-${size}.png`, sizes: `${size}x${size}`, type: 'image/png', purpose })
+  return JSON.stringify({
+    id: `${base}${tool.slug}/`,
+    name: text.title,
+    short_name: text.title,
+    description: text.description,
+    start_url: `${href(tool.slug, lang)}?app=1`,
+    scope: base,
+    display: 'standalone',
+    orientation: 'any',
+    background_color: INK,
+    theme_color: INK,
+    lang,
+    dir: 'ltr',
+    categories: ['utilities', 'productivity'],
+    icons: [icon(192, 'any'), icon(512, 'any'), icon(512, 'maskable')],
+  })
+}
+for (const tool of TOOL_PAGES) {
+  await appIcons(tool)
+  for (const lang of ['id', 'en']) write(`${lang === 'en' ? 'en/' : ''}${tool.slug}/manifest.webmanifest`, appManifest(tool, lang))
 }
 
 const urls = []

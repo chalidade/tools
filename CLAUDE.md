@@ -64,6 +64,10 @@ picture; the rules that matter when editing:
   title, FAQ and sitemap entry (`TOOL_PAGES`, `findTool`), but not listed,
   searched or counted (`TOOLS`). The tool reads `useRoute().slug` to pick
   its preset; `relatedTools` links the family together first.
+  `landing(variantOf, slug, …)` makes one from any tool (its icon, category
+  and component); English text goes in the `Object.assign(TOOLS_EN, …)` block
+  at the end of `registry-en.ts`. City pages (`jadwal-sholat-<kota>`) are
+  generated from `jadwal-sholat/city-pages.ts` in both files.
 - `doc-to-pdf` renders with docx-preview, extended in `docx-extend.ts` by
   wrapping its internal parser's methods once (the prototype comes from
   parsing an empty package): floating pictures (wrapNone/behind) and framePr
@@ -145,7 +149,14 @@ picture; the rules that matter when editing:
   and cached on first use — never precache every tool. Registered in
   `main.tsx` for production only and never inside an embed. The header's
   `InstallButton` replays `beforeinstallprompt` (`src/lib/install.ts`) or shows
-  the iOS "Add to Home Screen" steps. `ToolView` wraps each tool in
+  the iOS "Add to Home Screen" steps. On a tool page it offers two apps:
+  toowl, or only that tool. `scripts/seo.mjs` writes a `manifest.webmanifest`
+  beside every tool page (tool name, its own `id`, `start_url` with `?app=1`,
+  scope = the site) and `app-icon-192/512.png` drawn from the registry icon
+  with `sharp`; `install(target)` swaps `<link rel="manifest">` and waits for a
+  new `beforeinstallprompt`, else reloads with `?app=1`, where the inline
+  script in `index.html` has the tool's manifest in place from the start. The
+  site's manifest stays the default on every page. `ToolView` wraps each tool in
   `ToolBoundary`, so a chunk that cannot load (offline, stale tab after a
   deploy) shows a message instead of blanking the page.
 - **Android app (Play Store):** a Trusted Web Activity built with Bubblewrap
@@ -322,6 +333,11 @@ picture; the rules that matter when editing:
   `/api/` (`ApiPage.tsx`; `apiMeta`/`apiFaq` in `seo.ts`) lists the paid Apify
   Actors from `APIFY_CATALOG` in `src/lib/apify.ts` (flip `published` there when
   an Actor goes live); links carry the affiliate token; hidden in the store apps.
+- **Sharing** (`src/lib/share.ts`): `shareTool` (the tool's link through the
+  device share sheet, else copied) and `shareFile` (the file just saved, with a
+  "made with toowl" caption). `downloadBlob` keeps the last saved blob in
+  memory (≤ 100 MB) until the save note closes, so `SupportToast` can offer
+  it. Nothing is sent by the site itself.
 - **Support link (Trakteer):** `SUPPORT_URL` in `src/components/SupportToast.tsx`
   is used by the footer and by a once-per-session toast shown after the first
   save (`downloadBlob` fires `tools:downloaded`). Plain links only — never

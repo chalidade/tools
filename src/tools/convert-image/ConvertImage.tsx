@@ -39,6 +39,10 @@ const VARIANT_TARGET: Record<string, Target> = {
   'webp-to-png': 'image/png',
   'jpg-to-png': 'image/png',
   'jpg-to-webp': 'image/webp',
+  'heic-to-png': 'image/png',
+  'png-to-webp': 'image/webp',
+  'avif-to-jpg': 'image/jpeg',
+  'svg-to-png': 'image/png',
 }
 
 export default function ConvertImage() {

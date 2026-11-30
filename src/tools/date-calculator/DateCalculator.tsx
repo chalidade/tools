@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useRoute } from '@/lib/route'
 import { Segmented } from '@/components/tool/Segmented'
 import { locale, tr, useT } from '@/lib/i18n'
 import {
@@ -48,7 +49,9 @@ function ymdText({ years, months, days }: YMD): string {
 
 export default function DateCalculator() {
   const t = useT()
-  const [mode, setMode] = useState<Mode>('age')
+  // Landing pages open on their own tab: hitung-hari → difference, hitung-hari-kerja → working days.
+  const { slug } = useRoute()
+  const [mode, setMode] = useState<Mode>(slug === 'hitung-hari' ? 'diff' : slug === 'hitung-hari-kerja' ? 'work' : 'age')
   const [a, setA] = useState('')
   const [b, setB] = useState(todayISO())
   const [amount, setAmount] = useState('30')

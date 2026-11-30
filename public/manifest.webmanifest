@@ -19,9 +19,9 @@
     { "src": "icon-monochrome-512.png", "sizes": "512x512", "type": "image/png", "purpose": "monochrome" }
   ],
   "shortcuts": [
-    { "name": "Piano", "short_name": "Piano", "url": "./piano/", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "Gitar", "short_name": "Gitar", "url": "./guitar/", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "Drum", "short_name": "Drum", "url": "./drums/", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "Tuner Gitar", "short_name": "Tuner", "url": "./guitar-tuner/", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+    { "name": "Kompres PDF", "short_name": "Kompres PDF", "url": "./compress-pdf/", "icons": [{ "src": "compress-pdf/app-icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Kompres Foto", "short_name": "Kompres Foto", "url": "./compress-image/", "icons": [{ "src": "compress-image/app-icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Pas Foto", "short_name": "Pas Foto", "url": "./pas-foto/", "icons": [{ "src": "pas-foto/app-icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Hapus Background", "short_name": "Hapus Latar", "url": "./remove-background/", "icons": [{ "src": "remove-background/app-icon-192.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }
