@@ -3,6 +3,12 @@
 Catatan harian apa yang berubah di [tools](https://toowl.my.id/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-11-30 — Kompres PDF ke ukuran target & halaman PDF baru
+
+- **Kompres PDF → Target ukuran**: pilih maksimal 100 KB, 200 KB, 300 KB, 500 KB, 1 MB, 2 MB, atau isi sendiri. Foto di dalam PDF dikecilkan bertahap (pencarian biner dari tajam ke kasar) dan dipilih kualitas tertinggi yang masih muat, jadi teks tetap bisa diseleksi. Kalau belum cukup, halaman bisa dirender jadi gambar JPEG seperti hasil scan (opsional, tercentang default, dan diberi tahu di hasil). `compressToSize` di `src/tools/compress-pdf/compress.ts`, `rasterize.ts`; `compressPdf` sekarang juga menerima `{ maxSide, quality }`.
+- Halaman landing baru (`variantOf`): **Kompres PDF ke 100 KB / 200 KB / 300 KB / 500 KB / 1 MB** (`compress-pdf-<n>kb`, target sudah terpilih), **Putar PDF** (`rotate-pdf`), **Hapus Halaman PDF** (`delete-pdf-pages`), dan **Ekstrak Halaman PDF** (`extract-pdf-pages`, dari Pisah PDF).
+- **Atur Halaman PDF**: tombol **Putar semua kiri/kanan**.
+
 ## 2026-11-29 — Dokumen kantor
 
 Dua tool baru; total sekarang **153 tools**.
