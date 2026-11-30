@@ -14,6 +14,8 @@ export interface ImageOptions {
   maxSide: number
   /** Largest file size in KB; 0 = off. Quality (and if needed size) is searched to fit. */
   targetKB?: number
+  /** PNG → PNG: reduce to a colour palette (lossy, much smaller) instead of the browser's lossless PNG. */
+  pngPalette?: boolean
 }
 
 export interface ImageResult {
@@ -51,6 +53,21 @@ export function outputType(file: File, format: OutFormat, targetKB = 0) {
 
 export function outputName(file: File, type: string) {
   return file.name.replace(/\.[^.]+$/, '') + '.' + EXTENSIONS[type]
+}
+
+/**
+ * PNG ignores the browser's quality setting, so PNG → PNG goes through
+ * UPNG.js (MIT): below 0.9 the picture is reduced to a 256/128/64-colour
+ * palette (what pngquant/TinyPNG do, transparency kept), at 0.9+ it is only
+ * re-deflated without loss.
+ */
+export const pngColors = (quality: number) => (quality >= 0.9 ? 0 : quality >= 0.6 ? 256 : quality >= 0.4 ? 128 : 64)
+
+async function encodePng(canvas: HTMLCanvasElement, quality: number): Promise<Blob> {
+  const { default: UPNG } = await import('upng-js')
+  const data = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data
+  const png = UPNG.encode([data.buffer as ArrayBuffer], canvas.width, canvas.height, pngColors(quality))
+  return new Blob([png], { type: 'image/png' })
 }
 
 const MIN_QUALITY = 0.2
@@ -123,7 +140,9 @@ export async function compressImage(file: File, opts: ImageOptions): Promise<Ima
       return canvas
     }
     const encode = (canvas: HTMLCanvasElement, quality: number): Promise<Blob> =>
-      new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('encode'))), type, quality))
+      type === 'image/png' && opts.pngPalette
+        ? encodePng(canvas, quality)
+        : new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('encode'))), type, quality))
 
     let blob: Blob
     let overTarget = false

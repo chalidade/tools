@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **153 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **159 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -87,7 +87,6 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Isi Formulir PDF | [`/fill-pdf/`](https://toowl.my.id/fill-pdf/) | Kenali kolom AcroForm (teks, centang, pilihan, tombol radio), isi di samping pratinjau halaman, lalu simpan; opsi “ratakan” mengunci isiannya. Formulir XFA tidak didukung dan dikatakan jelas (pdf-lib). |
 | Cetak Hemat Kertas | [`/pdf-n-up/`](https://toowl.my.id/pdf-n-up/) | 2, 4, atau 8 halaman per lembar, atau susunan buku yang tinggal dilipat, di kertas A4, F4, atau Letter. Halaman disematkan (`embedPage`), jadi teks tetap tajam; halaman yang diputar ikut benar. |
 | ZIP: Buat & Buka | [`/zip/`](https://toowl.my.id/zip/) | Gabungkan file atau folder jadi ZIP (tanpa/biasa/maksimal), atau buka ZIP dan ambil isinya satu per satu. Memakai JSZip, semua di browser. |
-| Kompres Word & PowerPoint | [`/compress-office/`](https://toowl.my.id/compress-office/) | Kecilkan gambar di dalam `.docx`/`.pptx`/`.xlsx` (kualitas dan ukuran maksimum bisa dipilih); isi dokumen tidak disentuh. Ukuran sebelum/sesudah ditampilkan. |
 | Hapus Metadata PDF & Office | [`/strip-metadata/`](https://toowl.my.id/strip-metadata/) | Tampilkan lalu hapus penulis, perusahaan, software, tanggal, dan revisi dari PDF (Info + XMP) dan DOCX/XLSX/PPTX (`docProps/`). |
 | Ekstrak Gambar dari PDF | [`/pdf-extract-images/`](https://toowl.my.id/pdf-extract-images/) | Ambil semua gambar tertanam; JPEG disimpan apa adanya, sisanya PNG (dengan transparansi); unduh satuan atau ZIP. JPEG 2000/JBIG2 dilewati. |
 | Tanda Tangan PDF | [`/sign-pdf/`](https://toowl.my.id/sign-pdf/) | Gambar tanda tangan (mouse, jari, atau pena dengan tekanan) atau unggah fotonya — latar kertas dijadikan transparan — lalu tempel, geser, dan ubah ukurannya di halaman mana pun (pdf-lib). Tanda tangan berupa gambar, bukan TTE bersertifikat. |

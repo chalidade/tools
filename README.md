@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-153 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+159 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-toowl.my.id-c8f031)](https://toowl.my.id/)
@@ -40,7 +40,7 @@ browser's own media encoders, and a library is downloaded only when you open the
 
 ## Tools
 
-All 153, grouped the way the site groups them. Each name links to the live tool.
+All 159, grouped the way the site groups them. Each name links to the live tool.
 
 **Open Documents**
 - [PDF Reader](https://toowl.my.id/en/pdf-reader/): pages drawn by pdf.js with its text layer on top (select, copy, Ctrl+F), working links, password-protected PDFs, zoom, page jump, full screen
@@ -79,7 +79,6 @@ Each reader opens the other three formats too.
 - [Edit PDF](https://toowl.my.id/en/edit-pdf/): add text (font, size, colour), images, boxes, lines, ticks and scribbles on any page of a non-AcroForm form
 - [Compress PDF](https://toowl.my.id/en/compress-pdf/): re-encodes embedded JPEGs and optimises the structure with qpdf; never returns a larger file
 - [ZIP: Make & Open](https://toowl.my.id/en/zip/): bundle files or a folder into a ZIP (JSZip, none/normal/max compression), or open a ZIP and take files one by one
-- [Compress Word & PowerPoint](https://toowl.my.id/en/compress-office/): shrinks the pictures inside `.docx`/`.pptx`/`.xlsx` (quality and max size you choose); the rest of the file is untouched, before/after size shown
 - [Remove PDF & Office Metadata](https://toowl.my.id/en/strip-metadata/): shows author, company, software, dates and revision, then removes them from PDF (Info + XMP) and DOCX/XLSX/PPTX (`docProps/`)
 - [Redact PDF](https://toowl.my.id/en/redact-pdf/): drag to mark areas; those pages are re-rendered with the areas blacked out, so the original text is really removed
 - [Protect PDF](https://toowl.my.id/en/protect-pdf/) (AES-256 password and permissions) and [Unlock PDF](https://toowl.my.id/en/unlock-pdf/)

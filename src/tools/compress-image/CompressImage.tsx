@@ -6,6 +6,7 @@ import { FileDrop } from '@/components/tool/FileDrop'
 import { Segmented } from '@/components/tool/Segmented'
 import { downloadBlob } from '@/lib/download'
 import { tr, useT } from '@/lib/i18n'
+import { useRoute } from '@/lib/route'
 import { cn } from '@/lib/utils'
 import {
   canEncodeWebp,
@@ -47,14 +48,28 @@ function formatSize(n: number) {
   return `${(n / 1024 / 1024).toFixed(2)} MB`
 }
 
-const TARGET_OPTIONS = [0, 100, 200, 500, 1024]
+const TARGET_OPTIONS = [0, 50, 100, 200, 500, 1024]
+
+/**
+ * Landing pages (variantOf compress-image). The "<n> KB" ones are for upload
+ * forms (CPNS, job portals, school sites) that ask for a JPG under a limit.
+ */
+const VARIANT_OPTS: Record<string, Partial<ImageOptions>> = {
+  'compress-photo-50kb': { format: 'jpeg', targetKB: 50 },
+  'compress-photo-100kb': { format: 'jpeg', targetKB: 100 },
+  'compress-photo-200kb': { format: 'jpeg', targetKB: 200 },
+  'compress-photo-500kb': { format: 'jpeg', targetKB: 500 },
+  'compress-jpg': { format: 'jpeg', quality: 0.75 },
+  'compress-png': { format: 'same', quality: 0.75 },
+}
 
 let nextId = 0
 
 export default function CompressImage() {
   const t = useT()
   const [items, setItems] = useState<Item[]>([])
-  const [opts, setOpts] = useState<ImageOptions>({ format: 'webp', quality: 0.75, maxSide: 1920, targetKB: 0 })
+  const route = useRoute()
+  const [opts, setOpts] = useState<ImageOptions>(() => ({ format: 'webp', quality: 0.75, maxSide: 1920, targetKB: 0, pngPalette: true, ...VARIANT_OPTS[route.slug] }))
   const [busy, setBusy] = useState(false)
   const addRef = useRef<HTMLInputElement>(null)
   const optsKey = JSON.stringify(opts)

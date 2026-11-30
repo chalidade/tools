@@ -1,82 +1,101 @@
-// Shrinks the pictures inside .docx / .pptx / .xlsx (the media/ folder of the
-// ZIP) and leaves every other part of the document byte-for-byte alone.
+// Shrinks Word, PowerPoint and Excel files (and their OpenDocument cousins) by
+// re-encoding the pictures inside: an Office file is a ZIP with its pictures
+// in word/media, ppt/media, xl/media (Pictures/ for ODF). Every picture keeps
+// its name and format, so no relationship or content-type has to change, and
+// its size on the page comes from the document XML, so layout stays the same.
+// JPEGs are scaled down and re-encoded; PNGs are scaled down and reduced to a
+// palette with UPNG.js, keeping transparency. The rest is re-zipped at the
+// highest DEFLATE level. A picture is only replaced when it got smaller.
 
-export type OfficeKind = 'docx' | 'pptx' | 'xlsx'
+import { tr } from '@/lib/i18n'
 
-export const officeKind = (name: string): OfficeKind | null => {
-  const m = /\.(docx|pptx|xlsx)$/i.exec(name)
-  return m ? (m[1].toLowerCase() as OfficeKind) : null
+export type Level = 'light' | 'medium' | 'strong'
+
+export const LEVELS: Record<Level, { maxSide: number; quality: number; colors: number }> = {
+  light: { maxSide: 2400, quality: 0.85, colors: 0 },
+  medium: { maxSide: 1600, quality: 0.75, colors: 256 },
+  strong: { maxSide: 1100, quality: 0.6, colors: 128 },
 }
 
-/** Picture parts that can be recompressed (media/ of the three formats). */
-export const isMediaPath = (path: string) => /^(word|ppt|xl)\/media\/[^/]+\.(jpe?g|png)$/i.test(path)
+export const OFFICE_ACCEPT =
+  '.docx,.pptx,.xlsx,.odt,.odp,.ods,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
 
-/** Size after limiting the longest side to `max` px (never enlarges). */
-export function fitWithin(width: number, height: number, max: number) {
-  const longest = Math.max(width, height)
-  if (longest <= max) return { width, height, scaled: false }
-  const k = max / longest
-  return { width: Math.max(1, Math.round(width * k)), height: Math.max(1, Math.round(height * k)), scaled: true }
-}
+export class NotOfficeError extends Error {}
 
-export interface CompressOptions {
-  /** JPEG quality 0.3–0.95. */
-  quality: number
-  /** Longest side in px. */
-  maxSide: number
-}
-
-export interface CompressResult {
+export interface OfficeResult {
   blob: Blob
   before: number
   after: number
-  images: number
-  shrunk: number
+  pictures: { found: number; shrunk: number }
 }
 
-export async function compressOffice(
-  file: File,
-  opts: CompressOptions,
-  onProgress?: (done: number, total: number) => void,
-): Promise<CompressResult> {
+const MEDIA = /^(word|ppt|xl)\/media\/[^/]+\.(jpe?g|png)$|^Pictures\/[^/]+\.(jpe?g|png)$/i
+
+async function shrink(data: Uint8Array, png: boolean, opts: (typeof LEVELS)[Level]): Promise<Uint8Array | null> {
+  const bitmap = await createImageBitmap(new Blob([data as BlobPart], { type: png ? 'image/png' : 'image/jpeg' }))
+  try {
+    const scale = Math.min(1, opts.maxSide / Math.max(bitmap.width, bitmap.height))
+    const canvas = document.createElement('canvas')
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale))
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale))
+    const ctx = canvas.getContext('2d')!
+    if (!png) {
+      ctx.fillStyle = '#ffffff'
+      ctx.fillRect(0, 0, canvas.width, canvas.height)
+    }
+    ctx.imageSmoothingQuality = 'high'
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+    let out: Uint8Array
+    if (png) {
+      const { default: UPNG } = await import('upng-js')
+      const px = ctx.getImageData(0, 0, canvas.width, canvas.height).data
+      out = new Uint8Array(UPNG.encode([px.buffer as ArrayBuffer], canvas.width, canvas.height, opts.colors))
+    } else {
+      const blob = await new Promise<Blob>((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error('encode'))), 'image/jpeg', opts.quality))
+      out = new Uint8Array(await blob.arrayBuffer())
+    }
+    canvas.width = canvas.height = 0
+    return out.length < data.length * 0.95 ? out : null
+  } finally {
+    bitmap.close()
+  }
+}
+
+export async function compressOffice(file: File, level: Level, onProgress: (stage: string) => void): Promise<OfficeResult> {
   const { default: JSZip } = await import('jszip')
-  const zip = await JSZip.loadAsync(await file.arrayBuffer())
-  const paths = Object.keys(zip.files).filter((p) => !zip.files[p].dir && isMediaPath(p))
+  let zip: InstanceType<typeof JSZip>
+  try {
+    zip = await JSZip.loadAsync(await file.arrayBuffer())
+  } catch {
+    throw new NotOfficeError()
+  }
+  if (!zip.file('[Content_Types].xml') && !zip.file('mimetype')) throw new NotOfficeError()
+  const opts = LEVELS[level]
+  const media = Object.keys(zip.files).filter((n) => MEDIA.test(n))
   let shrunk = 0
-  let done = 0
-  for (const path of paths) {
-    const original = await zip.file(path)!.async('uint8array')
+  for (const [i, name] of media.entries()) {
+    onProgress(tr(`Mengecilkan gambar ${i + 1}/${media.length}…`, `Shrinking picture ${i + 1}/${media.length}…`))
+    const data = await zip.file(name)!.async('uint8array')
     try {
-      const isPng = /\.png$/i.test(path)
-      const bitmap = await createImageBitmap(new Blob([original as BlobPart], { type: isPng ? 'image/png' : 'image/jpeg' }), {
-        imageOrientation: 'from-image',
-      })
-      const size = fitWithin(bitmap.width, bitmap.height, opts.maxSide)
-      // An untouched PNG that needs no resize is already as small as lossless gets here.
-      if (isPng && !size.scaled) {
-        bitmap.close()
-      } else {
-        const canvas = document.createElement('canvas')
-        canvas.width = size.width
-        canvas.height = size.height
-        const ctx = canvas.getContext('2d')!
-        if (!isPng) {
-          ctx.fillStyle = '#fff'
-          ctx.fillRect(0, 0, size.width, size.height)
-        }
-        ctx.drawImage(bitmap, 0, 0, size.width, size.height)
-        bitmap.close()
-        const out = await new Promise<Blob | null>((r) => canvas.toBlob(r, isPng ? 'image/png' : 'image/jpeg', opts.quality))
-        if (out && out.size < original.byteLength) {
-          zip.file(path, await out.arrayBuffer())
-          shrunk++
-        }
+      const out = await shrink(data, /\.png$/i.test(name), opts)
+      if (out) {
+        zip.file(name, out)
+        shrunk++
       }
     } catch {
-      // A picture the browser cannot decode stays as it was.
+      // A picture the browser cannot decode (CMYK JPEG, odd PNG): keep it.
     }
-    onProgress?.(++done, paths.length)
   }
-  const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 }, mimeType: file.type || undefined })
-  return { blob, before: file.size, after: blob.size, images: paths.length, shrunk }
+  onProgress(tr('Menyusun ulang file…', 'Rebuilding the file…'))
+  // ODF wants "mimetype" first and uncompressed; JSZip keeps the original order.
+  const mimetype = zip.file('mimetype')
+  if (mimetype) zip.file('mimetype', await mimetype.async('string'), { compression: 'STORE' })
+  const blob = await zip.generateAsync({
+    type: 'blob',
+    mimeType: file.type || 'application/octet-stream',
+    compression: 'DEFLATE',
+    compressionOptions: { level: 9 },
+  })
+  const keep = blob.size >= file.size
+  return { blob: keep ? file : blob, before: file.size, after: keep ? file.size : blob.size, pictures: { found: media.length, shrunk } }
 }
