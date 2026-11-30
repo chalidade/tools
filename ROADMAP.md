@@ -760,6 +760,47 @@ secara berkala (hapus data browser = data hilang), dan ekspor Excel/PDF.
   sendiri). Unduh gambar ukuran story/feed atau PDF, plus teks siap tempel ke
   WA. Font dari situs sendiri, tanpa aset berhak cipta.
 
+## Hari 45k — 2026-12-11 · Musik: DJ, beat & karaoke
+
+Web Audio dan DSP sendiri seperti tool musik lain (`src/lib/music.ts`);
+lagu dari file pengguna, tanpa sampel atau lagu berhak cipta bawaan.
+
+- [ ] **DJ Mixer** (`#/dj-mixer`): dua deck (buka file, waveform berjalan,
+  play/cue, pitch/tempo ±8–50% dengan pengunci nada pakai `TimeStretch`),
+  crossfader, EQ tiga band dan filter per deck, sync BPM dan beatgrid dari
+  analisis `bpm-key` (di worker), loop 1/2/4/8 ketukan, hot cue, efek (echo,
+  flanger, reverb), dan rekam hasil mix ke MP3/WAV. Tampilan lanskap layar
+  penuh lewat `Stage`; kontrol sentuh di HP.
+- [ ] **Beat Maker / Launchpad** (`#/beat-maker`): grid 4×4/8×8 pad yang
+  memutar loop dan one-shot sinkron ke tempo, sampel dibuat sendiri
+  (sintesis drum dari `drums/sound.ts`, bass dan synth sederhana) atau
+  direkam/dibuka pengguna; mode rekam pola, simpan proyek di perangkat, ekspor
+  MP3/WAV. Layar penuh lewat `Stage`.
+- [ ] **Karaoke** (`#/karaoke`): buka lagu → hapus vokal dengan mesin
+  `vocal-remover` (opsional, WebGPU), ubah nada (dari Ubah Nada Lagu), lirik
+  `.lrc` berjalan (buka file atau tempel lalu ketuk untuk menandai waktu),
+  rekam suara dari mikrofon di atas musik dengan kompensasi latensi, unduh
+  hasil campuran. Tanpa lirik bawaan (berhak cipta).
+
+## Hari 45l — 2026-12-12 · Musik: alat musik
+
+- [ ] **Angklung & Gamelan** (`#/angklung`, `#/gamelan`): angklung satu
+  tombol per nada (diatonis/kromatis, getar berulang selama ditahan, mode
+  kelas: tiap HP memegang satu nada dan dipandu nomor/warna), dan gamelan
+  (saron, bonang, gong, kendang) laras slendro dan pelog dengan notasi angka.
+  Suara sintesis modal sendiri; sebut sumber frekuensi laras yang dipakai.
+  Lagu latihan dari lagu daerah/domain publik.
+- [ ] **Kalimba** (`#/kalimba`): 17 bilah (C mayor, bisa disetel ulang),
+  suara modal yang ditalakan sendiri, tampilan bilah seperti aslinya, notasi
+  angka dan lagu latihan domain publik, rekam ke MP3. Layar penuh lewat
+  `Stage`.
+- [ ] **Biola, Suling & Ukulele** (`#/biola`): ukulele dengan `pluck()`
+  (kunci dan strum seperti Gitar), suling dan biola dengan sintesis (waveguide
+  atau aditif dengan vibrato dan envelope gesek). Tulis jujur bahwa suara
+  biola sintesis untuk latihan nada; kalau suatu saat ada sampel rekaman
+  sendiri yang bebas lisensi, ganti. Papan jari biola menampilkan posisi
+  nada.
+
 ## Hari 46 — 2026-12-02 · Audio & suara
 
 - [x] **Teks ke Suara** (`#/text-to-speech`, dirilis lebih awal 2026-11-28):
