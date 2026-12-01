@@ -3,12 +3,36 @@
 Catatan harian apa yang berubah di [tools](https://toowl.my.id/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-01 — Pilihan: latihan, file, layar penuh
+
+Lima tool baru; total sekarang **166 tools**.
+
+- **Tes Mengetik** (`/tes-mengetik/`): tes 15, 30, atau 60 detik dengan kata umum bahasa Indonesia atau Inggris (daftar kata di satu file data). Hasil kata per menit, akurasi, dan angka mentah; kata yang salah disorot saat mengetik. Riwayat dan rekor per durasi/bahasa tersimpan di perangkat. Waktu dibaca dari `performance.now()`, bukan dihitung per interval, jadi tab yang diperlambat tidak memperpanjang tes.
+- **Ganti Nama Banyak File** (`/batch-rename/`): pola nama dengan `{n}` nomor urut (mulai, loncat, jumlah digit), `{name}`, `{date}`/`{time}` dari tanggal file, dan `{photo}` dari tanggal foto EXIF (pembaca EXIF dari Hapus Metadata Foto; tanggal file kalau tidak ada). Pratinjau nama baru, nama kembar diberi " (2)", hasil diunduh sebagai ZIP lewat tool ZIP.
+- **Cari Foto Duplikat** (`/duplicate-photos/`): tiap foto dikecilkan ke 9×8 abu-abu lalu di-hash dengan dHash di Web Worker; foto yang selisih bit-nya kecil dikelompokkan (tiga tingkat: persis sama, mirip, agak mirip). Salinan terbaik (piksel terbanyak) disimpan otomatis, pengguna bisa mengubah pilihan, lalu yang disimpan diunduh sebagai ZIP. Tool tidak bisa menghapus file di perangkat.
+- **Papan Skor** (`/papan-skor/`): dua sampai enam tim dengan nama dan warna, ketuk kartu untuk +1 dan geser ke bawah untuk −1 (ada tombol ± juga), hitungan set/babak, stopwatch atau hitung mundur 1–45 menit. Layar penuh lewat `Stage` dengan Wake Lock; skor, waktu, dan tim tersimpan di perangkat.
+- **Teleprompter** (`/teleprompter/`): naskah bergulir dengan kecepatan, ukuran huruf, dan margin yang bisa diatur, mode cermin, hitung mundur 3-2-1, dan kontrol keyboard (spasi, ↑↓, R) atau ketuk layar untuk jeda. Gulir mengikuti waktu frame sehingga kecepatan sama di layar 60 dan 120 Hz. Layar penuh lewat `Stage` dengan Wake Lock; naskah tersimpan di perangkat.
+
 ## 2026-12-01 — toowl tayang di App Store
 
 - **8 tool baru jadi paket** (elemen + API headless): KPR (`<mortgage-calculator>`), CSV ↔ JSON, JSON ↔ XML, Cron (`<cron-explainer>`), Lorem Ipsum, Ubah Huruf (`<text-case>`), Barcode (`<barcode-generator>`) dan Hash (`<hash-generator>`, worker di-inline). Paket jadi 88, plugin WordPress Pro ter-build dengan 80 tool (ZIP di Gumroad masih 72 sampai di-upload ulang). Sisa tool situs diantrekan per batch di `packages/_queue/README.md`, dengan alatnya: `scripts/package-batch.mjs` (kerangka, tipe, check), `readme.py` dan `check-elements.cjs`.
 - **Plugin WordPress gratis 1.0.1**: 4 tool populer jadi gratis (kompres gambar, crop dan resize, gambar ke PDF, link WhatsApp), total 14. ZIP gratis 1,0 MB. Di Pro keempatnya juga selalu jalan tanpa lisensi. Halaman jualan ikut diperbarui.
 - **Plugin WordPress gratis tayang di WordPress.org** (https://wordpress.org/plugins/toowl/). Halaman jualan `/wordpress/` dirombak: hero dengan dua tombol (Pro di Gumroad, plugin gratis di WordPress.org), demo langsung (embed situs ini di iframe, empat tool), tiga langkah pasang, 72 tool per kelompok, tabel gratis vs Pro, kartu harga, FAQ, dan versi Indonesia yang sama lengkapnya (`#id`). Geist disalin ke `public/wordpress/` supaya halaman statis ini tidak memuat font dari luar.
 - **App iOS 1.0 lolos review** dan sudah tayang di App Store. Bundle iOS sekarang punya `en.lproj` dan `id.lproj` (`InfoPlist.strings`), supaya App Store mencantumkan bahasa Inggris dan Indonesia, tidak hanya Indonesia. Perubahan ini ikut di 1.1.
+
+## 2026-11-30 — Video & nada
+
+Dua tool baru; total sekarang **161 tools**.
+
+- **Edit Video Ringan** (`/edit-video/`): putar 90°/180°/270°, crop bagian tengah ke rasio 1:1, 16:9, 9:16, 4:3, atau 4:5, hapus suara, dan gabung beberapa klip berurutan jadi satu MP4. Frame dibaca Mediabunny (`CanvasSink`), digambar ke satu canvas lalu di-encode (`CanvasSource`), jadi klip yang ukuran atau orientasinya beda tetap bisa digabung (tanpa crop, klip diberi pinggiran hitam). Suara tiap klip dialirkan ke satu encoder AAC, dengan jeda senyap bila ada klip tanpa suara supaya tetap sinkron.
+- **Ubah Nada Lagu** (`/ubah-nada/`): naik atau turunkan kunci −12 sampai +12 semiton tanpa mengubah tempo, memakai ulang `TimeStretch` dan `Resample` dari Ubah Kecepatan (regangkan waktu sebesar rasio nada, lalu resample dengan rasio yang sama). Pratinjau 20 detik dari bagian tengah lagu sebelum disimpan; kunci asal dan kunci baru ditampilkan bila Deteksi BPM & Kunci Lagu cukup yakin. Hasil MP3, M4A, atau WAV.
+
+## 2026-11-29 — Dokumen kantor
+
+Dua tool baru; total sekarang **153 tools**.
+
+- **Kompres Word & PowerPoint** (`/compress-office/`): mengecilkan gambar JPG/PNG di folder `media/` dalam `.docx`, `.pptx`, dan `.xlsx` (JSZip, dimuat saat dipakai). Pilih Ringan/Sedang/Kuat atau atur sendiri kualitas JPEG dan sisi terpanjang maksimum; gambar hanya diganti kalau hasilnya lebih kecil, PNG hanya diperkecil bila melebihi batas, dan semua bagian dokumen lain tidak diubah. Ukuran sebelum/sesudah ditampilkan dengan `SizeResult`.
+- **Hapus Metadata PDF & Office** (`/strip-metadata/`): menampilkan penulis, perusahaan, software, tanggal, nomor revisi, properti kustom, dan gambar mini, lalu menghapusnya. PDF lewat pdf-lib (kamus Info dan XMP dibuang, bukan hanya dikosongkan); Office dengan menyunting `docProps/` di ZIP-nya (termasuk `[Content_Types].xml` dan `_rels/.rels`). Komentar dokumen dan track changes tidak dihapus, tetapi ditandai agar pengguna tahu. Pasangan Hapus Metadata Foto.
 
 ## 2026-11-30 — Pasang satu tool sebagai aplikasi, bagikan hasil, 77 halaman landing
 
@@ -53,6 +77,13 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 ## 2026-11-29 — Actor halal jadi pencari UMKM
 
 - **Indonesia Halal Certificate & UMKM Finder** (`apify/halal-certificates/`, nama Actor tetap): filter **skala usaha** (mikro/kecil/menengah/besar, dari kode `JU.1`–`JU.4` registri BPJPH: JU.1 = besar, JU.4 = mikro) dan **provinsi**, plus mode keluaran **satu baris per usaha** (merek, produk, sertifikat, lokasi pabrik/outlet digabung) dengan event baru `business-found`. Field baru `skalaUsaha` (label), `kodeSkalaUsaha`, `kategori`. Tanpa nomor HP/email pemilik.
+
+## 2026-11-28 — Kesehatan
+
+Dua tool baru; total sekarang **151 tools**.
+
+- **Kalkulator Masa Subur & Haid** (`/masa-subur/`): isi hari pertama haid terakhir, atau beberapa tanggal haid untuk menghitung rata-rata dan rentang siklus (selisih di luar 15–60 hari dianggap tanggal yang terlewat), lalu lihat perkiraan ovulasi (14 hari sebelum haid berikutnya), jendela subur (5 hari sebelum sampai sehari sesudah ovulasi, Wilcox dkk. 2000), dan haid berikutnya dalam kalender tiga bulan. Hitungan tanggalnya berbagi `hpl.ts` dengan Hitung HPL. Tanggal tersimpan otomatis di perangkat saja dan bisa dihapus dengan satu tombol. Tertulis jelas bahwa ini perkiraan metode kalender, bukan kontrasepsi dan bukan nasihat medis. Ditandai tool khusus web.
+- **Tes Buta Warna** (`/tes-buta-warna/`): 10 pelat titik-titik yang digambar sendiri secara acak di canvas (bukan pelat Ishihara): satu pelat kontrol yang mudah, lima merah-hijau, dan empat biru-kuning; angka 2–9 terbentuk dari titik berwarna di sepanjang garis kebingungan warna dengan kecerahan diacak per titik. Hasil per sumbu (normal / kemungkinan gangguan / belum jelas) plus peringatan bila pelat kontrol salah. Disertai catatan bahwa layar yang belum dikalibrasi memengaruhi hasil dan ini bukan pengganti tes resmi untuk SIM atau kerja. Ditandai tool khusus web.
 
 ## 2026-11-28 — Lima Actor Apify baru tayang di Store
 

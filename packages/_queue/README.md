@@ -1,7 +1,7 @@
 # Antrean paket: tool situs yang belum jadi paket
 
 Plugin WordPress Pro, kit, dan embed npm hanya bisa membawa tool yang sudah
-punya paket di `packages/<tool>/`. Per 2026-12-01 situs punya 156 tool dan 88
+punya paket di `packages/<tool>/`. Per 2026-12-01 situs punya 166 tool dan 88
 paket. Antrean di bawah dikerjakan per batch (sekitar 8 tool), satu PR per
 batch, oleh jadwal harian atau manual.
 
@@ -57,11 +57,12 @@ dengan ZIP yang dijual.
 - [ ] **Batch 6, foto:** watermark-foto, watermark-ktp, sensor-foto, signature-png, kolase, grid-instagram, twibbon, status-wa
 - [ ] **Batch 7, video dan media:** convert-video, compress-gif, add-music, foto-ke-video, scan, mockup, text-to-speech, compress-office
 - [ ] **Batch 8, berat dan lain-lain:** epub-to-pdf, encrypt-file, brankas, cek-perangkat, arw-to-jpg, image-to-dng
-- [ ] **Batch 9, pembaca dokumen:** pdf-reader, word-reader, excel-reader, ppt-reader (satu `Reader` bersama; mungkin satu paket untuk keempatnya)
+- [ ] **Batch 9, tool baru Hari 44–45b:** strip-metadata, edit-video, ubah-nada, tes-mengetik, batch-rename, duplicate-photos, papan-skor, teleprompter
+- [ ] **Batch 10, pembaca dokumen:** pdf-reader, word-reader, excel-reader, ppt-reader (satu `Reader` bersama; mungkin satu paket untuk keempatnya)
 
 Tidak diantrekan:
 
-- Medis dan darurat (`hpl`, `kurva-tumbuh`, `kartu-medis`, `cpr`, `p3k`, `sos`,
-  `darurat`, `panggilan-palsu`): `webOnly` atau tidak cocok dipasang di situs orang.
+- Medis dan darurat (`hpl`, `kurva-tumbuh`, `kartu-medis`, `cpr`, `p3k`, `masa-subur`,
+  `tes-buta-warna`, `sos`, `darurat`, `panggilan-palsu`): `webOnly` atau tidak cocok dipasang di situs orang.
 - `dwg-to-pdf`, `pdf-to-dwg`: LibreDWG GPL-3.0; perlu keputusan pemilik soal
   lisensi plugin dan kit sebelum dikemas.

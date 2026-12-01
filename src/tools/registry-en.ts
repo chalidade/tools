@@ -216,6 +216,25 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'How do I check if a child is stunted?', a: 'Enter the date of birth, sex and length/height. Length/height-for-age below −2 SD is stunted and below −3 SD severely stunted on the WHO standards used by Permenkes 2/2020. It is a screening, not a diagnosis; see a clinic.' },
     ],
   },
+  'masa-subur': {
+    title: 'Fertile Window & Period Calculator',
+    description: 'From your last period date (or several months) estimate ovulation, the fertile window and the next period on a three-month calendar. Data stays on your device.',
+    formats: 'Period dates → Ovulation & calendar',
+    keywords: ['fertile window', 'ovulation', 'period', 'period tracker', 'menstrual cycle', 'cycle calculator', 'next period', 'trying to conceive', 'ttc', 'calendar method'],
+    faq: [
+      { q: 'How do I work out my fertile window?', a: 'Enter the first day of your last period and your cycle length. Ovulation is estimated 14 days before the next period and the fertile window runs from 5 days before to 1 day after it. It is a calendar-method estimate, not contraception.' },
+      { q: 'When do I ovulate with a 30-day cycle?', a: 'Around cycle day 16 (30 − 14), with a fertile window from day 11 to day 17. The real date can shift by several days.' },
+    ],
+  },
+  'tes-buta-warna': {
+    title: 'Colour Blindness Test',
+    description: 'A quick test with dot plates generated randomly on your device: red-green and blue-yellow, with an estimated result. Not a substitute for an official test.',
+    formats: 'Colour plates → Screening result',
+    keywords: ['color blind', 'colour blind', 'color blindness test', 'ishihara', 'red green', 'protanopia', 'deuteranopia', 'tritanopia', 'eye test', 'colour vision'],
+    faq: [
+      { q: 'Is an online colour blindness test accurate?', a: 'Only as a rough screening: an uncalibrated screen changes the result. For a driving licence, a service academy or a job you still need an official test by an eye doctor or optometrist.' },
+    ],
+  },
   'bmi': {
     title: 'BMI & Ideal Weight',
     description: 'Work out your BMI with Asia-Pacific, Indonesian MoH or WHO categories, a healthy weight range, and daily calorie needs.',
@@ -456,6 +475,7 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     ],
   },
   'pas-foto': { title: 'ID Photo', description: 'Crop to 2×3, 3×4 or 4×6, swap the background to red/blue/white, then lay it out on 4R or A4 paper ready to print.', keywords: ['passport', 'id photo', 'visa', 'print'] },
+  'strip-metadata': { title: 'Remove PDF & Office Metadata', description: 'See, then remove author, company, software, dates and revisions from PDF, Word, Excel and PowerPoint files before sending.', keywords: ['metadata', 'author', 'company', 'privacy', 'document properties', 'revision'], faq: [{ q: 'How do I remove the author name from a Word file or PDF?', a: 'Open the file, review the metadata found, then remove it and download. Everything is processed on your device.' }] },
   'strip-exif': { title: 'Remove Photo Metadata', description: 'See a photo’s EXIF (camera, date, GPS location), then save it again without any metadata.', keywords: ['exif', 'gps', 'privacy', 'metadata'] },
   'remove-background': {
     title: 'Remove Background',
@@ -840,6 +860,13 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
   'sensor-foto': { title: 'Censor Photo', description: 'Cover ID numbers, faces, licence plates or addresses with a box or brush — black block, pixelate or blur.', keywords: ['censor', 'blur', 'redact', 'hide', 'pixelate', 'face', 'privacy'] },
   'extract-frames': { title: 'Extract Video Frames', description: 'Grab video frames as full-resolution images — one by one or every N seconds.', keywords: ['screenshot', 'frame', 'still'] },
   'change-speed': { title: 'Change Speed', description: 'Speed up or slow down video and audio (0.25×–4×) while keeping the pitch natural.', keywords: ['speed', 'slow motion', 'fast'] },
+  'tes-mengetik': { title: 'Typing Test', description: 'A 15, 30 or 60 second test with common Indonesian or English words. See words per minute and accuracy, mistakes highlighted, records kept on your device.', formats: 'Text → WPM & accuracy', keywords: ['typing test', 'typing speed', 'wpm', 'words per minute', 'keyboard practice'] },
+  'batch-rename': { title: 'Batch Rename Files', description: 'Rename many files at once with a pattern: running number, text, file date, or photo date from EXIF. Preview the names, then download a ZIP.', formats: 'Many files → ZIP', keywords: ['rename files', 'bulk rename', 'batch rename', 'rename photos', 'file names', 'numbering'] },
+  'duplicate-photos': { title: 'Find Duplicate Photos', description: 'Find identical or look-alike photos with a perceptual hash (dHash), choose which ones to keep, and download the kept ones as a ZIP. Nothing is uploaded.', formats: 'JPG / PNG / WebP → ZIP', keywords: ['duplicate photos', 'similar images', 'duplicate finder', 'free up space', 'clean gallery'] },
+  'papan-skor': { title: 'Scoreboard', description: 'A full-screen scoreboard for two or more teams: tap to add, swipe to subtract, sets/rounds and a timer. Saved on your device.', formats: 'Score & time', keywords: ['scoreboard', 'score', 'futsal', 'volleyball', 'badminton', 'match timer', 'game score'] },
+  teleprompter: { title: 'Teleprompter', description: 'Scrolling script text with adjustable speed, font size and margins, mirror mode and a countdown. Full screen with the screen kept awake.', formats: 'Script → reading screen', keywords: ['teleprompter', 'script', 'speech', 'mirror text', 'video script', 'content creator'] },
+  'edit-video': { title: 'Light Video Editor', description: 'Rotate 90°, crop to 1:1 / 9:16 / 16:9, remove the sound, and join several clips into one MP4.', formats: 'MP4 / MOV / WebM / MKV → MP4', keywords: ['rotate', 'crop', 'mute', 'merge video', 'join videos', 'sideways video'] },
+  'ubah-nada': { title: 'Song Key Changer', description: 'Raise or lower a song\'s key by semitones (−12 to +12) without changing the tempo, with a preview before saving.', formats: 'MP3 / M4A / WAV / OGG / FLAC → MP3 / M4A / WAV', keywords: ['pitch shift', 'key changer', 'transpose', 'semitone', 'karaoke', 'change key'] },
   transkrip: {
     title: 'Speech to Text Transcription',
     description: 'Turn recordings, voice notes, or videos into text with AI on your device — edit it, then download TXT, SRT, or VTT.',

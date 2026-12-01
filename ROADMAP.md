@@ -511,7 +511,7 @@ sesudahnya.
   dalam `.docx`/`.pptx` (folder `media/` di ZIP-nya) dengan kualitas dan lebar
   maksimum yang bisa dipilih, tanpa menyentuh isi dokumen. Tampilkan ukuran
   sebelum/sesudah dengan `SizeResult`.
-- [ ] **Hapus Metadata PDF & Office** (`#/strip-metadata`): tampilkan lalu
+- [x] **Hapus Metadata PDF & Office** (`#/strip-metadata`): tampilkan lalu
   hapus penulis, perusahaan, software, tanggal, komentar, dan riwayat revisi
   dari PDF, DOCX, XLSX, dan PPTX sebelum dikirim. PDF lewat pdf-lib (Info dan
   XMP), Office dengan menyunting `docProps/` di dalam ZIP-nya. Pasangan dari
@@ -564,23 +564,23 @@ tanggalnya, supaya mudah diperbarui saat aturan berubah.
 
 Dipilih untuk didahulukan; batch Video & nada digeser ke 2026-12-03.
 
-- [ ] **Tes Mengetik** (`#/tes-mengetik`): tes 15/30/60 detik dengan kata
+- [x] **Tes Mengetik** (`#/tes-mengetik`): tes 15/30/60 detik dengan kata
   umum bahasa Indonesia atau Inggris (daftar kata di satu file data), hasil
   kata per menit dan akurasi, kesalahan disorot saat mengetik, riwayat dan
   rekor tersimpan di perangkat. Waktu dihitung dari jam, bukan interval.
-- [ ] **Ganti Nama Banyak File** (`#/batch-rename`): pola nama dengan nomor
+- [x] **Ganti Nama Banyak File** (`#/batch-rename`): pola nama dengan nomor
   urut, teks, tanggal file, atau tanggal foto dari EXIF, pratinjau nama baru,
   lalu unduh sebagai ZIP (pakai tool ZIP dari Hari 36).
-- [ ] **Cari Foto Duplikat** (`#/duplicate-photos`): pilih banyak foto atau
+- [x] **Cari Foto Duplikat** (`#/duplicate-photos`): pilih banyak foto atau
   satu folder, kelompokkan yang sama/mirip dengan perceptual hash (dHash) di Web
   Worker, lalu pilih mana yang disimpan. Tool tidak bisa menghapus file di
   perangkat; yang dipilih diunduh sebagai ZIP.
-- [ ] **Papan Skor** (`#/papan-skor`): dua tim (atau lebih) dengan nama dan
+- [x] **Papan Skor** (`#/papan-skor`): dua tim (atau lebih) dengan nama dan
   warna, ketuk untuk menambah dan geser untuk mengurangi, set/babak, dan
   pengatur waktu. Layar penuh lewat `Stage`, Wake Lock, dan skor tersimpan di
   perangkat kalau tab tertutup. Untuk futsal, bulu tangkis, voli, atau lomba
   17-an.
-- [ ] **Teleprompter** (`#/teleprompter`): teks bergulir dengan kecepatan,
+- [x] **Teleprompter** (`#/teleprompter`): teks bergulir dengan kecepatan,
   ukuran huruf, dan margin yang bisa diatur, mode cermin untuk kaca
   teleprompter, hitung mundur sebelum mulai, dan kontrol lewat ketuk atau
   keyboard. Layar penuh lewat `Stage`, Wake Lock, teks tersimpan di
@@ -588,10 +588,10 @@ Dipilih untuk didahulukan; batch Video & nada digeser ke 2026-12-03.
 
 ## Hari 45c — 2026-12-03 · Video & nada
 
-- [ ] **Edit Video Ringan** (`#/edit-video`): putar 90°, crop, hapus suara,
+- [x] **Edit Video Ringan** (`#/edit-video`): putar 90°, crop, hapus suara,
   dan gabung beberapa klip jadi satu MP4. Pakai Mediabunny lewat
   `src/lib/media.ts` (`probeMedia`, `convertMedia`), sama seperti Potong Video.
-- [ ] **Ubah Nada Lagu** (`#/ubah-nada`): naik atau turunkan kunci per
+- [x] **Ubah Nada Lagu** (`#/ubah-nada`): naik atau turunkan kunci per
   semiton (−12 sampai +12) tanpa mengubah tempo, untuk karaoke atau latihan
   di kunci yang lebih nyaman. Pakai ulang `TimeStretch` dan `Resample` dari
   Ubah Kecepatan (ubah nada = regangkan waktu lalu resample). Pratinjau
@@ -1242,6 +1242,27 @@ bermain anak.
   jumlah dan perkiraan harga dengan total, centang saat belanja (layar tetap
   menyala), barang yang sering dibeli, bagikan lewat link (data di `#`
   alamat) atau teks WA. Menerima daftar dari Buku Resep.
+
+## Hari 45ae — 2026-12-31 · Aksesibilitas: Braille & bahasa isyarat
+
+- [ ] **Penerjemah Braille** (`#/braille`): teks Indonesia/Inggris ⇄ Braille
+  dalam karakter Unicode (⠁⠃⠉), mengikuti aturan huruf, angka (tanda angka
+  ⠼), huruf kapital, dan tanda baca. Untuk Indonesia, Braille Indonesia
+  Kemendikbud (sebut sumbernya). Untuk Inggris, Grade 1, dan Grade 2
+  (kontraksi) bila liblouis wasm (LGPL-2.1) lolos cek lisensi dan ukuran.
+  Ada pratinjau titik sel besar untuk belajar, salin teks Unicode, unduh BRF
+  untuk embosser, dan cetak PDF "titik timbul" berukuran standar (2,5 mm
+  antartitik) untuk kertas tebal. Arah sebaliknya: ketik pola titik dengan
+  6 tombol (S-D-F-J-K-L, seperti Perkins) → teks.
+- [ ] **Bahasa Isyarat BISINDO & SIBI** (`#/bahasa-isyarat`): kamus abjad
+  jari A–Z, angka, dan ±100 kata dasar sehari-hari (salam, keluarga, angka,
+  waktu, kebutuhan darurat) dengan ilustrasi/animasi SVG buatan sendiri (tanpa
+  video pihak lain; minta tinjauan teman Tuli/organisasi Gerkatin sebelum
+  rilis). Ketik kata → dieja dengan abjad jari, kuis tebak isyarat. Mode
+  kamera: MediaPipe Hand Landmarker (Apache-2.0, model dibundel, jalan di
+  perangkat) mengenali abjad jari statis dan menulis hurufnya. Tulis jelas
+  bahwa tool ini alat belajar, bukan penerjemah kalimat penuh, dan bahwa
+  BISINDO dan SIBI berbeda (BISINDO = bahasa komunitas Tuli).
 
 ## Hari 46 — 2026-12-02 · Audio & suara
 

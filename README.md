@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-149 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+166 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-toowl.my.id-c8f031)](https://toowl.my.id/)
@@ -40,7 +40,7 @@ browser's own media encoders, and a library is downloaded only when you open the
 
 ## Tools
 
-All 146, grouped the way the site groups them. Each name links to the live tool.
+All 166, grouped the way the site groups them. Each name links to the live tool.
 
 **Open Documents**
 - [PDF Reader](https://toowl.my.id/en/pdf-reader/): pages drawn by pdf.js with its text layer on top (select, copy, Ctrl+F), working links, password-protected PDFs, zoom, page jump, full screen
@@ -79,6 +79,8 @@ Each reader opens the other three formats too.
 - [Edit PDF](https://toowl.my.id/en/edit-pdf/): add text (font, size, colour), images, boxes, lines, ticks and scribbles on any page of a non-AcroForm form
 - [Compress PDF](https://toowl.my.id/en/compress-pdf/): re-encodes embedded JPEGs and optimises the structure with qpdf; never returns a larger file
 - [ZIP: Make & Open](https://toowl.my.id/en/zip/): bundle files or a folder into a ZIP (JSZip, none/normal/max compression), or open a ZIP and take files one by one
+- [Compress Word & PowerPoint](https://toowl.my.id/en/compress-office/): shrinks the pictures inside `.docx`/`.pptx`/`.xlsx` (quality and max size you choose); the rest of the file is untouched, before/after size shown
+- [Remove PDF & Office Metadata](https://toowl.my.id/en/strip-metadata/): shows author, company, software, dates and revision, then removes them from PDF (Info + XMP) and DOCX/XLSX/PPTX (`docProps/`)
 - [Redact PDF](https://toowl.my.id/en/redact-pdf/): drag to mark areas; those pages are re-rendered with the areas blacked out, so the original text is really removed
 - [Protect PDF](https://toowl.my.id/en/protect-pdf/) (AES-256 password and permissions) and [Unlock PDF](https://toowl.my.id/en/unlock-pdf/)
 
@@ -108,6 +110,9 @@ Each reader opens the other three formats too.
 - [Split Photo for Grid & Carousel](https://toowl.my.id/en/grid-instagram/): one photo into 3, 6 or 9 Instagram tiles or seamless carousel slides, with upload order, JPG/PNG or ZIP
 - [GIF ⇄ MP4](https://toowl.my.id/en/gif-mp4/), [Extract Video Frames](https://toowl.my.id/en/extract-frames/)
 - [Change Speed](https://toowl.my.id/en/change-speed/): 0.25× to 4× with the pitch kept natural (a hand-written WSOLA time-stretch)
+- [Light Video Editor](https://toowl.my.id/en/edit-video/): rotate 90°, crop to 1:1 / 9:16 / 16:9 / 4:3 / 4:5, remove the sound, join several clips into one MP4
+- [Find Duplicate Photos](https://toowl.my.id/en/duplicate-photos/): groups identical and look-alike photos with a dHash computed in a Web Worker, pick which to keep, download the kept ones as a ZIP
+- [Song Key Changer](https://toowl.my.id/en/ubah-nada/): −12 to +12 semitones without changing tempo (WSOLA stretch + resample), 20-second preview before saving
 - [Speech to Text](https://toowl.my.id/en/transkrip/): turns recordings, voice notes or videos into editable text with a self-hosted Whisper base model running on the device, exported as TXT, SRT or VTT
 - [Noise Remover](https://toowl.my.id/en/denoise/): removes background noise, hiss and hum from voices in video or audio with DeepFilterNet 3 or RNNoise (self-hosted wasm), latency compensated so lips stay in sync
 - [Add Music to Video](https://toowl.my.id/en/add-music/): background music under a video with volume, loop, fade and automatic ducking when someone talks
@@ -189,6 +194,12 @@ Each reader opens the other three formats too.
 - [Text Compare](https://toowl.my.id/en/text-diff/): line and word diff with colours, unified or side by side
 - [Whiteboard](https://toowl.my.id/en/whiteboard/): pressure-sensitive pen, shapes, text, multiple pages, export to PNG/PDF
 - [Pregnancy Due Date Calculator](https://toowl.my.id/en/hpl/): due date from the last period (Naegele's rule, adjustable cycle) or an ultrasound, with gestational age, trimester and milestones; an estimate only
+- [Fertile Window & Period Calculator](https://toowl.my.id/en/masa-subur/): ovulation, fertile window and next period from one or several period dates, on a three-month calendar; calendar-method estimate only, dates kept on the device
+- [Colour Blindness Test](https://toowl.my.id/en/tes-buta-warna/): red-green and blue-yellow dot plates generated on the device, with an estimated result; a rough screening, not an official test
+- [Typing Test](https://toowl.my.id/en/tes-mengetik/): 15/30/60 second tests with common Indonesian or English words, words per minute and accuracy, mistakes highlighted, history and records kept on the device; the clock is read from `performance.now()`, not an interval
+- [Batch Rename Files](https://toowl.my.id/en/batch-rename/): name pattern with running number, original name, file date or EXIF photo date, live preview, downloaded as a ZIP of renamed copies
+- [Scoreboard](https://toowl.my.id/en/papan-skor/): two to six teams with names and colours, tap to add and swipe to subtract, sets/rounds, stopwatch or countdown, full screen with Wake Lock, saved on the device
+- [Teleprompter](https://toowl.my.id/en/teleprompter/): scrolling script with speed, font size and margin, mirror mode, 3-2-1 countdown, keyboard control, full screen with Wake Lock
 - [BMI & Ideal Weight](https://toowl.my.id/en/bmi/): BMI with Asia-Pacific, Kemenkes or WHO categories, healthy weight range and daily calories (Mifflin-St Jeor); cut-offs in one data file
 
 **Emergency**
