@@ -21,7 +21,7 @@ type Tab = 'script' | 'npm' | 'iframe'
  * be embedded with an iframe (the site's ?embed mode); tools with a package
  * also get a one-line script tag and npm instructions.
  */
-export function InstallCard({ tool }: { tool: Tool }) {
+export function InstallCard({ tool, open = false, anchor = true }: { tool: Tool; open?: boolean; anchor?: boolean }) {
   const t = useT()
   const lang = useLang()
   const title = toolText(tool, lang).title
@@ -69,7 +69,8 @@ export function InstallCard({ tool }: { tool: Tool }) {
 
   return (
     // Folded by default: one line under the tool, opened only by someone who wants it.
-    <details id={INSTALL_CARD_ID} className="group mt-8 scroll-mt-20 rounded-2xl border bg-card">
+    // `open` starts it unfolded (the phone's "Put on a site" tab); only one copy carries the id links open.
+    <details id={anchor ? INSTALL_CARD_ID : undefined} open={open || undefined} className={cn('group scroll-mt-20 rounded-2xl border bg-card', open ? 'mt-4' : 'mt-8')}>
       <summary className="flex cursor-pointer list-none items-center gap-3 p-4 sm:px-5 [&::-webkit-details-marker]:hidden">
         <span className="grid size-9 shrink-0 place-items-center rounded-xl border bg-background">
           <Code2 className="size-4" />
