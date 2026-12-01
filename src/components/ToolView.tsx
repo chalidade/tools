@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
-import { Check, ChevronDown, ChevronRight, Loader2, Share2, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, Check, ChevronDown, ChevronRight, Loader2, Share2, ShieldCheck } from 'lucide-react'
 import { InstallCard, INSTALL_CARD_ID } from '@/components/InstallCard'
 import { ToolAbout } from '@/components/ToolAbout'
 import { ToolExtras } from '@/components/ToolExtras'
@@ -10,11 +10,12 @@ import { useLang, useT } from '@/lib/i18n'
 import { isNativeApp } from '@/lib/native'
 import { isPlayApp } from '@/lib/platform'
 import { pageUrl, routeQuery } from '@/lib/route'
-import { applyAccent, checkLicense, licenseEnabled, parseAccent } from '@/lib/license'
+import { applyAccent, checkLicense, licenseEnabled, parseAccent, productsFor } from '@/lib/license'
 import { rememberTool } from '@/lib/recent'
 import { cn } from '@/lib/utils'
 import { absoluteUrl, applyHead, toolMeta } from '@/lib/seo'
 import { shareTool } from '@/lib/share'
+import { apifyActorUrl } from '@/lib/apify'
 
 function NoUploadBadge({ className }: { className?: string }) {
   const t = useT()
@@ -71,6 +72,71 @@ function useEmbedLicense(embed: boolean, tool: Tool) {
   return state
 }
 
+type Mode = 'use' | 'web' | 'api'
+
+/** Phone, "Put on a site" tab: this tool on someone else's website, with the embed code right here. */
+function EmbedPanel({ tool }: { tool: Tool }) {
+  const t = useT()
+  const lang = useLang()
+  const title = toolText(tool, lang).title
+  // The cheapest license that covers this tool, as the "from" price.
+  const from = licenseEnabled() ? productsFor(tool)[0]?.price : undefined
+  return (
+    <div className="rise-in lg:hidden">
+      <h2 className="text-lg font-semibold tracking-tight">{t(`Pasang ${title} di website-mu`, `Put ${title} on your website`)}</h2>
+      <p className="mt-1 text-[14px] text-muted-foreground text-pretty">
+        {t(
+          'Pengunjungmu bisa pakai tool ini tanpa keluar dari situsmu. Gratis dengan kredit kecil “toowl”.',
+          'Your visitors use this tool without leaving your site. Free with a small “toowl” credit.',
+        )}{' '}
+        {from &&
+          t(`Lisensi mulai ${from} untuk tanpa kredit dan warnamu sendiri.`, `Licenses from ${from} remove the credit and use your colors.`)}
+      </p>
+      <InstallCard tool={tool} open anchor={false} />
+      <a href={pageUrl('embed', lang)} className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand-2">
+        {t('Lihat contoh & semua harga', 'See an example & all prices')}
+        <ChevronRight className="size-4" />
+      </a>
+    </div>
+  )
+}
+
+/** Phone, "API" tab: the same tool for thousands of files, as a paid Actor on Apify. */
+function ApiPanel({ tool, url }: { tool: Tool; url: string }) {
+  const t = useT()
+  const lang = useLang()
+  const title = toolText(tool, lang).title
+  return (
+    <div className="rise-in lg:hidden">
+      <h2 className="text-lg font-semibold tracking-tight">{t(`${title} untuk ribuan file`, `${title} for thousands of files`)}</h2>
+      <p className="mt-1 text-[14px] text-muted-foreground text-pretty">
+        {t(
+          'Kirim daftar URL file, ambil link hasilnya. Jalan di Apify, cocok untuk aplikasi dan otomasi.',
+          'Send a list of file URLs, get links to the results. Runs on Apify, made for apps and automation.',
+        )}
+      </p>
+      <a
+        href={url}
+        target="_blank"
+        rel="sponsored noopener"
+        className="mt-4 flex h-12 items-center justify-center gap-2 rounded-[0.875rem] bg-gradient-brand font-semibold text-brand-ink active:scale-[0.98]"
+      >
+        <ArrowUpRight className="size-[18px]" />
+        {t('Buka di Apify', 'Open on Apify')}
+      </a>
+      <ul className="mt-4 space-y-1.5 text-[14px] text-muted-foreground">
+        <li>· {t('Akun Apify gratis, dapat kredit tiap bulan', 'Free Apify account with monthly credit')}</li>
+        <li>· {t('Bayar sesuai pemakaian', 'Pay for what you use')}</li>
+        <li>· {t('File diproses di server Apify, bukan di HP-mu', 'Files are processed on Apify’s servers, not on your phone')}</li>
+      </ul>
+      <a href={pageUrl('api', lang)} className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand-2">
+        {t('Lihat semua API toowl', 'See all toowl APIs')}
+        <ChevronRight className="size-4" />
+      </a>
+    </div>
+  )
+}
+
 export function ToolView({ tool, embed = false }: { tool: Tool; embed?: boolean }) {
   const Component = tool.component
   const t = useT()
@@ -78,6 +144,13 @@ export function ToolView({ tool, embed = false }: { tool: Tool; embed?: boolean 
   const text = toolText(tool, lang)
   const license = useEmbedLicense(embed, tool)
   const aboutRef = useRef<HTMLDetailsElement>(null)
+  const [mode, setMode] = useState<Mode>('use')
+  // Another tool opens on its own "Use" tab.
+  const [shown, setShown] = useState(tool.slug)
+  if (shown !== tool.slug) {
+    setShown(tool.slug)
+    setMode('use')
+  }
 
   useEffect(() => {
     if (embed) {
@@ -122,6 +195,12 @@ export function ToolView({ tool, embed = false }: { tool: Tool; embed?: boolean 
 
   // Embed code and the paid API are for site owners on the web, not the store apps.
   const sells = !isNativeApp() && !isPlayApp()
+  const api = sells ? apifyActorUrl(tool.slug) : null
+  const modes: [Mode, string][] = [
+    ['use', t('Pakai', 'Use')],
+    ['web', t('Pasang di web', 'Put on a site')],
+    ...(api ? ([['api', 'API']] as [Mode, string][]) : []),
+  ]
   const openInstall = () => {
     if (aboutRef.current) aboutRef.current.open = true
     requestAnimationFrame(() => {
@@ -167,7 +246,31 @@ export function ToolView({ tool, embed = false }: { tool: Tool; embed?: boolean 
       {/* Phone: what the tool does, before the tool, so the first screen explains itself. */}
       <div className="mb-4 lg:hidden">{about}</div>
 
-      <div className="lg:mt-8">
+      {/* Phone: use the tool, or take it away (embed, API). Every visitor sees that both exist. */}
+      {sells && (
+        <div role="tablist" aria-label={t('Cara pakai tool ini', 'Ways to use this tool')} className="mb-4 flex rounded-[0.875rem] bg-muted p-[3px] lg:hidden">
+          {modes.map(([id, name]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={mode === id}
+              onClick={() => setMode(id)}
+              className={cn(
+                'h-9 flex-1 rounded-[0.6875rem] text-[13.5px] transition-colors',
+                mode === id ? 'bg-background font-semibold text-foreground shadow-sm' : 'text-muted-foreground',
+              )}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      )}
+      {mode === 'web' && <EmbedPanel tool={tool} />}
+      {mode === 'api' && api && <ApiPanel tool={tool} url={api} />}
+
+      {/* The tool stays mounted while another tab is open, so nothing picked is lost. */}
+      <div className={cn('lg:mt-8', mode !== 'use' && 'max-lg:hidden')}>
         <ProGate pro={tool.pro}>
           <ToolBoundary key={tool.slug}>
             <Suspense fallback={loading}>
@@ -190,7 +293,7 @@ export function ToolView({ tool, embed = false }: { tool: Tool; embed?: boolean 
         why it is safe, questions, related tools and the embed code. It stays in
         the page (a closed <details>), so search engines still read it.
       */}
-      <details ref={aboutRef} className="group/about mt-6 lg:mt-8">
+      <details ref={aboutRef} className={cn('group/about mt-6 lg:mt-8', mode !== 'use' && 'max-lg:hidden')}>
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl py-2 text-muted-foreground transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
           {/* A laptop already says this next to the title. */}
           <span className="inline-flex min-w-0 items-center gap-2 font-mono text-xs lg:invisible">

@@ -1,58 +1,28 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import {
-  ArrowRight,
-  BadgeCheck,
-  BookOpen,
-  Calculator,
-  ChevronRight,
-  Code,
-  CornerDownLeft,
-  FileInput,
-  FileOutput,
-  FileCog,
-  Image,
-  Music,
-  Search,
-  ShieldCheck,
-  Siren,
-  UserX,
-  X,
-  type LucideIcon,
-} from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronRight, Clock3, Code2, CornerDownLeft, Search, X } from 'lucide-react'
 import { navigate, pageUrl } from '@/lib/route'
 import { recentSlugs } from '@/lib/recent'
 import { cn } from '@/lib/utils'
 import { CATEGORIES, findTool, TOOLS, categoryText, toolText, type CategoryId, type Tool } from '@/tools/registry'
 import { searchTools } from '@/tools/search'
 import { useLang, useT } from '@/lib/i18n'
+import { isNativeApp } from '@/lib/native'
+import { isPlayApp } from '@/lib/platform'
+import { apifyProfileUrl } from '@/lib/apify'
+
+const sells = !isNativeApp() && !isPlayApp()
+
+/** The phone's tabs: the popular tools, then the categories folded into four groups. */
+const GROUPS: { id: string; name: [string, string]; categories: CategoryId[] }[] = [
+  { id: 'pdf', name: ['PDF', 'PDF'], categories: ['reader', 'to-pdf', 'from-pdf', 'pdf'] },
+  { id: 'media', name: ['Foto', 'Photo'], categories: ['media'] },
+  { id: 'music', name: ['Musik', 'Music'], categories: ['music'] },
+  { id: 'more', name: ['Lainnya', 'More'], categories: ['productivity', 'dev', 'emergency'] },
+]
+const PER_TAB = 8
 
 const POPULAR = ['compress-pdf', 'merge-pdf', 'pdf-to-word', 'compress-image', 'pas-foto', 'remove-background', 'qr-generator']
 const MAX = 8
-
-/** The phone's category grid: an icon each, and a name short enough for a third of the screen. */
-const CATEGORY_ICONS: Record<CategoryId, LucideIcon> = {
-  reader: BookOpen,
-  'to-pdf': FileInput,
-  'from-pdf': FileOutput,
-  pdf: FileCog,
-  media: Image,
-  music: Music,
-  dev: Code,
-  productivity: Calculator,
-  emergency: Siren,
-}
-const SHORT: Record<CategoryId, [string, string]> = {
-  reader: ['Buka Dokumen', 'Open Files'],
-  'to-pdf': ['Ke PDF', 'To PDF'],
-  'from-pdf': ['Dari PDF', 'From PDF'],
-  pdf: ['Olah PDF', 'Edit PDF'],
-  media: ['Foto & Media', 'Photo & Media'],
-  music: ['Musik', 'Music'],
-  dev: ['Developer', 'Developer'],
-  productivity: ['Produktivitas', 'Productivity'],
-  emergency: ['Darurat', 'Emergency'],
-}
-const shortCategory = (id: CategoryId, lang: string) => SHORT[id][lang === 'en' ? 1 : 0]
 
 const label = 'font-mono text-[11px] tracking-widest text-muted-foreground uppercase'
 const chip =
@@ -61,7 +31,7 @@ const chip =
 // The home page is a command palette. On a laptop it is a panel in the middle
 // of the page: type, move with the arrow keys, Enter opens. On a phone it
 // reads top to bottom: what toowl is, the search box (sticky under the
-// header), the tools opened last, the categories as icons, the popular tools.
+// header), the tools opened last, tabs over one list of tools, what we sell.
 // The full catalogue lives at /all/. Motion is plain CSS.
 export function SearchHome() {
   const t = useT()
@@ -124,29 +94,18 @@ export function SearchHome() {
         <div className={cn('fold lg:grid-rows-[1fr]! lg:opacity-100!', searching && 'is-folded')}>
           <div className="min-h-0 overflow-hidden">
             {/* A phone says what toowl is first: someone from a shared link has not seen it before. */}
-            <h1 className="pb-1 text-[2rem] leading-[1.05] font-semibold tracking-[-0.045em] lg:pb-9 lg:text-center lg:text-6xl">
+            <h1 className="pb-1 text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.04em] lg:pb-9 lg:text-center lg:text-6xl lg:leading-[1.02] lg:tracking-[-0.045em]">
               <span className="lg:hidden">
-                {t(`${TOOLS.length} tool gratis`, `${TOOLS.length} free tools`)} <br />
-                <span className="text-muted-foreground/70">{t('untuk PDF, foto & lainnya', 'for PDFs, photos & more')}</span>
+                {t('Tool gratis untuk', 'Free tools for')} <br />
+                {t('PDF, foto & lainnya', 'PDFs, photos & more')}
               </span>
               <span className="hidden lg:inline">
                 {t('Butuh tool', 'Which tool')} <span className="text-muted-foreground/70">{t('apa hari ini?', 'do you need?')}</span>
               </span>
             </h1>
-            <ul className="flex flex-wrap gap-x-4 gap-y-1 pt-2 pb-4 text-[13px] text-muted-foreground lg:hidden">
-              <li className="flex items-center gap-1.5">
-                <BadgeCheck className="size-4 text-brand-2" />
-                {t('Gratis', 'Free')}
-              </li>
-              <li className="flex items-center gap-1.5">
-                <ShieldCheck className="size-4 text-brand-2" />
-                {t('File tidak di-upload', 'Files never uploaded')}
-              </li>
-              <li className="flex items-center gap-1.5">
-                <UserX className="size-4 text-brand-2" />
-                {t('Tanpa daftar', 'No sign-up')}
-              </li>
-            </ul>
+            <p className="pt-1.5 pb-3 text-[13.5px] text-muted-foreground lg:hidden">
+              {t(`${TOOLS.length} tool · jalan di HP-mu · tanpa upload · tanpa daftar`, `${TOOLS.length} tools · run on your phone · no upload · no sign-up`)}
+            </p>
           </div>
         </div>
 
@@ -260,65 +219,24 @@ export function SearchHome() {
                 </ul>
               </div>
 
-              {/* Phone: the tools opened last as chips, the categories as an icon grid, then the popular tools with a line each. */}
+              {/* Phone: the tools opened last as one line, then tabs over a single plain list, then what we sell. */}
               <div className="lg:hidden">
                 {recent.length > 0 && (
-                  <div className="scroll-row -mx-4 mt-1 flex items-center gap-1.5 px-4">
-                    <span className="shrink-0 pr-0.5 text-[13px] text-muted-foreground">{t('Lanjutkan:', 'Continue:')}</span>
-                    {recent.slice(0, 6).map((tool) => (
-                      <a key={tool.slug} href={pageUrl(tool.slug, lang)} className={cn(chip, 'text-foreground')}>
-                        <tool.icon className="size-3.5 text-brand-2" />
-                        {toolText(tool, lang).title}
-                      </a>
+                  <p className="mt-2 flex items-center gap-2 overflow-hidden text-[13.5px] whitespace-nowrap text-muted-foreground">
+                    <Clock3 className="size-[15px] shrink-0" />
+                    {t('Terakhir:', 'Recent:')}
+                    {recent.slice(0, 3).map((tool, i) => (
+                      <span key={tool.slug} className="flex items-center gap-2">
+                        {i > 0 && <span aria-hidden>·</span>}
+                        <a href={pageUrl(tool.slug, lang)} className="text-foreground">
+                          {toolText(tool, lang).title}
+                        </a>
+                      </span>
                     ))}
-                  </div>
+                  </p>
                 )}
-
-                <p className={cn(label, 'flex items-center justify-between pt-6 pb-3')}>
-                  <span>{t('Kategori', 'Categories')}</span>
-                  <a href={pageUrl('all', lang)} className="text-brand-2">
-                    {t(`Semua ${TOOLS.length} ›`, `All ${TOOLS.length} ›`)}
-                  </a>
-                </p>
-                <ul className="grid grid-cols-3 gap-2">
-                  {CATEGORIES.map((c) => {
-                    const Icon = CATEGORY_ICONS[c.id]
-                    return (
-                      <li key={c.id}>
-                        <a
-                          href={pageUrl('all', lang, `c=${c.id}`)}
-                          className="flex h-full flex-col items-center gap-2 rounded-2xl border bg-card px-1.5 pt-3.5 pb-3 text-center transition-transform active:scale-[0.97] active:bg-accent"
-                        >
-                          <span className="grid size-10 place-items-center rounded-xl border bg-background text-brand-2">
-                            <Icon className="size-5" />
-                          </span>
-                          <span className="text-[13px] leading-tight font-medium tracking-tight">{shortCategory(c.id, lang)}</span>
-                        </a>
-                      </li>
-                    )
-                  })}
-                </ul>
-
-                <Heading left={t('Paling sering dipakai', 'Most used')} />
-                <ul>
-                  {popular.slice(0, 5).map((tool) => {
-                    const text = toolText(tool, lang)
-                    return (
-                      <li key={tool.slug} className="border-b">
-                        <a href={pageUrl(tool.slug, lang)} className="flex items-center gap-3 py-2.5 active:opacity-70">
-                          <span className="grid size-10 shrink-0 place-items-center rounded-[0.6875rem] border bg-card text-brand-2">
-                            <tool.icon className="size-5" />
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block truncate font-medium tracking-tight">{text.title}</span>
-                            <span className="block truncate text-[13px] text-muted-foreground">{text.description}</span>
-                          </span>
-                          <ChevronRight className="size-[18px] shrink-0 text-muted-foreground/60" />
-                        </a>
-                      </li>
-                    )
-                  })}
-                </ul>
+                <PhoneList popular={POPULAR.map(findTool).filter((tool): tool is Tool => !!tool)} />
+                {sells && <ForBusiness />}
               </div>
             </>
           )}
@@ -352,15 +270,6 @@ export function SearchHome() {
         </div>
       </div>
     </section>
-  )
-}
-
-function Heading({ left, right }: { left: string; right?: string }) {
-  return (
-    <p className={cn(label, 'flex justify-between pt-6 pb-2.5')}>
-      <span>{left}</span>
-      {right && <span>{right}</span>}
-    </p>
   )
 }
 
@@ -430,5 +339,94 @@ function Row({ tool, active, onHover, mark = '' }: { tool: Tool; active: boolean
         <CornerDownLeft className="size-3" />
       </kbd>
     </a>
+  )
+}
+
+/** Phone: "Popular" and four groups as tabs over one plain list of tools. */
+function PhoneList({ popular }: { popular: Tool[] }) {
+  const t = useT()
+  const lang = useLang()
+  const [tab, setTab] = useState('popular')
+  const tools = TOOLS.filter((tool) => !tool.variantOf)
+  const group = GROUPS.find((g) => g.id === tab)
+  const inGroup = (g: (typeof GROUPS)[number]) => tools.filter((tool) => g.categories.includes(tool.category))
+  const list = group ? inGroup(group) : popular
+  const more = group ? inGroup(group).length - PER_TAB : 0
+  return (
+    <>
+      <div role="tablist" aria-label={t('Kategori', 'Categories')} className="scroll-row -mx-4 mt-4 flex gap-5 border-b px-4 text-[14.5px] whitespace-nowrap">
+        <PhoneTab active={tab === 'popular'} onClick={() => setTab('popular')}>
+          {t('Populer', 'Popular')}
+        </PhoneTab>
+        {GROUPS.map((g) => (
+          <PhoneTab key={g.id} active={tab === g.id} onClick={() => setTab(g.id)}>
+            {g.name[lang === 'en' ? 1 : 0]} <span className="text-xs opacity-60">{inGroup(g).length}</span>
+          </PhoneTab>
+        ))}
+      </div>
+      <ul>
+        {list.slice(0, PER_TAB).map((tool) => {
+          const text = toolText(tool, lang)
+          return (
+            <li key={tool.slug} className="border-b">
+              <a href={pageUrl(tool.slug, lang)} className="flex items-center gap-3.5 py-3 active:opacity-70">
+                <tool.icon className="size-5 shrink-0 text-muted-foreground" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-medium tracking-tight">{text.title}</span>
+                  <span className="block truncate text-[13px] text-muted-foreground">{text.description}</span>
+                </span>
+                <ChevronRight className="size-4 shrink-0 text-muted-foreground/60" />
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+      <a href={pageUrl('all', lang)} className="mt-1 flex items-center justify-center gap-1 py-3 text-sm font-medium">
+        {more > 0 ? t(`Lihat ${more} tool lainnya`, `See ${more} more tools`) : t(`Lihat semua ${tools.length} tool`, `See all ${tools.length} tools`)}
+        <ChevronRight className="size-4" />
+      </a>
+    </>
+  )
+}
+
+function PhoneTab({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={active}
+      onClick={onClick}
+      className={cn('shrink-0 py-2.5', active ? 'font-semibold text-foreground shadow-[inset_0_-2px_var(--brand-2)]' : 'text-muted-foreground')}
+    >
+      {children}
+    </button>
+  )
+}
+
+/** Phone, end of the home page: what toowl sells, for whoever scrolled this far. */
+function ForBusiness() {
+  const t = useT()
+  const lang = useLang()
+  const button = 'flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border bg-card text-sm font-medium active:bg-accent'
+  return (
+    <div className="mt-6 border-t pt-6">
+      <p className={label}>{t('Punya website atau aplikasi?', 'Have a website or an app?')}</p>
+      <p className="mt-2 text-lg font-semibold tracking-tight">{t('Pakai tool toowl di produkmu', 'Use toowl’s tools in your product')}</p>
+      <p className="mt-1 text-[13.5px] text-muted-foreground">
+        {t('Pasang di website lewat embed, atau proses ribuan file lewat API.', 'Put them on your website with an embed, or process thousands of files with the API.')}
+      </p>
+      <div className="mt-4 flex gap-2">
+        <a href={pageUrl('embed', lang)} className={button}>
+          <Code2 className="size-4" />
+          Embed
+        </a>
+        {apifyProfileUrl() && (
+          <a href={pageUrl('api', lang)} className={button}>
+            <ArrowUpRight className="size-4" />
+            API
+          </a>
+        )}
+      </div>
+    </div>
   )
 }
