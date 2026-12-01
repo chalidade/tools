@@ -46,38 +46,94 @@ iframe{width:100%;height:560px;border:0;display:block}
 <div class="page"><iframe src="/#/${slug}?embed&theme=light&lang=en"></iframe></div></div>
 </body></html>`
 
+const fill = (sel, text, wait = 1500) => async (f) => { await f.locator(sel).first().fill(text); await f.page().waitForTimeout(wait) }
+const wait = (ms) => async (f) => { await f.page().waitForTimeout(ms) }
 const SHOTS = [
   {
-    n: 1, slug: 'compress-image', title: 'Compress images <span>on the visitor’s device</span>',
+    slug: 'compress-image', title: 'Compress images <span>on the visitor’s device</span>',
     sub: 'JPG, PNG, WebP and HEIC, smaller in seconds. The photo is never uploaded, not to your server and not to anyone else.',
-    caption: "Compress Image block on a page: a 2.2 MB photo shrunk in the visitor's browser, nothing uploaded. Free.",
+    caption: "Compress Image: a 2.2 MB photo shrunk in the visitor's browser, nothing uploaded.",
     act: async (f) => { await f.locator('input[type=file]').first().setInputFiles('/tmp/toowl-wporg/photo.jpg'); await f.page().waitForTimeout(6000) },
   },
   {
-    n: 2, slug: 'image-to-pdf', title: 'Photos to PDF, <span>in one click</span>',
+    slug: 'image-to-pdf', title: 'Photos to PDF, <span>in one click</span>',
     sub: 'Visitors drop their photos, reorder them and download one PDF. Handy for forms, receipts and school work.',
-    caption: 'Image to PDF: several photos become one PDF, page size and margins included. Free.',
+    caption: 'Image to PDF: several photos become one PDF, with page size and margins.',
     act: async (f) => { await f.locator('input[type=file]').first().setInputFiles(['/tmp/toowl-wporg/photo2.jpg', '/tmp/toowl-wporg/photo.jpg']); await f.page().waitForTimeout(4000) },
   },
   {
-    n: 3, slug: 'qr-generator', title: 'QR codes with <span>your logo and colors</span>',
-    sub: 'Links, text, Wi-Fi, WhatsApp and contacts. Download as PNG or SVG, ready to print.',
-    caption: 'QR Code Generator block: links, Wi-Fi, WhatsApp and contacts, PNG or SVG download. Free.',
-    act: async (f) => { await f.locator('input').first().fill('https://yoursite.com/menu'); await f.page().waitForTimeout(1500) },
-  },
-  {
-    n: 4, slug: 'jadwal-sholat', title: 'Prayer times <span>for any city</span>',
-    sub: 'Computed on the device for the visitor’s location or a city you pick. No API and no account.',
-    caption: 'Prayer Times block: today’s times and the next prayer, for any city or the visitor’s location. Free.',
-    act: async (f) => { await f.page().waitForTimeout(2500) },
-  },
-  {
-    n: 5, slug: 'crop-resize-image', title: 'Crop and resize <span>for any platform</span>',
+    slug: 'crop-resize-image', title: 'Crop and resize <span>for any platform</span>',
     sub: 'Presets for Instagram, YouTube, passport and more, or exact pixels. Works with HEIC from iPhones.',
-    caption: 'Crop & Resize Image: presets for social media and documents, or exact pixels. Free.',
+    caption: 'Crop & Resize Image: presets for social media and documents, or exact pixels.',
     act: async (f) => { await f.locator('input[type=file]').first().setInputFiles('/tmp/toowl-wporg/photo2.jpg'); await f.page().waitForTimeout(3000) },
   },
-]
+  {
+    slug: 'qr-generator', title: 'QR codes with <span>your logo and colors</span>',
+    sub: 'Links, text, Wi-Fi, WhatsApp and contacts. Download as PNG or SVG, ready to print.',
+    caption: 'QR Code Generator: links, Wi-Fi, WhatsApp and contacts, PNG or SVG download.',
+    act: fill('input', 'https://yoursite.com/menu'),
+  },
+  {
+    slug: 'link-wa', title: 'WhatsApp links <span>with a ready message</span>',
+    sub: 'Visitors type a number and a message and get a wa.me link and a QR code to share. Great for shops and services.',
+    caption: 'WhatsApp Link: a wa.me link and QR code with a pre-filled message.',
+    act: async (f) => { await f.locator('input[inputmode=tel]').first().fill('0812-3456-7890'); await f.locator('textarea').first().fill('Hi, I would like to order the large size. Is it still available?'); await f.page().waitForTimeout(1500) },
+  },
+  {
+    slug: 'jadwal-sholat', title: 'Prayer times <span>for any city</span>',
+    sub: 'Computed on the device for the visitor’s location or a city you pick. No API and no account.',
+    caption: 'Prayer Times: today’s times and the next prayer, for any city or the visitor’s location.',
+    act: wait(2500),
+  },
+  {
+    slug: 'hijriah', title: 'Hijri dates, <span>both ways</span>',
+    sub: 'Convert between the Gregorian and Hijri calendars and see the month at a glance, with Islamic holidays.',
+    caption: 'Hijri Calendar: convert Gregorian and Hijri dates, with the month view.',
+    act: wait(2000),
+  },
+  {
+    slug: 'arah-kiblat', title: 'Qibla direction <span>from anywhere</span>',
+    sub: 'A compass to the Kaaba for the visitor’s location or any city, with the bearing and the distance.',
+    caption: 'Qibla Direction: bearing and distance to the Kaaba for any city.',
+    act: wait(2500),
+  },
+  {
+    slug: 'password-generator', title: 'Strong passwords, <span>made on the device</span>',
+    sub: 'Random passwords and passphrases with the browser’s secure random generator, plus a strength checker.',
+    caption: 'Password Generator: random passwords and passphrases, with a strength check.',
+    act: wait(1500),
+  },
+  {
+    slug: 'word-counter', title: 'Count words <span>as you type</span>',
+    sub: 'Words, characters, sentences and reading time, plus limits for X, Instagram, TikTok and SEO titles.',
+    caption: 'Word Counter: words, characters, reading time and social media limits.',
+    act: fill('textarea', 'Our bakery opens at 7 every morning. Fresh bread, pastries and coffee, made with local flour and butter.\n\nOrder before noon and pick it up on your way home. We also deliver within 5 km, free for orders above $20.', 1500),
+  },
+  {
+    slug: 'unit-converter', title: 'Convert any unit, <span>instantly</span>',
+    sub: 'Length, weight, temperature, area, volume, speed, data and more, with every unit at once.',
+    caption: 'Unit Converter: length, weight, temperature, area, volume, speed and data.',
+    act: fill('input', '180', 1200),
+  },
+  {
+    slug: 'color-picker', title: 'Pick and convert <span>colors</span>',
+    sub: 'HEX, RGB, HSL and more, palettes and shades, and a contrast check for readable text.',
+    caption: 'Color Picker: HEX, RGB and HSL, palettes, shades and contrast.',
+    act: wait(1500),
+  },
+  {
+    slug: 'persen', title: 'Percentages <span>without a calculator</span>',
+    sub: 'What is X% of Y, percent change, discounts and more, answered as the visitor types.',
+    caption: 'Percent Calculator: X% of Y, percent change and discounts.',
+    act: async (f) => { const i = f.locator('input'); await i.nth(0).fill('15'); await i.nth(1).fill('250000'); await f.page().waitForTimeout(1200) },
+  },
+  {
+    slug: 'terbilang', title: 'Numbers <span>in words</span>',
+    sub: 'Write any amount in words in Indonesian or English, ready for receipts, invoices and cheques.',
+    caption: 'Number to Words: amounts in words in Indonesian or English, for receipts and invoices.',
+    act: fill('input', '1250000', 1200),
+  },
+].map((s, i) => ({ n: i + 1, ...s }))
 
 ;(async () => {
   fs.mkdirSync(OUT, { recursive: true })
