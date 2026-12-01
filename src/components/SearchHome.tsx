@@ -1,5 +1,24 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ArrowRight, ChevronRight, CornerDownLeft, LayoutGrid, Search, X } from 'lucide-react'
+import {
+  ArrowRight,
+  BadgeCheck,
+  BookOpen,
+  Calculator,
+  ChevronRight,
+  Code,
+  CornerDownLeft,
+  FileInput,
+  FileOutput,
+  FileCog,
+  Image,
+  Music,
+  Search,
+  ShieldCheck,
+  Siren,
+  UserX,
+  X,
+  type LucideIcon,
+} from 'lucide-react'
 import { navigate, pageUrl } from '@/lib/route'
 import { recentSlugs } from '@/lib/recent'
 import { cn } from '@/lib/utils'
@@ -10,37 +29,39 @@ import { useLang, useT } from '@/lib/i18n'
 const POPULAR = ['compress-pdf', 'merge-pdf', 'pdf-to-word', 'compress-image', 'pas-foto', 'remove-background', 'qr-generator']
 const MAX = 8
 
+/** The phone's category grid: an icon each, and a name short enough for a third of the screen. */
+const CATEGORY_ICONS: Record<CategoryId, LucideIcon> = {
+  reader: BookOpen,
+  'to-pdf': FileInput,
+  'from-pdf': FileOutput,
+  pdf: FileCog,
+  media: Image,
+  music: Music,
+  dev: Code,
+  productivity: Calculator,
+  emergency: Siren,
+}
+const SHORT: Record<CategoryId, [string, string]> = {
+  reader: ['Buka Dokumen', 'Open Files'],
+  'to-pdf': ['Ke PDF', 'To PDF'],
+  'from-pdf': ['Dari PDF', 'From PDF'],
+  pdf: ['Olah PDF', 'Edit PDF'],
+  media: ['Foto & Media', 'Photo & Media'],
+  music: ['Musik', 'Music'],
+  dev: ['Developer', 'Developer'],
+  productivity: ['Produktivitas', 'Productivity'],
+  emergency: ['Darurat', 'Emergency'],
+}
+const shortCategory = (id: CategoryId, lang: string) => SHORT[id][lang === 'en' ? 1 : 0]
+
 const label = 'font-mono text-[11px] tracking-widest text-muted-foreground uppercase'
 const chip =
   'inline-flex h-8.5 shrink-0 items-center gap-1.5 rounded-full border bg-card px-3 text-[13px] whitespace-nowrap text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground'
 
-/**
- * Where the on-screen keyboard ends, as `--kb` on <html>, so the phone's
- * search bar can sit right above it. Android resizes the page for the
- * keyboard (`interactive-widget=resizes-content` in index.html) and this
- * stays 0; iOS only shrinks the visual viewport, which is what is measured.
- */
-function useKeyboardInset() {
-  useEffect(() => {
-    const vv = window.visualViewport
-    if (!vv) return
-    const root = document.documentElement
-    const update = () => root.style.setProperty('--kb', `${Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop))}px`)
-    update()
-    vv.addEventListener('resize', update)
-    vv.addEventListener('scroll', update)
-    return () => {
-      vv.removeEventListener('resize', update)
-      vv.removeEventListener('scroll', update)
-      root.style.removeProperty('--kb')
-    }
-  }, [])
-}
-
 // The home page is a command palette. On a laptop it is a panel in the middle
-// of the page: type, move with the arrow keys, Enter opens. On a phone the
-// same input is a bar fixed to the bottom of the screen, under the thumb,
-// with the tools opened last, the popular ones and the categories above it.
+// of the page: type, move with the arrow keys, Enter opens. On a phone it
+// reads top to bottom: what toowl is, the search box (sticky under the
+// header), the tools opened last, the categories as icons, the popular tools.
 // The full catalogue lives at /all/. Motion is plain CSS.
 export function SearchHome() {
   const t = useT()
@@ -49,7 +70,6 @@ export function SearchHome() {
   const [category, setCategory] = useState<CategoryId | 'all'>('all')
   const [active, setActive] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
-  useKeyboardInset()
 
   const searching = query.trim().length > 0
   const found = useMemo(() => (searching ? searchTools(query) : []), [query, searching])
@@ -100,28 +120,48 @@ export function SearchHome() {
     <section className="page-in relative isolate">
       <div aria-hidden className="bg-dots pointer-events-none absolute inset-0 -z-10 hidden lg:block" />
 
-      <div className="mx-auto max-w-[44rem] px-4 pt-2 pb-36 lg:px-6 lg:pt-[8vh] lg:pb-20">
+      <div className="mx-auto max-w-[44rem] px-4 pt-2 pb-12 lg:px-6 lg:pt-[8vh] lg:pb-20">
         <div className={cn('fold lg:grid-rows-[1fr]! lg:opacity-100!', searching && 'is-folded')}>
           <div className="min-h-0 overflow-hidden">
-            <h1 className="pb-1 text-[2.375rem] leading-[1.02] font-semibold tracking-[-0.045em] lg:pb-9 lg:text-center lg:text-6xl">
-              {t('Butuh tool', 'Which tool')} <br className="lg:hidden" />
-              <span className="text-muted-foreground/70">{t('apa hari ini?', 'do you need?')}</span>
+            {/* A phone says what toowl is first: someone from a shared link has not seen it before. */}
+            <h1 className="pb-1 text-[2rem] leading-[1.05] font-semibold tracking-[-0.045em] lg:pb-9 lg:text-center lg:text-6xl">
+              <span className="lg:hidden">
+                {t(`${TOOLS.length} tool gratis`, `${TOOLS.length} free tools`)} <br />
+                <span className="text-muted-foreground/70">{t('untuk PDF, foto & lainnya', 'for PDFs, photos & more')}</span>
+              </span>
+              <span className="hidden lg:inline">
+                {t('Butuh tool', 'Which tool')} <span className="text-muted-foreground/70">{t('apa hari ini?', 'do you need?')}</span>
+              </span>
             </h1>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 pt-2 pb-4 text-[13px] text-muted-foreground lg:hidden">
+              <li className="flex items-center gap-1.5">
+                <BadgeCheck className="size-4 text-brand-2" />
+                {t('Gratis', 'Free')}
+              </li>
+              <li className="flex items-center gap-1.5">
+                <ShieldCheck className="size-4 text-brand-2" />
+                {t('File tidak di-upload', 'Files never uploaded')}
+              </li>
+              <li className="flex items-center gap-1.5">
+                <UserX className="size-4 text-brand-2" />
+                {t('Tanpa daftar', 'No sign-up')}
+              </li>
+            </ul>
           </div>
         </div>
 
         <div className="lg:overflow-hidden lg:rounded-[1.25rem] lg:border lg:bg-popover lg:shadow-2xl lg:shadow-black/40 lg:ring-[6px] lg:ring-foreground/[0.03]">
           {/* The input: the top of the palette on a laptop, a bar above the keyboard on a phone. */}
-          <div className="max-lg:fixed max-lg:inset-x-0 max-lg:bottom-[var(--kb,0px)] max-lg:z-30 max-lg:bg-linear-to-t max-lg:from-background max-lg:from-70% max-lg:to-transparent max-lg:px-3.5 max-lg:pt-7 max-lg:pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+          <div className="max-lg:sticky max-lg:top-14 max-lg:z-30 max-lg:-mx-4 max-lg:flex max-lg:flex-col max-lg:bg-background max-lg:px-4 max-lg:py-2">
             {searching && filters.length > 1 && (
-              <div className="scroll-row -mx-3.5 mb-2.5 flex gap-1.5 px-3.5 lg:hidden" role="tablist" aria-label={t('Kategori', 'Categories')}>
+              <div className="scroll-row order-last -mx-4 mt-2.5 flex gap-1.5 px-4 lg:hidden" role="tablist" aria-label={t('Kategori', 'Categories')}>
                 <FilterChip active={category === 'all'} onClick={() => setCategory('all')} label={t('Semua', 'All')} count={found.length} />
                 {filters.map((c) => (
                   <FilterChip key={c.id} active={category === c.id} onClick={() => setCategory(c.id)} label={categoryText(c.id, lang).title} count={c.count} />
                 ))}
               </div>
             )}
-            <div className="relative flex h-14 items-center rounded-[1.125rem] border border-input bg-popover shadow-xl shadow-black/30 transition-[border-color] focus-within:border-brand-2/60 lg:h-16 lg:rounded-none lg:border-0 lg:border-b lg:border-border lg:bg-transparent lg:shadow-none">
+            <div className="relative flex h-13 items-center rounded-[1rem] border border-input bg-popover transition-[border-color] focus-within:border-brand-2/60 lg:h-16 lg:rounded-none lg:border-0 lg:border-b lg:border-border lg:bg-transparent lg:shadow-none">
               <Search className="pointer-events-none absolute left-4 size-5 text-muted-foreground lg:left-5" />
               <input
                 ref={inputRef}
@@ -148,7 +188,7 @@ export function SearchHome() {
                     setActive((i) => (i - 1 + rows.length) % rows.length)
                   }
                 }}
-                placeholder={t(`Cari ${TOOLS.length} tools…`, `Search ${TOOLS.length} tools…`)}
+                placeholder={t(`Cari: kompres pdf, pas foto, qr…`, `Search: compress pdf, id photo, qr…`)}
                 className="h-full min-w-0 flex-1 bg-transparent pr-3 pl-12 text-base caret-brand-2 outline-none placeholder:text-muted-foreground lg:pl-14 lg:text-lg [&::-webkit-search-cancel-button]:hidden"
               />
               {searching ? (
@@ -161,23 +201,14 @@ export function SearchHome() {
                   <X className="size-[18px]" />
                 </button>
               ) : (
-                <>
-                  <a
-                    href={pageUrl('all', lang)}
-                    aria-label={t('Semua tools', 'All tools')}
-                    className="mr-2 grid size-10 shrink-0 place-items-center rounded-[0.8125rem] bg-gradient-brand text-brand-ink transition-transform active:scale-95 lg:hidden"
-                  >
-                    <LayoutGrid className="size-[18px]" />
-                  </a>
-                  <kbd className="mr-5 hidden rounded-md border px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground lg:block">⌘K</kbd>
-                </>
+                <kbd className="mr-5 hidden rounded-md border px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground lg:block">⌘K</kbd>
               )}
             </div>
           </div>
 
           {searching ? (
             <div className="lg:p-2">
-              <p className={cn(label, 'pt-1 pb-2 lg:px-3 lg:pt-2')}>
+              <p className={cn(label, 'pt-3 pb-2 lg:px-3 lg:pt-2')}>
                 {t(`${matches.length} hasil untuk “${query.trim()}”`, `${matches.length} results for “${query.trim()}”`)}
               </p>
               {results.length === 0 ? (
@@ -229,53 +260,64 @@ export function SearchHome() {
                 </ul>
               </div>
 
-              {/* Phone: big tiles for the tools opened last (or the most popular), then lists. */}
+              {/* Phone: the tools opened last as chips, the categories as an icon grid, then the popular tools with a line each. */}
               <div className="lg:hidden">
-                <Heading left={recent.length > 0 ? t('Terakhir dipakai', 'Recently used') : t('Populer', 'Popular')} />
-                <div className="grid grid-cols-2 gap-2">
-                  {(recent.length > 0 ? recent : popular).slice(0, 4).map((tool, i) => (
-                    <a
-                      key={tool.slug}
-                      href={pageUrl(tool.slug, lang)}
-                      style={{ animationDelay: `${i * 40}ms` }}
-                      className="rise-in flex h-[5.75rem] flex-col justify-between rounded-2xl border bg-card p-3.5 text-[15px] font-medium tracking-tight transition-transform active:scale-[0.97] active:bg-accent"
-                    >
-                      <tool.icon className="size-5 text-brand-2" />
-                      <span className="truncate">{toolText(tool, lang).title}</span>
-                    </a>
-                  ))}
-                </div>
-
-                {(recent.length > 0 ? popular : popular.slice(4)).length > 0 && (
-                  <>
-                    <Heading left={recent.length > 0 ? t('Populer', 'Popular') : t('Juga sering dicari', 'Also popular')} />
-                    <ul>
-                      {(recent.length > 0 ? popular.slice(0, 4) : popular.slice(4)).map((tool) => (
-                        <li key={tool.slug} className="border-b">
-                          <a href={pageUrl(tool.slug, lang)} className="flex items-center gap-3 py-2.5 font-medium tracking-tight active:opacity-70">
-                            <span className="grid size-9 place-items-center rounded-[0.625rem] border bg-card text-muted-foreground">
-                              <tool.icon className="size-[18px]" />
-                            </span>
-                            <span className="min-w-0 flex-1 truncate">{toolText(tool, lang).title}</span>
-                            <ChevronRight className="size-[18px] text-muted-foreground/60" />
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
+                {recent.length > 0 && (
+                  <div className="scroll-row -mx-4 mt-1 flex items-center gap-1.5 px-4">
+                    <span className="shrink-0 pr-0.5 text-[13px] text-muted-foreground">{t('Lanjutkan:', 'Continue:')}</span>
+                    {recent.slice(0, 6).map((tool) => (
+                      <a key={tool.slug} href={pageUrl(tool.slug, lang)} className={cn(chip, 'text-foreground')}>
+                        <tool.icon className="size-3.5 text-brand-2" />
+                        {toolText(tool, lang).title}
+                      </a>
+                    ))}
+                  </div>
                 )}
 
-                <Heading left={t('Kategori', 'Categories')} right={t(`${TOOLS.length} tools`, `${TOOLS.length} tools`)} />
+                <p className={cn(label, 'flex items-center justify-between pt-6 pb-3')}>
+                  <span>{t('Kategori', 'Categories')}</span>
+                  <a href={pageUrl('all', lang)} className="text-brand-2">
+                    {t(`Semua ${TOOLS.length} ›`, `All ${TOOLS.length} ›`)}
+                  </a>
+                </p>
+                <ul className="grid grid-cols-3 gap-2">
+                  {CATEGORIES.map((c) => {
+                    const Icon = CATEGORY_ICONS[c.id]
+                    return (
+                      <li key={c.id}>
+                        <a
+                          href={pageUrl('all', lang, `c=${c.id}`)}
+                          className="flex h-full flex-col items-center gap-2 rounded-2xl border bg-card px-1.5 pt-3.5 pb-3 text-center transition-transform active:scale-[0.97] active:bg-accent"
+                        >
+                          <span className="grid size-10 place-items-center rounded-xl border bg-background text-brand-2">
+                            <Icon className="size-5" />
+                          </span>
+                          <span className="text-[13px] leading-tight font-medium tracking-tight">{shortCategory(c.id, lang)}</span>
+                        </a>
+                      </li>
+                    )
+                  })}
+                </ul>
+
+                <Heading left={t('Paling sering dipakai', 'Most used')} />
                 <ul>
-                  {CATEGORIES.map((c) => (
-                    <li key={c.id} className="border-b">
-                      <a href={pageUrl('all', lang, `c=${c.id}`)} className="flex items-center gap-3 py-3 font-medium tracking-tight active:opacity-70">
-                        <span className="min-w-0 flex-1 truncate">{categoryText(c.id, lang).title}</span>
-                        <span className="font-mono text-xs text-muted-foreground">{TOOLS.filter((tool) => tool.category === c.id).length}</span>
-                        <ChevronRight className="size-[18px] text-muted-foreground/60" />
-                      </a>
-                    </li>
-                  ))}
+                  {popular.slice(0, 5).map((tool) => {
+                    const text = toolText(tool, lang)
+                    return (
+                      <li key={tool.slug} className="border-b">
+                        <a href={pageUrl(tool.slug, lang)} className="flex items-center gap-3 py-2.5 active:opacity-70">
+                          <span className="grid size-10 shrink-0 place-items-center rounded-[0.6875rem] border bg-card text-brand-2">
+                            <tool.icon className="size-5" />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate font-medium tracking-tight">{text.title}</span>
+                            <span className="block truncate text-[13px] text-muted-foreground">{text.description}</span>
+                          </span>
+                          <ChevronRight className="size-[18px] shrink-0 text-muted-foreground/60" />
+                        </a>
+                      </li>
+                    )
+                  })}
                 </ul>
               </div>
             </>
