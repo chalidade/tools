@@ -76,7 +76,7 @@
       .bar i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #333338; }
       .url { margin-left: 0.6rem; flex: 1; max-width: 22rem; background: var(--bg); border: 1px solid var(--line); border-radius: 0.4rem; padding: 0.2rem 0.7rem; font: 12px/1.6 'Geist Mono', ui-monospace, monospace; color: var(--muted); }
       .live { margin-left: auto; font: 500 11px/1 'Geist Mono', ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.08em; color: var(--lime); }
-      .tabs { display: flex; gap: 0.4rem; padding: 0.7rem 0.9rem; overflow-x: auto; border-bottom: 1px solid var(--line); }
+      .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); }
       .tabs button { font: inherit; font-size: 0.9rem; font-weight: 500; white-space: nowrap; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 99px; padding: 0.35rem 0.9rem; cursor: pointer; }
       .tabs button[aria-selected='true'] { background: var(--lime); border-color: var(--lime); color: var(--ink); }
       .frame { height: 34rem; background: var(--bg); }
@@ -161,6 +161,7 @@
         .hero .cta .btn, .final .cta .btn { width: 100%; }
         .frame { height: 30rem; }
         .url { display: none; }
+        .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
         .c { width: 4.6rem; padding-inline: 0.3rem; font-size: 0.78rem; }
         table { font-size: 0.9rem; }
         th, td { padding: 0.75rem 0.7rem; }
@@ -202,18 +203,22 @@
           <div class="bar"><i></i><i></i><i></i><span class="url">yoursite.com/tools</span><span class="live">Live demo</span></div>
           <div class="tabs" role="tablist">
             <button type="button" role="tab" data-demo="compress-pdf" aria-selected="true">Compress PDF</button>
-            <button type="button" role="tab" data-demo="qr-generator" aria-selected="false">QR generator</button>
             <button type="button" role="tab" data-demo="remove-background" aria-selected="false">Remove background</button>
+            <button type="button" role="tab" data-demo="pas-foto" aria-selected="false">Passport photo</button>
+            <button type="button" role="tab" data-demo="compress-image" aria-selected="false">Compress image</button>
+            <button type="button" role="tab" data-demo="pdf-to-word" aria-selected="false">PDF to Word</button>
+            <button type="button" role="tab" data-demo="merge-pdf" aria-selected="false">Merge PDF</button>
+            <button type="button" role="tab" data-demo="qr-generator" aria-selected="false">QR generator</button>
             <button type="button" role="tab" data-demo="jadwal-sholat" aria-selected="false">Prayer times</button>
           </div>
           <div class="frame" data-lang="en"><iframe title="toowl tool demo" loading="lazy" src="/#/compress-pdf?embed&amp;theme=dark&amp;lang=en"></iframe></div>
         </div>
-        <p class="note">These are the real tools, running in your browser right now. Your visitors get exactly this, inside your own theme.</p>
+        <p class="note">These are the real tools, running in your browser right now. Your visitors get exactly this, inside your own theme. Eight of the 72 shown here.</p>
       </section>
 
       <section class="stats">
         <div><b>72</b><span>tools in Pro</span></div>
-        <div><b>10</b><span>free on WordPress.org</span></div>
+        <div><b>14</b><span>free on WordPress.org</span></div>
         <div><b>0</b><span>files uploaded</span></div>
         <div><b>$0</b><span>API or server cost</span></div>
       </section>
@@ -262,10 +267,10 @@
           <table>
             <thead><tr><th></th><th class="c">toowl<small>free</small></th><th class="c pro">toowl Pro<small>from $19</small></th></tr></thead>
             <tbody>
-              <tr><td>10 everyday tools: QR generator, prayer times, Hijri date, Qibla, password generator, word counter, unit converter, percent, number to words, color picker</td><td class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>14 everyday tools: compress image, crop and resize, image to PDF, QR generator, WhatsApp link, prayer times, Hijri date, Qibla, password generator, word counter, unit converter, percent, number to words, color picker</td><td class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
               <tr><td>All PDF tools</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
               <tr><td>Word, Excel and PowerPoint to PDF</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
-              <tr><td>Image tools, including remove background</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>More image tools: remove background, passport photo, convert, strip EXIF</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
               <tr><td>Video, audio and music tools</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
               <tr><td>Business, finance and developer tools</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
               <tr><td>Image optimizer: uploads are shrunk and stripped of GPS data in your browser before they reach the server</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
@@ -342,18 +347,22 @@
           <div class="bar"><i></i><i></i><i></i><span class="url">situsmu.com/tools</span><span class="live">Demo langsung</span></div>
           <div class="tabs" role="tablist">
             <button type="button" role="tab" data-demo="compress-pdf" aria-selected="true">Kompres PDF</button>
-            <button type="button" role="tab" data-demo="qr-generator" aria-selected="false">QR generator</button>
             <button type="button" role="tab" data-demo="remove-background" aria-selected="false">Hapus background</button>
+            <button type="button" role="tab" data-demo="pas-foto" aria-selected="false">Pas foto</button>
+            <button type="button" role="tab" data-demo="compress-image" aria-selected="false">Kompres gambar</button>
+            <button type="button" role="tab" data-demo="pdf-to-word" aria-selected="false">PDF ke Word</button>
+            <button type="button" role="tab" data-demo="merge-pdf" aria-selected="false">Gabung PDF</button>
+            <button type="button" role="tab" data-demo="qr-generator" aria-selected="false">QR generator</button>
             <button type="button" role="tab" data-demo="jadwal-sholat" aria-selected="false">Jadwal sholat</button>
           </div>
           <div class="frame" data-lang="id"><iframe title="Demo tool toowl" loading="lazy" src="/#/compress-pdf?embed&amp;theme=dark&amp;lang=id"></iframe></div>
         </div>
-        <p class="note">Ini tool aslinya, jalan di browsermu sekarang. Pengunjungmu dapat yang persis sama, di dalam tema situsmu sendiri.</p>
+        <p class="note">Ini tool aslinya, jalan di browsermu sekarang. Pengunjungmu dapat yang persis sama, di dalam tema situsmu sendiri. Ini 8 dari 72 tool.</p>
       </section>
 
       <section class="stats">
         <div><b>72</b><span>tool di Pro</span></div>
-        <div><b>10</b><span>gratis di WordPress.org</span></div>
+        <div><b>14</b><span>gratis di WordPress.org</span></div>
         <div><b>0</b><span>file di-upload</span></div>
         <div><b>$0</b><span>biaya API atau server</span></div>
       </section>
@@ -402,10 +411,10 @@
           <table>
             <thead><tr><th></th><th class="c">toowl<small>gratis</small></th><th class="c pro">toowl Pro<small>mulai $19</small></th></tr></thead>
             <tbody>
-              <tr><td>10 tool harian: QR generator, jadwal sholat, kalender Hijriah, arah kiblat, password generator, penghitung kata, konversi satuan, persen, terbilang, color picker</td><td class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>14 tool harian: kompres gambar, crop dan resize, gambar ke PDF, QR generator, link WhatsApp, jadwal sholat, kalender Hijriah, arah kiblat, password generator, penghitung kata, konversi satuan, persen, terbilang, color picker</td><td class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
               <tr><td>Semua tool PDF</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
               <tr><td>Word, Excel, dan PowerPoint ke PDF</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
-              <tr><td>Tool gambar, termasuk hapus background</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>Tool gambar lain: hapus background, pas foto, konversi, hapus EXIF</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
               <tr><td>Tool video, audio, dan musik</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
               <tr><td>Tool bisnis, keuangan, dan developer</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
               <tr><td>Image optimizer: gambar dikecilkan dan data GPS-nya dibuang di browser sebelum sampai ke server</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
