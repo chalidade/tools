@@ -76,9 +76,11 @@ const EDITIONS = {
     tools: FREE,
     optimizer: false,
     includes: [],
-    description: 'Browser-only tools as blocks and shortcodes: files never leave the visitor\'s device.',
+    // WordPress.org search reads the short description (max 150 characters) and
+    // the first 5 tags: name the tools people search for.
+    description: '14 free tools as blocks: compress images, image to PDF, QR codes, WhatsApp links, prayer times and more. Nothing is uploaded.',
     readme: 'readme.txt',
-    tags: 'qr code, prayer times, password generator, calculator, tools',
+    tags: 'compress image, image to pdf, qr code, whatsapp, prayer times',
     text: PRO_PITCH,
     external: 'This plugin connects to no external service. The tools run in the visitor\'s browser from files in this plugin\'s folder.',
   },
