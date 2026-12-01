@@ -164,6 +164,9 @@ export function ToolView({ tool, embed = false }: { tool: Tool; embed?: boolean 
         </header>
       </div>
 
+      {/* Phone: what the tool does, before the tool, so the first screen explains itself. */}
+      <div className="mb-4 lg:hidden">{about}</div>
+
       <div className="lg:mt-8">
         <ProGate pro={tool.pro}>
           <ToolBoundary key={tool.slug}>
@@ -174,8 +177,13 @@ export function ToolView({ tool, embed = false }: { tool: Tool; embed?: boolean 
         </ProGate>
       </div>
 
-      {/* What we sell (embed, API) stays in sight; the rest folds away below. */}
-      {sells && <ToolExtras tool={tool} onEmbed={openInstall} />}
+      {/* What we sell (embed, API) stays in sight on a laptop; the rest folds away below. */}
+      {/* A laptop shows them under the tool; a phone keeps them in the "⋯" menu and under "About this tool". */}
+      {sells && (
+        <div className="max-lg:hidden">
+          <ToolExtras tool={tool} onEmbed={openInstall} />
+        </div>
+      )}
 
       {/*
         Everything that is not the tool sits behind one quiet line: what it does,
@@ -195,7 +203,6 @@ export function ToolView({ tool, embed = false }: { tool: Tool; embed?: boolean 
           </span>
         </summary>
         <div className="rise-in pt-3">
-          <div className="lg:hidden">{about}</div>
           <ToolAbout tool={tool} />
           {/* Embed code is for site owners on the web, not for people using the store apps. */}
           {sells && <InstallCard tool={tool} />}

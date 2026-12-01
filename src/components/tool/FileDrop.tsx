@@ -16,10 +16,23 @@ interface FileDropProps {
   onFiles: (files: File[]) => void
 }
 
+/**
+ * A phone cannot drag a file in: there the label's "Tarik … ke sini" / "Drop … here"
+ * reads as "Pilih …" / "Choose …", and the hint names where files come from.
+ */
+function touchLabel(label: string) {
+  if (label.startsWith('Tarik ')) return label.replace(/^Tarik /, 'Pilih ').replace(/ ke sini\b/, '')
+  if (label.startsWith('Drop ')) return label.replace(/^Drop /, 'Choose ').replace(/ here\b/, '')
+  return label
+}
+
+const isTouch = () => typeof matchMedia === 'function' && matchMedia('(hover: none) and (pointer: coarse)').matches
+
 /** Drag-and-drop or click-to-pick zone for one or more files. Reads nothing itself. */
 export function FileDrop({ accept, label, busyLabel, multiple = false, onFiles }: FileDropProps) {
   const t = useT()
   const [dragging, setDragging] = useState(false)
+  const [touch] = useState(isTouch)
 
   // A file opened with the iOS app ("Open in toowl") lands on its tool's drop zone.
   const latest = useRef(onFiles)
@@ -64,11 +77,13 @@ export function FileDrop({ accept, label, busyLabel, multiple = false, onFiles }
       >
         {busyLabel ? <Loader2 className="size-5 animate-spin" /> : <Upload className="size-5" />}
       </span>
-      <p className="mt-4 text-base font-medium tracking-tight sm:text-lg">{busyLabel ?? label}</p>
+      <p className="mt-4 text-base font-medium tracking-tight sm:text-lg">{busyLabel ?? (touch ? touchLabel(label) : label)}</p>
       <p className="mt-1 text-sm text-muted-foreground">
         {busyLabel
           ? t('Diproses di perangkatmu…', 'Processing on your device…')
-          : t('atau klik untuk memilih dari perangkat', 'or click to choose from your device')}
+          : touch
+            ? t('dari File, Galeri, atau Google Drive', 'from Files, Photos or Google Drive')
+            : t('atau klik untuk memilih dari perangkat', 'or click to choose from your device')}
       </p>
       {/* Looks like the button it is: the whole zone is the file input's label. */}
       {!busyLabel && (
