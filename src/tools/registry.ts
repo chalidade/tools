@@ -778,6 +778,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Harga rumah → Angsuran KPR',
     badge: 'Baru',
     component: lazy(() => import('./kpr/Kpr')),
+    package: { name: '@chalidade/kpr', element: 'mortgage-calculator', dir: 'kpr', published: false },
     faq: [
       { q: 'Bagaimana cara menghitung cicilan KPR?', a: 'Pokok pinjaman = harga rumah dikurangi DP. Selama masa fix, angsuran dihitung anuitas dari pokok itu untuk seluruh tenor. Saat masa fix habis, angsuran dihitung ulang dari sisa pokok dengan bunga floating untuk sisa tenor.' },
       { q: 'Berapa gaji minimal untuk KPR rumah 500 juta?', a: 'Bank umumnya membatasi angsuran sekitar 30% penghasilan. Dengan DP 10%, tenor 20 tahun, dan bunga 11%, angsurannya sekitar Rp4,6 juta, jadi penghasilan minimal sekitar Rp15,5 juta per bulan. Isi angka bankmu sendiri untuk hasil yang pas.' },
@@ -1758,6 +1759,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'CSV ⇄ JSON',
     badge: 'Baru',
     component: lazy(() => import('./csv-json/CsvJson')),
+    package: { name: '@chalidade/csv-json', element: 'csv-json', dir: 'csv-json', published: false },
     faq: [
       {
         q: 'Kenapa CSV dari Excel memakai titik koma, bukan koma?',
@@ -1785,6 +1787,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'XML ⇄ JSON',
     badge: 'Baru',
     component: lazy(() => import('./json-xml/JsonXml')),
+    package: { name: '@chalidade/json-xml', element: 'json-xml', dir: 'json-xml', published: false },
   },
 
   {
@@ -1808,6 +1811,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Teks / file → MD5, SHA',
     badge: 'Baru',
     component: lazy(() => import('./hash/Hash')),
+    package: { name: '@chalidade/hash', element: 'hash-generator', dir: 'hash', published: false },
     faq: [
       {
         q: 'Bagaimana cara cek checksum file yang diunduh?',
@@ -1858,6 +1862,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Cron → kalimat + jadwal',
     badge: 'Baru',
     component: lazy(() => import('./cron/Cron.tsx')),
+    package: { name: '@chalidade/cron', element: 'cron-explainer', dir: 'cron', published: false },
   },
   {
     slug: 'kontras-warna',
@@ -1880,6 +1885,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Jumlah → teks contoh',
     badge: 'Baru',
     component: lazy(() => import('./lorem-ipsum/LoremIpsum')),
+    package: { name: '@chalidade/lorem-ipsum', element: 'lorem-ipsum', dir: 'lorem-ipsum', published: false },
   },
   {
     slug: 'mockup',
@@ -1913,6 +1919,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Teks → Teks',
     badge: 'Baru',
     component: lazy(() => import('./ubah-huruf/UbahHuruf')),
+    package: { name: '@chalidade/ubah-huruf', element: 'text-case', dir: 'ubah-huruf', published: false },
   },
   {
     slug: 'scan',
@@ -2147,6 +2154,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Nomor → PNG / SVG / PDF',
     badge: 'Baru',
     component: lazy(() => import('./barcode/Barcode.tsx')),
+    package: { name: '@chalidade/barcode', element: 'barcode-generator', dir: 'barcode', published: false },
     faq: [
       { q: 'Bagaimana membuat barcode EAN-13 untuk produk?', a: 'Pilih EAN-13, ketik 12 atau 13 angka (digit cek dihitung otomatis), lalu unduh PNG atau SVG. Untuk banyak produk, tulis satu nomor per baris dan unduh lembar label PDF.' },
     ],

@@ -1,12 +1,13 @@
 # Paket: tools yang bisa dipasang di situs lain
 
 Setiap folder di sini adalah satu tool yang dikemas sebagai paket npm, supaya
-orang lain bisa memasangnya di website mereka. Semua 80 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
+orang lain bisa memasangnya di website mereka. Semua 88 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
 
 | Paket | Elemen | Status |
 | --- | --- | --- |
 | [`@chalidade/arah-kiblat`](./arah-kiblat) | `<qibla-direction>` | siap terbit (0.1.0) |
 | [`@chalidade/audio-recorder`](./audio-recorder) | `<audio-recorder>` | terbit (0.1.0) |
+| [`@chalidade/barcode`](./barcode) | `<barcode-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/bpm-key`](./bpm-key) | `<bpm-key>` | siap terbit (0.1.0) |
 | [`@chalidade/calculator`](./calculator) | `<basic-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/change-speed`](./change-speed) | `<change-speed>` | siap terbit (0.1.0) |
@@ -19,7 +20,9 @@ orang lain bisa memasangnya di website mereka. Semua 80 tool di bawah sudah puny
 | [`@chalidade/compress-pdf`](./compress-pdf) | `<compress-pdf>` | terbit (0.1.0) |
 | [`@chalidade/compress-video`](./compress-video) | `<compress-video>` | siap terbit (0.1.0) |
 | [`@chalidade/convert-image`](./convert-image) | `<convert-image>` | siap terbit (0.1.0) |
+| [`@chalidade/cron`](./cron) | `<cron-explainer>` | siap terbit (0.1.0) |
 | [`@chalidade/crop-resize-image`](./crop-resize-image) | `<crop-resize-image>` | siap terbit (0.1.0) |
+| [`@chalidade/csv-json`](./csv-json) | `<csv-json>` | siap terbit (0.1.0) |
 | [`@chalidade/date-calculator`](./date-calculator) | `<date-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/denoise`](./denoise) | `<audio-denoise>` | kit saja |
 | [`@chalidade/doc-to-pdf`](./doc-to-pdf) | `<doc-to-pdf>` | siap terbit (0.1.0) |
@@ -32,6 +35,7 @@ orang lain bisa memasangnya di website mereka. Semua 80 tool di bawah sudah puny
 | [`@chalidade/gif-mp4`](./gif-mp4) | `<gif-mp4>` | siap terbit (0.1.0) |
 | [`@chalidade/guitar`](./guitar) | `<virtual-guitar>` | siap terbit (0.1.0) |
 | [`@chalidade/guitar-tuner`](./guitar-tuner) | `<guitar-tuner>` | terbit (0.1.0) |
+| [`@chalidade/hash`](./hash) | `<hash-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/hijriah`](./hijriah) | `<hijri-calendar>` | terbit (0.1.0) |
 | [`@chalidade/image-to-base64`](./image-to-base64) | `<image-to-base64>` | siap terbit (0.1.0) |
 | [`@chalidade/image-to-pdf`](./image-to-pdf) | `<image-to-pdf>` | terbit (0.1.0) |
@@ -39,8 +43,11 @@ orang lain bisa memasangnya di website mereka. Semua 80 tool di bawah sudah puny
 | [`@chalidade/jadwal-sholat`](./jadwal-sholat) | `<prayer-times>` | terbit (0.1.0) |
 | [`@chalidade/json-beautify`](./json-beautify) | `<json-beautify>` | siap terbit (0.1.0) |
 | [`@chalidade/json-minify`](./json-minify) | `<json-minify>` | siap terbit (0.1.0) |
+| [`@chalidade/json-xml`](./json-xml) | `<json-xml>` | siap terbit (0.1.0) |
+| [`@chalidade/kpr`](./kpr) | `<mortgage-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/kwitansi`](./kwitansi) | `<receipt-invoice>` | siap terbit (0.1.0) |
 | [`@chalidade/link-wa`](./link-wa) | `<link-wa>` | siap terbit (0.1.0) |
+| [`@chalidade/lorem-ipsum`](./lorem-ipsum) | `<lorem-ipsum>` | siap terbit (0.1.0) |
 | [`@chalidade/mana-lebih-murah`](./mana-lebih-murah) | `<unit-price-compare>` | siap terbit (0.1.0) |
 | [`@chalidade/merge-audio`](./merge-audio) | `<merge-audio>` | siap terbit (0.1.0) |
 | [`@chalidade/merge-pdf`](./merge-pdf) | `<merge-pdf>` | terbit (0.1.0) |
@@ -76,6 +83,7 @@ orang lain bisa memasangnya di website mereka. Semua 80 tool di bawah sudah puny
 | [`@chalidade/text-diff`](./text-diff) | `<text-diff>` | siap terbit (0.1.0) |
 | [`@chalidade/transkrip`](./transkrip) | `<speech-to-text>` | kit saja |
 | [`@chalidade/trim-media`](./trim-media) | `<trim-media>` | siap terbit (0.1.0) |
+| [`@chalidade/ubah-huruf`](./ubah-huruf) | `<text-case>` | siap terbit (0.1.0) |
 | [`@chalidade/unit-converter`](./unit-converter) | `<unit-converter>` | siap terbit (0.1.0) |
 | [`@chalidade/unlock-pdf`](./unlock-pdf) | `<unlock-pdf>` | terbit (0.1.0) |
 | [`@chalidade/upscale-image`](./upscale-image) | `<upscale-image>` | kit saja |
