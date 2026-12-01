@@ -27,6 +27,10 @@ Dua tool baru; total sekarang **153 tools**.
 - **Kompres Word & PowerPoint** (`/compress-office/`): mengecilkan gambar JPG/PNG di folder `media/` dalam `.docx`, `.pptx`, dan `.xlsx` (JSZip, dimuat saat dipakai). Pilih Ringan/Sedang/Kuat atau atur sendiri kualitas JPEG dan sisi terpanjang maksimum; gambar hanya diganti kalau hasilnya lebih kecil, PNG hanya diperkecil bila melebihi batas, dan semua bagian dokumen lain tidak diubah. Ukuran sebelum/sesudah ditampilkan dengan `SizeResult`.
 - **Hapus Metadata PDF & Office** (`/strip-metadata/`): menampilkan penulis, perusahaan, software, tanggal, nomor revisi, properti kustom, dan gambar mini, lalu menghapusnya. PDF lewat pdf-lib (kamus Info dan XMP dibuang, bukan hanya dikosongkan); Office dengan menyunting `docProps/` di ZIP-nya (termasuk `[Content_Types].xml` dan `_rels/.rels`). Komentar dokumen dan track changes tidak dihapus, tetapi ditandai agar pengguna tahu. Pasangan Hapus Metadata Foto.
 
+## 2026-12-01 — toowl tayang di App Store
+
+- **App iOS 1.0 lolos review** dan sudah tayang di App Store. Bundle iOS sekarang punya `en.lproj` dan `id.lproj` (`InfoPlist.strings`), supaya App Store mencantumkan bahasa Inggris dan Indonesia, tidak hanya Indonesia. Perubahan ini ikut di 1.1.
+
 ## 2026-11-30 — Pasang satu tool sebagai aplikasi, bagikan hasil, 77 halaman landing
 
 - **Pasang satu tool saja**: di halaman tool, tombol "Pasang aplikasi" (dan menu "⋯" di HP) sekarang punya dua pilihan: "Pasang <nama tool> saja" atau "Pasang toowl (semua tool)". Build menulis `manifest.webmanifest` di samping tiap halaman tool (nama tool, `id` sendiri supaya terpasang berdampingan dengan toowl, `start_url` ke tool itu dengan `?app=1`, scope tetap seluruh situs) dan ikon 192/512 dari ikon registry (lime di atas hitam, dirender `sharp`). Memilih satu tool menukar `<link rel="manifest">`; kalau browser tidak menawarkan lagi, halaman dimuat ulang dengan `?app=1` (skrip di `index.html` memasang manifest tool sejak awal) dan muncul tombol "Pasang sekarang". iPhone: judul dan ikon layar utama ikut diganti sebelum langkah "Tambahkan ke Layar Utama". Hanya di web; aplikasi Play/App Store tidak berubah.
