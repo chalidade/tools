@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" data-lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>toowl for WordPress · browser tools as blocks</title>
+    <title>toowl for WordPress · 72 browser tools as blocks</title>
     <meta name="description" content="Add PDF, image, QR, prayer-time and calculator tools to WordPress as blocks and shortcodes. Every tool runs in the visitor's browser: no uploads, no API, no server load." />
     <link rel="canonical" href="https://toowl.my.id/wordpress/" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preload" href="geist-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#09090a" />
     <meta property="og:title" content="toowl for WordPress" />
     <meta property="og:description" content="Browser-only tools as WordPress blocks: files never leave the visitor's device." />
@@ -15,117 +16,479 @@
          WordPress plugins link here ("See toowl Pro"), so keep the prices in
          step with LICENSE.gumroad in src/lib/license.ts and the tool counts
          with packages/_wordpress/config.mjs. toowl-pro.json next to it is what
-         toowl Pro reads for update notices. -->
+         toowl Pro reads for update notices. English (#en) and Indonesian (#id)
+         are two blocks of the same page; the script at the end shows one.
+         The live demo is the site's own embed (/#/<slug>?embed) in an iframe.
+         Fonts are copies of src/assets/fonts (OFL). -->
+    <script>
+      // Before paint: #id (or a stored choice) shows Indonesian; without JS both blocks show.
+      (function () {
+        var h = location.hash.slice(1), l = h === 'id' || h === 'en' ? h : null
+        try { l = l || localStorage.getItem('toowl-wp-lang') } catch (e) {}
+        document.documentElement.dataset.lang = l === 'id' ? 'id' : 'en'
+        document.documentElement.lang = l === 'id' ? 'id' : 'en'
+      })()
+    </script>
     <style>
-      :root { color-scheme: dark; --bg: #09090a; --fg: #ededed; --muted: #a1a1aa; --line: #27272a; --card: #111113; --accent: #c6f432; --ink: #09090a; }
-      @media (prefers-color-scheme: light) {
-        :root { color-scheme: light; --bg: #fafafa; --fg: #18181b; --muted: #52525b; --line: #e4e4e7; --card: #fff; --accent: #3f6212; }
-      }
+      @font-face { font-family: Geist; src: url(geist-latin.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+      @font-face { font-family: 'Geist Mono'; src: url(geist-mono-latin.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+      :root { color-scheme: dark; --bg: #09090a; --fg: #f4f4f5; --muted: #a1a1aa; --dim: #71717a; --line: #232326; --card: #101012; --lime: #c6f432; --ink: #09090a; }
       * { box-sizing: border-box; }
-      body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-      main { max-width: 56rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
-      a { color: var(--accent); }
-      h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.75rem; letter-spacing: -0.02em; }
-      h2 { font-size: 1.25rem; margin: 2.75rem 0 0.75rem; }
-      p.lead { font-size: 1.1rem; color: var(--muted); margin: 0 0 1.5rem; max-width: 40rem; }
-      .mono { font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-      .top { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; font-size: 0.9rem; }
-      .top nav { display: flex; gap: 1rem; }
-      .btn { display: inline-block; padding: 0.6rem 1.1rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; border: 1px solid var(--line); color: var(--fg); }
-      .btn.primary { background: #c6f432; border-color: #c6f432; color: var(--ink); }
-      .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-      .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
-      .card { background: var(--card); border: 1px solid var(--line); border-radius: 0.75rem; padding: 1.25rem; }
-      .card h3 { margin: 0 0 0.25rem; font-size: 1rem; }
-      .card .price { font-size: 1.5rem; font-weight: 700; margin: 0.25rem 0 0.5rem; }
-      .card.best { border-color: var(--accent); }
-      .card p { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.95rem; }
+      html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+      body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 Geist, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+      a { color: var(--lime); text-underline-offset: 3px; }
+      .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+      html[data-lang='en'] #id, html[data-lang='id'] #en { display: none; }
+      .mono, .eyebrow { font: 500 12px/1.5 'Geist Mono', ui-monospace, Menlo, monospace; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+      .nav { position: sticky; top: 0; z-index: 10; background: rgb(9 9 10 / 0.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+      .nav .wrap { display: flex; align-items: center; gap: 1rem; height: 3.75rem; }
+      .brand { display: flex; align-items: center; gap: 0.6rem; color: var(--fg); text-decoration: none; font-weight: 600; }
+      .brand img { width: 1.75rem; height: 1.75rem; border-radius: 0.4rem; }
+      .brand span { color: var(--dim); font-weight: 400; }
+      .nav .sp { flex: 1; }
+      .langs { display: flex; border: 1px solid var(--line); border-radius: 0.5rem; overflow: hidden; }
+      .langs a { padding: 0.3rem 0.6rem; font: 500 12px/1.5 'Geist Mono', ui-monospace, monospace; color: var(--muted); text-decoration: none; }
+      html[data-lang='en'] .langs a[href='#en'], html[data-lang='id'] .langs a[href='#id'] { background: #1c1c1f; color: var(--fg); }
+
+      .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.75rem 1.25rem; border-radius: 0.65rem; text-decoration: none; font-weight: 600; border: 1px solid #333338; color: var(--fg); transition: transform .15s, border-color .15s, background .15s; }
+      .btn:hover { border-color: #55555c; transform: translateY(-1px); }
+      .btn.primary { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+      .btn.primary:hover { background: #d4fb52; border-color: #d4fb52; }
+      .btn.sm { padding: 0.45rem 0.9rem; font-size: 0.9rem; }
+      .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+      .hero { padding: 4.5rem 0 2.5rem; text-align: center; position: relative; }
+      .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(#2a2a2e 1px, transparent 1px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse 70% 90% at 50% 30%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 90% at 50% 30%, #000 30%, transparent 75%); }
+      .eyebrow { margin: 0 0 1rem; }
+      .hero .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 0.35rem 0.85rem; }
+      .dot { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--lime); }
+      h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.035em; font-weight: 650; margin: 0 auto 1.25rem; max-width: 17ch; text-wrap: balance; }
+      h1 em { font-style: normal; color: var(--lime); }
+      .lead { font-size: clamp(1.05rem, 2.2vw, 1.2rem); color: var(--muted); margin: 0 auto 2rem; max-width: 40rem; text-wrap: pretty; }
+      .hero .cta { justify-content: center; }
+      .trust { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; padding: 0; margin: 1.5rem 0 0; color: var(--muted); font-size: 0.92rem; }
+      .trust li, .plan li { display: flex; align-items: flex-start; gap: 0.45rem; }
+      .ic { width: 1.05rem; height: 1.05rem; color: var(--lime); flex: none; margin-top: 0.28rem; }
+
+      .browser { border: 1px solid #2c2c30; border-radius: 1rem; overflow: hidden; background: var(--card); box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.9); }
+      .bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); }
+      .bar i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #333338; }
+      .url { margin-left: 0.6rem; flex: 1; max-width: 22rem; background: var(--bg); border: 1px solid var(--line); border-radius: 0.4rem; padding: 0.2rem 0.7rem; font: 12px/1.6 'Geist Mono', ui-monospace, monospace; color: var(--muted); }
+      .live { margin-left: auto; font: 500 11px/1 'Geist Mono', ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.08em; color: var(--lime); }
+      .tabs { display: flex; gap: 0.4rem; padding: 0.7rem 0.9rem; overflow-x: auto; border-bottom: 1px solid var(--line); }
+      .tabs button { font: inherit; font-size: 0.9rem; font-weight: 500; white-space: nowrap; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 99px; padding: 0.35rem 0.9rem; cursor: pointer; }
+      .tabs button[aria-selected='true'] { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+      .frame { height: 34rem; background: var(--bg); }
+      .frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+      .note { color: var(--dim); font-size: 0.92rem; margin: 1rem 0 0; }
+      .demo .note { text-align: center; }
+
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; margin-top: 3.5rem; }
+      .stats div { background: var(--card); padding: 1.4rem 1rem; text-align: center; }
+      .stats b { display: block; font-size: 2rem; line-height: 1.1; letter-spacing: -0.03em; color: var(--lime); }
+      .stats span { color: var(--muted); font-size: 0.9rem; }
+
+      section { margin-top: 5.5rem; }
+      section.demo { margin-top: 1rem; }
+      h2 { font-size: clamp(1.6rem, 3.6vw, 2.3rem); line-height: 1.15; letter-spacing: -0.025em; font-weight: 620; margin: 0 0 1.75rem; text-wrap: balance; }
+      .sub { color: var(--muted); max-width: 44rem; margin: -1rem 0 1.75rem; }
+      h3 { margin: 0 0 0.35rem; font-size: 1.05rem; font-weight: 600; }
+      .grid { display: grid; gap: 1rem; }
+      .grid.four { grid-template-columns: repeat(4, 1fr); }
+      .grid.two { grid-template-columns: repeat(2, 1fr); }
+      .grid.pricing { grid-template-columns: repeat(4, 1fr); align-items: stretch; }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1.4rem; }
+      .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+      .cat .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.3rem; }
+      .cat .head .mono { color: var(--lime); }
+
+      .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .steps li { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1.4rem; }
+      .steps .n { font: 500 12px/1 'Geist Mono', ui-monospace, monospace; color: var(--lime); display: block; margin-bottom: 0.9rem; }
+      .steps p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+      .steps code { display: block; margin-top: 0.8rem; background: var(--bg); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.55rem 0.7rem; font: 13px/1.5 'Geist Mono', ui-monospace, monospace; color: var(--fg); overflow-x: auto; white-space: nowrap; }
+
+      .tablewrap { border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; background: var(--card); }
       table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-      th, td { text-align: left; padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-      th { font-weight: 600; }
-      td.c, th.c { text-align: center; white-space: nowrap; }
-      ul { padding-left: 1.25rem; }
-      li + li { margin-top: 0.35rem; }
-      dt { font-weight: 600; margin-top: 1rem; }
-      dd { margin: 0.25rem 0 0; color: var(--muted); }
-      section + section { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 2rem; }
+      th, td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+      tr:last-child td { border-bottom: 0; }
+      td:first-child { color: #d4d4d8; }
+      th { font-weight: 600; font-size: 1rem; }
+      th small { display: block; font: 500 11px/1.4 'Geist Mono', ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+      .c { text-align: center; width: 9.5rem; color: var(--muted); font-size: 0.88rem; }
+      .c .ic { margin: 0; width: 1.25rem; height: 1.25rem; vertical-align: middle; }
+      .c .no { color: #3f3f46; }
+      .pro { background: rgb(198 244 50 / 0.05); }
+      th.pro { color: var(--lime); }
+
+      .plan { display: flex; flex-direction: column; position: relative; }
+      .plan .price { font-size: 2.6rem; font-weight: 650; letter-spacing: -0.04em; line-height: 1.1; margin-top: 0.5rem; }
+      .plan .price span { font-size: 1.1rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+      .plan .per { font: 500 11px/1.5 'Geist Mono', ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); margin: 0.2rem 0 1.1rem; }
+      .plan ul { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: 0.5rem; color: #d4d4d8; font-size: 0.93rem; }
+      .plan .btn { margin-top: auto; }
+      .packs { gap: 0 !important; margin-bottom: 0 !important; }
+      .packs a { flex: 1; display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0; border-top: 1px solid var(--line); color: #d4d4d8; text-decoration: none; }
+      .packs a:hover { color: var(--lime); }
+      .packs b { font-weight: 600; color: var(--fg); }
+      .best { border-color: var(--lime); background: linear-gradient(180deg, rgb(198 244 50 / 0.07), var(--card) 45%); }
+      .tag { position: absolute; top: -0.7rem; left: 1.4rem; background: var(--lime); color: var(--ink); font: 600 11px/1 'Geist Mono', ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.35rem 0.6rem; border-radius: 99px; }
+
+      .faq { border: 1px solid var(--line); border-radius: 1rem; background: var(--card); overflow: hidden; }
+      details + details { border-top: 1px solid var(--line); }
+      summary { cursor: pointer; list-style: none; padding: 1.1rem 1.3rem; font-weight: 600; display: flex; justify-content: space-between; gap: 1rem; }
+      summary::-webkit-details-marker { display: none; }
+      summary::after { content: '+'; color: var(--lime); font: 400 1.3rem/1 'Geist Mono', ui-monospace, monospace; }
+      details[open] summary::after { content: '–'; }
+      details p { margin: 0; padding: 0 1.3rem 1.2rem; color: var(--muted); max-width: 48rem; }
+
+      .final { text-align: center; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--card); padding: 3.5rem 1.25rem; }
+      .final h2 { margin-bottom: 0.6rem; }
+      .final p { color: var(--muted); margin: 0 0 1.75rem; }
+      .final .cta { justify-content: center; }
+      footer { margin-top: 4rem; border-top: 1px solid var(--line); padding: 1.75rem 0 6rem; color: var(--dim); font-size: 0.9rem; }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; }
+      footer a { color: var(--muted); }
+
+      .sticky { display: none; }
+      @media (max-width: 60rem) { .grid.four, .grid.pricing { grid-template-columns: repeat(2, 1fr); } .best { order: -1; } }
+      @media (max-width: 40rem) {
+        .hero { padding-top: 3rem; }
+        .grid.four, .grid.two, .grid.pricing, .steps { grid-template-columns: 1fr; }
+        .stats { grid-template-columns: repeat(2, 1fr); }
+        .nav .btn { display: none; }
+        .hero .cta .btn, .final .cta .btn { width: 100%; }
+        .frame { height: 30rem; }
+        .url { display: none; }
+        .c { width: 4.6rem; padding-inline: 0.3rem; font-size: 0.78rem; }
+        table { font-size: 0.9rem; }
+        th, td { padding: 0.75rem 0.7rem; }
+        section { margin-top: 4rem; }
+        .sticky { display: flex; position: fixed; inset: auto 0 0 0; z-index: 10; gap: 0.75rem; align-items: center; justify-content: space-between; padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom)); background: rgb(9 9 10 / 0.92); backdrop-filter: blur(10px); border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--muted); }
+        .sticky b { color: var(--fg); display: block; }
+      }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
     </style>
   </head>
   <body>
-    <main>
-      <div class="top"><a href="/">← toowl</a><nav><a href="#en">English</a><a href="#id">Bahasa Indonesia</a></nav></div>
-
-      <section id="en" lang="en">
-        <p class="mono">WordPress plugin</p>
-        <h1>Useful tools for your visitors, right on your pages.</h1>
-        <p class="lead">Compress a PDF, remove a photo background, make a QR code, show today's prayer times. Add a block, or paste a shortcode. Every tool runs in the visitor's browser, so files are never uploaded and your hosting does no work.</p>
+    <div class="nav">
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/favicon.png" alt="" width="28" height="28" />toowl <span>/ WordPress</span></a>
+        <span class="sp"></span>
+        <div class="langs"><a href="#en">EN</a><a href="#id">ID</a></div>
+        <a class="btn primary sm" href="https://chalidade.gumroad.com/l/toowl-embed?wanted=true">Pro · $99</a>
+      </div>
+    </div>
+    <main class="wrap">
+    <div id="en" lang="en" class="lang">
+      <header class="hero">
+        <p class="eyebrow"><span class="dot"></span>WordPress plugin · 72 tools</p>
+        <h1>Give your visitors a reason to <em>stay on your site</em>.</h1>
+        <p class="lead">Compress a PDF, remove a photo background, make a QR code, show today's prayer times. Add a block or paste a shortcode. Every tool runs in the visitor's browser, so nothing is uploaded and your hosting does no work.</p>
         <div class="cta">
-          <a class="btn primary" href="https://chalidade.gumroad.com/l/toowl-embed?wanted=true">Get toowl Pro, all 72 tools · $99</a>
-          <a class="btn" href="#pricing">See all prices</a>
+          <a class="btn primary" href="https://chalidade.gumroad.com/l/toowl-embed?wanted=true">Get toowl Pro · $99</a>
+          <a class="btn" href="https://wordpress.org/plugins/toowl/">Try the free plugin</a>
         </div>
-
-        <h2>Why site owners use it</h2>
-        <div class="grid">
-          <div class="card"><h3>Visitors stay on your site</h3><p>A tool page answers what people search for ("compress pdf", "jadwal sholat", "qr code generator") and keeps them on your domain instead of sending them to another site.</p></div>
-          <div class="card"><h3>No server load, no API bills</h3><p>Processing happens on the visitor's device with WebAssembly. No upload limits to raise, no quota, no third-party API key.</p></div>
-          <div class="card"><h3>Private by design</h3><p>Files never leave the device. Nothing is sent to toowl or anyone else, which is easy to explain in your own privacy policy.</p></div>
-          <div class="card"><h3>Won't fight your theme</h3><p>Each tool is a web component in a Shadow DOM: your theme's CSS can't break it. Light, dark or follow the visitor; English or Indonesian.</p></div>
-        </div>
-
-        <h2>Free and Pro</h2>
-        <table>
-          <thead><tr><th></th><th class="c">toowl (free)</th><th class="c">toowl Pro</th></tr></thead>
-          <tbody>
-            <tr><td>QR generator, prayer times, Hijri date, Qibla, password generator, word counter, unit converter, percent, number to words, color picker</td><td class="c">10 tools</td><td class="c">included</td></tr>
-            <tr><td>PDF: compress, merge, split, organize, sign, protect, unlock, watermark, page numbers, PDF to Word / Excel / PowerPoint / image / Markdown</td><td class="c">–</td><td class="c">yes</td></tr>
-            <tr><td>Office: Word, Excel and PowerPoint to PDF, images to PDF</td><td class="c">–</td><td class="c">yes</td></tr>
-            <tr><td>Images: remove background, compress, convert, crop and resize, passport photo, favicon, strip EXIF</td><td class="c">–</td><td class="c">yes</td></tr>
-            <tr><td>Video and audio: compress, trim, GIF ↔ MP4, change speed, merge audio, extract frames, screen and audio recorders</td><td class="c">–</td><td class="c">yes</td></tr>
-            <tr><td>Music (tuner, metronome, chords, piano, drums), business and finance, developer and Islamic tools</td><td class="c">–</td><td class="c">yes</td></tr>
-            <tr><td>Image optimizer: uploads shrunk and stripped of GPS data in your browser before they reach the server</td><td class="c">–</td><td class="c">yes</td></tr>
-            <tr><td>"Made with toowl" link under tools</td><td class="c">off unless you turn it on</td><td class="c">never on licensed tools</td></tr>
-            <tr><td>Update notices in wp-admin</td><td class="c">WordPress.org</td><td class="c">yes</td></tr>
-          </tbody>
-        </table>
-        <p class="mono" style="margin-top:0.75rem">The free plugin is being reviewed for WordPress.org. Pro is a separate plugin that replaces it and keeps your blocks and settings.</p>
-
-        <h2 id="pricing">Prices</h2>
-        <p>One payment, no renewal (Agency is monthly). Every license comes with the toowl Pro ZIP and its updates; the key decides which tools open. A license covers one site (a domain and its subdomains); for client sites, take Agency.</p>
-        <div class="grid">
-          <div class="card"><h3>This tool only</h3><div class="price">$19</div><p>One tool of your choice, picked at checkout (compress PDF, remove background, PDF to Word, sign PDF…).</p><a class="btn" href="https://chalidade.gumroad.com/l/toowl-single?wanted=true">Buy</a></div>
-          <div class="card"><h3>Theme packs</h3><div class="price">$29–49</div><p>Islamic $29 · Music $29 · Developer $39 · PDF Suite $49 · Business &amp; Finance $49 · Creator &amp; Media $49.</p>
-            <p><a href="https://chalidade.gumroad.com/l/toowl-islami?wanted=true">Islamic</a> · <a href="https://chalidade.gumroad.com/l/toowl-music?wanted=true">Music</a> · <a href="https://chalidade.gumroad.com/l/toowl-dev?wanted=true">Developer</a> · <a href="https://chalidade.gumroad.com/l/toowl-pdf?wanted=true">PDF</a> · <a href="https://chalidade.gumroad.com/l/toowl-bisnis?wanted=true">Business</a> · <a href="https://chalidade.gumroad.com/l/toowl-creator?wanted=true">Creator</a></p></div>
-          <div class="card best"><h3>All-Access</h3><div class="price">$99</div><p>All 72 tools and the image optimizer, plus every tool added later.</p><a class="btn primary" href="https://chalidade.gumroad.com/l/toowl-embed?wanted=true">Buy All-Access</a></div>
-          <div class="card"><h3>Agency</h3><div class="price">$29/mo</div><p>Everything in All-Access on unlimited client sites. Cancel any time.</p><a class="btn" href="https://chalidade.gumroad.com/l/toowl-agency?wanted=true">Subscribe</a></div>
-        </div>
-        <p>Need a tool that isn't here? <a href="https://chalidade.gumroad.com/l/toowl-custom">Order a custom tool</a>.</p>
-
-        <h2>Questions</h2>
-        <dl>
-          <dt>What do I need?</dt><dd>WordPress 6.5 or newer and PHP 7.4 or newer. Works with block themes and classic themes; the shortcode works in page builders.</dd>
-          <dt>How do I install Pro?</dt><dd>Download the ZIP from your Gumroad library, then Plugins → Add New → Upload Plugin. Paste your key in Settings → toowl. If the free plugin is active, Pro switches it off and keeps its blocks and settings.</dd>
-          <dt>How do updates work?</dt><dd>wp-admin shows when a new version is out. Download the new ZIP from your Gumroad library and upload it with "Replace current with uploaded".</dd>
-          <dt>Does it send my visitors' files anywhere?</dt><dd>No. Every tool runs from the plugin's own folder in the visitor's browser. The only outside calls are from your server: the license check with Gumroad and the update check. See the <a href="/privacy/#en">privacy policy</a>.</dd>
-          <dt>Refunds?</dt><dd>If a tool doesn't work on your site, write within 14 days and you get your money back.</dd>
-        </dl>
-      </section>
-
-      <section id="id" lang="id">
-        <p class="mono">Plugin WordPress</p>
-        <h1>Tool yang berguna buat pengunjung, langsung di halamanmu.</h1>
-        <p class="lead">Kompres PDF, hapus background foto, bikin QR, tampilkan jadwal sholat. Tambah block atau tempel shortcode. Semua tool jalan di browser pengunjung: file tidak pernah di-upload, hosting-mu tidak ikut kerja.</p>
-        <div class="cta">
-          <a class="btn primary" href="https://chalidade.gumroad.com/l/toowl-embed?wanted=true">Beli toowl Pro, 72 tool · $99</a>
-          <a class="btn" href="#pricing">Lihat semua harga</a>
-        </div>
-        <ul>
-          <li><strong>Gratis (10 tool):</strong> QR, jadwal sholat, kalender Hijriah, arah kiblat, password, penghitung kata, konversi satuan, persen, terbilang, color picker.</li>
-          <li><strong>Pro (72 tool):</strong> semua tool PDF, Office ke PDF, gambar (hapus background, kompres, pas foto), video dan audio, musik, bisnis dan keuangan, developer, Islami, plus image optimizer yang mengecilkan gambar sebelum di-upload.</li>
-          <li><strong>Harga:</strong> satu tool $19, paket tema $29–49, semua tool $99, agensi $29/bulan untuk situs klien tanpa batas. Sekali bayar (kecuali agensi), ZIP Pro dan update-nya ikut di semua lisensi. Satu lisensi untuk satu situs (domain beserta subdomainnya); untuk situs klien, ambil Agensi.</li>
-          <li><strong>Pasang:</strong> unduh ZIP dari library Gumroad → Plugins → Add New → Upload Plugin, lalu masukkan kunci di Settings → toowl. Butuh WordPress 6.5+ dan PHP 7.4+.</li>
-          <li><strong>Privasi:</strong> file pengunjung tidak dikirim ke mana pun. Yang keluar dari server-mu hanya cek lisensi ke Gumroad dan cek versi terbaru. <a href="/privacy/#id">Kebijakan privasi</a>.</li>
+        <ul class="trust">
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>One payment, updates included</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day refund</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>No uploads, no API keys</li>
         </ul>
+      </header>
+
+      <section class="demo" aria-label="Live demo">
+        <div class="browser">
+          <div class="bar"><i></i><i></i><i></i><span class="url">yoursite.com/tools</span><span class="live">Live demo</span></div>
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" data-demo="compress-pdf" aria-selected="true">Compress PDF</button>
+            <button type="button" role="tab" data-demo="qr-generator" aria-selected="false">QR generator</button>
+            <button type="button" role="tab" data-demo="remove-background" aria-selected="false">Remove background</button>
+            <button type="button" role="tab" data-demo="jadwal-sholat" aria-selected="false">Prayer times</button>
+          </div>
+          <div class="frame" data-lang="en"><iframe title="toowl tool demo" loading="lazy" src="/#/compress-pdf?embed&amp;theme=dark&amp;lang=en"></iframe></div>
+        </div>
+        <p class="note">These are the real tools, running in your browser right now. Your visitors get exactly this, inside your own theme.</p>
       </section>
+
+      <section class="stats">
+        <div><b>72</b><span>tools in Pro</span></div>
+        <div><b>10</b><span>free on WordPress.org</span></div>
+        <div><b>0</b><span>files uploaded</span></div>
+        <div><b>$0</b><span>API or server cost</span></div>
+      </section>
+
+      <section>
+        <p class="eyebrow">How it works</p>
+        <h2>On your page in three steps</h2>
+        <ol class="steps">
+          <li><span class="n">01</span><h3>Install the plugin</h3><p>Upload the ZIP in Plugins → Add New and paste your license key in Settings → toowl.</p></li>
+          <li><span class="n">02</span><h3>Add a block or shortcode</h3><p>Pick the "toowl" block in the editor, or paste a shortcode anywhere:</p><code>[toowl tool="compress-pdf"]</code></li>
+          <li><span class="n">03</span><h3>Visitors use it on your site</h3><p>The tool matches light or dark, speaks English or Indonesian, and never leaves your domain.</p></li>
+        </ol>
+      </section>
+
+      <section>
+        <p class="eyebrow">Why site owners use it</p>
+        <h2>Built to earn its place on your site</h2>
+        <div class="grid four">
+          <div class="card"><h3>More search traffic</h3><p>A tool page answers what people search for ("compress pdf", "qr code generator", "jadwal sholat") and keeps them on your domain.</p></div>
+          <div class="card"><h3>No server load</h3><p>Processing happens on the visitor's device with WebAssembly. No upload limits to raise, no quota, no API bill.</p></div>
+          <div class="card"><h3>Private by design</h3><p>Files never leave the device. Nothing is sent to toowl or anyone else, which is easy to explain in your privacy policy.</p></div>
+          <div class="card"><h3>Won't fight your theme</h3><p>Each tool is a web component in a Shadow DOM, so your theme's CSS can't break it and it can't break your theme.</p></div>
+        </div>
+      </section>
+
+      <section>
+        <p class="eyebrow">What's inside</p>
+        <h2>72 tools in eight groups</h2>
+        <div class="grid two">
+          <div class="card cat"><div class="head"><h3>PDF</h3><span class="mono">14 tools</span></div><p>Compress, merge, split, organize, sign, protect, unlock, watermark, page numbers, PDF to Word, Excel, PowerPoint, image and Markdown</p></div>
+          <div class="card cat"><div class="head"><h3>Office to PDF</h3><span class="mono">4 tools</span></div><p>Word, Excel and PowerPoint to PDF, images to PDF</p></div>
+          <div class="card cat"><div class="head"><h3>Images</h3><span class="mono">8 tools</span></div><p>Remove background, compress, convert, crop and resize, passport photo, favicon, strip EXIF, image to Base64</p></div>
+          <div class="card cat"><div class="head"><h3>Video & audio</h3><span class="mono">9 tools</span></div><p>Compress video and audio, trim, GIF ↔ MP4, change speed, merge audio, extract frames, screen and audio recorders</p></div>
+          <div class="card cat"><div class="head"><h3>Music</h3><span class="mono">9 tools</span></div><p>Guitar tuner, metronome, chords, chord progressions, BPM and key finder, piano, guitar, drums, practice recorder</p></div>
+          <div class="card cat"><div class="head"><h3>Business & finance</h3><span class="mono">8 tools</span></div><p>Receipts, QRIS with amount, WhatsApp link, installment and take-home pay calculators, price comparison, percent, number to words</p></div>
+          <div class="card cat"><div class="head"><h3>Developer</h3><span class="mono">8 tools</span></div><p>JSON beautify and minify, encode/decode, text diff, UUID, QR generator and reader, password generator</p></div>
+          <div class="card cat"><div class="head"><h3>Islamic</h3><span class="mono">5 tools</span></div><p>Prayer times, Qibla, Hijri calendar, zakat calculator, digital tasbih</p></div>
+        </div>
+        <p class="note">Plus 7 general tools (calculator, color picker, date calculator, notes, unit converter, whiteboard, word counter) and every tool added later.</p>
+      </section>
+
+      <section>
+        <p class="eyebrow">Free and Pro</p>
+        <h2>Start free, upgrade when you need more</h2>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th></th><th class="c">toowl<small>free</small></th><th class="c pro">toowl Pro<small>from $19</small></th></tr></thead>
+            <tbody>
+              <tr><td>10 everyday tools: QR generator, prayer times, Hijri date, Qibla, password generator, word counter, unit converter, percent, number to words, color picker</td><td class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>All PDF tools</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>Word, Excel and PowerPoint to PDF</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>Image tools, including remove background</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>Video, audio and music tools</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>Business, finance and developer tools</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>Image optimizer: uploads are shrunk and stripped of GPS data in your browser before they reach the server</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>"Made with toowl" link under tools</td><td class="c">off unless you turn it on</td><td class="c pro">never on licensed tools</td></tr>
+              <tr><td>Updates</td><td class="c">WordPress.org</td><td class="c pro">notice in wp-admin</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">The free plugin is on <a href="https://wordpress.org/plugins/toowl/">WordPress.org</a>. Pro is a separate plugin that replaces it and keeps your blocks and settings.</p>
+      </section>
+
+      <section id="pricing-en">
+        <p class="eyebrow">Prices</p>
+        <h2>Pay once. Keep it.</h2>
+        <p class="sub">Every license comes with the toowl Pro ZIP and its updates; the key decides which tools open. One license covers one site (a domain and its subdomains).</p>
+        <div class="grid pricing">
+          <div class="card plan"><h3>Single tool</h3><div class="price">$19</div><p class="per">one payment</p><ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>One tool of your choice</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Picked at checkout</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Updates included</li></ul><a class="btn" href="https://chalidade.gumroad.com/l/toowl-single?wanted=true">Buy one tool</a></div>
+          <div class="card plan"><h3>Theme pack</h3><div class="price">$29<span>–49</span></div><p class="per">one payment</p><ul class="packs">
+            <li><a href="https://chalidade.gumroad.com/l/toowl-pdf?wanted=true">PDF Suite<b>$49</b></a></li>
+            <li><a href="https://chalidade.gumroad.com/l/toowl-creator?wanted=true">Creator & Media<b>$49</b></a></li>
+            <li><a href="https://chalidade.gumroad.com/l/toowl-bisnis?wanted=true">Business & Finance<b>$49</b></a></li>
+            <li><a href="https://chalidade.gumroad.com/l/toowl-dev?wanted=true">Developer<b>$39</b></a></li>
+            <li><a href="https://chalidade.gumroad.com/l/toowl-islami?wanted=true">Islamic<b>$29</b></a></li>
+            <li><a href="https://chalidade.gumroad.com/l/toowl-music?wanted=true">Music<b>$29</b></a></li>
+          </ul></div>
+          <div class="card plan best"><span class="tag">Best value</span><h3>All-Access</h3><div class="price">$99</div><p class="per">one payment</p><ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>All 72 tools</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Image optimizer</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Every tool added later</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Less than $1.40 per tool</li></ul><a class="btn primary" href="https://chalidade.gumroad.com/l/toowl-embed?wanted=true">Get All-Access</a></div>
+          <div class="card plan"><h3>Agency</h3><div class="price">$29<span>/mo</span></div><p class="per">cancel any time</p><ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in All-Access</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited client sites</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>No credit link on any tool</li></ul><a class="btn" href="https://chalidade.gumroad.com/l/toowl-agency?wanted=true">Subscribe</a></div>
+        </div>
+        <p class="note">Checkout is handled by Gumroad. Need a tool that isn't here? <a href="https://chalidade.gumroad.com/l/toowl-custom">Order a custom tool</a>.</p>
+      </section>
+
+      <section>
+        <p class="eyebrow">Questions</p>
+        <h2>Before you buy</h2>
+        <div class="faq">
+          <details><summary>What do I need?</summary><p>WordPress 6.5 or newer and PHP 7.4 or newer. It works with block themes and classic themes, and the shortcode works in page builders.</p></details>
+          <details><summary>How do I install Pro?</summary><p>Download the ZIP from your Gumroad library, then go to Plugins → Add New → Upload Plugin. Paste your key in Settings → toowl. If the free plugin is active, Pro switches it off and keeps its blocks and settings.</p></details>
+          <details><summary>How do updates work?</summary><p>wp-admin shows when a new version is out. Download the new ZIP from your Gumroad library and upload it with "Replace current with uploaded".</p></details>
+          <details><summary>Is it really one payment?</summary><p>Yes. Single tool, theme packs and All-Access are paid once and include updates. Only Agency is monthly, and you can cancel any time.</p></details>
+          <details><summary>How many sites does a license cover?</summary><p>One site: a domain and its subdomains. For client sites, take Agency, which covers unlimited sites.</p></details>
+          <details><summary>Does it send my visitors' files anywhere?</summary><p>No. Every tool runs from the plugin's own folder in the visitor's browser. The only outside calls come from your server: the license check with Gumroad and the update check. See the <a href="/privacy/#en">privacy policy</a>.</p></details>
+          <details><summary>Can I get a refund?</summary><p>If a tool doesn't work on your site, write within 14 days and you get your money back.</p></details>
+        </div>
+      </section>
+
+      <section class="final">
+        <h2>Put 72 tools on your site today.</h2>
+        <p>One payment, 14-day refund if it does not work on your site.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://chalidade.gumroad.com/l/toowl-embed?wanted=true">Get toowl Pro · $99</a>
+          <a class="btn" href="https://wordpress.org/plugins/toowl/">Start with the free plugin</a>
+        </div>
+      </section>
+    </div>
+
+    <div id="id" lang="id" class="lang">
+      <header class="hero">
+        <p class="eyebrow"><span class="dot"></span>Plugin WordPress · 72 tool</p>
+        <h1>Beri pengunjung alasan untuk <em>tetap di situsmu</em>.</h1>
+        <p class="lead">Kompres PDF, hapus background foto, bikin QR, tampilkan jadwal sholat. Tambah block atau tempel shortcode. Semua tool jalan di browser pengunjung, jadi tidak ada yang di-upload dan hosting-mu tidak ikut kerja.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://chalidade.gumroad.com/l/toowl-embed?wanted=true">Beli toowl Pro · $99</a>
+          <a class="btn" href="https://wordpress.org/plugins/toowl/">Coba plugin gratis</a>
+        </div>
+        <ul class="trust">
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Sekali bayar, update termasuk</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Refund 14 hari</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Tanpa upload, tanpa API key</li>
+        </ul>
+      </header>
+
+      <section class="demo" aria-label="Demo langsung">
+        <div class="browser">
+          <div class="bar"><i></i><i></i><i></i><span class="url">situsmu.com/tools</span><span class="live">Demo langsung</span></div>
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" data-demo="compress-pdf" aria-selected="true">Kompres PDF</button>
+            <button type="button" role="tab" data-demo="qr-generator" aria-selected="false">QR generator</button>
+            <button type="button" role="tab" data-demo="remove-background" aria-selected="false">Hapus background</button>
+            <button type="button" role="tab" data-demo="jadwal-sholat" aria-selected="false">Jadwal sholat</button>
+          </div>
+          <div class="frame" data-lang="id"><iframe title="Demo tool toowl" loading="lazy" src="/#/compress-pdf?embed&amp;theme=dark&amp;lang=id"></iframe></div>
+        </div>
+        <p class="note">Ini tool aslinya, jalan di browsermu sekarang. Pengunjungmu dapat yang persis sama, di dalam tema situsmu sendiri.</p>
+      </section>
+
+      <section class="stats">
+        <div><b>72</b><span>tool di Pro</span></div>
+        <div><b>10</b><span>gratis di WordPress.org</span></div>
+        <div><b>0</b><span>file di-upload</span></div>
+        <div><b>$0</b><span>biaya API atau server</span></div>
+      </section>
+
+      <section>
+        <p class="eyebrow">Cara kerja</p>
+        <h2>Tampil di halamanmu dalam tiga langkah</h2>
+        <ol class="steps">
+          <li><span class="n">01</span><h3>Pasang plugin</h3><p>Upload ZIP di Plugins → Add New, lalu masukkan kunci lisensi di Settings → toowl.</p></li>
+          <li><span class="n">02</span><h3>Tambah block atau shortcode</h3><p>Pilih block "toowl" di editor, atau tempel shortcode di mana saja:</p><code>[toowl tool="compress-pdf"]</code></li>
+          <li><span class="n">03</span><h3>Pengunjung pakai di situsmu</h3><p>Tool mengikuti mode terang atau gelap, bisa bahasa Indonesia atau Inggris, dan tidak keluar dari domainmu.</p></li>
+        </ol>
+      </section>
+
+      <section>
+        <p class="eyebrow">Kenapa pemilik situs memakainya</p>
+        <h2>Dibuat supaya layak ada di situsmu</h2>
+        <div class="grid four">
+          <div class="card"><h3>Trafik pencarian bertambah</h3><p>Halaman tool menjawab yang dicari orang ("kompres pdf", "qr code generator", "jadwal sholat") dan mereka tetap di domainmu.</p></div>
+          <div class="card"><h3>Tanpa beban server</h3><p>Proses terjadi di perangkat pengunjung dengan WebAssembly. Tidak perlu menaikkan batas upload, tanpa kuota, tanpa tagihan API.</p></div>
+          <div class="card"><h3>Privat dari awal</h3><p>File tidak pernah keluar dari perangkat. Tidak ada yang dikirim ke toowl atau pihak lain, jadi mudah dijelaskan di kebijakan privasimu.</p></div>
+          <div class="card"><h3>Tidak bentrok dengan tema</h3><p>Tiap tool adalah web component di dalam Shadow DOM, jadi CSS tema tidak bisa merusaknya dan sebaliknya.</p></div>
+        </div>
+      </section>
+
+      <section>
+        <p class="eyebrow">Isinya</p>
+        <h2>72 tool dalam delapan kelompok</h2>
+        <div class="grid two">
+          <div class="card cat"><div class="head"><h3>PDF</h3><span class="mono">14 tool</span></div><p>Kompres, gabung, pisah, atur halaman, tanda tangan, proteksi, buka kunci, watermark, nomor halaman, PDF ke Word, Excel, PowerPoint, gambar, dan Markdown</p></div>
+          <div class="card cat"><div class="head"><h3>Office ke PDF</h3><span class="mono">4 tool</span></div><p>Word, Excel, dan PowerPoint ke PDF, gambar ke PDF</p></div>
+          <div class="card cat"><div class="head"><h3>Gambar</h3><span class="mono">8 tool</span></div><p>Hapus background, kompres, konversi, crop dan resize, pas foto, favicon, hapus EXIF, gambar ke Base64</p></div>
+          <div class="card cat"><div class="head"><h3>Video & audio</h3><span class="mono">9 tool</span></div><p>Kompres video dan audio, potong, GIF ↔ MP4, ubah kecepatan, gabung audio, ambil frame, perekam layar dan audio</p></div>
+          <div class="card cat"><div class="head"><h3>Musik</h3><span class="mono">9 tool</span></div><p>Tuner gitar, metronom, kunci gitar, progresi akor, pencari BPM dan nada dasar, piano, gitar, drum, perekam latihan</p></div>
+          <div class="card cat"><div class="head"><h3>Bisnis & keuangan</h3><span class="mono">8 tool</span></div><p>Kwitansi, QRIS dengan nominal, link WhatsApp, kalkulator cicilan dan gaji bersih, mana lebih murah, persen, terbilang</p></div>
+          <div class="card cat"><div class="head"><h3>Developer</h3><span class="mono">8 tool</span></div><p>JSON beautify dan minify, encode/decode, text diff, UUID, QR generator dan pembaca QR, password generator</p></div>
+          <div class="card cat"><div class="head"><h3>Islami</h3><span class="mono">5 tool</span></div><p>Jadwal sholat, arah kiblat, kalender Hijriah, kalkulator zakat, tasbih digital</p></div>
+        </div>
+        <p class="note">Ditambah 7 tool umum (kalkulator, color picker, kalkulator tanggal, catatan, konversi satuan, whiteboard, penghitung kata) dan semua tool yang ditambahkan nanti.</p>
+      </section>
+
+      <section>
+        <p class="eyebrow">Gratis dan Pro</p>
+        <h2>Mulai gratis, upgrade saat butuh lebih</h2>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th></th><th class="c">toowl<small>gratis</small></th><th class="c pro">toowl Pro<small>mulai $19</small></th></tr></thead>
+            <tbody>
+              <tr><td>10 tool harian: QR generator, jadwal sholat, kalender Hijriah, arah kiblat, password generator, penghitung kata, konversi satuan, persen, terbilang, color picker</td><td class="c"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>Semua tool PDF</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>Word, Excel, dan PowerPoint ke PDF</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>Tool gambar, termasuk hapus background</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>Tool video, audio, dan musik</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>Tool bisnis, keuangan, dan developer</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>Image optimizer: gambar dikecilkan dan data GPS-nya dibuang di browser sebelum sampai ke server</td><td class="c"><span class="no" aria-label="no">–</span></td><td class="c pro"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></td></tr>
+              <tr><td>Link "Made with toowl" di bawah tool</td><td class="c">mati kecuali kamu nyalakan</td><td class="c pro">tidak ada di tool berlisensi</td></tr>
+              <tr><td>Update</td><td class="c">WordPress.org</td><td class="c pro">pemberitahuan di wp-admin</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Plugin gratis ada di <a href="https://wordpress.org/plugins/toowl/">WordPress.org</a>. Pro adalah plugin terpisah yang menggantikannya, dan block serta pengaturanmu tetap ada.</p>
+      </section>
+
+      <section id="pricing-id">
+        <p class="eyebrow">Harga</p>
+        <h2>Bayar sekali. Punyamu selamanya.</h2>
+        <p class="sub">Setiap lisensi sudah termasuk ZIP toowl Pro dan update-nya; kunci lisensi menentukan tool mana yang terbuka. Satu lisensi untuk satu situs (domain beserta subdomainnya).</p>
+        <div class="grid pricing">
+          <div class="card plan"><h3>Satu tool</h3><div class="price">$19</div><p class="per">sekali bayar</p><ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Satu tool pilihanmu</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Dipilih saat checkout</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Update termasuk</li></ul><a class="btn" href="https://chalidade.gumroad.com/l/toowl-single?wanted=true">Beli satu tool</a></div>
+          <div class="card plan"><h3>Paket tema</h3><div class="price">$29<span>–49</span></div><p class="per">sekali bayar</p><ul class="packs">
+            <li><a href="https://chalidade.gumroad.com/l/toowl-pdf?wanted=true">PDF Suite<b>$49</b></a></li>
+            <li><a href="https://chalidade.gumroad.com/l/toowl-creator?wanted=true">Kreator & Media<b>$49</b></a></li>
+            <li><a href="https://chalidade.gumroad.com/l/toowl-bisnis?wanted=true">Bisnis & Keuangan<b>$49</b></a></li>
+            <li><a href="https://chalidade.gumroad.com/l/toowl-dev?wanted=true">Developer<b>$39</b></a></li>
+            <li><a href="https://chalidade.gumroad.com/l/toowl-islami?wanted=true">Islami<b>$29</b></a></li>
+            <li><a href="https://chalidade.gumroad.com/l/toowl-music?wanted=true">Musik<b>$29</b></a></li>
+          </ul></div>
+          <div class="card plan best"><span class="tag">Paling hemat</span><h3>All-Access</h3><div class="price">$99</div><p class="per">sekali bayar</p><ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Semua 72 tool</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Image optimizer</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Semua tool yang ditambahkan nanti</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kurang dari $1,40 per tool</li></ul><a class="btn primary" href="https://chalidade.gumroad.com/l/toowl-embed?wanted=true">Beli All-Access</a></div>
+          <div class="card plan"><h3>Agensi</h3><div class="price">$29<span>/bln</span></div><p class="per">berhenti kapan saja</p><ul><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Semua isi All-Access</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Situs klien tanpa batas</li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Tanpa link kredit di semua tool</li></ul><a class="btn" href="https://chalidade.gumroad.com/l/toowl-agency?wanted=true">Langganan</a></div>
+        </div>
+        <p class="note">Pembayaran lewat Gumroad. Butuh tool yang belum ada? <a href="https://chalidade.gumroad.com/l/toowl-custom">Pesan tool khusus</a>.</p>
+      </section>
+
+      <section>
+        <p class="eyebrow">Pertanyaan</p>
+        <h2>Sebelum membeli</h2>
+        <div class="faq">
+          <details><summary>Apa syaratnya?</summary><p>WordPress 6.5 ke atas dan PHP 7.4 ke atas. Jalan di block theme maupun classic theme, dan shortcode-nya bisa dipakai di page builder.</p></details>
+          <details><summary>Cara pasang Pro?</summary><p>Unduh ZIP dari library Gumroad, lalu buka Plugins → Add New → Upload Plugin. Masukkan kunci lisensi di Settings → toowl. Kalau plugin gratis masih aktif, Pro mematikannya dan block serta pengaturannya tetap ada.</p></details>
+          <details><summary>Update-nya bagaimana?</summary><p>wp-admin memberi tahu kalau ada versi baru. Unduh ZIP baru dari library Gumroad lalu upload dengan "Replace current with uploaded".</p></details>
+          <details><summary>Benar sekali bayar?</summary><p>Ya. Satu tool, paket tema, dan All-Access dibayar sekali dan sudah termasuk update. Hanya Agensi yang bulanan, dan bisa berhenti kapan saja.</p></details>
+          <details><summary>Satu lisensi untuk berapa situs?</summary><p>Satu situs: satu domain beserta subdomainnya. Untuk situs klien, ambil Agensi yang berlaku untuk situs tanpa batas.</p></details>
+          <details><summary>Apakah file pengunjung dikirim ke mana-mana?</summary><p>Tidak. Semua tool jalan dari folder plugin sendiri di browser pengunjung. Yang keluar hanya dari server-mu: cek lisensi ke Gumroad dan cek versi terbaru. Lihat <a href="/privacy/#id">kebijakan privasi</a>.</p></details>
+          <details><summary>Bisa refund?</summary><p>Kalau ada tool yang tidak jalan di situsmu, kabari dalam 14 hari dan uangmu kembali.</p></details>
+        </div>
+      </section>
+
+      <section class="final">
+        <h2>Pasang 72 tool di situsmu hari ini.</h2>
+        <p>Sekali bayar, refund 14 hari kalau tidak jalan di situsmu.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://chalidade.gumroad.com/l/toowl-embed?wanted=true">Beli toowl Pro · $99</a>
+          <a class="btn" href="https://wordpress.org/plugins/toowl/">Mulai dari plugin gratis</a>
+        </div>
+      </section>
+    </div>
     </main>
+    <footer>
+      <div class="wrap"><span>toowl · <a href="/">toowl.my.id</a></span><span><a href="https://wordpress.org/plugins/toowl/">WordPress.org</a> · <a href="/privacy/">Privacy</a> · <a href="/embed/">Embed</a></span></div>
+    </footer>
+    <div class="sticky"><span><b>toowl Pro</b>72 tools · $99</span><a class="btn primary sm" href="https://chalidade.gumroad.com/l/toowl-embed?wanted=true">Get Pro</a></div>
+    <script>
+      (function () {
+        var root = document.documentElement
+        function setLang(l) {
+          root.dataset.lang = l; root.lang = l
+          try { localStorage.setItem('toowl-wp-lang', l) } catch (e) {}
+        }
+        addEventListener('hashchange', function () {
+          var h = location.hash.slice(1)
+          if (h === 'en' || h === 'id') { setLang(h); scrollTo(0, 0) }
+        })
+        // Demo tabs: a new iframe per tool (a hash-only change would not reload the embed).
+        document.querySelectorAll('.tabs').forEach(function (tabs) {
+          var frame = tabs.parentNode.querySelector('.frame')
+          tabs.addEventListener('click', function (e) {
+            var b = e.target.closest('button[data-demo]'); if (!b) return
+            tabs.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)) })
+            var f = document.createElement('iframe')
+            f.title = b.textContent
+            f.src = '/#/' + b.dataset.demo + '?embed&theme=dark&lang=' + frame.dataset.lang
+            frame.replaceChildren(f)
+          })
+        })
+      })()
+    </script>
   </body>
 </html>

@@ -127,10 +127,11 @@ Media Library yang asli perlu dicoba sekali di WordPress sungguhan.
 
 ## Rilis ke WordPress.org
 
-**Status (2026-11-27):** `toowl-image-optimizer` ditolak (guideline 18,
+**Status (2026-12-01):** `toowl` 1.0.0 sudah live di
+https://wordpress.org/plugins/toowl/ (SVN trunk r3836594, tag `1.0.0`).
+`toowl-image-optimizer` ditolak (guideline 18,
 kategori image optimization sudah penuh) dan **tidak boleh disubmit ulang**.
-Yang disiapkan untuk submit sekarang `toowl` (10 tool gratis, tanpa optimizer,
-tanpa kode lisensi). Akun WordPress.org: `salingjaga`, kepemilikan toowl.my.id
+`toowl` berisi 10 tool gratis, tanpa optimizer, tanpa kode lisensi. Akun WordPress.org: `salingjaga`, kepemilikan toowl.my.id
 sudah diverifikasi lewat TXT `wordpressorg-salingjaga-verification`.
 
 ```bash
@@ -157,7 +158,9 @@ node packages/_wordpress/wporg/render.mjs   # banner, ikon, screenshot ke out/wp
 - Halaman jualannya `public/wordpress/index.html` (https://toowl.my.id/wordpress/,
   statis seperti `/privacy/`): gratis vs Pro, harga, tombol ke Gumroad. Harga
   di sana disalin dari `LICENSE.gumroad`, jumlah tool dari `config.mjs`:
-  ubah bersama.
+  ubah bersama. Dua bahasa = dua blok (`#en`, `#id`) di file yang sama;
+  demo langsungnya iframe ke embed situs (`/#/<slug>?embed`); font Geist
+  disalin dari `src/assets/fonts/`.
 - Plugin gratis (aturan WordPress.org: tanpa notice, tanpa fitur terkunci):
   satu bagian "More tools: toowl Pro" di bawah Settings → toowl, satu tautan
   di baris plugin (Plugins), dan satu paragraf di readme.txt. Tautannya
@@ -170,7 +173,6 @@ node packages/_wordpress/wporg/render.mjs   # banner, ikon, screenshot ke out/wp
 
 ## Sebelum rilis
 
-- Nama `toowl` di WordPress.org harus masih tersedia (slug ditentukan saat submit).
 - Update Pro baru berupa pemberitahuan (pembeli unduh manual dari Gumroad);
   update otomatis perlu server yang memeriksa kunci sebelum memberi ZIP.
 - Terjemahan Indonesia untuk teks admin (`toowl.pot`) belum dibuat; judul dan
