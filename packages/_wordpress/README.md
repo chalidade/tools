@@ -158,7 +158,9 @@ node packages/_wordpress/wporg/render.mjs   # banner, ikon, screenshot ke out/wp
 - Halaman jualannya `public/wordpress/index.html` (https://toowl.my.id/wordpress/,
   statis seperti `/privacy/`): gratis vs Pro, harga, tombol ke Gumroad. Harga
   di sana disalin dari `LICENSE.gumroad`, jumlah tool dari `config.mjs`:
-  ubah bersama.
+  ubah bersama. Dua bahasa = dua blok (`#en`, `#id`) di file yang sama;
+  demo langsungnya iframe ke embed situs (`/#/<slug>?embed`); font Geist
+  disalin dari `src/assets/fonts/`.
 - Plugin gratis (aturan WordPress.org: tanpa notice, tanpa fitur terkunci):
   satu bagian "More tools: toowl Pro" di bawah Settings → toowl, satu tautan
   di baris plugin (Plugins), dan satu paragraf di readme.txt. Tautannya
