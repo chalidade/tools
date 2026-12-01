@@ -131,7 +131,7 @@ Media Library yang asli perlu dicoba sekali di WordPress sungguhan.
 https://wordpress.org/plugins/toowl/ (SVN trunk r3836594, tag `1.0.0`).
 `toowl-image-optimizer` ditolak (guideline 18,
 kategori image optimization sudah penuh) dan **tidak boleh disubmit ulang**.
-`toowl` berisi 10 tool gratis, tanpa optimizer, tanpa kode lisensi. Akun WordPress.org: `salingjaga`, kepemilikan toowl.my.id
+`toowl` berisi 14 tool gratis (1.0.1 menambah kompres gambar, crop/resize, gambar ke PDF, link WhatsApp), tanpa optimizer, tanpa kode lisensi. Akun WordPress.org: `salingjaga`, kepemilikan toowl.my.id
 sudah diverifikasi lewat TXT `wordpressorg-salingjaga-verification`.
 
 ```bash

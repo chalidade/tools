@@ -13,7 +13,7 @@
 
 import { existsSync, readdirSync } from 'node:fs'
 
-export const VERSION = '1.0.0'
+export const VERSION = '1.0.1'
 
 /** WordPress versions for readme.txt; bump "tested" after trying a new WordPress release. */
 export const REQUIRES_WP = '6.5'
@@ -38,4 +38,6 @@ export const TOOLS = readdirSync(new URL('..', import.meta.url))
 export const FREE = [
   'qr-generator', 'jadwal-sholat', 'hijriah', 'arah-kiblat', 'word-counter',
   'password-generator', 'unit-converter', 'persen', 'terbilang', 'color-picker',
+  // 1.0.1: popular everyday image tools, light enough for the free ZIP.
+  'compress-image', 'crop-resize-image', 'image-to-pdf', 'link-wa',
 ]
