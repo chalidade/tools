@@ -3,6 +3,16 @@
 Catatan harian apa yang berubah di [tools](https://toowl.my.id/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-01 — Pilihan: latihan, file, layar penuh
+
+Lima tool baru; total sekarang **166 tools**.
+
+- **Tes Mengetik** (`/tes-mengetik/`): tes 15, 30, atau 60 detik dengan kata umum bahasa Indonesia atau Inggris (daftar kata di satu file data). Hasil kata per menit, akurasi, dan angka mentah; kata yang salah disorot saat mengetik. Riwayat dan rekor per durasi/bahasa tersimpan di perangkat. Waktu dibaca dari `performance.now()`, bukan dihitung per interval, jadi tab yang diperlambat tidak memperpanjang tes.
+- **Ganti Nama Banyak File** (`/batch-rename/`): pola nama dengan `{n}` nomor urut (mulai, loncat, jumlah digit), `{name}`, `{date}`/`{time}` dari tanggal file, dan `{photo}` dari tanggal foto EXIF (pembaca EXIF dari Hapus Metadata Foto; tanggal file kalau tidak ada). Pratinjau nama baru, nama kembar diberi " (2)", hasil diunduh sebagai ZIP lewat tool ZIP.
+- **Cari Foto Duplikat** (`/duplicate-photos/`): tiap foto dikecilkan ke 9×8 abu-abu lalu di-hash dengan dHash di Web Worker; foto yang selisih bit-nya kecil dikelompokkan (tiga tingkat: persis sama, mirip, agak mirip). Salinan terbaik (piksel terbanyak) disimpan otomatis, pengguna bisa mengubah pilihan, lalu yang disimpan diunduh sebagai ZIP. Tool tidak bisa menghapus file di perangkat.
+- **Papan Skor** (`/papan-skor/`): dua sampai enam tim dengan nama dan warna, ketuk kartu untuk +1 dan geser ke bawah untuk −1 (ada tombol ± juga), hitungan set/babak, stopwatch atau hitung mundur 1–45 menit. Layar penuh lewat `Stage` dengan Wake Lock; skor, waktu, dan tim tersimpan di perangkat.
+- **Teleprompter** (`/teleprompter/`): naskah bergulir dengan kecepatan, ukuran huruf, dan margin yang bisa diatur, mode cermin, hitung mundur 3-2-1, dan kontrol keyboard (spasi, ↑↓, R) atau ketuk layar untuk jeda. Gulir mengikuti waktu frame sehingga kecepatan sama di layar 60 dan 120 Hz. Layar penuh lewat `Stage` dengan Wake Lock; naskah tersimpan di perangkat.
+
 ## 2026-11-30 — Video & nada
 
 Dua tool baru; total sekarang **161 tools**.

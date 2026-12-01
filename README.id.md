@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **161 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **166 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -139,6 +139,7 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Ubah Kecepatan | [`/change-speed/`](https://toowl.my.id/change-speed/) | 0,25×–4× untuk video dan audio. Nada suara tetap normal (time-stretch WSOLA sendiri, streaming per potongan) atau ikut berubah. Video jadi MP4 dengan frame rate tetap saat dipercepat; audio jadi MP3/M4A/WAV. Pratinjau langsung memakai kecepatan yang dipilih. |
 | Edit Video Ringan | [`/edit-video/`](https://toowl.my.id/edit-video/) | Putar 90°/180°/270°, crop tengah ke rasio 1:1, 16:9, 9:16, 4:3, atau 4:5, hapus suara, dan gabung beberapa klip berurutan jadi satu MP4. Frame dibaca Mediabunny, digambar ke satu canvas (klip beda rasio diberi pinggiran hitam) lalu di-encode; suara dialirkan ke satu encoder AAC. |
 | Ubah Nada Lagu | [`/ubah-nada/`](https://toowl.my.id/ubah-nada/) | Naik/turunkan kunci −12 sampai +12 semiton tanpa mengubah tempo: regangkan waktu (WSOLA dari Ubah Kecepatan) lalu resample dengan rasio yang sama. Pratinjau 20 detik, kunci asal dan kunci baru dari Deteksi BPM & Kunci Lagu bila dikenali, simpan MP3/M4A/WAV. |
+| Cari Foto Duplikat | [`/duplicate-photos/`](https://toowl.my.id/duplicate-photos/) | Kelompokkan foto sama/mirip dengan dHash di Web Worker, pilih mana yang disimpan, unduh yang disimpan sebagai ZIP. |
 | Transkrip Suara ke Teks | [`/transkrip/`](https://toowl.my.id/transkrip/) | Rekaman, voice note, atau video jadi teks dengan Whisper base yang di-host situs ini dan jalan di perangkat. Hasil bisa diedit, lalu diunduh sebagai TXT, SRT, atau VTT. |
 | Peredam Noise | [`/denoise/`](https://toowl.my.id/denoise/) | Hilangkan bising, desis, dan dengung dari suara di video atau audio dengan DeepFilterNet 3 (bawaan) atau RNNoise yang lebih ringan, keduanya wasm yang di-host situs ini. Jeda model dikompensasi, jadi suara tetap pas dengan gerak bibir. |
 | Tambah Musik ke Video | [`/add-music/`](https://toowl.my.id/add-music/) | Musik latar di bawah video: atur volume, ulangi, fade masuk/keluar, dan kecilkan otomatis saat ada yang bicara (ducking). Hasil MP4. |
@@ -201,6 +202,10 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Hitung HPL Kehamilan | [`/hpl/`](https://toowl.my.id/hpl/) | HPL dari HPHT (rumus Naegele, panjang siklus bisa diatur) atau dari USG, plus usia kehamilan, trimester, dan tonggak penting. Hanya perkiraan; bidan/dokter yang menentukan. |
 | Kalkulator Masa Subur & Haid | [`/masa-subur/`](https://toowl.my.id/masa-subur/) | Perkiraan ovulasi, jendela subur, dan haid berikutnya dari satu atau beberapa tanggal haid, dalam kalender tiga bulan. Metode kalender saja, bukan kontrasepsi; data hanya di perangkat. |
 | Tes Buta Warna | [`/tes-buta-warna/`](https://toowl.my.id/tes-buta-warna/) | Pelat titik-titik merah-hijau dan biru-kuning yang dibuat acak di perangkat, dengan hasil perkiraan. Skrining kasar, bukan tes resmi. |
+| Tes Mengetik | [`/tes-mengetik/`](https://toowl.my.id/tes-mengetik/) | Tes 15/30/60 detik dengan kata umum Indonesia atau Inggris; kata per menit, akurasi, kesalahan disorot, riwayat dan rekor di perangkat. Waktu dibaca dari jam, bukan interval. |
+| Ganti Nama Banyak File | [`/batch-rename/`](https://toowl.my.id/batch-rename/) | Pola nama dengan nomor urut, nama asli, tanggal file, atau tanggal foto dari EXIF; pratinjau nama baru, hasil berupa ZIP salinan. |
+| Papan Skor | [`/papan-skor/`](https://toowl.my.id/papan-skor/) | Dua sampai enam tim dengan nama dan warna, ketuk tambah, geser kurang, set/babak, stopwatch atau hitung mundur, layar penuh dengan Wake Lock, tersimpan di perangkat. |
+| Teleprompter | [`/teleprompter/`](https://toowl.my.id/teleprompter/) | Naskah bergulir dengan kecepatan, ukuran huruf, dan margin, mode cermin, hitung mundur 3-2-1, kontrol keyboard, layar penuh dengan Wake Lock. |
 | BMI & Berat Ideal | [`/bmi/`](https://toowl.my.id/bmi/) | BMI dengan kategori Asia-Pasifik, Kemenkes, atau WHO, rentang berat ideal, dan kebutuhan kalori harian (Mifflin-St Jeor); ambang di satu berkas data. Skrining, bukan diagnosis. |
 | SOS & Senter | [`/sos/`](https://toowl.my.id/sos/) | Satu tombol: senter HP (Chrome Android) berkedip pola morse SOS, layar putih berkedip, sirene Web Audio, mode senter biasa, dan Wake Lock; di iPhone hanya layar. Kategori Darurat, jalan offline. |
 | Info Darurat | [`/darurat/`](https://toowl.my.id/darurat/) | Nomor darurat Indonesia sebagai tombol `tel:` (daftar dan tanggal pengecekan di satu berkas), plus lokasi GPS jadi teks dengan link peta yang dibagikan lewat Bagikan atau WhatsApp, lengkap dengan akurasi. |

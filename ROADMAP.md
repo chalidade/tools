@@ -564,23 +564,23 @@ tanggalnya, supaya mudah diperbarui saat aturan berubah.
 
 Dipilih untuk didahulukan; batch Video & nada digeser ke 2026-12-03.
 
-- [ ] **Tes Mengetik** (`#/tes-mengetik`): tes 15/30/60 detik dengan kata
+- [x] **Tes Mengetik** (`#/tes-mengetik`): tes 15/30/60 detik dengan kata
   umum bahasa Indonesia atau Inggris (daftar kata di satu file data), hasil
   kata per menit dan akurasi, kesalahan disorot saat mengetik, riwayat dan
   rekor tersimpan di perangkat. Waktu dihitung dari jam, bukan interval.
-- [ ] **Ganti Nama Banyak File** (`#/batch-rename`): pola nama dengan nomor
+- [x] **Ganti Nama Banyak File** (`#/batch-rename`): pola nama dengan nomor
   urut, teks, tanggal file, atau tanggal foto dari EXIF, pratinjau nama baru,
   lalu unduh sebagai ZIP (pakai tool ZIP dari Hari 36).
-- [ ] **Cari Foto Duplikat** (`#/duplicate-photos`): pilih banyak foto atau
+- [x] **Cari Foto Duplikat** (`#/duplicate-photos`): pilih banyak foto atau
   satu folder, kelompokkan yang sama/mirip dengan perceptual hash (dHash) di Web
   Worker, lalu pilih mana yang disimpan. Tool tidak bisa menghapus file di
   perangkat; yang dipilih diunduh sebagai ZIP.
-- [ ] **Papan Skor** (`#/papan-skor`): dua tim (atau lebih) dengan nama dan
+- [x] **Papan Skor** (`#/papan-skor`): dua tim (atau lebih) dengan nama dan
   warna, ketuk untuk menambah dan geser untuk mengurangi, set/babak, dan
   pengatur waktu. Layar penuh lewat `Stage`, Wake Lock, dan skor tersimpan di
   perangkat kalau tab tertutup. Untuk futsal, bulu tangkis, voli, atau lomba
   17-an.
-- [ ] **Teleprompter** (`#/teleprompter`): teks bergulir dengan kecepatan,
+- [x] **Teleprompter** (`#/teleprompter`): teks bergulir dengan kecepatan,
   ukuran huruf, dan margin yang bisa diatur, mode cermin untuk kaca
   teleprompter, hitung mundur sebelum mulai, dan kontrol lewat ketuk atau
   keyboard. Layar penuh lewat `Stage`, Wake Lock, teks tersimpan di
