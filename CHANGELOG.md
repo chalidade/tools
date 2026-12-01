@@ -13,6 +13,13 @@ Lima tool baru; total sekarang **166 tools**.
 - **Papan Skor** (`/papan-skor/`): dua sampai enam tim dengan nama dan warna, ketuk kartu untuk +1 dan geser ke bawah untuk −1 (ada tombol ± juga), hitungan set/babak, stopwatch atau hitung mundur 1–45 menit. Layar penuh lewat `Stage` dengan Wake Lock; skor, waktu, dan tim tersimpan di perangkat.
 - **Teleprompter** (`/teleprompter/`): naskah bergulir dengan kecepatan, ukuran huruf, dan margin yang bisa diatur, mode cermin, hitung mundur 3-2-1, dan kontrol keyboard (spasi, ↑↓, R) atau ketuk layar untuk jeda. Gulir mengikuti waktu frame sehingga kecepatan sama di layar 60 dan 120 Hz. Layar penuh lewat `Stage` dengan Wake Lock; naskah tersimpan di perangkat.
 
+## 2026-12-01 — toowl tayang di App Store
+
+- **8 tool baru jadi paket** (elemen + API headless): KPR (`<mortgage-calculator>`), CSV ↔ JSON, JSON ↔ XML, Cron (`<cron-explainer>`), Lorem Ipsum, Ubah Huruf (`<text-case>`), Barcode (`<barcode-generator>`) dan Hash (`<hash-generator>`, worker di-inline). Paket jadi 88, plugin WordPress Pro ter-build dengan 80 tool (ZIP di Gumroad masih 72 sampai di-upload ulang). Sisa tool situs diantrekan per batch di `packages/_queue/README.md`, dengan alatnya: `scripts/package-batch.mjs` (kerangka, tipe, check), `readme.py` dan `check-elements.cjs`.
+- **Plugin WordPress gratis 1.0.1**: 4 tool populer jadi gratis (kompres gambar, crop dan resize, gambar ke PDF, link WhatsApp), total 14. ZIP gratis 1,0 MB. Di Pro keempatnya juga selalu jalan tanpa lisensi. Halaman jualan ikut diperbarui.
+- **Plugin WordPress gratis tayang di WordPress.org** (https://wordpress.org/plugins/toowl/). Halaman jualan `/wordpress/` dirombak: hero dengan dua tombol (Pro di Gumroad, plugin gratis di WordPress.org), demo langsung (embed situs ini di iframe, empat tool), tiga langkah pasang, 72 tool per kelompok, tabel gratis vs Pro, kartu harga, FAQ, dan versi Indonesia yang sama lengkapnya (`#id`). Geist disalin ke `public/wordpress/` supaya halaman statis ini tidak memuat font dari luar.
+- **App iOS 1.0 lolos review** dan sudah tayang di App Store. Bundle iOS sekarang punya `en.lproj` dan `id.lproj` (`InfoPlist.strings`), supaya App Store mencantumkan bahasa Inggris dan Indonesia, tidak hanya Indonesia. Perubahan ini ikut di 1.1.
+
 ## 2026-11-30 — Video & nada
 
 Dua tool baru; total sekarang **161 tools**.
@@ -26,13 +33,6 @@ Dua tool baru; total sekarang **153 tools**.
 
 - **Kompres Word & PowerPoint** (`/compress-office/`): mengecilkan gambar JPG/PNG di folder `media/` dalam `.docx`, `.pptx`, dan `.xlsx` (JSZip, dimuat saat dipakai). Pilih Ringan/Sedang/Kuat atau atur sendiri kualitas JPEG dan sisi terpanjang maksimum; gambar hanya diganti kalau hasilnya lebih kecil, PNG hanya diperkecil bila melebihi batas, dan semua bagian dokumen lain tidak diubah. Ukuran sebelum/sesudah ditampilkan dengan `SizeResult`.
 - **Hapus Metadata PDF & Office** (`/strip-metadata/`): menampilkan penulis, perusahaan, software, tanggal, nomor revisi, properti kustom, dan gambar mini, lalu menghapusnya. PDF lewat pdf-lib (kamus Info dan XMP dibuang, bukan hanya dikosongkan); Office dengan menyunting `docProps/` di ZIP-nya (termasuk `[Content_Types].xml` dan `_rels/.rels`). Komentar dokumen dan track changes tidak dihapus, tetapi ditandai agar pengguna tahu. Pasangan Hapus Metadata Foto.
-
-## 2026-12-01 — toowl tayang di App Store
-
-- **8 tool baru jadi paket** (elemen + API headless): KPR (`<mortgage-calculator>`), CSV ↔ JSON, JSON ↔ XML, Cron (`<cron-explainer>`), Lorem Ipsum, Ubah Huruf (`<text-case>`), Barcode (`<barcode-generator>`) dan Hash (`<hash-generator>`, worker di-inline). Paket jadi 88, plugin WordPress Pro ter-build dengan 80 tool (ZIP di Gumroad masih 72 sampai di-upload ulang). Sisa tool situs diantrekan per batch di `packages/_queue/README.md`, dengan alatnya: `scripts/package-batch.mjs` (kerangka, tipe, check), `readme.py` dan `check-elements.cjs`.
-- **Plugin WordPress gratis 1.0.1**: 4 tool populer jadi gratis (kompres gambar, crop dan resize, gambar ke PDF, link WhatsApp), total 14. ZIP gratis 1,0 MB. Di Pro keempatnya juga selalu jalan tanpa lisensi. Halaman jualan ikut diperbarui.
-- **Plugin WordPress gratis tayang di WordPress.org** (https://wordpress.org/plugins/toowl/). Halaman jualan `/wordpress/` dirombak: hero dengan dua tombol (Pro di Gumroad, plugin gratis di WordPress.org), demo langsung (embed situs ini di iframe, empat tool), tiga langkah pasang, 72 tool per kelompok, tabel gratis vs Pro, kartu harga, FAQ, dan versi Indonesia yang sama lengkapnya (`#id`). Geist disalin ke `public/wordpress/` supaya halaman statis ini tidak memuat font dari luar.
-- **App iOS 1.0 lolos review** dan sudah tayang di App Store. Bundle iOS sekarang punya `en.lproj` dan `id.lproj` (`InfoPlist.strings`), supaya App Store mencantumkan bahasa Inggris dan Indonesia, tidak hanya Indonesia. Perubahan ini ikut di 1.1.
 
 ## 2026-11-30 — Pasang satu tool sebagai aplikasi, bagikan hasil, 77 halaman landing
 
