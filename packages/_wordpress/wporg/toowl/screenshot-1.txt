@@ -1,1 +1,1 @@
-A QR code generator block on a page: links, text, Wi-Fi, WhatsApp, contacts; PNG or SVG download.
+Compress Image: a 2.2 MB photo shrunk in the visitor's browser, nothing uploaded.

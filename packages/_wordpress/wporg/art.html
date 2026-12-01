@@ -11,13 +11,22 @@ html,body{overflow:hidden;background:#09090a;color:#ededee;font-family:Geist,san
 .dots{position:absolute;inset:0;background-image:radial-gradient(#ffffff1c 1.5px,transparent 1.5px);background-size:28px 28px;mask-image:radial-gradient(900px 420px at 80% 50%,#000,transparent 75%)}
 /* banner: 1544×500, everything in px of that size; the 772 one is the same page scaled */
 .banner{position:relative;width:1544px;height:500px}
-.banner .c{position:absolute;left:96px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:760px}
-.banner .logo{width:92px;fill:#ededee}
-.banner h1{font-size:62px;font-weight:600;letter-spacing:-.04em;line-height:1.05;margin-top:36px}
+.banner .c{position:absolute;left:80px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;width:640px}
+.banner .logo{width:76px;fill:#ededee}
+.banner h1{font-size:52px;font-weight:600;letter-spacing:-.04em;line-height:1.05;margin-top:28px}
 .banner h1 span{color:#c6ff3a}
-.banner p{margin-top:18px;font-size:25px;line-height:1.4;color:#8e8e93}
-.card{position:absolute;right:96px;top:50%;transform:translateY(-50%);width:470px;border:1px solid #ffffff1f;background:#171718;border-radius:26px;padding:26px;box-shadow:0 40px 90px #000a}
+.banner p{margin-top:18px;font-size:25px;line-height:1.4;color:#8e8e93;max-width:600px}
+.card{position:absolute;right:72px;top:50%;transform:translateY(-50%);width:740px;padding:22px;border:1px solid #ffffff1f;background:#171718;border-radius:26px;padding:26px;box-shadow:0 40px 90px #000a}
 .lbl{font:500 14px "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#8e8e93}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.tile{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #ffffff14;border-radius:12px;background:#0f0f10;font-size:16px;font-weight:500;white-space:nowrap}
+.tile b{width:32px;height:32px;border-radius:9px;border:1px solid #ffffff17;background:#09090a;display:grid;place-items:center;flex:none}
+.tile svg{width:17px;height:17px;fill:none;stroke:#c6ff3a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile.on{border-color:#c6ff3a66;background:#c6ff3a0d}
+.tile.on b{background:#c6ff3a;border-color:#c6ff3a}
+.tile.on svg{stroke:#09090a}
+.lbl{display:flex;justify-content:space-between}
+.lbl .pro{color:#c6ff3a}
 .row{display:flex;align-items:center;gap:16px;padding:14px 0;font-size:22px;font-weight:500;border-bottom:1px solid #ffffff12}
 .row:last-child{border:0}
 .row b{width:40px;height:40px;border-radius:11px;border:1px solid #ffffff17;background:#09090a;flex:none}
@@ -45,13 +54,25 @@ const kind = q.get('kind') || 'banner'
 const logo = (cls) => `<svg class="${cls}" viewBox="0 0 1026 912"><path fill-rule="evenodd" d="${q.get('logo') || ''}"/></svg>`
 const TEXT = {
   toowl: {
-    h: 'Tools for your visitors,<br><span>right in their browser.</span>',
-    p: 'QR codes, prayer times, calculators and more, as blocks and shortcodes. Files never leave the visitor’s device.',
-    card: `<div class="lbl">toowl blocks</div>
-      <div class="row on"><b></b>QR Generator<small>free</small></div>
-      <div class="row"><b></b>Prayer Times<small>free</small></div>
-      <div class="row"><b></b>Hijri Converter<small>free</small></div>
-      <div class="row"><b></b>Password Generator<small>free</small></div>`,
+    h: '14 free tools<br>for your visitors,<br><span>right in their browser.</span>',
+    p: 'Add them as blocks or shortcodes. Nothing is uploaded, no API keys.',
+    card: `<div class="lbl"><span>toowl blocks · free</span><span class="pro">72 in toowl Pro</span></div>
+      <div class="tiles">${[
+        ['Compress image', 'M4 14h6v6 M20 10h-6V4 M14 10l7-7 M3 21l7-7', 1],
+        ['Image to PDF', 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z M14 3v5h5 M9 15l2-2 2 2 2-3'],
+        ['Crop & resize', 'M6 2v14a2 2 0 0 0 2 2h14 M18 22V8a2 2 0 0 0-2-2H2'],
+        ['QR generator', 'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h2v2h-2z M18 18h2v2h-2z M18 14h2 M14 18h2'],
+        ['WhatsApp link', 'M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z'],
+        ['Prayer times', 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'],
+        ['Hijri calendar', 'M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4'],
+        ['Qibla', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M15.5 8.5l-2 5-5 2 2-5z'],
+        ['Password', 'M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4'],
+        ['Word counter', 'M4 7V5h16v2 M9 19h6 M12 5v14'],
+        ['Unit converter', 'M3 7h14l-3-3 M21 17H7l3 3'],
+        ['Percent', 'M19 5L5 19 M7 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],
+        ['Number to words', 'M4 9h16 M4 15h16 M10 3L8 21 M16 3l-2 18'],
+        ['Color picker', 'M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3 3h-2a2 2 0 0 0-1 3.7A1.7 1.7 0 0 1 12 21z M7.5 11h.01 M10.5 7.5h.01 M15 8h.01'],
+      ].map(([n, d, on]) => `<div class="tile${on ? ' on' : ''}"><b><svg viewBox="0 0 24 24"><path d="${d}"/></svg></b>${n}</div>`).join('')}</div>`,
   },
   'toowl-image-optimizer': {
     h: 'Smaller images,<br><span>before they upload.</span>',
