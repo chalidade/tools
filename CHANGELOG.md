@@ -3,6 +3,10 @@
 Catatan harian apa yang berubah di [tools](https://toowl.my.id/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-01 — toowl tayang di App Store
+
+- **App iOS 1.0 lolos review** dan sudah tayang di App Store. Bundle iOS sekarang punya `en.lproj` dan `id.lproj` (`InfoPlist.strings`), supaya App Store mencantumkan bahasa Inggris dan Indonesia, tidak hanya Indonesia. Perubahan ini ikut di 1.1.
+
 ## 2026-11-30 — Pasang satu tool sebagai aplikasi, bagikan hasil, 77 halaman landing
 
 - **Pasang satu tool saja**: di halaman tool, tombol "Pasang aplikasi" (dan menu "⋯" di HP) sekarang punya dua pilihan: "Pasang <nama tool> saja" atau "Pasang toowl (semua tool)". Build menulis `manifest.webmanifest` di samping tiap halaman tool (nama tool, `id` sendiri supaya terpasang berdampingan dengan toowl, `start_url` ke tool itu dengan `?app=1`, scope tetap seluruh situs) dan ikon 192/512 dari ikon registry (lime di atas hitam, dirender `sharp`). Memilih satu tool menukar `<link rel="manifest">`; kalau browser tidak menawarkan lagi, halaman dimuat ulang dengan `?app=1` (skrip di `index.html` memasang manifest tool sejak awal) dan muncul tombol "Pasang sekarang". iPhone: judul dan ikon layar utama ikut diganti sebelum langkah "Tambahkan ke Layar Utama". Hanya di web; aplikasi Play/App Store tidak berubah.
