@@ -5,6 +5,7 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 ## 2026-12-01 — toowl tayang di App Store
 
+- **Plugin WordPress gratis 1.0.1**: 4 tool populer jadi gratis (kompres gambar, crop dan resize, gambar ke PDF, link WhatsApp), total 14. ZIP gratis 1,0 MB. Di Pro keempatnya juga selalu jalan tanpa lisensi. Halaman jualan ikut diperbarui.
 - **Plugin WordPress gratis tayang di WordPress.org** (https://wordpress.org/plugins/toowl/). Halaman jualan `/wordpress/` dirombak: hero dengan dua tombol (Pro di Gumroad, plugin gratis di WordPress.org), demo langsung (embed situs ini di iframe, empat tool), tiga langkah pasang, 72 tool per kelompok, tabel gratis vs Pro, kartu harga, FAQ, dan versi Indonesia yang sama lengkapnya (`#id`). Geist disalin ke `public/wordpress/` supaya halaman statis ini tidak memuat font dari luar.
 - **App iOS 1.0 lolos review** dan sudah tayang di App Store. Bundle iOS sekarang punya `en.lproj` dan `id.lproj` (`InfoPlist.strings`), supaya App Store mencantumkan bahasa Inggris dan Indonesia, tidak hanya Indonesia. Perubahan ini ikut di 1.1.
 

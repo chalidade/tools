@@ -48,5 +48,8 @@ Only if you turn it on in Settings → toowl. It is off by default.
 
 {{SCREENSHOTS}}== Changelog ==
 
-= {{VERSION}} =
-* First release: {{TOOL_COUNT}} tools as blocks and shortcodes.
+= 1.0.1 =
+* Four more tools free in every edition: compress image, crop and resize image, image to PDF, WhatsApp link.
+
+= 1.0.0 =
+* First release.
