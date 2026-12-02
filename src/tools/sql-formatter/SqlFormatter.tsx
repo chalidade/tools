@@ -4,30 +4,10 @@ import { ErrorNote } from '@/components/tool/ErrorNote'
 import { Segmented } from '@/components/tool/Segmented'
 import { TextFileButton } from '@/components/tool/TextFileButton'
 import { useT } from '@/lib/i18n'
+import { formatWith, type Case, type Dialect, type Lib } from './format'
 
 const area =
   'w-full resize-y rounded-xl border bg-background p-3 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring'
-
-type Lib = typeof import('sql-formatter')
-type Dialect = 'sql' | 'mysql' | 'postgresql' | 'sqlite' | 'transactsql' | 'bigquery'
-type Case = 'upper' | 'lower' | 'preserve'
-
-/** Squeezes a query onto one line, keeping quoted text as it is and dropping comments. */
-function compact(sql: string) {
-  const quoted = /('(?:[^']|'')*'|"(?:[^"]|"")*"|`[^`]*`|\[[^\]]*\])/
-  return sql
-    .split(quoted)
-    .map((part, i) =>
-      i % 2
-        ? part
-        : part
-            .replace(/--[^\n]*|\/\*[\s\S]*?\*\//g, ' ')
-            .replace(/\s+/g, ' ')
-            .replace(/\( | \)| (?=[,;])/g, (m) => m.trim()),
-    )
-    .join('')
-    .trim()
-}
 
 export default function SqlFormatter() {
   const t = useT()
@@ -46,8 +26,7 @@ export default function SqlFormatter() {
   let error = ''
   if (input.trim() && lib) {
     try {
-      const pretty = lib.format(input, { language: dialect, keywordCase, tabWidth: indent, linesBetweenQueries: 1 })
-      out = mode === 'format' ? pretty : compact(pretty)
+      out = formatWith(lib, input, { dialect, keywordCase, indent, compact: mode === 'compact' })
     } catch (e) {
       error = e instanceof Error ? e.message.split('\n')[0] : String(e)
     }

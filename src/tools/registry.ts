@@ -837,6 +837,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Tanggal ↔ weton',
     badge: 'Baru',
     component: lazy(() => import('./weton/Weton.tsx')),
+    package: { name: '@chalidade/weton', element: 'weton-calculator', dir: 'weton', published: false },
   },
   {
     slug: 'cek-nik',
@@ -848,6 +849,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'NIK → wilayah & tanggal lahir',
     badge: 'Baru',
     component: lazy(() => import('./cek-nik/CekNik')),
+    package: { name: '@chalidade/cek-nik', element: 'nik-checker', dir: 'cek-nik', published: false },
   },
   {
     slug: 'tabungan',
@@ -1859,6 +1861,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'YAML ⇄ JSON',
     badge: 'Baru',
     component: lazy(() => import('./yaml-json/YamlJson')),
+    package: { name: '@chalidade/yaml-json', element: 'yaml-json', dir: 'yaml-json', published: false },
   },  {
     slug: 'json-xml',
     category: 'dev',
@@ -1882,6 +1885,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'SQL → SQL rapi',
     badge: 'Baru',
     component: lazy(() => import('./sql-formatter/SqlFormatter')),
+    package: { name: '@chalidade/sql-formatter', element: 'sql-formatter', dir: 'sql-formatter', published: false },
   },
   {
     slug: 'hash',
@@ -1911,6 +1915,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Pola + teks → kecocokan',
     badge: 'Baru',
     component: lazy(() => import('./regex/Regex')),
+    package: { name: '@chalidade/regex', element: 'regex-tester', dir: 'regex', published: false },
   },
   {
     slug: 'minify',
@@ -1922,6 +1927,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'HTML / CSS / JS → .min',
     badge: 'Baru',
     component: lazy(() => import('./minify/Minify')),
+    package: { name: '@chalidade/minify', element: 'code-minifier', dir: 'minify', published: false },
   },
   {
     slug: 'timestamp',
@@ -1933,6 +1939,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Epoch ⇄ tanggal',
     badge: 'Baru',
     component: lazy(() => import('./timestamp/Timestamp')),
+    package: { name: '@chalidade/timestamp', element: 'unix-timestamp', dir: 'timestamp', published: false },
   },
   {
     slug: 'cron',
@@ -1956,6 +1963,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Dua warna → rasio WCAG',
     badge: 'Baru',
     component: lazy(() => import('./kontras-warna/KontrasWarna')),
+    package: { name: '@chalidade/kontras-warna', element: 'contrast-checker', dir: 'kontras-warna', published: false },
   },
   {
     slug: 'lorem-ipsum',

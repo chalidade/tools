@@ -3,7 +3,8 @@ import { ArrowLeftRight, CheckCircle2, Pipette, XCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
-import { contrast, fromHsl, parseColor, toHex, toHsl, type RGB } from '../color-picker/color'
+import { parseColor, toHex } from '../color-picker/color'
+import { formatRatio, LEVELS, nearestPassing, ratioOf } from './contrast'
 
 interface EyeDropperCtor {
   new (): { open: () => Promise<{ sRGBHex: string }> }
@@ -12,32 +13,6 @@ const EyeDropper = typeof window === 'undefined' ? undefined : (window as unknow
 
 const field =
   'min-w-0 flex-1 rounded-xl border bg-background px-3 py-2 font-mono text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring'
-
-const LEVELS = [
-  { id: 'AA', size: 'normal', min: 4.5 },
-  { id: 'AAA', size: 'normal', min: 7 },
-  { id: 'AA', size: 'large', min: 3 },
-  { id: 'AAA', size: 'large', min: 4.5 },
-] as const
-
-/** WCAG works on 8-bit colours; round first so "#777" is judged as browsers draw it. */
-const rounded = (c: RGB): RGB => ({ r: Math.round(c.r), g: Math.round(c.g), b: Math.round(c.b) })
-const ratioOf = (a: RGB, b: RGB) => contrast(rounded(a), rounded(b))
-/** Shown truncated, never rounded up: 4.496 must not read as passing 4.5. */
-const show = (r: number) => (Math.floor(r * 100) / 100).toFixed(2)
-
-/** The text colour closest in lightness to `fg` (same hue and saturation) that reaches `target` on `bg`. */
-function nearestPassing(fg: RGB, bg: RGB, target: number): RGB | null {
-  const { h, s, l } = toHsl(fg)
-  for (let step = 0; step <= 100; step += 0.5) {
-    for (const candidate of [l - step, l + step]) {
-      if (candidate < 0 || candidate > 100) continue
-      const c = rounded(fromHsl(h, s, candidate))
-      if (ratioOf(c, bg) >= target) return c
-    }
-  }
-  return null
-}
 
 function ColorField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   const t = useT()
@@ -109,7 +84,7 @@ export default function KontrasWarna() {
           </div>
 
           <div className="flex flex-wrap items-baseline gap-3">
-            <span className="text-5xl font-semibold tracking-tight tabular-nums">{show(ratio)}</span>
+            <span className="text-5xl font-semibold tracking-tight tabular-nums">{formatRatio(ratio)}</span>
             <span className="text-muted-foreground">: 1</span>
           </div>
 
