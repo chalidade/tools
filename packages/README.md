@@ -1,7 +1,7 @@
 # Paket: tools yang bisa dipasang di situs lain
 
 Setiap folder di sini adalah satu tool yang dikemas sebagai paket npm, supaya
-orang lain bisa memasangnya di website mereka. Semua 88 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
+orang lain bisa memasangnya di website mereka. Semua 96 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
 
 | Paket | Elemen | Status |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ orang lain bisa memasangnya di website mereka. Semua 88 tool di bawah sudah puny
 | [`@chalidade/barcode`](./barcode) | `<barcode-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/bpm-key`](./bpm-key) | `<bpm-key>` | siap terbit (0.1.0) |
 | [`@chalidade/calculator`](./calculator) | `<basic-calculator>` | siap terbit (0.1.0) |
+| [`@chalidade/cek-nik`](./cek-nik) | `<nik-checker>` | siap terbit (0.1.0) |
 | [`@chalidade/change-speed`](./change-speed) | `<change-speed>` | siap terbit (0.1.0) |
 | [`@chalidade/chord-progression`](./chord-progression) | `<chord-progression>` | siap terbit (0.1.0) |
 | [`@chalidade/chords`](./chords) | `<chord-finder>` | siap terbit (0.1.0) |
@@ -44,6 +45,7 @@ orang lain bisa memasangnya di website mereka. Semua 88 tool di bawah sudah puny
 | [`@chalidade/json-beautify`](./json-beautify) | `<json-beautify>` | siap terbit (0.1.0) |
 | [`@chalidade/json-minify`](./json-minify) | `<json-minify>` | siap terbit (0.1.0) |
 | [`@chalidade/json-xml`](./json-xml) | `<json-xml>` | siap terbit (0.1.0) |
+| [`@chalidade/kontras-warna`](./kontras-warna) | `<contrast-checker>` | siap terbit (0.1.0) |
 | [`@chalidade/kpr`](./kpr) | `<mortgage-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/kwitansi`](./kwitansi) | `<receipt-invoice>` | siap terbit (0.1.0) |
 | [`@chalidade/link-wa`](./link-wa) | `<link-wa>` | siap terbit (0.1.0) |
@@ -52,6 +54,7 @@ orang lain bisa memasangnya di website mereka. Semua 88 tool di bawah sudah puny
 | [`@chalidade/merge-audio`](./merge-audio) | `<merge-audio>` | siap terbit (0.1.0) |
 | [`@chalidade/merge-pdf`](./merge-pdf) | `<merge-pdf>` | terbit (0.1.0) |
 | [`@chalidade/metronome`](./metronome) | `<web-metronome>` | terbit (0.1.0) |
+| [`@chalidade/minify`](./minify) | `<code-minifier>` | siap terbit (0.1.0) |
 | [`@chalidade/notes`](./notes) | `<markdown-notes>` | siap terbit (0.1.0) |
 | [`@chalidade/ocr`](./ocr) | `<image-to-text>` | kit saja |
 | [`@chalidade/organize-pdf`](./organize-pdf) | `<organize-pdf>` | siap terbit (0.1.0) |
@@ -71,16 +74,19 @@ orang lain bisa memasangnya di website mereka. Semua 88 tool di bawah sudah puny
 | [`@chalidade/qr-generator`](./qr-generator) | `<qr-generator>` | terbit (0.1.0) |
 | [`@chalidade/qr-reader`](./qr-reader) | `<qr-reader>` | terbit (0.1.0) |
 | [`@chalidade/qris`](./qris) | `<qris-amount>` | terbit (0.1.0) |
+| [`@chalidade/regex`](./regex) | `<regex-tester>` | siap terbit (0.1.0) |
 | [`@chalidade/remove-background`](./remove-background) | `<remove-background>` | siap terbit (0.1.0) |
 | [`@chalidade/remove-object`](./remove-object) | `<remove-object>` | kit saja |
 | [`@chalidade/screen-recorder`](./screen-recorder) | `<screen-recorder>` | terbit (0.1.1) |
 | [`@chalidade/sign-pdf`](./sign-pdf) | `<sign-pdf>` | terbit (0.1.0) |
 | [`@chalidade/split-pdf`](./split-pdf) | `<split-pdf>` | terbit (0.1.0) |
+| [`@chalidade/sql-formatter`](./sql-formatter) | `<sql-formatter>` | siap terbit (0.1.0) |
 | [`@chalidade/strip-exif`](./strip-exif) | `<strip-exif>` | terbit (0.1.0) |
 | [`@chalidade/subtitle`](./subtitle) | `<subtitle-editor>` | kit saja |
 | [`@chalidade/tasbih`](./tasbih) | `<tasbih-counter>` | siap terbit (0.1.0) |
 | [`@chalidade/terbilang`](./terbilang) | `<terbilang-converter>` | terbit (0.1.0) |
 | [`@chalidade/text-diff`](./text-diff) | `<text-diff>` | siap terbit (0.1.0) |
+| [`@chalidade/timestamp`](./timestamp) | `<unix-timestamp>` | siap terbit (0.1.0) |
 | [`@chalidade/transkrip`](./transkrip) | `<speech-to-text>` | kit saja |
 | [`@chalidade/trim-media`](./trim-media) | `<trim-media>` | siap terbit (0.1.0) |
 | [`@chalidade/ubah-huruf`](./ubah-huruf) | `<text-case>` | siap terbit (0.1.0) |
@@ -90,8 +96,10 @@ orang lain bisa memasangnya di website mereka. Semua 88 tool di bawah sudah puny
 | [`@chalidade/uuid`](./uuid) | `<uuid-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/vocal-remover`](./vocal-remover) | `<vocal-remover>` | kit saja |
 | [`@chalidade/watermark-pdf`](./watermark-pdf) | `<watermark-pdf>` | siap terbit (0.1.0) |
+| [`@chalidade/weton`](./weton) | `<weton-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/whiteboard`](./whiteboard) | `<web-whiteboard>` | siap terbit (0.1.0) |
 | [`@chalidade/word-counter`](./word-counter) | `<word-counter>` | siap terbit (0.1.0) |
+| [`@chalidade/yaml-json`](./yaml-json) | `<yaml-json>` | siap terbit (0.1.0) |
 | [`@chalidade/zakat`](./zakat) | `<zakat-calculator>` | terbit (0.1.0) |
 
 README setiap paket berbahasa Inggris, karena halaman npm dibaca orang dari

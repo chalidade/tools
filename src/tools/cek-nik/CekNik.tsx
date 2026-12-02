@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ShieldCheck } from 'lucide-react'
 import { locale, useT } from '@/lib/i18n'
-import { ageOn, birthCandidates, cleanNik, parseNik, parseWilayah, type Wilayah } from './nik'
+import { ageOn, birthCandidates, cleanNik, loadWilayah, parseNik, type Wilayah } from './nik'
 
 const inputCls =
   'w-full rounded-xl border bg-background px-3 py-2 font-mono text-lg tracking-wider text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring'
@@ -26,7 +26,7 @@ export default function CekNik() {
   // The region table (~140 KB) is its own chunk, fetched from this site on first use.
   useEffect(() => {
     let alive = true
-    import('./wilayah').then((m) => alive && setWilayah(parseWilayah(m.default)))
+    void loadWilayah().then((w) => alive && setWilayah(w))
     return () => {
       alive = false
     }

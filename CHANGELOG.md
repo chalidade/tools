@@ -3,6 +3,10 @@
 Catatan harian apa yang berubah di [tools](https://toowl.my.id/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-02 — Paket developer
+
+- **8 tool developer jadi paket** (elemen + API headless): YAML ↔ JSON, SQL Formatter, Regex (`<regex-tester>`, worker di-inline), Minify (`<code-minifier>`, empat worker di-inline), Timestamp (`<unix-timestamp>`), Kontras Warna (`<contrast-checker>`), Cek NIK (`<nik-checker>`) dan Weton (`<weton-calculator>`). Logika yang masih di komponen dipindah ke file `.ts` di folder tool-nya (`convert.ts`, `format.ts`, `match.ts`, `time.ts`, `contrast.ts`), dipakai situs dan paket bersama. Paket jadi 96, plugin WordPress Pro ter-build dengan 88 tool (ZIP di Gumroad belum di-upload ulang).
+
 ## 2026-12-01 — Pilihan: latihan, file, layar penuh
 
 Lima tool baru; total sekarang **166 tools**.

@@ -39,6 +39,9 @@ export function parseWilayah(raw: string): Wilayah {
   return m
 }
 
+/** The region table (~140 KB, its own chunk), parsed. */
+export const loadWilayah = async () => parseWilayah((await import('./wilayah')).default)
+
 export const cleanNik = (s: string) => s.replace(/[\s.-]/g, '')
 
 export function daysIn(year: number, month: number): number {

@@ -3,7 +3,7 @@ import { CopyButton } from '@/components/tool/CopyButton'
 import { ErrorNote } from '@/components/tool/ErrorNote'
 import { locale, useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
-import type { RegexJob, RegexMatch, RegexReply } from './worker'
+import { groupNames, type RegexJob, type RegexMatch, type RegexReply } from './match'
 
 const TIME_LIMIT = 1500
 
@@ -52,26 +52,6 @@ const CHEATS = [
   ['a|b', 'a atau b', 'a or b'],
   ['\\b', 'batas kata', 'word boundary'],
 ] as const
-
-/** The name of each capture group in order (undefined for unnamed ones), read from the pattern itself. */
-function groupNames(pattern: string): (string | undefined)[] {
-  const names: (string | undefined)[] = []
-  let inClass = false
-  for (let i = 0; i < pattern.length; i++) {
-    const c = pattern[i]
-    if (c === '\\') i++
-    else if (inClass) inClass = c !== ']'
-    else if (c === '[') inClass = true
-    else if (c === '(') {
-      if (pattern[i + 1] !== '?') names.push(undefined)
-      else {
-        const named = /^\?<([A-Za-z_$][\w$]*)>/.exec(pattern.slice(i + 1))
-        if (named) names.push(named[1])
-      }
-    }
-  }
-  return names
-}
 
 type State = { matches: RegexMatch[]; capped: boolean; replaced: string | null; error: string; slow: boolean }
 

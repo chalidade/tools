@@ -50,7 +50,7 @@ dengan ZIP yang dijual.
 ## Antrean
 
 - [x] **Batch 1** (2026-12-01): kpr, csv-json, json-xml, cron, lorem-ipsum, ubah-huruf, barcode, hash
-- [ ] **Batch 2, developer:** yaml-json, sql-formatter, regex, minify, timestamp, kontras-warna, cek-nik, weton
+- [x] **Batch 2** (2026-12-02): yaml-json, sql-formatter, regex, minify, timestamp, kontras-warna, cek-nik, weton
 - [ ] **Batch 3, keuangan:** tabungan, patungan, undian, ipk, kalkulator-waris, token-listrik, thr-lembur, pesangon
 - [ ] **Batch 4, bisnis dan dokumen:** harga-jual, bmi, label-pengiriman, surat, cv, merge-excel, convert-excel, zip
 - [ ] **Batch 5, PDF:** edit-pdf, fill-pdf, pdf-n-up, pdf-to-pdfa, pdf-grayscale, redact-pdf, pdf-extract-images, markdown-to-pdf
