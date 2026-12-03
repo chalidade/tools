@@ -13,7 +13,8 @@
 //
 // Each page is the built index.html with its own title, description,
 // canonical, hreflang, Open Graph and JSON-LD, plus the page's text as static
-// HTML inside #root (React replaces it on load). The text comes from
+// HTML inside #root (React replaces it on load; index.html keeps it hidden
+// from visitors whose browser runs the app, so it never flashes). The text comes from
 // src/lib/seo.ts — the same module the app renders — loaded through Vite so
 // the TypeScript registry is read as-is.
 //
@@ -71,7 +72,7 @@ function page(meta, body, { noindex = false } = {}) {
   html = html.replace(/<script type="application\/ld\+json">[^<]*<\/script>/, `<script type="application/ld+json">${ld}</script>`)
   if (noindex) html = html.replace('</title>', '</title>\n    <meta name="robots" content="noindex" />')
   if (!html.includes('<div id="root"></div>')) throw new Error('seo.mjs: no empty #root in dist/index.html')
-  return html.replace('<div id="root"></div>', `<div id="root">${body}</div>`)
+  return html.replace('<div id="root"></div>', `<div id="root"><div data-prerender>${body}</div></div>`)
 }
 
 function write(path, html) {
