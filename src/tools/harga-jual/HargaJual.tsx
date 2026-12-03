@@ -82,7 +82,7 @@ export default function HargaJual() {
             aria-label={t('Satuan', 'Unit')}
             value={a.unit}
             onChange={(e) => set(k, { value: 0, unit: e.target.value as Adj['unit'] })}
-            className={inputCls + ' w-24 shrink-0'}
+            className={inputCls.replace('w-full ', '') + ' w-24 shrink-0'}
           >
             <option value="pct">%</option>
             <option value="rp">Rp</option>
