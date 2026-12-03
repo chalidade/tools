@@ -79,7 +79,7 @@ export const APIFY_CATALOG: ApifyActor[] = [
   },
   {
     name: 'pdf-password-protect',
-    published: false,
+    published: true,
     title: ['Kunci & buka password PDF', 'PDF Password Protect & Unlock'],
     blurb: [
       'AES-256, password berbeda per file (slip gaji, tagihan), larang cetak/salin/edit. Atau buka PDF yang password-nya kamu tahu.',
@@ -127,7 +127,7 @@ export const APIFY_CATALOG: ApifyActor[] = [
   },
   {
     name: 'pdf-to-image',
-    published: false,
+    published: true,
     title: ['PDF ke JPG, PNG & WebP', 'PDF to JPG, PNG & WebP'],
     blurb: [
       'Tiap halaman jadi gambar, 36–600 DPI atau ukuran tetap untuk thumbnail, ZIP per PDF.',
@@ -184,7 +184,7 @@ export const APIFY_CATALOG: ApifyActor[] = [
   },
   {
     name: 'image-to-svg',
-    published: false,
+    published: true,
     title: ['Gambar ke SVG (vektor)', 'Image to SVG Vectorizer'],
     blurb: [
       'Logo, ikon, tanda tangan dan line art jadi vektor. Warna atau hitam-putih untuk Cricut dan laser.',
@@ -217,7 +217,7 @@ export const APIFY_CATALOG: ApifyActor[] = [
   },
   {
     name: 'watermark-images',
-    published: false,
+    published: true,
     title: ['Watermark foto massal', 'Bulk Image Watermark'],
     blurb: [
       'Logo atau teks di pojok, tengah atau pola miring berulang. Sekalian resize dan hapus data EXIF/GPS.',
@@ -238,7 +238,7 @@ export const APIFY_CATALOG: ApifyActor[] = [
   },
   {
     name: 'barcode-generator',
-    published: false,
+    published: true,
     title: ['Buat barcode massal', 'Barcode Generator'],
     blurb: ['EAN-13, UPC, Code 128, ITF-14, GS1-128, Data Matrix dan lainnya. Check digit dicek, PNG atau SVG.', 'EAN-13, UPC, Code 128, ITF-14, GS1-128, Data Matrix and more. Check digits validated, PNG or SVG.'],
     price: 0.001,
@@ -247,7 +247,7 @@ export const APIFY_CATALOG: ApifyActor[] = [
   },
   {
     name: 'favicon-generator',
-    published: false,
+    published: true,
     title: ['Buat favicon lengkap', 'Favicon Generator'],
     blurb: ['Dari logo jadi favicon.ico, ikon Apple, Android/PWA, maskable dan site.webmanifest.', 'From a logo to favicon.ico, Apple, Android/PWA and maskable icons plus site.webmanifest.'],
     price: 0.01,
@@ -265,7 +265,7 @@ export const APIFY_CATALOG: ApifyActor[] = [
   },
   {
     name: 'video-frame-extractor',
-    published: false,
+    published: true,
     title: ['Ambil frame & thumbnail video', 'Video Frame Extractor & Thumbnails'],
     blurb: ['Per N detik, N thumbnail rata, timestamp tertentu, atau tiap ganti adegan.', 'Every N seconds, N even thumbnails, exact timestamps, or every scene change.'],
     price: 0.003,
@@ -274,7 +274,7 @@ export const APIFY_CATALOG: ApifyActor[] = [
   },
   {
     name: 'audio-converter',
-    published: false,
+    published: true,
     title: ['Ubah format audio', 'Audio Converter'],
     blurb: ['MP3, M4A, WAV, OGG, Opus, FLAC. Normalisasi loudness, potong, fade, buang hening.', 'MP3, M4A, WAV, OGG, Opus, FLAC. Loudness normalisation, trim, fades, silence removal.'],
     price: 0.002,
