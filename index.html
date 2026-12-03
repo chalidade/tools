@@ -63,6 +63,20 @@
         }
       } catch (e) {}
     </script>
+    <!-- Pages written by scripts/seo.mjs carry their text as plain HTML in
+         #root for crawlers and no-JS browsers; React replaces it on load. It
+         is hidden while the app boots so visitors do not see the plain
+         catalogue flash, and shown again if the app has not replaced it
+         shortly after load. -->
+    <style>.app-boot [data-prerender] { visibility: hidden }</style>
+    <script>
+      document.documentElement.classList.add('app-boot')
+      addEventListener('load', function () {
+        setTimeout(function () {
+          document.documentElement.classList.remove('app-boot')
+        }, 1500)
+      })
+    </script>
   </head>
   <body>
     <div id="root"></div>
