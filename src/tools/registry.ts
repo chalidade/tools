@@ -801,6 +801,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Ahli waris + harta → Pembagian',
     badge: 'Baru',
     component: lazy(() => import('./kalkulator-waris/KalkulatorWaris')),
+    package: { name: '@chalidade/kalkulator-waris', element: 'inheritance-calculator', dir: 'kalkulator-waris', published: false },
     faq: [
       {
         q: 'Bagaimana cara menghitung pembagian warisan menurut Islam?',
@@ -826,6 +827,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'SKS & nilai → IPS / IPK',
     badge: 'Baru',
     component: lazy(() => import('./ipk/Ipk')),
+    package: { name: '@chalidade/ipk', element: 'gpa-calculator', dir: 'ipk', published: false },
   },
   {
     slug: 'weton',
@@ -861,6 +863,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Setoran & bunga → Saldo',
     badge: 'Baru',
     component: lazy(() => import('./tabungan/Tabungan')),
+    package: { name: '@chalidade/tabungan', element: 'savings-calculator', dir: 'tabungan', published: false },
   },
   {
     slug: 'patungan',
@@ -872,6 +875,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Tagihan → Bagian per orang',
     badge: 'Baru',
     component: lazy(() => import('./patungan/Patungan')),
+    package: { name: '@chalidade/patungan', element: 'bill-splitter', dir: 'patungan', published: false },
   },
   {
     slug: 'undian',
@@ -883,6 +887,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Daftar nama → Pemenang',
     badge: 'Baru',
     component: lazy(() => import('./undian/Undian')),
+    package: { name: '@chalidade/undian', element: 'name-draw', dir: 'undian', published: false },
   },
   {
     slug: 'gaji-bersih',
@@ -2054,6 +2059,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Nominal → kWh',
     badge: 'Baru',
     component: lazy(() => import('./token-listrik/TokenListrik')),
+    package: { name: '@chalidade/token-listrik', element: 'pln-token-calculator', dir: 'token-listrik', published: false },
   },
   {
     slug: 'thr-lembur',
@@ -2065,6 +2071,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Upah → THR / Lembur',
     badge: 'Baru',
     component: lazy(() => import('./thr-lembur/ThrLembur')),
+    package: { name: '@chalidade/thr-lembur', element: 'thr-overtime-calculator', dir: 'thr-lembur', published: false },
   },
   {
     slug: 'hpl',
@@ -2088,6 +2095,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Upah + Masa kerja → Pesangon',
     badge: 'Baru',
     component: lazy(() => import('./pesangon/Pesangon')),
+    package: { name: '@chalidade/pesangon', element: 'severance-calculator', dir: 'pesangon', published: false },
     faq: [
       { q: 'Bagaimana cara menghitung pesangon PHK?', a: 'Pilih alasan PHK, isi upah sebulan terakhir (gaji pokok + tunjangan tetap) dan masa kerja. Hasilnya uang pesangon + penghargaan masa kerja + penggantian hak menurut PP 35/2021, dengan rumusnya. Ini perkiraan, perjanjian kerja atau PKB bisa memberi lebih.' },
       { q: 'Dapat pesangon kalau resign?', a: 'Menurut PP 35/2021, pekerja yang mengundurkan diri atas kemauan sendiri hanya berhak atas uang penggantian hak (misalnya sisa cuti); uang pisah bisa ada bila diatur di perjanjian kerja, peraturan perusahaan, atau PKB.' },
