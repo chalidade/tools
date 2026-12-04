@@ -2,7 +2,7 @@
 
 Aplikasi iOS toowl adalah situs yang sama, dibungkus **Capacitor 8**. Bedanya
 dengan "Tambahkan ke Layar Utama": seluruh build (`dist/`) ikut dibundel di dalam
-app, jadi semua tool jalan offline dan tidak ada yang dimuat dari toowl.my.id.
+app, jadi semua tool jalan offline dan tidak ada yang dimuat dari lab.covatom.com.
 Apple sering menolak app yang cuma membuka situs web (guideline 4.2), jadi app
 ini juga punya fitur native kecil: **buka file dari app lain** dan **simpan hasil
 lewat share sheet**.
@@ -88,7 +88,7 @@ Di [appstoreconnect.apple.com](https://appstoreconnect.apple.com) → **Apps →
   `toowl: Tools PDF & Gambar`) · **Primary Language** Indonesian ·
   **Bundle ID** `id.my.toowl` · **SKU** bebas, misalnya `toowl-ios`.
 - **Category**: Productivity (sekunder: Utilities).
-- **Privacy Policy URL**: `https://toowl.my.id/privacy/` (halaman ini disiapkan
+- **Privacy Policy URL**: `https://lab.covatom.com/privacy/` (halaman ini disiapkan
   di PR Play Store; pastikan sudah live sebelum submit).
 - **App Privacy** → *Data Collection*: **No, we do not collect data from this
   app**. Benar untuk app ini: semua diproses di perangkat, tidak ada analytics.
@@ -113,7 +113,7 @@ Di [appstoreconnect.apple.com](https://appstoreconnect.apple.com) → **Apps →
 3. Setelah ±15 menit build muncul di App Store Connect → **TestFlight**. Pasang
    lewat app TestFlight di HP dan ulangi checklist langkah 4.
 4. Di halaman versi 1.0: pilih build itu, isi deskripsi, kata kunci, URL
-   dukungan (`https://toowl.my.id/`), lalu **Add for Review → Submit**.
+   dukungan (`https://lab.covatom.com/`), lalu **Add for Review → Submit**.
 
 **Catatan untuk reviewer** (App Review Information → Notes), contoh:
 

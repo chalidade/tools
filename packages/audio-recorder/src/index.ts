@@ -1,6 +1,6 @@
 // The headless API: the helpers around a recording. The source lives with the
 // site (src/tools/audio-recorder/recorder.ts), so the tool on
-// toowl.my.id and this package are the same code.
+// lab.covatom.com and this package are the same code.
 //
 //   import { canRecord, pickMimeType, convertRecording } from '@chalidade/audio-recorder'
 //   const mimeType = pickMimeType()                       // 'audio/webm;codecs=opus' in Chrome

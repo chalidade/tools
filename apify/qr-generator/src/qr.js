@@ -1,5 +1,5 @@
 // QR code drawing, ported from the site's src/tools/qr/render.ts so the
-// Actor's codes look exactly like toowl.my.id's: one list of shapes → SVG,
+// Actor's codes look exactly like lab.covatom.com's: one list of shapes → SVG,
 // rasterised to PNG with sharp. The symbol itself comes from node-qrcode.
 import QRCode from 'qrcode'
 import sharp from 'sharp'

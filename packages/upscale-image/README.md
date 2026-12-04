@@ -2,7 +2,7 @@
 
 Upscale photos 2x or 4x with an on-device AI model (Real-ESRGAN general x4v3) on WebGPU or WebAssembly. Nothing is uploaded.
 
-This is the [Upscale Image](https://toowl.my.id/#/upscale-image) tool from
+This is the [Upscale Image](https://lab.covatom.com/#/upscale-image) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged as a custom
 element so you can drop it into your own site. Try it there first.
 

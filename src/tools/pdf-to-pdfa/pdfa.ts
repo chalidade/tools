@@ -45,7 +45,7 @@ function xmp(title: string, date: Date) {
 <xmp:ModifyDate>${when}</xmp:ModifyDate>
 <xmp:MetadataDate>${when}</xmp:MetadataDate>
 <xmp:CreatorTool>toowl</xmp:CreatorTool>
-<pdf:Producer>toowl.my.id</pdf:Producer>
+<pdf:Producer>lab.covatom.com</pdf:Producer>
 </rdf:Description>
 </rdf:RDF>
 </x:xmpmeta>
@@ -167,7 +167,7 @@ async function finish(doc: PDFDocument, title: string) {
   ctx.trailerInfo.Info = ctx.register(info)
   doc.setTitle(title)
   doc.setCreator('toowl')
-  doc.setProducer('toowl.my.id')
+  doc.setProducer('lab.covatom.com')
   doc.setCreationDate(now)
   doc.setModificationDate(now)
 

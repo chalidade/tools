@@ -2,7 +2,7 @@
 
 Read the text in photos, screenshots and scanned documents (OCR) with Tesseract in English and Indonesian, in the browser. Nothing is uploaded.
 
-This is the [Image to Text (OCR)](https://toowl.my.id/#/ocr) tool from
+This is the [Image to Text (OCR)](https://lab.covatom.com/#/ocr) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged as a custom
 element so you can drop it into your own site. Try it there first.
 

@@ -1,5 +1,5 @@
 // Object removal with MI-GAN (MIT, Picsart AI Research), the same model and
-// method as toowl.my.id/tools/remove-object (src/tools/remove-object/inpaint.ts),
+// method as lab.covatom.com/tools/remove-object (src/tools/remove-object/inpaint.ts),
 // ported from canvas to sharp: each masked area gets its own window (the area
 // plus context) resized to 512×512, filled by the model, scaled back and
 // blended in only where it was masked, so the rest keeps full resolution.

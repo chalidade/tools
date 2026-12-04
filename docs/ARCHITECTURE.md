@@ -8,7 +8,7 @@ A deeper look at how the site is put together. For the overview, see the [README
    cannot work in the browser is not built (for example, a video downloader that would need a
    server-side proxy).
 2. **Static hosting.** The site is plain files on GitHub Pages under the custom domain
-   `toowl.my.id`, served from the root. Public assets are referenced through
+   `lab.covatom.com`, served from the root. Public assets are referenced through
    `import.meta.env.BASE_URL`, and CI builds with `--base=/`.
 3. **Pay only for what you open.** 166 tools share one page, so nothing heavy may load until a tool
    needs it.

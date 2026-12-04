@@ -1,5 +1,5 @@
 // The headless API. The source lives with the site
-// (src/tools/password-generator/), so the tool on toowl.my.id and
+// (src/tools/password-generator/), so the tool on lab.covatom.com and
 // this package are the same code.
 //
 //   import { generatePassword, estimateStrength } from '@chalidade/password-generator'

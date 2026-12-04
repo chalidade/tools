@@ -11,7 +11,7 @@
 // never links a Gumroad page, and writes to out/<market>/. Singles are Gumroad
 // only. --preview builds the complete kit once and writes a static demo page
 // for every kit (no store links: Envato's live preview rules), which CI puts
-// at https://toowl.my.id/kit-preview/.
+// at https://lab.covatom.com/kit-preview/.
 //
 // Output: packages/_kits/out/[envato/]toowl-<kit>-<version>.zip, holding
 //   dist/                  index.js (headless API, all tools), all.js (every
@@ -22,7 +22,7 @@
 //   README.md, LICENSE.md (commercial), THIRD-PARTY-NOTICES.md, licenses/, CHANGELOG.md
 //
 // The source is the site's own (src/tools/<tool>/ via each package's
-// src/element.tsx and src/index.ts), so a kit is the same code as toowl.my.id.
+// src/element.tsx and src/index.ts), so a kit is the same code as lab.covatom.com.
 
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
@@ -140,7 +140,7 @@ async function buildKit(id) {
     resolve: { alias: { '@': join(ROOT, 'src') } },
     define: {
       'process.env.NODE_ENV': JSON.stringify('production'),
-      'import.meta.env.BASE_URL': JSON.stringify('https://toowl.my.id/'),
+      'import.meta.env.BASE_URL': JSON.stringify('https://lab.covatom.com/'),
     },
     // An app build, not lib mode: lib mode inlines every asset (WebAssembly,
     // models) as base64 inside JS, which a self-hosted kit doesn't need. With
@@ -203,7 +203,7 @@ async function buildKit(id) {
     TOOLS_JSON: JSON.stringify(Object.fromEntries(rows.map((r) => [r.tag, r.tool]))),
     LIVE: ENVATO
       ? `${PREVIEW_URL}?kit=${id}`
-      : rows.map((r) => `- \`<${r.tag}>\`: https://toowl.my.id/en/${r.tool}/`).join('\n'),
+      : rows.map((r) => `- \`<${r.tag}>\`: https://lab.covatom.com/${r.tool}/`).join('\n'),
     SOURCE_NOTE: ENVATO
       ? '\n## Source code\n\n`dist/` is built without minifying, so it stays readable and editable. The\noriginal TypeScript/React source of each tool is in `source/tools/<tool>/`\n(its UI and logic) and `source/packages/<tool>/` (the custom element and the\nheadless API entry). Shared UI parts (buttons, file drop, theme) are bundled\nin `dist/chunks/`.\n'
       : '',

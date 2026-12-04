@@ -2,7 +2,7 @@
 
 A PLN prepaid electricity token calculator for any website: one `<script>` tag, one element. Pick the tariff class and the amount you pay, and see the kWh you get after the admin fee, street-lighting tax (PPJ) and VAT where it applies, plus how many days it lasts at your daily use. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [PLN Token Calculator](https://toowl.my.id/token-listrik/) tool from
+This is the [PLN Token Calculator](https://lab.covatom.com/token-listrik/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

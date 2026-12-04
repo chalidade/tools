@@ -2,7 +2,7 @@
 
 A barcode generator for any website: one `<script>` tag, one element. EAN-13, EAN-8, UPC-A, Code 128 and Code 39, with the check digit added or verified, as PNG or SVG, one code or a printable sheet of many. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Barcode Generator](https://toowl.my.id/barcode/) tool from
+This is the [Barcode Generator](https://lab.covatom.com/barcode/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

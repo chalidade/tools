@@ -9,14 +9,19 @@ import { TOOL_PAGES, TOOLS, categoryText, toolText, type Tool } from '@/tools/re
 import { TOOLS_EN } from '@/tools/registry-en'
 import { seoCopy } from '@/lib/seo-content'
 
-export const SITE = 'https://toowl.my.id/'
+export const SITE = 'https://lab.covatom.com/'
+/** Where the site lived until Dec 2026; its pages now forward here (scripts/legacy.mjs). */
+export const OLD_SITE = 'https://toowl.my.id/'
+
+/** English is the main language, at the root; Indonesian lives under /id/. */
+export const langPath = (lang: Lang) => (lang === 'id' ? 'id/' : '')
 
 /** Categories whose tools take the visitor's own files. */
 const FILE_CATEGORIES = new Set(['reader', 'to-pdf', 'from-pdf', 'pdf', 'media'])
 const takesFiles = (tool: Tool) => FILE_CATEGORIES.has(tool.category)
 
 /** Absolute address of a page (home when slug is empty). */
-export const absoluteUrl = (slug: string, lang: Lang) => `${SITE}${lang === 'en' ? 'en/' : ''}${slug ? `${slug}/` : ''}`
+export const absoluteUrl = (slug: string, lang: Lang) => `${SITE}${langPath(lang)}${slug ? `${slug}/` : ''}`
 
 export interface PageMeta {
   title: string
@@ -77,8 +82,8 @@ export function embedFaq(lang: Lang): { q: string; a: string }[] {
       ? { q: 'Do I get new tools?', a: 'Yes. New tools ship almost every day. A pack covers every new tool in its theme, and All-Access and Agency cover every new tool, at no extra cost.' }
       : { q: 'Apakah saya dapat tool baru?', a: 'Ya. Tool baru rilis hampir setiap hari. Paket mencakup tool baru di temanya, sedangkan All-Access dan Agensi mencakup semua tool baru, tanpa biaya tambahan.' },
     en
-      ? { q: 'How do I use the license key?', a: 'Open the tool on toowl.my.id, expand "Add it to your site", paste the key from your Gumroad receipt and pick a color. The embed code updates; paste it into your page.' }
-      : { q: 'Bagaimana cara memakai kunci lisensi?', a: 'Buka tool di toowl.my.id, buka "Pasang di situsmu", tempel kunci dari email Gumroad, lalu pilih warna. Kode embed langsung berubah; tempel ke halamanmu.' },
+      ? { q: 'How do I use the license key?', a: 'Open the tool on lab.covatom.com, expand "Add it to your site", paste the key from your Gumroad receipt and pick a color. The embed code updates; paste it into your page.' }
+      : { q: 'Bagaimana cara memakai kunci lisensi?', a: 'Buka tool di lab.covatom.com, buka "Pasang di situsmu", tempel kunci dari email Gumroad, lalu pilih warna. Kode embed langsung berubah; tempel ke halamanmu.' },
     en
       ? { q: 'What if it does not work on my site?', a: 'Email within 14 days of buying for a full refund.' }
       : { q: 'Bagaimana kalau tidak jalan di situsku?', a: 'Kirim email dalam 14 hari setelah membeli untuk refund penuh.' },
@@ -114,8 +119,8 @@ export function apiFaq(lang: Lang): { q: string; a: string }[] {
       ? { q: 'Is it the same as the free tools on toowl?', a: 'Same engines and settings, run on a server instead of your browser, so you can send thousands of files at once, on a schedule or from your own app.' }
       : { q: 'Apakah sama dengan tool gratis di toowl?', a: 'Engine dan pengaturannya sama, hanya dijalankan di server, bukan di browser. Jadi kamu bisa kirim ribuan file sekaligus, terjadwal, atau dari aplikasimu sendiri.' },
     en
-      ? { q: 'Where are my files processed?', a: 'With the API, files are downloaded from the URLs you give and processed on Apify’s servers, then kept in your Apify storage (deleted after your plan’s retention period). The free tools on toowl.my.id still never upload anything.' }
-      : { q: 'File-ku diproses di mana?', a: 'Lewat API, file diunduh dari URL yang kamu berikan dan diproses di server Apify, lalu disimpan di storage Apify-mu (dihapus sesuai masa simpan paketmu). Tool gratis di toowl.my.id tetap tidak meng-upload apa pun.' },
+      ? { q: 'Where are my files processed?', a: 'With the API, files are downloaded from the URLs you give and processed on Apify’s servers, then kept in your Apify storage (deleted after your plan’s retention period). The free tools on lab.covatom.com still never upload anything.' }
+      : { q: 'File-ku diproses di mana?', a: 'Lewat API, file diunduh dari URL yang kamu berikan dan diproses di server Apify, lalu disimpan di storage Apify-mu (dihapus sesuai masa simpan paketmu). Tool gratis di lab.covatom.com tetap tidak meng-upload apa pun.' },
     en
       ? { q: 'How much does it cost?', a: 'You pay per file or per page, nothing per month. Every Apify account gets free monthly credit, enough for thousands of files on most of these APIs, so you can try them without paying.' }
       : { q: 'Berapa biayanya?', a: 'Bayar per file atau per halaman, tanpa biaya bulanan. Setiap akun Apify dapat kredit gratis tiap bulan, cukup untuk ribuan file di kebanyakan API ini, jadi bisa dicoba tanpa bayar.' },
@@ -279,7 +284,7 @@ export function applyHead(meta: PageMeta) {
   set('link[rel="canonical"]', 'href', url)
   set('link[rel="alternate"][hreflang="id"]', 'href', absoluteUrl(meta.slug, 'id'))
   set('link[rel="alternate"][hreflang="en"]', 'href', absoluteUrl(meta.slug, 'en'))
-  set('link[rel="alternate"][hreflang="x-default"]', 'href', absoluteUrl(meta.slug, 'id'))
+  set('link[rel="alternate"][hreflang="x-default"]', 'href', absoluteUrl(meta.slug, 'en'))
   set('meta[property="og:url"]', 'content', url)
   set('meta[property="og:title"]', 'content', meta.title)
   set('meta[property="og:description"]', 'content', meta.description)

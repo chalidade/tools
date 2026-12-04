@@ -2,7 +2,7 @@
 
 A code minifier and beautifier for any website: one `<script>` tag, one element. Minify JavaScript with Terser, CSS with CSSO and HTML (including its inline scripts and styles), or beautify any of the three. It shows the size before and after (gzip too), and syntax errors with their line. The work runs in a worker, so the page stays responsive. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Minify HTML, CSS, JS](https://toowl.my.id/minify/) tool from
+This is the [Minify HTML, CSS, JS](https://lab.covatom.com/minify/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

@@ -1,7 +1,16 @@
 # Riwayat update
 
-Catatan harian apa yang berubah di [tools](https://toowl.my.id/),
+Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
+
+## 2026-12-04 — Pindah ke lab.covatom.com, English jadi bahasa utama
+
+- **Alamat baru: https://lab.covatom.com/.** Domain .id dianggap Google untuk Indonesia saja; pindah ke .com supaya bisa bersaing di pencarian luar negeri.
+- **English di root, Indonesia di `/id/`** (`/pas-foto/` English, `/id/pas-foto/` Indonesia); hreflang x-default sekarang English. `langPath` di `seo.ts` satu-satunya tempat pemetaan bahasa → awalan alamat.
+- **toowl.my.id tetap jalan sebagai penerus** (`scripts/legacy.mjs`, repo chalidade/toowl-legacy): tiap halaman lama diteruskan ke halaman yang sama (`/x/` → `/id/x/`, `/en/x/` → `/x/`) dengan canonical + redirect, service worker lama dibersihkan.
+- **Data pengunjung ikut pindah**: kunjungan pertama dari domain lama membawa localStorage (catatan, kas, pengaturan, kunci lisensi…) lewat fragment alamat (`src/lib/migrate.ts`); Brankas (IndexedDB) dipindah dengan satu klik dari bar `MigrateBar`. Diuji end-to-end di Chromium (Playwright) dengan data dan Brankas palsu.
+- **Saran bahasa**: pembaca berbahasa Indonesia di halaman English melihat bar kecil "Buka versi Indonesia" (`LangSuggest`), tidak dipindah otomatis.
+- Semua link toowl.my.id di app, plugin WordPress, extension Chrome, app Android (TWA), README paket dan Apify diganti ke alamat baru.
 
 ## 2026-12-04 — Kalkulator sehari-hari & catatan keuangan
 

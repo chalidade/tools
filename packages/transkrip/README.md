@@ -2,7 +2,7 @@
 
 Transcribe audio and video to text or SRT/VTT subtitles with Whisper running on-device (ONNX Runtime Web). Nothing is uploaded.
 
-This is the [Speech to Text](https://toowl.my.id/#/transkrip) tool from
+This is the [Speech to Text](https://lab.covatom.com/#/transkrip) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged as a custom
 element so you can drop it into your own site. Try it there first.
 

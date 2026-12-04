@@ -2,7 +2,7 @@
 
 An XML to JSON (and back) converter for any website: one `<script>` tag, one element. Attributes become `@name` keys, text next to child elements becomes `#text`, and repeated elements become arrays. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [JSON ↔ XML](https://toowl.my.id/json-xml/) tool from
+This is the [JSON ↔ XML](https://lab.covatom.com/json-xml/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

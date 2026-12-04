@@ -2,7 +2,7 @@
 
 A bill splitter for any website: one `<script>` tag, one element. Split a bill equally or item by item (shared items split among the people who had them), add the service charge and tax in proportion, round each share up to the nearest 100, 500 or 1,000, and copy or share the summary. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Bill Splitter](https://toowl.my.id/patungan/) tool from
+This is the [Bill Splitter](https://lab.covatom.com/patungan/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

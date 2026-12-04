@@ -2,7 +2,7 @@
 
 Erase unwanted objects, people or text from a photo with an on-device AI model (MI-GAN): brush over it and it is filled in. Nothing is uploaded.
 
-This is the [Remove Object](https://toowl.my.id/#/remove-object) tool from
+This is the [Remove Object](https://lab.covatom.com/#/remove-object) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged as a custom
 element so you can drop it into your own site. Try it there first.
 

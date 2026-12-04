@@ -188,7 +188,7 @@ function reportImage(text: string): Promise<Blob> {
   })
   ctx.font = '22px system-ui, sans-serif'
   ctx.fillStyle = '#888888'
-  ctx.fillText('toowl.my.id', pad, c.height - 36)
+  ctx.fillText('lab.covatom.com', pad, c.height - 36)
   return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('encode'))), 'image/png'))
 }
 

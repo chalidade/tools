@@ -10,6 +10,8 @@ import { SupportToast } from '@/components/SupportToast'
 import { PaywallHost } from '@/components/Paywall'
 import { EmbedPage } from '@/components/EmbedPage'
 import { ApiPage } from '@/components/ApiPage'
+import { LangSuggest } from '@/components/LangSuggest'
+import { MigrateBar } from '@/components/MigrateBar'
 import { routeQuery, useLinkNavigation, useRoute } from '@/lib/route'
 import { API_SLUG, apiMeta, applyHead, embedMeta, EMBED_SLUG, homeMeta } from '@/lib/seo'
 import { isNativeApp } from '@/lib/native'
@@ -26,7 +28,7 @@ function App() {
   // So does the API page (paid Apify Actors).
   const apiPage = route.slug === API_SLUG && !route.embed && !isNativeApp() && !isPlayApp()
 
-  // The address decides the language (/tools/en/… is English); a hash link
+  // The address decides the language (/id/… is Indonesian, the rest English); a hash link
   // without one, like an embed, keeps the visitor's own language.
   useEffect(() => {
     if (route.lang && route.lang !== getLang()) setLang(route.lang, { remember: false })
@@ -47,6 +49,8 @@ function App() {
 
   return (
     <div className="flex min-h-dvh flex-col">
+      <MigrateBar />
+      <LangSuggest />
       <Header tool={tool} />
       <main className="flex-1">
         {tool ? (

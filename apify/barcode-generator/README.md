@@ -54,7 +54,7 @@ Pay per event: one `barcode-generated` per barcode. Invalid values are free. Cap
 
 ## Free browser version
 
-Need a handful, or a printable label sheet? [toowl.my.id/en/barcode](https://toowl.my.id/en/barcode/) makes them in your browser for free.
+Need a handful, or a printable label sheet? [lab.covatom.com/barcode](https://lab.covatom.com/barcode/) makes them in your browser for free.
 
 ## Engine
 
@@ -84,6 +84,6 @@ The agent can then pass file URLs and read the results itself.
 
 ## More toowl file APIs
 
-Speech to text & subtitles, AI vocal remover, text to speech, AI object remover, PDF to Markdown, PDF to Word & Excel, HTML/URL to PDF, OCR, Office to PDF, PDF compressor, PDF merge/split, PDF password protect, PDF to image, image to PDF, bulk watermark, image converter and compressor, background remover, AI upscaler, image to SVG, QR code and barcode generators, QR/barcode reader, favicon generator, video compressor, frame extractor and audio converter. All pay per file, all batch-friendly: [toowl.my.id/en/api](https://toowl.my.id/en/api/).
+Speech to text & subtitles, AI vocal remover, text to speech, AI object remover, PDF to Markdown, PDF to Word & Excel, HTML/URL to PDF, OCR, Office to PDF, PDF compressor, PDF merge/split, PDF password protect, PDF to image, image to PDF, bulk watermark, image converter and compressor, background remover, AI upscaler, image to SVG, QR code and barcode generators, QR/barcode reader, favicon generator, video compressor, frame extractor and audio converter. All pay per file, all batch-friendly: [lab.covatom.com/api](https://lab.covatom.com/api/).
 
 Questions or a format that fails? Open an issue on the Actor's **Issues** tab.

@@ -6,14 +6,14 @@
 188 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
-[![Live demo](https://img.shields.io/badge/live-toowl.my.id-c8f031)](https://toowl.my.id/)
+[![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
 [![Deploy to GitHub Pages](https://github.com/chalidade/tools/actions/workflows/pages.yml/badge.svg)](https://github.com/chalidade/tools/actions/workflows/pages.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
 
-<a href="https://toowl.my.id/en/"><img src="docs/intro-en.gif" alt="toowl intro: type what you need, open Image to SVG, trace a logo, open an Excel file, browse all 116 tools" width="720"></a>
+<a href="https://lab.covatom.com/"><img src="docs/intro-en.gif" alt="toowl intro: type what you need, open Image to SVG, trace a logo, open an Excel file, browse all 116 tools" width="720"></a>
 
 ▶ [Watch the 30-second intro (MP4)](docs/intro-en.mp4) · [Bahasa Indonesia version](docs/intro-id.mp4)
 
@@ -43,194 +43,194 @@ browser's own media encoders, and a library is downloaded only when you open the
 All 188, grouped the way the site groups them. Each name links to the live tool.
 
 **Open Documents**
-- [PDF Reader](https://toowl.my.id/en/pdf-reader/): pages drawn by pdf.js with its text layer on top (select, copy, Ctrl+F), working links, password-protected PDFs, zoom, page jump, full screen
-- [Word Reader](https://toowl.my.id/en/word-reader/): `.docx` page by page (docx-preview), zoom and full screen
-- [Excel Reader](https://toowl.my.id/en/excel-reader/): `.xlsx`/`.csv` as a grid with column letters, row numbers and sheet tabs; Excel number formats, colours, borders and merged cells
-- [PowerPoint Reader](https://toowl.my.id/en/ppt-reader/): `.pptx` slides at their real layout, plus a one-slide-at-a-time presentation mode
+- [PDF Reader](https://lab.covatom.com/pdf-reader/): pages drawn by pdf.js with its text layer on top (select, copy, Ctrl+F), working links, password-protected PDFs, zoom, page jump, full screen
+- [Word Reader](https://lab.covatom.com/word-reader/): `.docx` page by page (docx-preview), zoom and full screen
+- [Excel Reader](https://lab.covatom.com/excel-reader/): `.xlsx`/`.csv` as a grid with column letters, row numbers and sheet tabs; Excel number formats, colours, borders and merged cells
+- [PowerPoint Reader](https://lab.covatom.com/ppt-reader/): `.pptx` slides at their real layout, plus a one-slide-at-a-time presentation mode
 
 Each reader opens the other three formats too.
 
 **To PDF**
-- [Word to PDF](https://toowl.my.id/en/doc-to-pdf/): `.docx` to PDF, paginated without cutting through lines of text
-- [Images to PDF](https://toowl.my.id/en/image-to-pdf/): reorder, rotate, A4/Letter/fit-to-image; phone EXIF rotation applied
-- [DWG to PDF](https://toowl.my.id/en/dwg-to-pdf/): AutoCAD .dwg/.dxf to a vector PDF (LibreDWG in WebAssembly), A4–A0, fit or 1:N scale, colour or black, layer on/off
-- [PowerPoint to PDF](https://toowl.my.id/en/ppt-to-pdf/): `.pptx` to PDF, one page per slide
-- [Markdown & Text to PDF / Word](https://toowl.my.id/en/markdown-to-pdf/): write or open `.md`/`.txt`, preview the page, download a PDF (image pages, or selectable text via print) or a `.docx` with real headings, lists, tables and code (marked + DOMPurify, reuses the Word to PDF page engine; web images are never loaded)
-- [Excel to PDF](https://toowl.my.id/en/excel-to-pdf/): `.xlsx`/`.csv` to a selectable-text PDF table, with theme colors, borders, merged cells and number formats
+- [Word to PDF](https://lab.covatom.com/doc-to-pdf/): `.docx` to PDF, paginated without cutting through lines of text
+- [Images to PDF](https://lab.covatom.com/image-to-pdf/): reorder, rotate, A4/Letter/fit-to-image; phone EXIF rotation applied
+- [DWG to PDF](https://lab.covatom.com/dwg-to-pdf/): AutoCAD .dwg/.dxf to a vector PDF (LibreDWG in WebAssembly), A4–A0, fit or 1:N scale, colour or black, layer on/off
+- [PowerPoint to PDF](https://lab.covatom.com/ppt-to-pdf/): `.pptx` to PDF, one page per slide
+- [Markdown & Text to PDF / Word](https://lab.covatom.com/markdown-to-pdf/): write or open `.md`/`.txt`, preview the page, download a PDF (image pages, or selectable text via print) or a `.docx` with real headings, lists, tables and code (marked + DOMPurify, reuses the Word to PDF page engine; web images are never loaded)
+- [Excel to PDF](https://lab.covatom.com/excel-to-pdf/): `.xlsx`/`.csv` to a selectable-text PDF table, with theme colors, borders, merged cells and number formats
 
 **From PDF**
-- [PDF to Word](https://toowl.my.id/en/pdf-to-word/): editable `.docx`, keeping font size, bold/italic, tabs and page breaks
-- [PDF to Excel](https://toowl.my.id/en/pdf-to-excel/): tables rebuilt from text positions; currencies and percentages become real numbers
-- [PDF to PowerPoint](https://toowl.my.id/en/pdf-to-ppt/): one slide per page, with the text as editable text boxes
-- [PDF to Images](https://toowl.my.id/en/pdf-to-image/): PNG/JPG at 72, 150 or 300 dpi, zipped when there are several
-- [PDF to DWG](https://toowl.my.id/en/pdf-to-dwg/): vector lines, circles and text of a PDF into an R12 DXF that AutoCAD opens and saves as .dwg, at a chosen 1:N scale
-- [PDF to Markdown](https://toowl.my.id/en/pdf-to-markdown/): headings, emphasis, lists and tables, with tables joined across pages
-- [Extract Images from PDF](https://toowl.my.id/en/pdf-extract-images/): every embedded image; JPEGs kept byte for byte, others as PNG (with transparency from soft masks); one by one or as a ZIP; JPEG 2000/JBIG2 are skipped
+- [PDF to Word](https://lab.covatom.com/pdf-to-word/): editable `.docx`, keeping font size, bold/italic, tabs and page breaks
+- [PDF to Excel](https://lab.covatom.com/pdf-to-excel/): tables rebuilt from text positions; currencies and percentages become real numbers
+- [PDF to PowerPoint](https://lab.covatom.com/pdf-to-ppt/): one slide per page, with the text as editable text boxes
+- [PDF to Images](https://lab.covatom.com/pdf-to-image/): PNG/JPG at 72, 150 or 300 dpi, zipped when there are several
+- [PDF to DWG](https://lab.covatom.com/pdf-to-dwg/): vector lines, circles and text of a PDF into an R12 DXF that AutoCAD opens and saves as .dwg, at a chosen 1:N scale
+- [PDF to Markdown](https://lab.covatom.com/pdf-to-markdown/): headings, emphasis, lists and tables, with tables joined across pages
+- [Extract Images from PDF](https://lab.covatom.com/pdf-extract-images/): every embedded image; JPEGs kept byte for byte, others as PNG (with transparency from soft masks); one by one or as a ZIP; JPEG 2000/JBIG2 are skipped
 
 **Edit & Secure PDF**
-- [Merge PDF](https://toowl.my.id/en/merge-pdf/), [Split PDF](https://toowl.my.id/en/split-pdf/) (pages, ranges like `1-3, 5, 8-`, or every N pages)
-- [Watermark PDF](https://toowl.my.id/en/watermark-pdf/): text or logo, centred or tiled, correct on rotated pages
-- [Organize PDF Pages](https://toowl.my.id/en/organize-pdf/): thumbnails you drag to reorder, rotate, duplicate or delete
-- [PDF Page Numbers](https://toowl.my.id/en/page-numbers/): position, format (`1`, `1 / 10`, `Page 1`) and the first numbered page
-- [Fill PDF Form](https://toowl.my.id/en/fill-pdf/): fills AcroForm fields (text, checkboxes, dropdowns, radio buttons) beside a page preview; optional flatten to lock the answers; XFA is reported as unsupported
-- [Save Paper: Pages per Sheet](https://toowl.my.id/en/pdf-n-up/): 2, 4 or 8 pages per sheet or a fold-in-half booklet, on A4, F4 or Letter; pages are embedded, so text stays sharp
-- [Sign PDF](https://toowl.my.id/en/sign-pdf/): draw (pressure-sensitive) or upload a signature, then place it anywhere
-- [Ink-Saver PDF](https://toowl.my.id/en/pdf-grayscale/): grayscale or black & white (adjustable threshold, light backgrounds to white) before printing; pages are re-rendered, so text becomes an image
-- [Edit PDF](https://toowl.my.id/en/edit-pdf/): add text (font, size, colour), images, boxes, lines, ticks and scribbles on any page of a non-AcroForm form
-- [Compress PDF](https://toowl.my.id/en/compress-pdf/): re-encodes embedded JPEGs and optimises the structure with qpdf; never returns a larger file
-- [ZIP: Make & Open](https://toowl.my.id/en/zip/): bundle files or a folder into a ZIP (JSZip, none/normal/max compression), or open a ZIP and take files one by one
-- [Compress Word & PowerPoint](https://toowl.my.id/en/compress-office/): shrinks the pictures inside `.docx`/`.pptx`/`.xlsx` (quality and max size you choose); the rest of the file is untouched, before/after size shown
-- [Remove PDF & Office Metadata](https://toowl.my.id/en/strip-metadata/): shows author, company, software, dates and revision, then removes them from PDF (Info + XMP) and DOCX/XLSX/PPTX (`docProps/`)
-- [Redact PDF](https://toowl.my.id/en/redact-pdf/): drag to mark areas; those pages are re-rendered with the areas blacked out, so the original text is really removed
-- [Protect PDF](https://toowl.my.id/en/protect-pdf/) (AES-256 password and permissions) and [Unlock PDF](https://toowl.my.id/en/unlock-pdf/)
+- [Merge PDF](https://lab.covatom.com/merge-pdf/), [Split PDF](https://lab.covatom.com/split-pdf/) (pages, ranges like `1-3, 5, 8-`, or every N pages)
+- [Watermark PDF](https://lab.covatom.com/watermark-pdf/): text or logo, centred or tiled, correct on rotated pages
+- [Organize PDF Pages](https://lab.covatom.com/organize-pdf/): thumbnails you drag to reorder, rotate, duplicate or delete
+- [PDF Page Numbers](https://lab.covatom.com/page-numbers/): position, format (`1`, `1 / 10`, `Page 1`) and the first numbered page
+- [Fill PDF Form](https://lab.covatom.com/fill-pdf/): fills AcroForm fields (text, checkboxes, dropdowns, radio buttons) beside a page preview; optional flatten to lock the answers; XFA is reported as unsupported
+- [Save Paper: Pages per Sheet](https://lab.covatom.com/pdf-n-up/): 2, 4 or 8 pages per sheet or a fold-in-half booklet, on A4, F4 or Letter; pages are embedded, so text stays sharp
+- [Sign PDF](https://lab.covatom.com/sign-pdf/): draw (pressure-sensitive) or upload a signature, then place it anywhere
+- [Ink-Saver PDF](https://lab.covatom.com/pdf-grayscale/): grayscale or black & white (adjustable threshold, light backgrounds to white) before printing; pages are re-rendered, so text becomes an image
+- [Edit PDF](https://lab.covatom.com/edit-pdf/): add text (font, size, colour), images, boxes, lines, ticks and scribbles on any page of a non-AcroForm form
+- [Compress PDF](https://lab.covatom.com/compress-pdf/): re-encodes embedded JPEGs and optimises the structure with qpdf; never returns a larger file
+- [ZIP: Make & Open](https://lab.covatom.com/zip/): bundle files or a folder into a ZIP (JSZip, none/normal/max compression), or open a ZIP and take files one by one
+- [Compress Word & PowerPoint](https://lab.covatom.com/compress-office/): shrinks the pictures inside `.docx`/`.pptx`/`.xlsx` (quality and max size you choose); the rest of the file is untouched, before/after size shown
+- [Remove PDF & Office Metadata](https://lab.covatom.com/strip-metadata/): shows author, company, software, dates and revision, then removes them from PDF (Info + XMP) and DOCX/XLSX/PPTX (`docProps/`)
+- [Redact PDF](https://lab.covatom.com/redact-pdf/): drag to mark areas; those pages are re-rendered with the areas blacked out, so the original text is really removed
+- [Protect PDF](https://lab.covatom.com/protect-pdf/) (AES-256 password and permissions) and [Unlock PDF](https://lab.covatom.com/unlock-pdf/)
 
 **Images & Media**
-- [Image to SVG](https://toowl.my.id/en/image-to-svg/): trace a logo, icon, sticker or signature from PNG/JPG into a vector SVG with VTracer (wasm), in colour or black & white, with curve/polygon modes and speckle filtering
-- [Upscale Image](https://toowl.my.id/en/upscale-image/): 2× or 4× with Real-ESRGAN (realesr-general-x4v3) on ONNX Runtime Web, WebGPU or WebAssembly, tiled
-- [Compress Images](https://toowl.my.id/en/compress-image/): batch JPG/WebP, optional "max N KB" size limit, metadata (including GPS) stripped
-- [Crop & Resize Image](https://toowl.my.id/en/crop-resize-image/): free or fixed ratios, rotate, flip, exact pixels
-- [Convert Image Format](https://toowl.my.id/en/convert-image/): HEIC (iPhone), WebP, AVIF, PNG, JPG to JPG/PNG/WebP, in batches; HEIC decoded by a self-hosted libheif wasm
-- [ARW to JPG](https://toowl.my.id/en/arw-to-jpg/): develop Sony RAW (ARW) — and CR2/CR3, NEF, RAF, ORF, RW2, DNG — to full-size JPG/PNG with LibRaw (wasm) and the camera's white balance; falls back to the embedded camera JPG where the browser lacks shared wasm memory
-- [Image to DNG](https://toowl.my.id/en/image-to-dng/): JPG/PNG/HEIC to a LinearRaw DNG (16-bit linear sRGB, lossless-JPEG tiles, linear profile) that Lightroom, Photoshop and Snapseed open; the page explains why "JPG to ARW" is not possible
-- [ID Photo](https://toowl.my.id/en/pas-foto/): 2×3 / 3×4 / 4×6 crop, red/blue/white backdrop, 4R or A4 print sheet (JPG/PNG/PDF)
-- [ID Document Watermark](https://toowl.my.id/en/watermark-ktp/): tiled "only for verification" text with the date over an ID photo, size/angle/opacity adjustable, re-saved without EXIF
-- [Censor Photo](https://toowl.my.id/en/sensor-foto/): box or brush over ID numbers, faces or plates; black block (default), pixelate or blur, with a warning that light blur on small text can be guessed
-- [Remove Photo Metadata](https://toowl.my.id/en/strip-exif/): shows camera, date and GPS; JPG/PNG are cleaned losslessly
-- [Remove Background](https://toowl.my.id/en/remove-background/): one-tap AI cut-out (U²-Net-P on ONNX Runtime Web, downloaded only when used), plus magic wand, color select, lasso and brush to tidy up; transparent, blurred or colored background
-- [Remove Object from Photo](https://toowl.my.id/en/remove-object/): paint over people, things, text or scribbles and MI-GAN (MIT, 26 MB ONNX, WebGPU or WebAssembly, downloaded only when used) fills them from the background; each painted area is filled in its own 512 px context window and blended back, so the rest keeps full resolution; undo/redo, hold to compare
-- [Signature to PNG](https://toowl.my.id/en/signature-png/): draw or photograph a signature, remove the paper and specks, recolour the ink, download a transparent PNG
-- [Document Scanner](https://toowl.my.id/en/scan/): photograph paper, drag the four corners (found automatically as a first guess), straighten the perspective on a canvas without OpenCV, pick black-and-white, grayscale or color, and combine pages into one PDF (pdf-lib)
-- [OCR — Photo to Text](https://toowl.my.id/en/ocr/): Indonesian and English text from photos and screenshots with Tesseract (wasm); the worker, core and language data are bundled with the site, never fetched from a CDN, and loaded only when you press Read text
-- [Compress Video](https://toowl.my.id/en/compress-video/): MP4 output using the device's own encoder, with a size estimate up front
-- [Subtitle SRT ⇄ VTT](https://toowl.my.id/en/subtitle/): shift late/early subtitles, stretch for another frame rate, merge two files, convert SRT ⇄ VTT, preview over your own video
-- [Trim Video & Audio](https://toowl.my.id/en/trim-media/): filmstrip/waveform timeline; untouched parts are copied without re-encoding
-- [Split Video for WhatsApp Status](https://toowl.my.id/en/status-wa/): cuts a long video into equal 15/30/60 s parts, each re-encoded under 16 MB, with a ZIP of all parts
-- [Photo Collage](https://toowl.my.id/en/kolase/): 2–9 photos in grid, strip or one-big layouts, spacing, rounded corners, 1:1 / 4:5 / 9:16, JPG or PNG
-- [Photos to Video](https://toowl.my.id/en/foto-ke-video/): photos plus optional music to an MP4 for Status, Reels or TikTok, with order, time per photo, fade, slow zoom and 9:16 / 1:1 / 16:9
-- [Split Photo for Grid & Carousel](https://toowl.my.id/en/grid-instagram/): one photo into 3, 6 or 9 Instagram tiles or seamless carousel slides, with upload order, JPG/PNG or ZIP
-- [GIF ⇄ MP4](https://toowl.my.id/en/gif-mp4/), [Extract Video Frames](https://toowl.my.id/en/extract-frames/)
-- [Change Speed](https://toowl.my.id/en/change-speed/): 0.25× to 4× with the pitch kept natural (a hand-written WSOLA time-stretch)
-- [Light Video Editor](https://toowl.my.id/en/edit-video/): rotate 90°, crop to 1:1 / 9:16 / 16:9 / 4:3 / 4:5, remove the sound, join several clips into one MP4
-- [Find Duplicate Photos](https://toowl.my.id/en/duplicate-photos/): groups identical and look-alike photos with a dHash computed in a Web Worker, pick which to keep, download the kept ones as a ZIP
-- [Song Key Changer](https://toowl.my.id/en/ubah-nada/): −12 to +12 semitones without changing tempo (WSOLA stretch + resample), 20-second preview before saving
-- [Speech to Text](https://toowl.my.id/en/transkrip/): turns recordings, voice notes or videos into editable text with a self-hosted Whisper base model running on the device, exported as TXT, SRT or VTT
-- [Noise Remover](https://toowl.my.id/en/denoise/): removes background noise, hiss and hum from voices in video or audio with DeepFilterNet 3 or RNNoise (self-hosted wasm), latency compensated so lips stay in sync
-- [Add Music to Video](https://toowl.my.id/en/add-music/): background music under a video with volume, loop, fade and automatic ducking when someone talks
-- [Merge Audio](https://toowl.my.id/en/merge-audio/), [Compress Audio](https://toowl.my.id/en/compress-audio/) (MP3, AAC or Opus)
-- [Screen Recorder](https://toowl.my.id/en/screen-recorder/): screen, window or tab, with mic and tab audio mixed, a floating camera, and WebM or MP4 export
-- [Voice Recorder](https://toowl.my.id/en/audio-recorder/): live waveform, recordings kept in IndexedDB, export to MP3/M4A/WAV
-- [Text to Speech](https://toowl.my.id/en/text-to-speech/): Indonesian and English speech made on the device (eSpeak NG, plus the Piper AI voice "Joe" for English), download MP3/M4A/WAV for voice-overs
+- [Image to SVG](https://lab.covatom.com/image-to-svg/): trace a logo, icon, sticker or signature from PNG/JPG into a vector SVG with VTracer (wasm), in colour or black & white, with curve/polygon modes and speckle filtering
+- [Upscale Image](https://lab.covatom.com/upscale-image/): 2× or 4× with Real-ESRGAN (realesr-general-x4v3) on ONNX Runtime Web, WebGPU or WebAssembly, tiled
+- [Compress Images](https://lab.covatom.com/compress-image/): batch JPG/WebP, optional "max N KB" size limit, metadata (including GPS) stripped
+- [Crop & Resize Image](https://lab.covatom.com/crop-resize-image/): free or fixed ratios, rotate, flip, exact pixels
+- [Convert Image Format](https://lab.covatom.com/convert-image/): HEIC (iPhone), WebP, AVIF, PNG, JPG to JPG/PNG/WebP, in batches; HEIC decoded by a self-hosted libheif wasm
+- [ARW to JPG](https://lab.covatom.com/arw-to-jpg/): develop Sony RAW (ARW) — and CR2/CR3, NEF, RAF, ORF, RW2, DNG — to full-size JPG/PNG with LibRaw (wasm) and the camera's white balance; falls back to the embedded camera JPG where the browser lacks shared wasm memory
+- [Image to DNG](https://lab.covatom.com/image-to-dng/): JPG/PNG/HEIC to a LinearRaw DNG (16-bit linear sRGB, lossless-JPEG tiles, linear profile) that Lightroom, Photoshop and Snapseed open; the page explains why "JPG to ARW" is not possible
+- [ID Photo](https://lab.covatom.com/pas-foto/): 2×3 / 3×4 / 4×6 crop, red/blue/white backdrop, 4R or A4 print sheet (JPG/PNG/PDF)
+- [ID Document Watermark](https://lab.covatom.com/watermark-ktp/): tiled "only for verification" text with the date over an ID photo, size/angle/opacity adjustable, re-saved without EXIF
+- [Censor Photo](https://lab.covatom.com/sensor-foto/): box or brush over ID numbers, faces or plates; black block (default), pixelate or blur, with a warning that light blur on small text can be guessed
+- [Remove Photo Metadata](https://lab.covatom.com/strip-exif/): shows camera, date and GPS; JPG/PNG are cleaned losslessly
+- [Remove Background](https://lab.covatom.com/remove-background/): one-tap AI cut-out (U²-Net-P on ONNX Runtime Web, downloaded only when used), plus magic wand, color select, lasso and brush to tidy up; transparent, blurred or colored background
+- [Remove Object from Photo](https://lab.covatom.com/remove-object/): paint over people, things, text or scribbles and MI-GAN (MIT, 26 MB ONNX, WebGPU or WebAssembly, downloaded only when used) fills them from the background; each painted area is filled in its own 512 px context window and blended back, so the rest keeps full resolution; undo/redo, hold to compare
+- [Signature to PNG](https://lab.covatom.com/signature-png/): draw or photograph a signature, remove the paper and specks, recolour the ink, download a transparent PNG
+- [Document Scanner](https://lab.covatom.com/scan/): photograph paper, drag the four corners (found automatically as a first guess), straighten the perspective on a canvas without OpenCV, pick black-and-white, grayscale or color, and combine pages into one PDF (pdf-lib)
+- [OCR — Photo to Text](https://lab.covatom.com/ocr/): Indonesian and English text from photos and screenshots with Tesseract (wasm); the worker, core and language data are bundled with the site, never fetched from a CDN, and loaded only when you press Read text
+- [Compress Video](https://lab.covatom.com/compress-video/): MP4 output using the device's own encoder, with a size estimate up front
+- [Subtitle SRT ⇄ VTT](https://lab.covatom.com/subtitle/): shift late/early subtitles, stretch for another frame rate, merge two files, convert SRT ⇄ VTT, preview over your own video
+- [Trim Video & Audio](https://lab.covatom.com/trim-media/): filmstrip/waveform timeline; untouched parts are copied without re-encoding
+- [Split Video for WhatsApp Status](https://lab.covatom.com/status-wa/): cuts a long video into equal 15/30/60 s parts, each re-encoded under 16 MB, with a ZIP of all parts
+- [Photo Collage](https://lab.covatom.com/kolase/): 2–9 photos in grid, strip or one-big layouts, spacing, rounded corners, 1:1 / 4:5 / 9:16, JPG or PNG
+- [Photos to Video](https://lab.covatom.com/foto-ke-video/): photos plus optional music to an MP4 for Status, Reels or TikTok, with order, time per photo, fade, slow zoom and 9:16 / 1:1 / 16:9
+- [Split Photo for Grid & Carousel](https://lab.covatom.com/grid-instagram/): one photo into 3, 6 or 9 Instagram tiles or seamless carousel slides, with upload order, JPG/PNG or ZIP
+- [GIF ⇄ MP4](https://lab.covatom.com/gif-mp4/), [Extract Video Frames](https://lab.covatom.com/extract-frames/)
+- [Change Speed](https://lab.covatom.com/change-speed/): 0.25× to 4× with the pitch kept natural (a hand-written WSOLA time-stretch)
+- [Light Video Editor](https://lab.covatom.com/edit-video/): rotate 90°, crop to 1:1 / 9:16 / 16:9 / 4:3 / 4:5, remove the sound, join several clips into one MP4
+- [Find Duplicate Photos](https://lab.covatom.com/duplicate-photos/): groups identical and look-alike photos with a dHash computed in a Web Worker, pick which to keep, download the kept ones as a ZIP
+- [Song Key Changer](https://lab.covatom.com/ubah-nada/): −12 to +12 semitones without changing tempo (WSOLA stretch + resample), 20-second preview before saving
+- [Speech to Text](https://lab.covatom.com/transkrip/): turns recordings, voice notes or videos into editable text with a self-hosted Whisper base model running on the device, exported as TXT, SRT or VTT
+- [Noise Remover](https://lab.covatom.com/denoise/): removes background noise, hiss and hum from voices in video or audio with DeepFilterNet 3 or RNNoise (self-hosted wasm), latency compensated so lips stay in sync
+- [Add Music to Video](https://lab.covatom.com/add-music/): background music under a video with volume, loop, fade and automatic ducking when someone talks
+- [Merge Audio](https://lab.covatom.com/merge-audio/), [Compress Audio](https://lab.covatom.com/compress-audio/) (MP3, AAC or Opus)
+- [Screen Recorder](https://lab.covatom.com/screen-recorder/): screen, window or tab, with mic and tab audio mixed, a floating camera, and WebM or MP4 export
+- [Voice Recorder](https://lab.covatom.com/audio-recorder/): live waveform, recordings kept in IndexedDB, export to MP3/M4A/WAV
+- [Text to Speech](https://lab.covatom.com/text-to-speech/): Indonesian and English speech made on the device (eSpeak NG, plus the Piper AI voice "Joe" for English), download MP3/M4A/WAV for voice-overs
 
 **Music**
 
-- [Guitar Tuner](https://toowl.my.id/en/guitar-tuner/): microphone pitch detection (McLeod method), auto string detection, guitar/bass/ukulele/violin/viola/cello tunings, reference tones, continuous drone, adjustable A4
-- [Metronome](https://toowl.my.id/en/metronome/): 30–300 BPM on a lookahead Web Audio scheduler, accents, beats per bar, subdivisions, tap tempo
-- [Chord Finder & Transpose](https://toowl.my.id/en/chords/): guitar and ukulele shapes generated for every root and 16 chord types, playable (Karplus–Strong); transposes a pasted song sheet keeping chords aligned to the lyrics
-- [Chord Progression Builder](https://toowl.my.id/en/chord-progression/): 12 patterns (pop, 50s, canon, ii–V–I, 12-bar blues, minor loops) in any key built from the chord dictionary's generated shapes; plays on the guitar or piano synth with a lookahead scheduler, transposes by semitone, opens the chords in Online Guitar
-- [Practice Recorder](https://toowl.my.id/en/practice-recorder/): raw microphone take over a lookahead metronome (the click is never recorded), count-in bar, playback with the click laid back on top and a nudge for latency, MP3/M4A/WAV export through Mediabunny
-- [BPM & Key Finder](https://toowl.my.id/en/bpm-key/): tempo from an onset-envelope comb search, key from a chromagram against Krumhansl profiles, Camelot code and diatonic chords; runs in a Web Worker
-- [Online Piano](https://toowl.my.id/en/piano/): all 88 keys with a minimap and 1–7 octave views; six synthesised voices (grand, electric piano, organ, harpsichord, strings, music box); practice mode with public-domain pieces, scales and any MIDI file you open (parsed in the browser), next-key highlighting, demo playback and a score; multi-touch, computer keyboard, Web MIDI, sustain, chord names
-- [Online Guitar](https://toowl.my.id/en/guitar/): Karplus–Strong strings with a fractional-delay all-pass (in tune to ~2 cents) and pick-position excitation, acoustic body / clean / overdriven amp; swipe-to-strum over generated chord shapes, capo, free fretboard, auto accompaniment patterns
-- [Online Drums](https://toowl.my.id/en/drums/): nine synthesised pads (808-style metal for hats and cymbals, hi-hat choke), multi-touch with centre-is-louder velocity, keyboard, General MIDI e-drum input; 16-step sequencer with accents, swing and nine preset grooves, saved in the browser
-- [DJ Mixer](https://toowl.my.id/en/dj-mixer/): two decks on one AudioContext with their own sample-accurate clock; waveform with beat grid (BPM from the BPM & Key worker, phase from an onset comb), tempo ±8/16/50% with key lock (WSOLA re-render in the background), sync, ½–8-beat loops, 4 hot cues, 3-band EQ, filter, equal-power crossfader, echo/flanger/reverb sends, mix recording
-- [Beat Maker / Launchpad](https://toowl.my.id/en/beat-maker/): 16 pads (synthesised drums, bass, synth stabs, or your own samples in IndexedDB) as bar-quantised loops or one-shots, pattern recording to the nearest 1/16, swing, project saved in the browser, MP3/WAV recording
-- [Karaoke](https://toowl.my.id/en/karaoke/): optional AI vocal removal (the Vocal Remover's SCNet worker), key change (WSOLA + resample), running `.lrc` lyrics or tap-to-time, microphone take over the music with latency compensation, offline mix with reverb to MP3/WAV
-- [Online Angklung](https://toowl.my.id/en/angklung/): modal-synthesis bamboo knocks repeated while held, diatonic/chromatic sets in any do, classroom mode (one note per phone, shake to play via DeviceMotion) and a conductor screen driven by numbered notation
-- [Online Gamelan](https://toowl.my.id/en/gamelan/): saron, bonang, gong/kempul (beating modes) and kendang strokes in slendro and pelog (approximate cents after Surjodiningrat et al. 1972), balungan notation player with gong marks
-- [Online Kalimba](https://toowl.my.id/en/kalimba/): 17 tines laid out like the real thing with numbered notation, glissando by sliding, per-tine retuning, guided public-domain songs, recording
-- [Violin, Suling & Ukulele](https://toowl.my.id/en/biola/): violin fingerboard (first-position fingering, glide by sliding) and diatonic suling on a sustained synth with delayed vibrato; ukulele strumming with the guitar's Karplus–Strong strings and generated chord shapes
-- [Vocal Trainer](https://toowl.my.id/en/latihan-vokal/): live pitch (the tuner's McLeod detector) on a scrolling graph against scales, intervals or a numbered-notation melody with optional guide tones; accuracy in cents; vocal range test
-- [Numbered Notation ⇄ Staff](https://toowl.my.id/en/not-angka/): typed not angka (octave dots, accidentals, underlines, dots, bars, do= and meter) rendered as an SVG treble staff with the numbers above, piano playback, transpose, print/PDF; note names back to numbers
-- [Audio Visualizer to Video](https://toowl.my.id/en/audio-visualizer/): song or podcast plus cover art to MP4 (bars, waveform or circle; 9:16/1:1/16:9), frames drawn from the decoded samples and encoded with Mediabunny
-- [Loop Station](https://toowl.my.id/en/loop-station/): 4 tracks cut from a continuously timestamped mic capture so every take is exactly one pass, latency-compensated; free or bar length with count-in and metronome, overdub, undo, mute, volume, mixdown
-- [Soundboard](https://toowl.my.id/en/soundboard/): buttons from recordings or files plus synthesised built-ins (correct, wrong, applause, drumroll, bell, rimshot), once/hold/loop modes, keyboard keys, full screen, saved in IndexedDB
-- [Spectrum Analyzer & Tone Generator](https://toowl.my.id/en/spektrum/): live log-frequency spectrum with peak hold and a spectrogram from the mic or a file, dominant pitch; tone/sweep generator, white/pink noise, left/right and polarity tests
+- [Guitar Tuner](https://lab.covatom.com/guitar-tuner/): microphone pitch detection (McLeod method), auto string detection, guitar/bass/ukulele/violin/viola/cello tunings, reference tones, continuous drone, adjustable A4
+- [Metronome](https://lab.covatom.com/metronome/): 30–300 BPM on a lookahead Web Audio scheduler, accents, beats per bar, subdivisions, tap tempo
+- [Chord Finder & Transpose](https://lab.covatom.com/chords/): guitar and ukulele shapes generated for every root and 16 chord types, playable (Karplus–Strong); transposes a pasted song sheet keeping chords aligned to the lyrics
+- [Chord Progression Builder](https://lab.covatom.com/chord-progression/): 12 patterns (pop, 50s, canon, ii–V–I, 12-bar blues, minor loops) in any key built from the chord dictionary's generated shapes; plays on the guitar or piano synth with a lookahead scheduler, transposes by semitone, opens the chords in Online Guitar
+- [Practice Recorder](https://lab.covatom.com/practice-recorder/): raw microphone take over a lookahead metronome (the click is never recorded), count-in bar, playback with the click laid back on top and a nudge for latency, MP3/M4A/WAV export through Mediabunny
+- [BPM & Key Finder](https://lab.covatom.com/bpm-key/): tempo from an onset-envelope comb search, key from a chromagram against Krumhansl profiles, Camelot code and diatonic chords; runs in a Web Worker
+- [Online Piano](https://lab.covatom.com/piano/): all 88 keys with a minimap and 1–7 octave views; six synthesised voices (grand, electric piano, organ, harpsichord, strings, music box); practice mode with public-domain pieces, scales and any MIDI file you open (parsed in the browser), next-key highlighting, demo playback and a score; multi-touch, computer keyboard, Web MIDI, sustain, chord names
+- [Online Guitar](https://lab.covatom.com/guitar/): Karplus–Strong strings with a fractional-delay all-pass (in tune to ~2 cents) and pick-position excitation, acoustic body / clean / overdriven amp; swipe-to-strum over generated chord shapes, capo, free fretboard, auto accompaniment patterns
+- [Online Drums](https://lab.covatom.com/drums/): nine synthesised pads (808-style metal for hats and cymbals, hi-hat choke), multi-touch with centre-is-louder velocity, keyboard, General MIDI e-drum input; 16-step sequencer with accents, swing and nine preset grooves, saved in the browser
+- [DJ Mixer](https://lab.covatom.com/dj-mixer/): two decks on one AudioContext with their own sample-accurate clock; waveform with beat grid (BPM from the BPM & Key worker, phase from an onset comb), tempo ±8/16/50% with key lock (WSOLA re-render in the background), sync, ½–8-beat loops, 4 hot cues, 3-band EQ, filter, equal-power crossfader, echo/flanger/reverb sends, mix recording
+- [Beat Maker / Launchpad](https://lab.covatom.com/beat-maker/): 16 pads (synthesised drums, bass, synth stabs, or your own samples in IndexedDB) as bar-quantised loops or one-shots, pattern recording to the nearest 1/16, swing, project saved in the browser, MP3/WAV recording
+- [Karaoke](https://lab.covatom.com/karaoke/): optional AI vocal removal (the Vocal Remover's SCNet worker), key change (WSOLA + resample), running `.lrc` lyrics or tap-to-time, microphone take over the music with latency compensation, offline mix with reverb to MP3/WAV
+- [Online Angklung](https://lab.covatom.com/angklung/): modal-synthesis bamboo knocks repeated while held, diatonic/chromatic sets in any do, classroom mode (one note per phone, shake to play via DeviceMotion) and a conductor screen driven by numbered notation
+- [Online Gamelan](https://lab.covatom.com/gamelan/): saron, bonang, gong/kempul (beating modes) and kendang strokes in slendro and pelog (approximate cents after Surjodiningrat et al. 1972), balungan notation player with gong marks
+- [Online Kalimba](https://lab.covatom.com/kalimba/): 17 tines laid out like the real thing with numbered notation, glissando by sliding, per-tine retuning, guided public-domain songs, recording
+- [Violin, Suling & Ukulele](https://lab.covatom.com/biola/): violin fingerboard (first-position fingering, glide by sliding) and diatonic suling on a sustained synth with delayed vibrato; ukulele strumming with the guitar's Karplus–Strong strings and generated chord shapes
+- [Vocal Trainer](https://lab.covatom.com/latihan-vokal/): live pitch (the tuner's McLeod detector) on a scrolling graph against scales, intervals or a numbered-notation melody with optional guide tones; accuracy in cents; vocal range test
+- [Numbered Notation ⇄ Staff](https://lab.covatom.com/not-angka/): typed not angka (octave dots, accidentals, underlines, dots, bars, do= and meter) rendered as an SVG treble staff with the numbers above, piano playback, transpose, print/PDF; note names back to numbers
+- [Audio Visualizer to Video](https://lab.covatom.com/audio-visualizer/): song or podcast plus cover art to MP4 (bars, waveform or circle; 9:16/1:1/16:9), frames drawn from the decoded samples and encoded with Mediabunny
+- [Loop Station](https://lab.covatom.com/loop-station/): 4 tracks cut from a continuously timestamped mic capture so every take is exactly one pass, latency-compensated; free or bar length with count-in and metronome, overdub, undo, mute, volume, mixdown
+- [Soundboard](https://lab.covatom.com/soundboard/): buttons from recordings or files plus synthesised built-ins (correct, wrong, applause, drumroll, bell, rimshot), once/hold/loop modes, keyboard keys, full screen, saved in IndexedDB
+- [Spectrum Analyzer & Tone Generator](https://lab.covatom.com/spektrum/): live log-frequency spectrum with peak hold and a spectrogram from the mic or a file, dominant pitch; tone/sweep generator, white/pink noise, left/right and polarity tests
 
 **Developer & Design**
-- [QR Code Generator](https://toowl.my.id/en/qr-generator/): links, Wi-Fi, WhatsApp, vCard and more, with logo and styles; every code is scanned back to confirm it reads
-- [QR & Barcode Reader](https://toowl.my.id/en/qr-reader/): from an image, a pasted screenshot or the camera (QR, Data Matrix, Aztec, PDF417, EAN/UPC, Code 128…)
-- [JSON Beautifier](https://toowl.my.id/en/json-beautify/) and [JSON Minify](https://toowl.my.id/en/json-minify/): a custom parser that keeps numbers exactly as written
-- [Favicon Generator](https://toowl.my.id/en/favicon-generator/): `.ico`, iOS/Android icons, web manifest and the `<head>` snippet
-- [Image ⇄ Base64](https://toowl.my.id/en/image-to-base64/), [Color Picker](https://toowl.my.id/en/color-picker/) (HEX/RGB/HSL/OKLCH, WCAG contrast, 50–950 shades)
-- [CSV ⇄ JSON](https://toowl.my.id/en/csv-json/) (comma, semicolon or tab detected), [YAML ⇄ JSON](https://toowl.my.id/en/yaml-json/) (errors with line and column, multi-document), [SQL Formatter](https://toowl.my.id/en/sql-formatter/) (MySQL, PostgreSQL, SQLite, SQL Server, BigQuery)
-- [Hash Generator](https://toowl.my.id/en/hash/): MD5 and SHA-1/256/384/512 of text or multi-GB files, hashed in 4 MB slices in a worker, with a checksum check
-- [Regex Tester](https://toowl.my.id/en/regex/): live highlights, capture groups, replace, examples; matching runs in a worker with a time limit so a runaway pattern can't freeze the tab
-- [Minify HTML/CSS/JS](https://toowl.my.id/en/minify/): Terser, CSSO and an in-house HTML minifier, sizes before/after/gzipped, plus beautify
-- [Unix Timestamp](https://toowl.my.id/en/timestamp/), [Cron Explainer](https://toowl.my.id/en/cron/) (in-house parser, sentences in both languages, next runs, builder)
-- [Color Contrast Checker](https://toowl.my.id/en/kontras-warna/) (WCAG 2.2 AA/AAA with the nearest passing colour), [Lorem Ipsum](https://toowl.my.id/en/lorem-ipsum/), [Screenshot Mockup](https://toowl.my.id/en/mockup/) (browser, phone and laptop frames drawn from shapes)
+- [QR Code Generator](https://lab.covatom.com/qr-generator/): links, Wi-Fi, WhatsApp, vCard and more, with logo and styles; every code is scanned back to confirm it reads
+- [QR & Barcode Reader](https://lab.covatom.com/qr-reader/): from an image, a pasted screenshot or the camera (QR, Data Matrix, Aztec, PDF417, EAN/UPC, Code 128…)
+- [JSON Beautifier](https://lab.covatom.com/json-beautify/) and [JSON Minify](https://lab.covatom.com/json-minify/): a custom parser that keeps numbers exactly as written
+- [Favicon Generator](https://lab.covatom.com/favicon-generator/): `.ico`, iOS/Android icons, web manifest and the `<head>` snippet
+- [Image ⇄ Base64](https://lab.covatom.com/image-to-base64/), [Color Picker](https://lab.covatom.com/color-picker/) (HEX/RGB/HSL/OKLCH, WCAG contrast, 50–950 shades)
+- [CSV ⇄ JSON](https://lab.covatom.com/csv-json/) (comma, semicolon or tab detected), [YAML ⇄ JSON](https://lab.covatom.com/yaml-json/) (errors with line and column, multi-document), [SQL Formatter](https://lab.covatom.com/sql-formatter/) (MySQL, PostgreSQL, SQLite, SQL Server, BigQuery)
+- [Hash Generator](https://lab.covatom.com/hash/): MD5 and SHA-1/256/384/512 of text or multi-GB files, hashed in 4 MB slices in a worker, with a checksum check
+- [Regex Tester](https://lab.covatom.com/regex/): live highlights, capture groups, replace, examples; matching runs in a worker with a time limit so a runaway pattern can't freeze the tab
+- [Minify HTML/CSS/JS](https://lab.covatom.com/minify/): Terser, CSSO and an in-house HTML minifier, sizes before/after/gzipped, plus beautify
+- [Unix Timestamp](https://lab.covatom.com/timestamp/), [Cron Explainer](https://lab.covatom.com/cron/) (in-house parser, sentences in both languages, next runs, builder)
+- [Color Contrast Checker](https://lab.covatom.com/kontras-warna/) (WCAG 2.2 AA/AAA with the nearest passing colour), [Lorem Ipsum](https://lab.covatom.com/lorem-ipsum/), [Screenshot Mockup](https://lab.covatom.com/mockup/) (browser, phone and laptop frames drawn from shapes)
 
 **Productivity**
-- [Merge & Split Excel/CSV](https://toowl.my.id/en/merge-excel/): stack many files or sheets into one (columns matched by title, optional source column) or split a sheet by the values of a column into sheets or a ZIP of `.xlsx`/`.csv`
-- [Notes](https://toowl.my.id/en/notes/): Markdown with live checklists, saved in the browser, JSON backup/restore
-- [Calculator](https://toowl.my.id/en/calculator/): basic and scientific, with its own expression parser (no `eval`)
-- [Encrypt & Decrypt File](https://toowl.my.id/en/encrypt-file/): lock any file with a password (WebCrypto AES-256-GCM, PBKDF2-SHA-256 600k iterations, random salt), original name kept inside; forgotten passwords cannot be recovered
-- [Document Vault](https://toowl.my.id/en/brankas/): keep ID, KK, BPJS and policy photos/PDFs in this browser (IndexedDB), encrypted per file with AES-256-GCM (PBKDF2-SHA-256 600k iterations, fresh IV each), auto-locks when the tab is hidden, encrypted backup/restore as one file; forgotten passwords cannot be recovered
-- [Password Generator](https://toowl.my.id/en/password-generator/): random passwords and Indonesian/English passphrases from `crypto.getRandomValues`, plus a strength check with estimated guessing time
-- [Word Counter](https://toowl.my.id/en/word-counter/): words, characters, sentences, paragraphs, reading/speaking time and per-platform character limits
-- [Unit Converter](https://toowl.my.id/en/unit-converter/): length, weight (ons, quintal), area (hectare, are, tumbak), volume, temperature, speed and data
-- [Date Calculator](https://toowl.my.id/en/date-calculator/): exact age, days between dates, working days with bundled Indonesian public holidays, add/subtract time
-- [Prayer Times](https://toowl.my.id/en/jadwal-sholat/): daily and monthly times from a bundled city list or GPS, computed from the sun's position (Kemenag angles: Fajr 20°, Isha 18°, Asr 1×, 2-minute margin), printable; no API
-- [Qibla Direction](https://toowl.my.id/en/arah-kiblat/): great-circle bearing to the Kaaba plus a live phone compass via `DeviceOrientationEvent` (iOS permission, calibration warning)
-- [Hijri ⇄ Gregorian Converter](https://toowl.my.id/en/hijriah/): through the browser's `islamic-umalqura` Intl calendar, plus a year of Islamic holidays; notes that official Kemenag dates may differ by a day
-- [Zakat Calculator](https://toowl.my.id/en/zakat/): income, wealth, gold/silver and fitrah zakat; nisab from a gold price you enter (nothing fetched), formulas shown
-- [Used Phone/Laptop Check](https://toowl.my.id/en/cek-perangkat/): tick through screen (dead pixels), touch, speaker, mic, camera, vibration, sensor and keyboard tests, then copy a summary
-- [Digital Tasbih](https://toowl.my.id/en/tasbih/): big tap counter with 33/99/free/custom targets, vibration at the target, keyboard shortcuts, history in localStorage
-- [Number to Words](https://toowl.my.id/en/terbilang/): numbers to Indonesian or English words with rupiah/sen suffix and letter-case options
-- [QRIS Amount](https://toowl.my.id/en/qris/): read your shop's static QRIS (image or camera) and add an amount (tag 54, dynamic flag, CRC-16 recomputed) for a ready-to-scan QR; PNG/SVG
-- [Letter Generator](https://toowl.my.id/en/surat/): job application, absence, power of attorney, statement and resignation letters as PDF (pdf-lib) or Word (docx), last entry kept on the device
-- [CV Builder](https://toowl.my.id/en/cv/): one-column, ATS-friendly CV with real text and standard headings, reorderable sections, three layouts, Indonesian and English samples, PDF (pdf-lib) or Word (docx), data in localStorage and JSON export/import
-- [Case Converter](https://toowl.my.id/en/ubah-huruf/): UPPERCASE, lowercase, Title Case, Sentence case, collapse extra spaces, remove blank lines, join lines; one tap, then copy
-- [Selling Price & Cost Calculator](https://toowl.my.id/en/harga-jual/): unit cost from a production run, then the price from a target margin or markup after fees, discount and tax you enter; profit per unit and break-even, last entry kept on the device
-- [Shipping Labels](https://toowl.my.id/en/label-pengiriman/): sender saved once, recipients pasted from Excel/CSV, labels several per A4 sheet, one per A6 page or 100 × 150 mm stickers as PDF (pdf-lib)
-- [Twibbon Maker](https://toowl.my.id/en/twibbon/): your photo behind a twibbon frame (the organiser's transparent PNG, its window found automatically, or built-in 17 August, Ramadan, Teachers' Day, graduation and school-orientation templates with editable text); drag, pinch-zoom and turn, PNG/JPG at the frame's full size or share. Each template has its own page, e.g. [/twibbon-ramadan/](https://toowl.my.id/en/twibbon-ramadan/)
-- [Bulk Photo Watermark](https://toowl.my.id/en/watermark-foto/): logo or text on many product photos at once (position or repeating pattern, size, opacity), processed in a Web Worker, metadata dropped, downloaded as ZIP
-- [Barcode Generator](https://toowl.my.id/en/barcode/): EAN-13, EAN-8, UPC-A, Code 128 and Code 39 with automatic check digit, PNG/SVG download and a print-ready A4 label sheet (pdf-lib), in-house encoders
-- [Receipt & Invoice](https://toowl.my.id/en/kwitansi/): PDF receipt or invoice with items, discount and tax, amount in words from Terbilang, last entry kept on the device (pdf-lib)
-- [Loan Instalment Calculator](https://toowl.my.id/en/cicilan/): flat or annuity interest, month-by-month schedule, total interest, CSV export
-- [True Loan Interest Calculator](https://toowl.my.id/en/bunga-pinjaman/): flat rate and upfront fees as a real APR, compare two offers, OJK daily-cap warning
-- [Fuel Cost & Vehicle Tax Calculator](https://toowl.my.id/en/bbm-kendaraan/): trip fuel cost split between people, yearly STNK tax and 5-yearly plate renewal estimate
-- [Building Materials Calculator](https://toowl.my.id/en/bahan-bangunan/): tiles by the box, paint, bricks or AAC blocks, cement and sand from a room's size
-- [Emergency Fund & Retirement](https://toowl.my.id/en/dana-darurat/): emergency fund target and when you reach it, retirement fund and monthly saving
-- [VAT & Small-Business Tax Calculator](https://toowl.my.id/en/pajak-umkm/): add or split out VAT, 0.5% final tax by month with the Rp500 million allowance
-- [Report Card Average](https://toowl.my.id/en/nilai-rapor/): weighted averages, final-exam score needed, per-semester report averages for SNBP
-- [Money Diary](https://toowl.my.id/en/catatan-keuangan/): income and spending with budgets, receipt photo OCR, charts, Excel/PDF, data on your device
-- [IOU & Debt Tracker](https://toowl.my.id/en/utang-piutang/): lent, repaid and due per person, polite WhatsApp reminders, proof photos
-- [Group Fund & Arisan](https://toowl.my.id/en/kas/): dues ticked per period, cash in and out, WhatsApp-ready reports, fair arisan draw
-- [GPA Calculator](https://toowl.my.id/en/ipk/): semester GPA and cumulative GPA from credits × letter grades (A/AB/B or A/A-/B+ scale), "what average do I need for GPA X" simulation, weighted report-card average, saved on the device
-- [Weton Calculator](https://toowl.my.id/en/weton/): date → Javanese market day (Legi/Pahing/Pon/Wage/Kliwon), neptu, wuku and Javanese date, plus finding dates for a given weton; calendar arithmetic only, checked against known dates
-- [NIK Checker](https://toowl.my.id/en/cek-nik/): reads the 16-digit NIK layout (province, regency, district from a bundled 2025 region table, birth date, sex = day + 40 for women); format only, nothing stored or sent
-- [Savings & Investment Calculator](https://toowl.my.id/en/tabungan/): compound interest on a deposit (compounding frequency, optional 20% interest tax), regular monthly saving, monthly amount for a target, SVG growth chart and year table
-- [Bill Split](https://toowl.my.id/en/patungan/): split a group bill per item or equally, tax and service shared proportionally, exact rounding (largest remainder), summary for WhatsApp
-- [Random Draw & Arisan](https://toowl.my.id/en/undian/): unbiased `crypto.getRandomValues` name draw with a short animation, arisan mode that excludes earlier winners until everyone has had a turn, history in localStorage
-- [Islamic Inheritance Calculator](https://toowl.my.id/en/kalkulator-waris/): faraid shares for every heir, who is excluded, 'aul and radd, rupiah per person
-- [Take-Home Pay Calculator](https://toowl.my.id/en/gaji-bersih/): gross to net salary with PPh 21 (Article 17 brackets, PTKP), BPJS health, JHT and pension; rates in one source file
-- [Electricity Token Calculator](https://toowl.my.id/en/token-listrik/): PLN prepaid amount to estimated kWh by tariff class after PPJ, admin fee and VAT, with days left from daily use; tariffs in one source file
-- [THR & Overtime Calculator](https://toowl.my.id/en/thr-lembur/): full or prorated THR and PP 35/2021 overtime (working day vs holiday, 5- or 6-day week) with an hour-by-hour breakdown; rules in one source file
-- [Severance Pay Calculator](https://toowl.my.id/en/pesangon/): severance, long-service award and entitlements under PP 35/2021 for each reason for termination, with the formula and article shown; rules in one source file
-- [Child Growth Chart & Stunting Check](https://toowl.my.id/en/kurva-tumbuh/): WHO 0–5 year z-scores (weight, length/height, BMI, head) with the Permenkes 2/2020 categories, growth curves and a history kept on the device; WHO LMS tables in one data file
-- [WhatsApp Link](https://toowl.my.id/en/link-wa/): number (08…, +62…) and optional message to a `wa.me` chat link, copy button and QR (reuses the QR generator); the number is remembered only if you ask
-- [Percentage & Discount Calculator](https://toowl.my.id/en/persen/): X% of Y, what percent, percent change and stacked discounts with a step table (50% + 20% = 60%)
-- [Which Is Cheaper](https://toowl.my.id/en/mana-lebih-murah/): compare packs on one unit price (g/kg/ml/L/pcs, pieces per pack), cheapest marked with the percent difference
-- [Encode / Decode](https://toowl.my.id/en/encode-decode/): Base64 (UTF-8, URL-safe), URL encode, HTML entities and JWT decoding (header + payload, no signature check)
-- [UUID Generator](https://toowl.my.id/en/uuid/): v4 and time-ordered v7 from `crypto.getRandomValues`, up to 1000 at once, with format options
-- [Text Compare](https://toowl.my.id/en/text-diff/): line and word diff with colours, unified or side by side
-- [Whiteboard](https://toowl.my.id/en/whiteboard/): pressure-sensitive pen, shapes, text, multiple pages, export to PNG/PDF
-- [Pregnancy Due Date Calculator](https://toowl.my.id/en/hpl/): due date from the last period (Naegele's rule, adjustable cycle) or an ultrasound, with gestational age, trimester and milestones; an estimate only
-- [Fertile Window & Period Calculator](https://toowl.my.id/en/masa-subur/): ovulation, fertile window and next period from one or several period dates, on a three-month calendar; calendar-method estimate only, dates kept on the device
-- [Colour Blindness Test](https://toowl.my.id/en/tes-buta-warna/): red-green and blue-yellow dot plates generated on the device, with an estimated result; a rough screening, not an official test
-- [Typing Test](https://toowl.my.id/en/tes-mengetik/): 15/30/60 second tests with common Indonesian or English words, words per minute and accuracy, mistakes highlighted, history and records kept on the device; the clock is read from `performance.now()`, not an interval
-- [Batch Rename Files](https://toowl.my.id/en/batch-rename/): name pattern with running number, original name, file date or EXIF photo date, live preview, downloaded as a ZIP of renamed copies
-- [Scoreboard](https://toowl.my.id/en/papan-skor/): two to six teams with names and colours, tap to add and swipe to subtract, sets/rounds, stopwatch or countdown, full screen with Wake Lock, saved on the device
-- [Teleprompter](https://toowl.my.id/en/teleprompter/): scrolling script with speed, font size and margin, mirror mode, 3-2-1 countdown, keyboard control, full screen with Wake Lock
-- [BMI & Ideal Weight](https://toowl.my.id/en/bmi/): BMI with Asia-Pacific, Kemenkes or WHO categories, healthy weight range and daily calories (Mifflin-St Jeor); cut-offs in one data file
+- [Merge & Split Excel/CSV](https://lab.covatom.com/merge-excel/): stack many files or sheets into one (columns matched by title, optional source column) or split a sheet by the values of a column into sheets or a ZIP of `.xlsx`/`.csv`
+- [Notes](https://lab.covatom.com/notes/): Markdown with live checklists, saved in the browser, JSON backup/restore
+- [Calculator](https://lab.covatom.com/calculator/): basic and scientific, with its own expression parser (no `eval`)
+- [Encrypt & Decrypt File](https://lab.covatom.com/encrypt-file/): lock any file with a password (WebCrypto AES-256-GCM, PBKDF2-SHA-256 600k iterations, random salt), original name kept inside; forgotten passwords cannot be recovered
+- [Document Vault](https://lab.covatom.com/brankas/): keep ID, KK, BPJS and policy photos/PDFs in this browser (IndexedDB), encrypted per file with AES-256-GCM (PBKDF2-SHA-256 600k iterations, fresh IV each), auto-locks when the tab is hidden, encrypted backup/restore as one file; forgotten passwords cannot be recovered
+- [Password Generator](https://lab.covatom.com/password-generator/): random passwords and Indonesian/English passphrases from `crypto.getRandomValues`, plus a strength check with estimated guessing time
+- [Word Counter](https://lab.covatom.com/word-counter/): words, characters, sentences, paragraphs, reading/speaking time and per-platform character limits
+- [Unit Converter](https://lab.covatom.com/unit-converter/): length, weight (ons, quintal), area (hectare, are, tumbak), volume, temperature, speed and data
+- [Date Calculator](https://lab.covatom.com/date-calculator/): exact age, days between dates, working days with bundled Indonesian public holidays, add/subtract time
+- [Prayer Times](https://lab.covatom.com/jadwal-sholat/): daily and monthly times from a bundled city list or GPS, computed from the sun's position (Kemenag angles: Fajr 20°, Isha 18°, Asr 1×, 2-minute margin), printable; no API
+- [Qibla Direction](https://lab.covatom.com/arah-kiblat/): great-circle bearing to the Kaaba plus a live phone compass via `DeviceOrientationEvent` (iOS permission, calibration warning)
+- [Hijri ⇄ Gregorian Converter](https://lab.covatom.com/hijriah/): through the browser's `islamic-umalqura` Intl calendar, plus a year of Islamic holidays; notes that official Kemenag dates may differ by a day
+- [Zakat Calculator](https://lab.covatom.com/zakat/): income, wealth, gold/silver and fitrah zakat; nisab from a gold price you enter (nothing fetched), formulas shown
+- [Used Phone/Laptop Check](https://lab.covatom.com/cek-perangkat/): tick through screen (dead pixels), touch, speaker, mic, camera, vibration, sensor and keyboard tests, then copy a summary
+- [Digital Tasbih](https://lab.covatom.com/tasbih/): big tap counter with 33/99/free/custom targets, vibration at the target, keyboard shortcuts, history in localStorage
+- [Number to Words](https://lab.covatom.com/terbilang/): numbers to Indonesian or English words with rupiah/sen suffix and letter-case options
+- [QRIS Amount](https://lab.covatom.com/qris/): read your shop's static QRIS (image or camera) and add an amount (tag 54, dynamic flag, CRC-16 recomputed) for a ready-to-scan QR; PNG/SVG
+- [Letter Generator](https://lab.covatom.com/surat/): job application, absence, power of attorney, statement and resignation letters as PDF (pdf-lib) or Word (docx), last entry kept on the device
+- [CV Builder](https://lab.covatom.com/cv/): one-column, ATS-friendly CV with real text and standard headings, reorderable sections, three layouts, Indonesian and English samples, PDF (pdf-lib) or Word (docx), data in localStorage and JSON export/import
+- [Case Converter](https://lab.covatom.com/ubah-huruf/): UPPERCASE, lowercase, Title Case, Sentence case, collapse extra spaces, remove blank lines, join lines; one tap, then copy
+- [Selling Price & Cost Calculator](https://lab.covatom.com/harga-jual/): unit cost from a production run, then the price from a target margin or markup after fees, discount and tax you enter; profit per unit and break-even, last entry kept on the device
+- [Shipping Labels](https://lab.covatom.com/label-pengiriman/): sender saved once, recipients pasted from Excel/CSV, labels several per A4 sheet, one per A6 page or 100 × 150 mm stickers as PDF (pdf-lib)
+- [Twibbon Maker](https://lab.covatom.com/twibbon/): your photo behind a twibbon frame (the organiser's transparent PNG, its window found automatically, or built-in 17 August, Ramadan, Teachers' Day, graduation and school-orientation templates with editable text); drag, pinch-zoom and turn, PNG/JPG at the frame's full size or share. Each template has its own page, e.g. [/twibbon-ramadan/](https://lab.covatom.com/twibbon-ramadan/)
+- [Bulk Photo Watermark](https://lab.covatom.com/watermark-foto/): logo or text on many product photos at once (position or repeating pattern, size, opacity), processed in a Web Worker, metadata dropped, downloaded as ZIP
+- [Barcode Generator](https://lab.covatom.com/barcode/): EAN-13, EAN-8, UPC-A, Code 128 and Code 39 with automatic check digit, PNG/SVG download and a print-ready A4 label sheet (pdf-lib), in-house encoders
+- [Receipt & Invoice](https://lab.covatom.com/kwitansi/): PDF receipt or invoice with items, discount and tax, amount in words from Terbilang, last entry kept on the device (pdf-lib)
+- [Loan Instalment Calculator](https://lab.covatom.com/cicilan/): flat or annuity interest, month-by-month schedule, total interest, CSV export
+- [True Loan Interest Calculator](https://lab.covatom.com/bunga-pinjaman/): flat rate and upfront fees as a real APR, compare two offers, OJK daily-cap warning
+- [Fuel Cost & Vehicle Tax Calculator](https://lab.covatom.com/bbm-kendaraan/): trip fuel cost split between people, yearly STNK tax and 5-yearly plate renewal estimate
+- [Building Materials Calculator](https://lab.covatom.com/bahan-bangunan/): tiles by the box, paint, bricks or AAC blocks, cement and sand from a room's size
+- [Emergency Fund & Retirement](https://lab.covatom.com/dana-darurat/): emergency fund target and when you reach it, retirement fund and monthly saving
+- [VAT & Small-Business Tax Calculator](https://lab.covatom.com/pajak-umkm/): add or split out VAT, 0.5% final tax by month with the Rp500 million allowance
+- [Report Card Average](https://lab.covatom.com/nilai-rapor/): weighted averages, final-exam score needed, per-semester report averages for SNBP
+- [Money Diary](https://lab.covatom.com/catatan-keuangan/): income and spending with budgets, receipt photo OCR, charts, Excel/PDF, data on your device
+- [IOU & Debt Tracker](https://lab.covatom.com/utang-piutang/): lent, repaid and due per person, polite WhatsApp reminders, proof photos
+- [Group Fund & Arisan](https://lab.covatom.com/kas/): dues ticked per period, cash in and out, WhatsApp-ready reports, fair arisan draw
+- [GPA Calculator](https://lab.covatom.com/ipk/): semester GPA and cumulative GPA from credits × letter grades (A/AB/B or A/A-/B+ scale), "what average do I need for GPA X" simulation, weighted report-card average, saved on the device
+- [Weton Calculator](https://lab.covatom.com/weton/): date → Javanese market day (Legi/Pahing/Pon/Wage/Kliwon), neptu, wuku and Javanese date, plus finding dates for a given weton; calendar arithmetic only, checked against known dates
+- [NIK Checker](https://lab.covatom.com/cek-nik/): reads the 16-digit NIK layout (province, regency, district from a bundled 2025 region table, birth date, sex = day + 40 for women); format only, nothing stored or sent
+- [Savings & Investment Calculator](https://lab.covatom.com/tabungan/): compound interest on a deposit (compounding frequency, optional 20% interest tax), regular monthly saving, monthly amount for a target, SVG growth chart and year table
+- [Bill Split](https://lab.covatom.com/patungan/): split a group bill per item or equally, tax and service shared proportionally, exact rounding (largest remainder), summary for WhatsApp
+- [Random Draw & Arisan](https://lab.covatom.com/undian/): unbiased `crypto.getRandomValues` name draw with a short animation, arisan mode that excludes earlier winners until everyone has had a turn, history in localStorage
+- [Islamic Inheritance Calculator](https://lab.covatom.com/kalkulator-waris/): faraid shares for every heir, who is excluded, 'aul and radd, rupiah per person
+- [Take-Home Pay Calculator](https://lab.covatom.com/gaji-bersih/): gross to net salary with PPh 21 (Article 17 brackets, PTKP), BPJS health, JHT and pension; rates in one source file
+- [Electricity Token Calculator](https://lab.covatom.com/token-listrik/): PLN prepaid amount to estimated kWh by tariff class after PPJ, admin fee and VAT, with days left from daily use; tariffs in one source file
+- [THR & Overtime Calculator](https://lab.covatom.com/thr-lembur/): full or prorated THR and PP 35/2021 overtime (working day vs holiday, 5- or 6-day week) with an hour-by-hour breakdown; rules in one source file
+- [Severance Pay Calculator](https://lab.covatom.com/pesangon/): severance, long-service award and entitlements under PP 35/2021 for each reason for termination, with the formula and article shown; rules in one source file
+- [Child Growth Chart & Stunting Check](https://lab.covatom.com/kurva-tumbuh/): WHO 0–5 year z-scores (weight, length/height, BMI, head) with the Permenkes 2/2020 categories, growth curves and a history kept on the device; WHO LMS tables in one data file
+- [WhatsApp Link](https://lab.covatom.com/link-wa/): number (08…, +62…) and optional message to a `wa.me` chat link, copy button and QR (reuses the QR generator); the number is remembered only if you ask
+- [Percentage & Discount Calculator](https://lab.covatom.com/persen/): X% of Y, what percent, percent change and stacked discounts with a step table (50% + 20% = 60%)
+- [Which Is Cheaper](https://lab.covatom.com/mana-lebih-murah/): compare packs on one unit price (g/kg/ml/L/pcs, pieces per pack), cheapest marked with the percent difference
+- [Encode / Decode](https://lab.covatom.com/encode-decode/): Base64 (UTF-8, URL-safe), URL encode, HTML entities and JWT decoding (header + payload, no signature check)
+- [UUID Generator](https://lab.covatom.com/uuid/): v4 and time-ordered v7 from `crypto.getRandomValues`, up to 1000 at once, with format options
+- [Text Compare](https://lab.covatom.com/text-diff/): line and word diff with colours, unified or side by side
+- [Whiteboard](https://lab.covatom.com/whiteboard/): pressure-sensitive pen, shapes, text, multiple pages, export to PNG/PDF
+- [Pregnancy Due Date Calculator](https://lab.covatom.com/hpl/): due date from the last period (Naegele's rule, adjustable cycle) or an ultrasound, with gestational age, trimester and milestones; an estimate only
+- [Fertile Window & Period Calculator](https://lab.covatom.com/masa-subur/): ovulation, fertile window and next period from one or several period dates, on a three-month calendar; calendar-method estimate only, dates kept on the device
+- [Colour Blindness Test](https://lab.covatom.com/tes-buta-warna/): red-green and blue-yellow dot plates generated on the device, with an estimated result; a rough screening, not an official test
+- [Typing Test](https://lab.covatom.com/tes-mengetik/): 15/30/60 second tests with common Indonesian or English words, words per minute and accuracy, mistakes highlighted, history and records kept on the device; the clock is read from `performance.now()`, not an interval
+- [Batch Rename Files](https://lab.covatom.com/batch-rename/): name pattern with running number, original name, file date or EXIF photo date, live preview, downloaded as a ZIP of renamed copies
+- [Scoreboard](https://lab.covatom.com/papan-skor/): two to six teams with names and colours, tap to add and swipe to subtract, sets/rounds, stopwatch or countdown, full screen with Wake Lock, saved on the device
+- [Teleprompter](https://lab.covatom.com/teleprompter/): scrolling script with speed, font size and margin, mirror mode, 3-2-1 countdown, keyboard control, full screen with Wake Lock
+- [BMI & Ideal Weight](https://lab.covatom.com/bmi/): BMI with Asia-Pacific, Kemenkes or WHO categories, healthy weight range and daily calories (Mifflin-St Jeor); cut-offs in one data file
 
 **Emergency**
-- [SOS & Flashlight](https://toowl.my.id/en/sos/): phone torch (Chrome Android) blinking Morse SOS, flashing white screen, siren from Web Audio, plain flashlight mode, screen Wake Lock; screen only on iPhone
-- [Emergency Info](https://toowl.my.id/en/darurat/): Indonesian emergency numbers as `tel:` buttons (list and check date in one data file), and GPS location as text with a map link via Share or WhatsApp, with accuracy shown
-- [Medical ID Card (ICE)](https://toowl.my.id/en/kartu-medis/): blood type, allergies, medication, conditions and emergency contact kept on the device, exported as a lock screen wallpaper PNG with the card placed below the clock area
-- [CPR Guide](https://toowl.my.id/en/cpr/): 100–120/min beat (metronome click), 30 : 2 or hands-only count, short illustrated steps, call-112-first reminder, Wake Lock; follows AHA/PMI and is not a substitute for training
-- [First Aid Guide](https://toowl.my.id/en/p3k/): illustrated step cards for choking (incl. infants), burns, bleeding, fainting, seizures, snake bites and fractures; 112/119 button always visible; text and sources in one data file, follows PMI/WHO and is not a substitute for training
-- [Fake Call](https://toowl.my.id/en/panggilan-palsu/): mock incoming-call screen with custom caller name, Web Audio ringtone and vibration, instant or timed, full screen with Wake Lock and a running call timer
+- [SOS & Flashlight](https://lab.covatom.com/sos/): phone torch (Chrome Android) blinking Morse SOS, flashing white screen, siren from Web Audio, plain flashlight mode, screen Wake Lock; screen only on iPhone
+- [Emergency Info](https://lab.covatom.com/darurat/): Indonesian emergency numbers as `tel:` buttons (list and check date in one data file), and GPS location as text with a map link via Share or WhatsApp, with accuracy shown
+- [Medical ID Card (ICE)](https://lab.covatom.com/kartu-medis/): blood type, allergies, medication, conditions and emergency contact kept on the device, exported as a lock screen wallpaper PNG with the card placed below the clock area
+- [CPR Guide](https://lab.covatom.com/cpr/): 100–120/min beat (metronome click), 30 : 2 or hands-only count, short illustrated steps, call-112-first reminder, Wake Lock; follows AHA/PMI and is not a substitute for training
+- [First Aid Guide](https://lab.covatom.com/p3k/): illustrated step cards for choking (incl. infants), burns, bleeding, fainting, seizures, snake bites and fractures; 112/119 button always visible; text and sources in one data file, follows PMI/WHO and is not a substitute for training
+- [Fake Call](https://lab.covatom.com/panggilan-palsu/): mock incoming-call screen with custom caller name, Web Audio ringtone and vibration, instant or timed, full screen with Wake Lock and a running call timer
 
 The [Indonesian README](README.id.md) has a longer per-tool table with every option and limitation.
 
@@ -266,7 +266,7 @@ packages/screen-recorder/  the same tool source built as an npm package / web co
   reload on static hosting never 404s. Old `#/<slug>` links are rewritten on load.
 - **A fast, one-box home page.** On a laptop it is a command palette that lists recent and popular
   tools; on a phone, tiles and categories with a search dock at the bottom. The full catalogue
-  lives at [`/all/`](https://toowl.my.id/en/all/). Motion is CSS only: no animation library and
+  lives at [`/all/`](https://lab.covatom.com/all/). Motion is CSS only: no animation library and
   no per-frame JavaScript.
 - **Design.** Near-black with one acid-lime accent, Geist sans and mono served from the site
   itself (never a font CDN), dark by default with a light theme in the header.
@@ -309,7 +309,7 @@ npm run build:ios        # build for the iOS app and copy it into ios/ (then ope
 The iOS app (App Store) bundles this same build with Capacitor; build, signing and
 submission are described in [docs/IOS.md](docs/IOS.md).
 
-The site is served from the domain root (custom domain `toowl.my.id` on GitHub Pages), so a local
+The site is served from the domain root (custom domain `lab.covatom.com` on GitHub Pages), so a local
 build matches production. Every push to `main` is built and deployed by
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
@@ -346,7 +346,7 @@ third-party service.
   HEIC images open only in Safari.
 
 **Known limitations**, also stated in each tool: the PDF converters need a text layer, so scanned PDFs
-come out as images (use [OCR](https://toowl.my.id/en/ocr/) on a photo or screenshot instead);
+come out as images (use [OCR](https://lab.covatom.com/ocr/) on a photo or screenshot instead);
 legacy `.doc`, `.ppt` and `.xls` are not supported; Excel to PDF and Watermark PDF write text with
 PDF's built-in Helvetica, so non-Latin scripts do not render correctly.
 
@@ -357,7 +357,7 @@ add `&theme=light|dark` and `&lang=en|id` as needed.
 
 ```html
 <iframe
-  src="https://toowl.my.id/#/screen-recorder?embed&lang=en"
+  src="https://lab.covatom.com/#/screen-recorder?embed&lang=en"
   title="Screen Recorder"
   style="width: 100%; height: 760px; border: 0; border-radius: 16px"
   allow="display-capture; microphone; camera; clipboard-write; fullscreen; picture-in-picture"
@@ -406,7 +406,7 @@ real files and on the outputs they produce.
 In short: you may use, study, change and share the code, including commercially, but if you
 distribute it or run a modified version for others over a network (a site, an app, an embedded
 package), you must publish your complete source under the AGPL too. Embedding a tool from
-toowl.my.id with an `<iframe>` does not put your own site under the AGPL.
+lab.covatom.com with an `<iframe>` does not put your own site under the AGPL.
 
 **Commercial licence.** If you want to use toowl's code in a closed-source product without the
 AGPL's obligations, a commercial licence is available; contact me through
