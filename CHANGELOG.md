@@ -3,6 +3,11 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-04 — Paket bisnis dan dokumen
+
+- **8 tool bisnis dan dokumen jadi paket** (elemen + API headless): Harga Jual & HPP (`<selling-price-calculator>`), BMI (`<bmi-calculator>`), Label Pengiriman (`<shipping-label>`), Generator Surat (`<letter-generator>`), Pembuat CV (`<cv-builder>`), Gabung & Pisah Excel (`<merge-excel>`), Excel ⇄ CSV ⇄ JSON (`<convert-excel>`) dan ZIP (`<zip-archiver>`). Logikanya sudah di file `.ts` sendiri; pdf-lib, docx, ExcelJS dan JSZip (MIT) dicatat di `THIRD-PARTY-NOTICES.md`. API ZIP hanya membuat ZIP (membuka ZIP ada di elemen, karena hasilnya objek JSZip). Paket jadi 112, plugin WordPress Pro ter-build dengan 104 tool (ZIP di Gumroad belum di-upload ulang).
+- **Harga Jual**: pilihan satuan % / Rp di biaya potongan tidak lagi memakan seluruh lebar sehingga kotak angkanya tinggal 26 px (juga di situs).
+
 ## 2026-12-04 — Panduan (guides) untuk SEO internasional
 
 - Bagian baru **/guides/**: artikel how-to English, satu per tool, halaman statis (cepat, terbaca crawler) dengan data Article + Breadcrumb untuk Google, masuk sitemap; dibuat `scripts/guides.mjs` dari `content/guides/<slug>/index.md` + screenshot asli tool.

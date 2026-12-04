@@ -2300,6 +2300,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Isian → PDF / Word',
     badge: 'Baru',
     component: lazy(() => import('./surat/Surat')),
+    package: { name: '@chalidade/surat', element: 'letter-generator', dir: 'surat', published: false },
   },
   {
     slug: 'ubah-huruf',
@@ -2345,6 +2346,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Isian → PDF / Word',
     badge: 'Baru',
     component: lazy(() => import('./cv/Cv')),
+    package: { name: '@chalidade/cv', element: 'cv-builder', dir: 'cv', published: false },
   },
   {
     slug: 'token-listrik',
@@ -2454,6 +2456,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Berat + Tinggi → BMI',
     badge: 'Baru',
     component: lazy(() => import('./bmi/Bmi.tsx')),
+    package: { name: '@chalidade/bmi', element: 'bmi-calculator', dir: 'bmi', published: false },
   },
   {
     slug: 'sos',
@@ -2537,6 +2540,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Biaya → Harga jual',
     badge: 'Baru',
     component: lazy(() => import('./harga-jual/HargaJual')),
+    package: { name: '@chalidade/harga-jual', element: 'selling-price-calculator', dir: 'harga-jual', published: false },
     faq: [
       { q: 'Apa beda margin dan markup?', a: 'Markup adalah laba dibagi HPP, margin adalah laba dibagi harga jual. Markup 100% sama dengan margin 50%. Kalkulator ini menghitung keduanya dan kamu pilih salah satu sebagai target.' },
       { q: 'Bagaimana menghitung harga jual di Shopee atau Tokopedia?', a: 'Isi biaya produksi dan jumlahnya untuk mendapat HPP, lalu isi potongan admin, biaya layanan, dan diskon sesuai tarif tokomu saat ini. Tarif tidak ditanam di sini karena sering berubah.' },
@@ -2552,6 +2556,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Daftar penerima → PDF',
     badge: 'Baru',
     component: lazy(() => import('./label-pengiriman/LabelPengiriman')),
+    package: { name: '@chalidade/label-pengiriman', element: 'shipping-label', dir: 'label-pengiriman', published: false },
     faq: [
       { q: 'Bagaimana mencetak banyak label alamat sekaligus?', a: 'Isi data pengirim, tempel daftar penerima dari Excel (nama, telepon, alamat), pilih ukuran label, lalu unduh PDF dan cetak dengan skala 100%.' },
     ],
@@ -2731,6 +2736,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'XLSX / CSV → XLSX / CSV / ZIP',
     badge: 'Baru',
     component: lazy(() => import('./merge-excel/MergeExcel')),
+    package: { name: '@chalidade/merge-excel', element: 'merge-excel', dir: 'merge-excel', published: false },
   },  {
     slug: 'convert-excel',
     category: 'productivity',
@@ -2741,6 +2747,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'XLSX / CSV / JSON ⇄ XLSX / CSV / JSON',
     badge: 'Baru',
     component: lazy(() => import('./convert-excel/ConvertExcel')),
+    package: { name: '@chalidade/convert-excel', element: 'convert-excel', dir: 'convert-excel', published: false },
     faq: [
       { q: 'CSV hasil ubahan berantakan saat dibuka di Excel?', a: 'Excel dengan pengaturan bahasa Indonesia memakai titik koma sebagai pemisah. Pilih “Titik koma ;” sebelum mengunduh.' },
       { q: 'Nomor HP atau kode yang diawali 0 hilang nol-nya?', a: 'Tidak. Angka yang diawali 0 (0812…, 007) tetap disimpan sebagai teks; angka biasa jadi angka.' },
@@ -2784,6 +2791,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'File / folder ⇄ ZIP',
     badge: 'Baru',
     component: lazy(() => import('./zip/Zip.tsx')),
+    package: { name: '@chalidade/zip', element: 'zip-archiver', dir: 'zip', published: false },
     faq: [
       { q: 'Bagaimana membuat file ZIP dari banyak file atau folder?', a: 'Pilih “Buat ZIP”, tarik file atau pilih folder, atur nama dan tingkat pemampatan, lalu unduh. Tidak ada yang diunggah.' },
       { q: 'Bagaimana membuka file ZIP tanpa aplikasi?', a: 'Pilih “Buka ZIP”, buka filenya, lalu ambil isinya satu per satu.' },
