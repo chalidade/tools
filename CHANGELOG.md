@@ -3,6 +3,22 @@
 Catatan harian apa yang berubah di [tools](https://toowl.my.id/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-04 — Kalkulator sehari-hari & catatan keuangan
+
+Sembilan tool baru (batch Hari 45 dan sebagian 45i); total sekarang **188 tools**. Tarif dan koefisien tiap kalkulator ada di satu file data dengan sumber dan tanggalnya.
+
+- **Kalkulator Pinjaman & Bunga Asli** (`/bunga-pinjaman/`): bunga flat/efektif per bulan atau tahun dan biaya dipotong di depan → bunga efektif (IRR dari uang yang diterima), APR dan majemuk; mode pinjol harian sekali bayar; tabel sisa utang sebenarnya; bandingkan dua tawaran; peringatan batas OJK 0,1%/hari konsumtif dan 0,067%/hari produktif (SEOJK 19/2023, berlaku 2026).
+- **Kalkulator BBM & Pajak Kendaraan** (`/bbm-kendaraan/`): harga BBM Pertamina per 1 Des 2026 (bisa diubah), jarak, konsumsi, pulang-pergi, tol, dibagi beberapa orang; pajak STNK dari NJKB × bobot × tarif progresif (preset DKI 2–6% dan batas UU HKPD 1,2% + opsen 66%), SWDKLLJ, STNK/TNKB 5 tahunan (PP 76/2020).
+- **Kalkulator Bahan Bangunan** (`/bahan-bangunan/`): keramik per dus, cat per lapis (opsional plafon), bata merah ½ bata atau hebel, plester dan acian; koefisien AHSP (Permen PUPR 8/2023), cadangan dan ukuran sak semen bisa diatur.
+- **Dana Darurat & Pensiun** (`/dana-darurat/`): target 3–12× pengeluaran sesuai status dan bulan tercapai; dana pensiun dengan inflasi sebelum dan selama pensiun, setoran bulanan dari rumus Kalkulator Tabungan (`savings.ts`).
+- **Kalkulator PPN & Pajak UMKM** (`/pajak-umkm/`): tambah/pisahkan PPN (12% × DPP 11/12 = 11%, barang mewah 12%, atau tarif lain); PPh final 0,5% per bulan (PP 55/2022 jo. PP 20/2026) dengan omzet bebas Rp500 juta untuk orang pribadi, peringatan di atas Rp4,8 miliar, rekap salin/CSV.
+- **Nilai Rapor & Rata-rata** (`/nilai-rapor/`): komponen dan bobot bebas, nilai UAS minimal untuk KKM/target, tabel rapor semester 1–5/1–6 untuk SNBP dengan tren.
+- **Catatan Keuangan** (`/catatan-keuangan/`): pemasukan/pengeluaran, kategori dan dompet bisa diubah, budget per kategori dengan peringatan, grafik per kategori dan 6 bulan, cari dan filter, ekspor Excel dan cetak/PDF. **Foto nota**: deteksi tepi Scan Dokumen → OCR `ind+eng` → tebakan toko, tanggal, total, dan item, selalu bisa dikoreksi; foto disimpan bersama transaksi. Parser diuji dengan teks struk minimarket dan SPBU; akurasi dengan foto struk asli belum diukur.
+- **Catatan Utang Piutang** (`/utang-piutang/`): per orang (dia berutang / saya berutang), pinjam lagi dan cicilan, sisa dan jatuh tempo, templat pesan WA yang sopan, foto bukti, ekspor Excel.
+- **Kas RT, Kas Kelas & Arisan** (`/kas/`): iuran per bulan/minggu dengan centang, kas masuk/keluar, saldo, laporan teks/gambar/PDF untuk grup WA, Excel; mode arisan memakai undian adil dari Undian (`draw.ts`) dengan riwayat putaran.
+- **Perbaikan OCR**: tesseract.js 7 memberi nama bahasa dari isi datanya saat inisialisasi (`l.data` seharusnya `l.code`), jadi OCR — Foto ke Teks macet di "Menyiapkan mesin OCR…". `ocr/engine.ts` sekarang mengambil skrip worker sekali dan menambalnya sebelum dijalankan; tool OCR dan foto nota kembali jalan.
+- Bersama: `src/components/tool/Form.tsx` (field angka, kartu hasil), `src/lib/ledger.ts` + `BackupBar` (cadangan/pulihkan satu file JSON termasuk foto, pengingat cadangan 14 hari, ekspor Excel, cetak).
+
 ## 2026-12-04 — Musik: DJ, alat musik, vokal & visual
 
 Tiga belas tool musik baru (batch Hari 45k–45m); total sekarang **179 tools**. Semua suara disintesis sendiri atau dari file/rekaman pengguna, tanpa sampel atau lagu berhak cipta.
