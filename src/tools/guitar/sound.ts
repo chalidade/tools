@@ -78,7 +78,7 @@ export function renderString(rate: number, freq: number, tone: Tone, out?: Float
 export class GuitarSynth {
   readonly ctx: AudioContext
   private input: GainNode
-  private master: GainNode
+  readonly master: GainNode
   private stage: AudioNode[] = []
   private tone: Tone = 'acoustic'
   private cache = new Map<string, AudioBuffer>()

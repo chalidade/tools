@@ -765,18 +765,18 @@ secara berkala (hapus data browser = data hilang), dan ekspor Excel/PDF.
 Web Audio dan DSP sendiri seperti tool musik lain (`src/lib/music.ts`);
 lagu dari file pengguna, tanpa sampel atau lagu berhak cipta bawaan.
 
-- [ ] **DJ Mixer** (`#/dj-mixer`): dua deck (buka file, waveform berjalan,
+- [x] **DJ Mixer** (`#/dj-mixer`): dua deck (buka file, waveform berjalan,
   play/cue, pitch/tempo ±8–50% dengan pengunci nada pakai `TimeStretch`),
   crossfader, EQ tiga band dan filter per deck, sync BPM dan beatgrid dari
   analisis `bpm-key` (di worker), loop 1/2/4/8 ketukan, hot cue, efek (echo,
   flanger, reverb), dan rekam hasil mix ke MP3/WAV. Tampilan lanskap layar
   penuh lewat `Stage`; kontrol sentuh di HP.
-- [ ] **Beat Maker / Launchpad** (`#/beat-maker`): grid 4×4/8×8 pad yang
+- [x] **Beat Maker / Launchpad** (`#/beat-maker`): grid 4×4/8×8 pad yang
   memutar loop dan one-shot sinkron ke tempo, sampel dibuat sendiri
   (sintesis drum dari `drums/sound.ts`, bass dan synth sederhana) atau
   direkam/dibuka pengguna; mode rekam pola, simpan proyek di perangkat, ekspor
   MP3/WAV. Layar penuh lewat `Stage`.
-- [ ] **Karaoke** (`#/karaoke`): buka lagu → hapus vokal dengan mesin
+- [x] **Karaoke** (`#/karaoke`): buka lagu → hapus vokal dengan mesin
   `vocal-remover` (opsional, WebGPU), ubah nada (dari Ubah Nada Lagu), lirik
   `.lrc` berjalan (buka file atau tempel lalu ketuk untuk menandai waktu),
   rekam suara dari mikrofon di atas musik dengan kompensasi latensi, unduh
@@ -784,17 +784,17 @@ lagu dari file pengguna, tanpa sampel atau lagu berhak cipta bawaan.
 
 ## Hari 45l — 2026-12-12 · Musik: alat musik
 
-- [ ] **Angklung & Gamelan** (`#/angklung`, `#/gamelan`): angklung satu
+- [x] **Angklung & Gamelan** (`#/angklung`, `#/gamelan`): angklung satu
   tombol per nada (diatonis/kromatis, getar berulang selama ditahan, mode
   kelas: tiap HP memegang satu nada dan dipandu nomor/warna), dan gamelan
   (saron, bonang, gong, kendang) laras slendro dan pelog dengan notasi angka.
   Suara sintesis modal sendiri; sebut sumber frekuensi laras yang dipakai.
   Lagu latihan dari lagu daerah/domain publik.
-- [ ] **Kalimba** (`#/kalimba`): 17 bilah (C mayor, bisa disetel ulang),
+- [x] **Kalimba** (`#/kalimba`): 17 bilah (C mayor, bisa disetel ulang),
   suara modal yang ditalakan sendiri, tampilan bilah seperti aslinya, notasi
   angka dan lagu latihan domain publik, rekam ke MP3. Layar penuh lewat
   `Stage`.
-- [ ] **Biola, Suling & Ukulele** (`#/biola`): ukulele dengan `pluck()`
+- [x] **Biola, Suling & Ukulele** (`#/biola`): ukulele dengan `pluck()`
   (kunci dan strum seperti Gitar), suling dan biola dengan sintesis (waveguide
   atau aditif dengan vibrato dan envelope gesek). Tulis jujur bahwa suara
   biola sintesis untuk latihan nada; kalau suatu saat ada sampel rekaman
@@ -803,29 +803,29 @@ lagu dari file pengguna, tanpa sampel atau lagu berhak cipta bawaan.
 
 ## Hari 45m — 2026-12-13 · Musik: vokal, notasi & visual
 
-- [ ] **Latihan Vokal** (`#/latihan-vokal`): nyanyi ke mikrofon → grafik
+- [x] **Latihan Vokal** (`#/latihan-vokal`): nyanyi ke mikrofon → grafik
   nada suara berjalan dibanding nada target (tangga nada, interval, atau
   melodi notasi angka), skor ketepatan dalam cent; tes jangkauan suara
   (nada terendah–tertinggi → sopran/alto/tenor/bariton/bass). Pakai ulang
   deteksi nada dari `guitar-tuner/pitch.ts`.
-- [ ] **Notasi Angka ⇄ Not Balok** (`#/not-angka`): tulis not angka (1–7,
+- [x] **Notasi Angka ⇄ Not Balok** (`#/not-angka`): tulis not angka (1–7,
   titik oktaf, garis nilai, tanda kres/mol, birama, do = C…B) → diputar
   dengan suara piano, ditampilkan sebagai not balok (renderer SVG sendiri,
   tanpa library GPL), transpos, dan cetak/PDF rapi ala buku lagu. Juga arah
   sebaliknya untuk melodi sederhana. Lagu contoh domain publik.
-- [ ] **Visualizer Audio ke Video** (`#/audio-visualizer`): lagu/podcast +
+- [x] **Visualizer Audio ke Video** (`#/audio-visualizer`): lagu/podcast +
   cover → video MP4 dengan waveform, batang spektrum, atau lingkaran bergerak,
   judul dan nama artis, ukuran 9:16/1:1/16:9. Dirender per frame di canvas
   dan di-encode lewat `src/lib/media.ts` (WebCodecs), audio ikut di-mux.
-- [ ] **Loop Station** (`#/loop-station`): 4 track rekam lapis demi lapis
+- [x] **Loop Station** (`#/loop-station`): 4 track rekam lapis demi lapis
   yang berputar sinkron (panjang loop dari rekaman pertama atau jumlah
   ketukan + metronom), overdub, undo, mute, volume per track, kompensasi
   latensi rekam, ekspor MP3/WAV.
-- [ ] **Soundboard** (`#/soundboard`): tombol efek suara dari rekaman atau
+- [x] **Soundboard** (`#/soundboard`): tombol efek suara dari rekaman atau
   file sendiri (plus beberapa bunyi sintesis bawaan: bel, tepuk, drumroll,
   buzzer benar/salah), warna dan nama per tombol, mode tahan/sekali/loop,
   pintasan keyboard, layar penuh. Tersimpan di perangkat.
-- [ ] **Spektrum & Generator Nada** (`#/spektrum`): spektrum frekuensi dan
+- [x] **Spektrum & Generator Nada** (`#/spektrum`): spektrum frekuensi dan
   spektrogram live dari mikrofon (atau file), nada dominan; generator nada
   sinus/kotak/gergaji, sapuan frekuensi, white/pink noise, dan tes kiri/kanan
   dan fase untuk speaker. Peringatan volume.
