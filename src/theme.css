@@ -158,6 +158,21 @@
   animation: page-in 0.28s var(--ease-out-soft) backwards;
 }
 
+/* A held instrument key shakes (angklung). Infinite while held, so it fills
+   nothing; off under reduced motion like the rest. */
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+@utility wiggle {
+  animation: wiggle 0.1s linear infinite;
+}
+
 /* Search home: the title folds away once the visitor types. */
 @utility fold {
   display: grid;
@@ -204,6 +219,9 @@
   .header-line,
   .fold {
     transition: none;
+  }
+  .wiggle {
+    animation: none;
   }
   ::view-transition-group(*),
   ::view-transition-old(*),

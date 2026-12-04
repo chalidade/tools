@@ -3,6 +3,24 @@
 Catatan harian apa yang berubah di [tools](https://toowl.my.id/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-04 — Musik: DJ, alat musik, vokal & visual
+
+Tiga belas tool musik baru (batch Hari 45k–45m); total sekarang **179 tools**. Semua suara disintesis sendiri atau dari file/rekaman pengguna, tanpa sampel atau lagu berhak cipta.
+
+- **DJ Mixer** (`/dj-mixer/`): dua deck dengan jam sendiri (posisi tepat sampel), waveform dan grid ketukan (BPM dari worker BPM & Kunci, fase dari sisir onset), tempo ±8/16/50% dengan kunci nada (render ulang WSOLA di latar), SYNC tempo+fase, loop ½–8 ketukan, 4 hot cue, EQ 3 band, filter LP/HP, crossfader equal-power, send echo/flanger/reverb, rekam mix.
+- **Beat Maker / Launchpad** (`/beat-maker/`): 16 pad loop/one-shot, loop menyala di awal birama, rekam pola ke 1/16 terdekat, swing, sampel sendiri di IndexedDB, proyek tersimpan.
+- **Karaoke** (`/karaoke/`): hapus vokal opsional lewat worker SCNet Penghapus Vokal, ubah nada (PitchShifter Ubah Nada), lirik `.lrc` berjalan atau tandai waktu dengan ketukan, rekam suara dengan kompensasi latensi, campuran offline + reverb ke MP3/WAV.
+- **Angklung Online** (`/angklung/`) dan **Gamelan Online** (`/gamelan/`): sintesis modal (`src/lib/modal.ts`); angklung bergetar selama ditahan, mode kelas satu HP satu nada (bisa digoyang), layar dirigen dari not angka; gamelan saron/bonang/gong/kempul/kendang laras slendro & pelog (cent perkiraan, sumber disebut) dengan pemutar balungan.
+- **Kalimba Online** (`/kalimba/`): 17 bilah bernot angka, glissando, setel ulang per bilah, lagu latihan domain publik yang dipandu.
+- **Biola, Suling & Ukulele** (`/biola/`): papan jari biola dengan penjarian posisi pertama, suling diatonis, ukulele memakai senar Karplus–Strong Gitar.
+- **Latihan Vokal** (`/latihan-vokal/`): grafik nada (detektor McLeod Stem Gitar) vs target tangga nada/interval/melodi, skor dalam sen, tes jangkauan suara.
+- **Not Angka ⇄ Not Balok** (`/not-angka/`): parser not angka bersama (`src/lib/not-angka.ts`), not balok SVG sendiri dengan angka di atasnya, putar, transpos, cetak/PDF; nama nada → not angka.
+- **Visualizer Audio ke Video** (`/audio-visualizer/`): batang/gelombang/lingkaran + cover → MP4 lewat Mediabunny.
+- **Loop Station** (`/loop-station/`): 4 track dipotong dari tangkapan mikrofon bertanda waktu sehingga tiap take tepat satu putaran; bebas atau birama dengan hitungan masuk, overdub, undo, mute, ekspor.
+- **Soundboard** (`/soundboard/`): tombol dari rekaman/file plus bunyi sintesis bawaan, mode sekali/tahan/loop, pintasan keyboard.
+- **Spektrum & Generator Nada** (`/spektrum/`): spektrum log + spektrogram dari mikrofon/file, nada dominan; generator nada, sapuan, white/pink noise, tes kiri/kanan dan fase.
+- Bersama: `MixRecorder` (rekam output instrumen ke WAV/MP3 lewat `src/lib/audio-tap.ts`), `src/lib/mic.ts`, `CipherNote`.
+
 ## 2026-12-03 — Paket keuangan
 
 - **8 tool keuangan jadi paket** (elemen + API headless): Tabungan (`<savings-calculator>`), Patungan (`<bill-splitter>`), Undian (`<name-draw>`), IPK (`<gpa-calculator>`), Kalkulator Waris (`<inheritance-calculator>`), Token Listrik (`<pln-token-calculator>`), THR & Lembur (`<thr-overtime-calculator>`) dan Pesangon (`<severance-calculator>`). Logikanya sudah di file `.ts` sendiri, jadi tidak ada yang dipindah. Paket jadi 104, plugin WordPress Pro ter-build dengan 96 tool (ZIP di Gumroad belum di-upload ulang).

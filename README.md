@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-166 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+179 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-toowl.my.id-c8f031)](https://toowl.my.id/)
@@ -40,7 +40,7 @@ browser's own media encoders, and a library is downloaded only when you open the
 
 ## Tools
 
-All 166, grouped the way the site groups them. Each name links to the live tool.
+All 179, grouped the way the site groups them. Each name links to the live tool.
 
 **Open Documents**
 - [PDF Reader](https://toowl.my.id/en/pdf-reader/): pages drawn by pdf.js with its text layer on top (select, copy, Ctrl+F), working links, password-protected PDFs, zoom, page jump, full screen
@@ -132,6 +132,19 @@ Each reader opens the other three formats too.
 - [Online Piano](https://toowl.my.id/en/piano/): all 88 keys with a minimap and 1–7 octave views; six synthesised voices (grand, electric piano, organ, harpsichord, strings, music box); practice mode with public-domain pieces, scales and any MIDI file you open (parsed in the browser), next-key highlighting, demo playback and a score; multi-touch, computer keyboard, Web MIDI, sustain, chord names
 - [Online Guitar](https://toowl.my.id/en/guitar/): Karplus–Strong strings with a fractional-delay all-pass (in tune to ~2 cents) and pick-position excitation, acoustic body / clean / overdriven amp; swipe-to-strum over generated chord shapes, capo, free fretboard, auto accompaniment patterns
 - [Online Drums](https://toowl.my.id/en/drums/): nine synthesised pads (808-style metal for hats and cymbals, hi-hat choke), multi-touch with centre-is-louder velocity, keyboard, General MIDI e-drum input; 16-step sequencer with accents, swing and nine preset grooves, saved in the browser
+- [DJ Mixer](https://toowl.my.id/en/dj-mixer/): two decks on one AudioContext with their own sample-accurate clock; waveform with beat grid (BPM from the BPM & Key worker, phase from an onset comb), tempo ±8/16/50% with key lock (WSOLA re-render in the background), sync, ½–8-beat loops, 4 hot cues, 3-band EQ, filter, equal-power crossfader, echo/flanger/reverb sends, mix recording
+- [Beat Maker / Launchpad](https://toowl.my.id/en/beat-maker/): 16 pads (synthesised drums, bass, synth stabs, or your own samples in IndexedDB) as bar-quantised loops or one-shots, pattern recording to the nearest 1/16, swing, project saved in the browser, MP3/WAV recording
+- [Karaoke](https://toowl.my.id/en/karaoke/): optional AI vocal removal (the Vocal Remover's SCNet worker), key change (WSOLA + resample), running `.lrc` lyrics or tap-to-time, microphone take over the music with latency compensation, offline mix with reverb to MP3/WAV
+- [Online Angklung](https://toowl.my.id/en/angklung/): modal-synthesis bamboo knocks repeated while held, diatonic/chromatic sets in any do, classroom mode (one note per phone, shake to play via DeviceMotion) and a conductor screen driven by numbered notation
+- [Online Gamelan](https://toowl.my.id/en/gamelan/): saron, bonang, gong/kempul (beating modes) and kendang strokes in slendro and pelog (approximate cents after Surjodiningrat et al. 1972), balungan notation player with gong marks
+- [Online Kalimba](https://toowl.my.id/en/kalimba/): 17 tines laid out like the real thing with numbered notation, glissando by sliding, per-tine retuning, guided public-domain songs, recording
+- [Violin, Suling & Ukulele](https://toowl.my.id/en/biola/): violin fingerboard (first-position fingering, glide by sliding) and diatonic suling on a sustained synth with delayed vibrato; ukulele strumming with the guitar's Karplus–Strong strings and generated chord shapes
+- [Vocal Trainer](https://toowl.my.id/en/latihan-vokal/): live pitch (the tuner's McLeod detector) on a scrolling graph against scales, intervals or a numbered-notation melody with optional guide tones; accuracy in cents; vocal range test
+- [Numbered Notation ⇄ Staff](https://toowl.my.id/en/not-angka/): typed not angka (octave dots, accidentals, underlines, dots, bars, do= and meter) rendered as an SVG treble staff with the numbers above, piano playback, transpose, print/PDF; note names back to numbers
+- [Audio Visualizer to Video](https://toowl.my.id/en/audio-visualizer/): song or podcast plus cover art to MP4 (bars, waveform or circle; 9:16/1:1/16:9), frames drawn from the decoded samples and encoded with Mediabunny
+- [Loop Station](https://toowl.my.id/en/loop-station/): 4 tracks cut from a continuously timestamped mic capture so every take is exactly one pass, latency-compensated; free or bar length with count-in and metronome, overdub, undo, mute, volume, mixdown
+- [Soundboard](https://toowl.my.id/en/soundboard/): buttons from recordings or files plus synthesised built-ins (correct, wrong, applause, drumroll, bell, rimshot), once/hold/loop modes, keyboard keys, full screen, saved in IndexedDB
+- [Spectrum Analyzer & Tone Generator](https://toowl.my.id/en/spektrum/): live log-frequency spectrum with peak hold and a spectrogram from the mic or a file, dominant pitch; tone/sweep generator, white/pink noise, left/right and polarity tests
 
 **Developer & Design**
 - [QR Code Generator](https://toowl.my.id/en/qr-generator/): links, Wi-Fi, WhatsApp, vCard and more, with logo and styles; every code is scanned back to confirm it reads
