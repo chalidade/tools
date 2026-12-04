@@ -8,6 +8,7 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 - Bagian baru **/guides/**: artikel how-to English, satu per tool, halaman statis (cepat, terbaca crawler) dengan data Article + Breadcrumb untuk Google, masuk sitemap; dibuat `scripts/guides.mjs` dari `content/guides/<slug>/index.md` + screenshot asli tool.
 - Artikel pertama: [How to Remove Vocals From a Song for Free](https://lab.covatom.com/guides/remove-vocals-from-song/).
 - Antrean topik di `content/guides/QUEUE.md`, cara kerja rutin Sen/Rab/Jum di `content/guides/ROUTINE.md`; link "Guides" di footer.
+- Tampilan /guides/ disamakan dengan tema situs: font Geist, warna dan aksen lime yang sama, logo dan header seperti app, tombol tema terang/gelap (mengikuti pilihan di app), langkah bernomor, kartu CTA, gambar dengan caption, kartu artikel di halaman daftar.
 
 ## 2026-12-04 — Pindah ke lab.covatom.com, English jadi bahasa utama
 
