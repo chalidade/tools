@@ -2,7 +2,7 @@
 
 A Unix timestamp converter for any website: one `<script>` tag, one element. Paste seconds, milliseconds, microseconds or nanoseconds (the digit count decides) or any date text, and see it in WIB, WITA, WIT, UTC and the visitor's own zone; or pick a date and time in a zone and get its timestamp. A live clock shows the current one. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Unix Timestamp Converter](https://toowl.my.id/timestamp/) tool from
+This is the [Unix Timestamp Converter](https://lab.covatom.com/timestamp/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

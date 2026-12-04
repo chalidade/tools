@@ -189,7 +189,7 @@ export function encodeDng({ rgba, width, height, date = new Date(), onProgress }
     entry(278, LONG, [ph]),
     entry(279, LONG, [preview.length]),
     entry(284, SHORT, [1]),
-    entry(305, ASCII, 'toowl.my.id'), // Software
+    entry(305, ASCII, 'lab.covatom.com'), // Software
     entry(306, ASCII, tiffDate(date)), // DateTime
     entry(330, LONG, [0]), // SubIFDs, filled below
     entry(50706, BYTE, [1, 4, 0, 0]), // DNGVersion

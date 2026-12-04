@@ -65,7 +65,7 @@ Pay per event: one `pdf-page-rendered` per page. Pages over `maxPages` are skipp
 
 ## Free browser version
 
-[toowl.my.id/en/pdf-to-image](https://toowl.my.id/en/pdf-to-image/) converts PDF pages to images in your browser, free, nothing uploaded.
+[lab.covatom.com/pdf-to-image](https://lab.covatom.com/pdf-to-image/) converts PDF pages to images in your browser, free, nothing uploaded.
 
 <!-- toowl-footer -->
 ## Call it from your code
@@ -91,6 +91,6 @@ The agent can then pass file URLs and read the results itself.
 
 ## More toowl file APIs
 
-Speech to text & subtitles, AI vocal remover, text to speech, AI object remover, PDF to Markdown, PDF to Word & Excel, HTML/URL to PDF, OCR, Office to PDF, PDF compressor, PDF merge/split, PDF password protect, PDF to image, image to PDF, bulk watermark, image converter and compressor, background remover, AI upscaler, image to SVG, QR code and barcode generators, QR/barcode reader, favicon generator, video compressor, frame extractor and audio converter. All pay per file, all batch-friendly: [toowl.my.id/en/api](https://toowl.my.id/en/api/).
+Speech to text & subtitles, AI vocal remover, text to speech, AI object remover, PDF to Markdown, PDF to Word & Excel, HTML/URL to PDF, OCR, Office to PDF, PDF compressor, PDF merge/split, PDF password protect, PDF to image, image to PDF, bulk watermark, image converter and compressor, background remover, AI upscaler, image to SVG, QR code and barcode generators, QR/barcode reader, favicon generator, video compressor, frame extractor and audio converter. All pay per file, all batch-friendly: [lab.covatom.com/api](https://lab.covatom.com/api/).
 
 Questions or a format that fails? Open an issue on the Actor's **Issues** tab.

@@ -11,7 +11,7 @@ for s in specs:
 
 {e['intro']} **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [{e['title']}](https://toowl.my.id/{n}/) tool from
+This is the [{e['title']}](https://lab.covatom.com/{n}/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

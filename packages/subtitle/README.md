@@ -2,7 +2,7 @@
 
 Convert SRT and VTT subtitles, shift and stretch their timing, and merge two files, in the browser.
 
-This is the [Subtitle Editor](https://toowl.my.id/#/subtitle) tool from
+This is the [Subtitle Editor](https://lab.covatom.com/#/subtitle) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged as a custom
 element so you can drop it into your own site. Try it there first.
 

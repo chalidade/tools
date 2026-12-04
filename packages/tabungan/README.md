@@ -2,7 +2,7 @@
 
 A savings and deposit calculator for any website: one `<script>` tag, one element. Enter a starting balance, a monthly top-up, the interest rate and the years, and see the final balance, interest earned (after the 20% Indonesian interest tax, optional) and a year-by-year table; or enter a target and get the monthly saving it needs. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Savings Calculator](https://toowl.my.id/tabungan/) tool from
+This is the [Savings Calculator](https://lab.covatom.com/tabungan/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

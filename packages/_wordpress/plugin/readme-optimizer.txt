@@ -26,11 +26,11 @@ Settings: Settings → toowl Image Optimizer.
 
 **Part of toowl**
 
-The free **toowl** plugin includes this optimizer and adds ready-made tools your visitors can use on your pages (QR codes, prayer times and more). **toowl Pro** adds PDF, image, video and audio tools: https://toowl.my.id/embed/
+The free **toowl** plugin includes this optimizer and adds ready-made tools your visitors can use on your pages (QR codes, prayer times and more). **toowl Pro** adds PDF, image, video and audio tools: https://lab.covatom.com/embed/
 
 **Source code**
 
-The JavaScript in `assets/dist/` is built from https://github.com/chalidade/tools (`src/tools/compress-image`, `src/tools/convert-image` and `packages/_wordpress`), the same code as https://toowl.my.id/compress-image/. Build it with `node packages/_wordpress/build.mjs optimizer`.
+The JavaScript in `assets/dist/` is built from https://github.com/chalidade/tools (`src/tools/compress-image`, `src/tools/convert-image` and `packages/_wordpress`), the same code as https://lab.covatom.com/compress-image/. Build it with `node packages/_wordpress/build.mjs optimizer`.
 
 == External services ==
 

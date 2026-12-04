@@ -1,6 +1,6 @@
 # Riwayat update
 
-Catatan harian apa yang berubah di [tools](https://toowl.my.id/),
+Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 ## 2026-12-04 — Papan Tugas & sinkron antar perangkat
@@ -9,6 +9,27 @@ Satu tool baru; total sekarang **189 tools**.
 
 - **Papan Tugas (Kanban)** (`/papan-tugas/`): papan ala Jira/Trello. Kolom bisa ditambah, diganti nama, digeser, diberi batas WIP, dan ditandai "selesai"; kartu bernomor otomatis per papan (`TO-12`) dengan jenis Tugas/Bug/Cerita, prioritas, label berwarna, penanggung jawab, tenggat (merah kalau lewat), deskripsi, dan checklist. Seret kartu antar kolom dengan mouse atau sentuh (tekan-tahan di HP), banyak papan, cari dan filter (orang, label, prioritas, lewat tenggat), ekspor Excel, cadangan/pulihkan JSON. Sprint dan burndown belum.
 - **Sinkron antar perangkat** (`src/lib/sync/`, relay `workers/sync/`): data tetap disimpan dulu di perangkat (offline-first), lalu dienkripsi end-to-end (AES-GCM, kunci hanya di link/QR pasangan) dan dikirim lewat Cloudflare Worker + Durable Object yang hanya menyimpan ciphertext. Gabung per record, versi terbaru menang; hapus ikut tersinkron; perangkat lain dapat kabar lewat WebSocket. Satu pasangan berlaku untuk semua tool yang mendukung sinkron, siap dipakai Catatan Keuangan, Utang Piutang, dan Kas berikutnya. Aktif setelah Worker di-deploy dan `SYNC_URL` diisi.
+
+## 2026-12-04 — Paket bisnis dan dokumen
+
+- **8 tool bisnis dan dokumen jadi paket** (elemen + API headless): Harga Jual & HPP (`<selling-price-calculator>`), BMI (`<bmi-calculator>`), Label Pengiriman (`<shipping-label>`), Generator Surat (`<letter-generator>`), Pembuat CV (`<cv-builder>`), Gabung & Pisah Excel (`<merge-excel>`), Excel ⇄ CSV ⇄ JSON (`<convert-excel>`) dan ZIP (`<zip-archiver>`). Logikanya sudah di file `.ts` sendiri; pdf-lib, docx, ExcelJS dan JSZip (MIT) dicatat di `THIRD-PARTY-NOTICES.md`. API ZIP hanya membuat ZIP (membuka ZIP ada di elemen, karena hasilnya objek JSZip). Paket jadi 112, plugin WordPress Pro ter-build dengan 104 tool (ZIP di Gumroad belum di-upload ulang).
+- **Harga Jual**: pilihan satuan % / Rp di biaya potongan tidak lagi memakan seluruh lebar sehingga kotak angkanya tinggal 26 px (juga di situs).
+
+## 2026-12-04 — Panduan (guides) untuk SEO internasional
+
+- Bagian baru **/guides/**: artikel how-to English, satu per tool, halaman statis (cepat, terbaca crawler) dengan data Article + Breadcrumb untuk Google, masuk sitemap; dibuat `scripts/guides.mjs` dari `content/guides/<slug>/index.md` + screenshot asli tool.
+- Artikel pertama: [How to Remove Vocals From a Song for Free](https://lab.covatom.com/guides/remove-vocals-from-song/).
+- Antrean topik di `content/guides/QUEUE.md`, cara kerja rutin Sen/Rab/Jum di `content/guides/ROUTINE.md`; link "Guides" di footer.
+- Tampilan /guides/ disamakan dengan tema situs: font Geist, warna dan aksen lime yang sama, logo dan header seperti app, tombol tema terang/gelap (mengikuti pilihan di app), langkah bernomor, kartu CTA, gambar dengan caption, kartu artikel di halaman daftar.
+
+## 2026-12-04 — Pindah ke lab.covatom.com, English jadi bahasa utama
+
+- **Alamat baru: https://lab.covatom.com/.** Domain .id dianggap Google untuk Indonesia saja; pindah ke .com supaya bisa bersaing di pencarian luar negeri.
+- **English di root, Indonesia di `/id/`** (`/pas-foto/` English, `/id/pas-foto/` Indonesia); hreflang x-default sekarang English. `langPath` di `seo.ts` satu-satunya tempat pemetaan bahasa → awalan alamat.
+- **toowl.my.id tetap jalan sebagai penerus** (`scripts/legacy.mjs`, repo chalidade/toowl-legacy): tiap halaman lama diteruskan ke halaman yang sama (`/x/` → `/id/x/`, `/en/x/` → `/x/`) dengan canonical + redirect, service worker lama dibersihkan.
+- **Data pengunjung ikut pindah**: kunjungan pertama dari domain lama membawa localStorage (catatan, kas, pengaturan, kunci lisensi…) lewat fragment alamat (`src/lib/migrate.ts`); Brankas (IndexedDB) dipindah dengan satu klik dari bar `MigrateBar`. Diuji end-to-end di Chromium (Playwright) dengan data dan Brankas palsu.
+- **Saran bahasa**: pembaca berbahasa Indonesia di halaman English melihat bar kecil "Buka versi Indonesia" (`LangSuggest`), tidak dipindah otomatis.
+- Semua link toowl.my.id di app, plugin WordPress, extension Chrome, app Android (TWA), README paket dan Apify diganti ke alamat baru.
 
 ## 2026-12-04 — Kalkulator sehari-hari & catatan keuangan
 

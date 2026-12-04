@@ -2,7 +2,7 @@
 
 An Indonesian NIK (KTP number) reader for any website: one `<script>` tag, one element. From the 16 digits it shows the province, regency and district (official 2025 region table, bundled), sex, birth date and age. It reads only the number's structure: it does not look anyone up and cannot tell whether a NIK is registered. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [NIK Checker](https://toowl.my.id/cek-nik/) tool from
+This is the [NIK Checker](https://lab.covatom.com/cek-nik/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

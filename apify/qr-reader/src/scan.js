@@ -1,5 +1,5 @@
 // Reads QR codes and barcodes with zxing-wasm (ZXing-C++ compiled to wasm,
-// MIT/Apache-2.0). Same engine and settings as toowl.my.id/tools/qr-reader/.
+// MIT/Apache-2.0). Same engine and settings as lab.covatom.com/tools/qr-reader/.
 // The wasm is loaded from node_modules, never from a CDN.
 
 import { readFileSync } from 'node:fs'

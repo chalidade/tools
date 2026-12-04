@@ -2,7 +2,7 @@
 
 A GPA (IPK/IPS) calculator for Indonesian universities on any website: one `<script>` tag, one element. Add courses with their credits (SKS) and grades on the A/B/C/D/E scale or the A/AB/B/BC/C one, across several semesters, and see each semester's GPA, the cumulative GPA and the average you need in your remaining credits to reach a target. A second tab averages a school report card. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [GPA Calculator](https://toowl.my.id/ipk/) tool from
+This is the [GPA Calculator](https://lab.covatom.com/ipk/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

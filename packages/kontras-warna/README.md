@@ -2,7 +2,7 @@
 
 A WCAG 2.2 contrast checker for any website: one `<script>` tag, one element. Pick a text and a background colour (HEX, rgb(), hsl(), oklch() or the screen eyedropper), preview them, see the ratio and AA/AAA for normal and large text, and get the nearest text colour that passes each level. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Color Contrast Checker](https://toowl.my.id/kontras-warna/) tool from
+This is the [Color Contrast Checker](https://lab.covatom.com/kontras-warna/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

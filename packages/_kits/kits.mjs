@@ -100,7 +100,7 @@ export async function kit(id) {
 export const ENVATO_KITS = ['complete', ...Object.keys(KITS).filter((k) => k !== 'ai-kit')]
 
 /** The marketplaces' live preview (no store links), built by `--preview` and deployed with the site. */
-export const PREVIEW_URL = 'https://toowl.my.id/kit-preview/'
+export const PREVIEW_URL = 'https://lab.covatom.com/kit-preview/'
 
 /** Kits listed on Codester, with the owner's referral (?ref=) so sales through the demo earn the affiliate bonus. */
 export const CODESTER = {

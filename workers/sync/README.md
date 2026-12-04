@@ -18,8 +18,8 @@ npx wrangler deploy
 ```
 
 Hasilnya alamat `https://toowl-sync.<subdomain>.workers.dev`. Kalau zona
-`toowl.my.id` ada di akun Cloudflare yang sama, buka komentar `routes` di
-`wrangler.toml` supaya alamatnya `https://sync.toowl.my.id`, lalu deploy lagi.
+`covatom.com` ada di akun Cloudflare yang sama, buka komentar `routes` di
+`wrangler.toml` supaya alamatnya `https://sync.lab.covatom.com`, lalu deploy lagi.
 
 Lalu isi alamat itu di `src/lib/sync/config.ts` (`SYNC_URL`) dan push ke
 `main`. Selama `SYNC_URL` kosong, panel sinkron di tool menampilkan

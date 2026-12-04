@@ -88,7 +88,7 @@ function toowl_credit( $slug, $lang ) {
 	if ( function_exists( 'toowl_license_covers' ) && toowl_license_covers( $slug ) ) {
 		return '';
 	}
-	$url  = 'https://toowl.my.id/' . ( 'en' === $lang ? 'en/' : '' ) . rawurlencode( $slug ) . '/';
+	$url  = 'https://lab.covatom.com/' . ( 'id' === $lang ? 'id/' : '' ) . rawurlencode( $slug ) . '/';
 	$text = 'id' === $lang ? 'Dibuat dengan toowl' : 'Made with toowl';
 	return '<p class="toowl-credit"><a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( $text ) . '</a></p>';
 }

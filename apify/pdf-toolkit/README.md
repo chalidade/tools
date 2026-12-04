@@ -67,7 +67,7 @@ Pay per event: one `pdf-processed` per input PDF (merging 5 files = 5 events). F
 
 ## Free browser version
 
-[merge-pdf](https://toowl.my.id/en/merge-pdf/), [split-pdf](https://toowl.my.id/en/split-pdf/), [organize-pdf](https://toowl.my.id/en/organize-pdf/) and [unlock-pdf](https://toowl.my.id/en/unlock-pdf/) on toowl.my.id do the same in your browser, free, nothing uploaded.
+[merge-pdf](https://lab.covatom.com/merge-pdf/), [split-pdf](https://lab.covatom.com/split-pdf/), [organize-pdf](https://lab.covatom.com/organize-pdf/) and [unlock-pdf](https://lab.covatom.com/unlock-pdf/) on lab.covatom.com do the same in your browser, free, nothing uploaded.
 
 <!-- toowl-footer -->
 ## Call it from your code
@@ -93,6 +93,6 @@ The agent can then pass file URLs and read the results itself.
 
 ## More toowl file APIs
 
-Speech to text & subtitles, AI vocal remover, text to speech, AI object remover, PDF to Markdown, PDF to Word & Excel, HTML/URL to PDF, OCR, Office to PDF, PDF compressor, PDF merge/split, PDF password protect, PDF to image, image to PDF, bulk watermark, image converter and compressor, background remover, AI upscaler, image to SVG, QR code and barcode generators, QR/barcode reader, favicon generator, video compressor, frame extractor and audio converter. All pay per file, all batch-friendly: [toowl.my.id/en/api](https://toowl.my.id/en/api/).
+Speech to text & subtitles, AI vocal remover, text to speech, AI object remover, PDF to Markdown, PDF to Word & Excel, HTML/URL to PDF, OCR, Office to PDF, PDF compressor, PDF merge/split, PDF password protect, PDF to image, image to PDF, bulk watermark, image converter and compressor, background remover, AI upscaler, image to SVG, QR code and barcode generators, QR/barcode reader, favicon generator, video compressor, frame extractor and audio converter. All pay per file, all batch-friendly: [lab.covatom.com/api](https://lab.covatom.com/api/).
 
 Questions or a format that fails? Open an issue on the Actor's **Issues** tab.

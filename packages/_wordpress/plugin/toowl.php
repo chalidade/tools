@@ -7,7 +7,7 @@
  * Requires at least: {{REQUIRES_WP}}
  * Requires PHP:      7.4
  * Author:            Chalid Ade Rahman
- * Author URI:        https://toowl.my.id/
+ * Author URI:        https://lab.covatom.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       {{TEXT_DOMAIN}}

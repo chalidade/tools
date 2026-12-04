@@ -71,7 +71,7 @@ dan kolom kunci hanya menerima kunci All-Access/Agency.
    128 (`public/icons/128.png`), screenshot, dan promo tile.
 4. Tab **Privacy**: isi single purpose, alasan tiap izin, dan centang data
    usage seperti di `store/listing.md`. Privacy policy:
-   https://toowl.my.id/privacy/
+   https://lab.covatom.com/privacy/
 5. Tab **Distribution**: Public, semua negara. Submit for review (biasanya
    1–3 hari kerja; `optional_host_permissions` dan `wasm-unsafe-eval`
    sudah dijelaskan di listing).

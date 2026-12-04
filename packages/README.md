@@ -1,13 +1,14 @@
 # Paket: tools yang bisa dipasang di situs lain
 
 Setiap folder di sini adalah satu tool yang dikemas sebagai paket npm, supaya
-orang lain bisa memasangnya di website mereka. Semua 104 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
+orang lain bisa memasangnya di website mereka. Semua 112 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
 
 | Paket | Elemen | Status |
 | --- | --- | --- |
 | [`@chalidade/arah-kiblat`](./arah-kiblat) | `<qibla-direction>` | siap terbit (0.1.0) |
 | [`@chalidade/audio-recorder`](./audio-recorder) | `<audio-recorder>` | terbit (0.1.0) |
 | [`@chalidade/barcode`](./barcode) | `<barcode-generator>` | siap terbit (0.1.0) |
+| [`@chalidade/bmi`](./bmi) | `<bmi-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/bpm-key`](./bpm-key) | `<bpm-key>` | siap terbit (0.1.0) |
 | [`@chalidade/calculator`](./calculator) | `<basic-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/cek-nik`](./cek-nik) | `<nik-checker>` | siap terbit (0.1.0) |
@@ -20,10 +21,12 @@ orang lain bisa memasangnya di website mereka. Semua 104 tool di bawah sudah pun
 | [`@chalidade/compress-image`](./compress-image) | `<compress-image>` | terbit (0.1.0) |
 | [`@chalidade/compress-pdf`](./compress-pdf) | `<compress-pdf>` | terbit (0.1.0) |
 | [`@chalidade/compress-video`](./compress-video) | `<compress-video>` | siap terbit (0.1.0) |
+| [`@chalidade/convert-excel`](./convert-excel) | `<convert-excel>` | siap terbit (0.1.0) |
 | [`@chalidade/convert-image`](./convert-image) | `<convert-image>` | siap terbit (0.1.0) |
 | [`@chalidade/cron`](./cron) | `<cron-explainer>` | siap terbit (0.1.0) |
 | [`@chalidade/crop-resize-image`](./crop-resize-image) | `<crop-resize-image>` | siap terbit (0.1.0) |
 | [`@chalidade/csv-json`](./csv-json) | `<csv-json>` | siap terbit (0.1.0) |
+| [`@chalidade/cv`](./cv) | `<cv-builder>` | siap terbit (0.1.0) |
 | [`@chalidade/date-calculator`](./date-calculator) | `<date-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/denoise`](./denoise) | `<audio-denoise>` | kit saja |
 | [`@chalidade/doc-to-pdf`](./doc-to-pdf) | `<doc-to-pdf>` | siap terbit (0.1.0) |
@@ -36,6 +39,7 @@ orang lain bisa memasangnya di website mereka. Semua 104 tool di bawah sudah pun
 | [`@chalidade/gif-mp4`](./gif-mp4) | `<gif-mp4>` | siap terbit (0.1.0) |
 | [`@chalidade/guitar`](./guitar) | `<virtual-guitar>` | siap terbit (0.1.0) |
 | [`@chalidade/guitar-tuner`](./guitar-tuner) | `<guitar-tuner>` | terbit (0.1.0) |
+| [`@chalidade/harga-jual`](./harga-jual) | `<selling-price-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/hash`](./hash) | `<hash-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/hijriah`](./hijriah) | `<hijri-calendar>` | terbit (0.1.0) |
 | [`@chalidade/image-to-base64`](./image-to-base64) | `<image-to-base64>` | siap terbit (0.1.0) |
@@ -50,10 +54,12 @@ orang lain bisa memasangnya di website mereka. Semua 104 tool di bawah sudah pun
 | [`@chalidade/kontras-warna`](./kontras-warna) | `<contrast-checker>` | siap terbit (0.1.0) |
 | [`@chalidade/kpr`](./kpr) | `<mortgage-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/kwitansi`](./kwitansi) | `<receipt-invoice>` | siap terbit (0.1.0) |
+| [`@chalidade/label-pengiriman`](./label-pengiriman) | `<shipping-label>` | siap terbit (0.1.0) |
 | [`@chalidade/link-wa`](./link-wa) | `<link-wa>` | siap terbit (0.1.0) |
 | [`@chalidade/lorem-ipsum`](./lorem-ipsum) | `<lorem-ipsum>` | siap terbit (0.1.0) |
 | [`@chalidade/mana-lebih-murah`](./mana-lebih-murah) | `<unit-price-compare>` | siap terbit (0.1.0) |
 | [`@chalidade/merge-audio`](./merge-audio) | `<merge-audio>` | siap terbit (0.1.0) |
+| [`@chalidade/merge-excel`](./merge-excel) | `<merge-excel>` | siap terbit (0.1.0) |
 | [`@chalidade/merge-pdf`](./merge-pdf) | `<merge-pdf>` | terbit (0.1.0) |
 | [`@chalidade/metronome`](./metronome) | `<web-metronome>` | terbit (0.1.0) |
 | [`@chalidade/minify`](./minify) | `<code-minifier>` | siap terbit (0.1.0) |
@@ -87,6 +93,7 @@ orang lain bisa memasangnya di website mereka. Semua 104 tool di bawah sudah pun
 | [`@chalidade/sql-formatter`](./sql-formatter) | `<sql-formatter>` | siap terbit (0.1.0) |
 | [`@chalidade/strip-exif`](./strip-exif) | `<strip-exif>` | terbit (0.1.0) |
 | [`@chalidade/subtitle`](./subtitle) | `<subtitle-editor>` | kit saja |
+| [`@chalidade/surat`](./surat) | `<letter-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/tabungan`](./tabungan) | `<savings-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/tasbih`](./tasbih) | `<tasbih-counter>` | siap terbit (0.1.0) |
 | [`@chalidade/terbilang`](./terbilang) | `<terbilang-converter>` | terbit (0.1.0) |
@@ -109,6 +116,7 @@ orang lain bisa memasangnya di website mereka. Semua 104 tool di bawah sudah pun
 | [`@chalidade/word-counter`](./word-counter) | `<word-counter>` | siap terbit (0.1.0) |
 | [`@chalidade/yaml-json`](./yaml-json) | `<yaml-json>` | siap terbit (0.1.0) |
 | [`@chalidade/zakat`](./zakat) | `<zakat-calculator>` | terbit (0.1.0) |
+| [`@chalidade/zip`](./zip) | `<zip-archiver>` | siap terbit (0.1.0) |
 
 README setiap paket berbahasa Inggris, karena halaman npm dibaca orang dari
 mana saja. Folder `_shared/` bukan paket: isinya kode bersama untuk elemen.
@@ -224,7 +232,7 @@ Situs pemasang dengan Content-Security-Policy ketat perlu mengizinkannya
 Worker yang dibuat dengan `new Worker(new URL(...))` (bpm-key) harus di-inline
 (`?worker&inline`, lihat `packages/bpm-key/vite.config.ts`), karena browser
 menolak worker dari origin lain. Link ke situs ini yang dibangun dari
-`import.meta.env.BASE_URL` perlu `define` ke `https://toowl.my.id/`
+`import.meta.env.BASE_URL` perlu `define` ke `https://lab.covatom.com/`
 di vite.config.ts paketnya, kalau tidak link itu mengarah ke situs pemasang.
 
 ## Hal yang perlu diingat saat tool dipasang di situs orang
@@ -264,7 +272,7 @@ lisensi, contoh dan teks lisensi pihak ketiga di `_kits/template/`.
 `packages/_kits/out/envato/` (Complete + 7 bundle tema, tanpa single). Bedanya
 dengan versi Gumroad: `LICENSE.md` dari `template/envato/` (lisensi Regular /
 Extended Envato, bukan lisensi Indie/Team kita), README tanpa link Gumroad dan
-tanpa link ke halaman tool di toowl.my.id, plus `documentation/index.html`
+tanpa link ke halaman tool di lab.covatom.com, plus `documentation/index.html`
 (Envato minta dokumentasi HTML/PDF). Aturan Envato melarang link ke toko lain,
 jadi jangan tambahkan link Gumroad atau /embed/ ke file kit versi ini.
 
@@ -273,6 +281,6 @@ jadi jangan tambahkan link Gumroad atau /embed/ ke file kit versi ini.
 `out/codester/`. Pendaftaran author Envato sedang ditutup (Nov 2026), jadi
 yang dipakai sekarang Codester.
 
-Live preview-nya `https://toowl.my.id/kit-preview/?kit=<kit>` (template
+Live preview-nya `https://lab.covatom.com/kit-preview/?kit=<kit>` (template
 `template/envato/preview.html`), dibangun CI lewat
 `node packages/_kits/build.mjs --preview=dist/kit-preview` di `pages.yml`.

@@ -28,7 +28,7 @@ export async function prepareImage(bytes, { maxPx, quality, keepTransparency, gr
 export async function buildPdf(images, o) {
   const doc = await PDFDocument.create()
   doc.setProducer('toowl image-to-pdf')
-  doc.setCreator('toowl.my.id')
+  doc.setCreator('lab.covatom.com')
   if (o.title) doc.setTitle(o.title)
   const margin = o.marginMm * MM
   for (const im of images) {

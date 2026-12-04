@@ -30,7 +30,7 @@ Tools in this plugin:
 
 **Source code**
 
-The JavaScript in `assets/dist/` is built from https://github.com/chalidade/tools (the `src/tools/` folder and `packages/`), the same code as https://toowl.my.id/. Build it with `node packages/_wordpress/build.mjs`.
+The JavaScript in `assets/dist/` is built from https://github.com/chalidade/tools (the `src/tools/` folder and `packages/`), the same code as https://lab.covatom.com/. Build it with `node packages/_wordpress/build.mjs`.
 
 == External services ==
 

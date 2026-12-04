@@ -172,7 +172,7 @@ export function SyncPanel({ toolName }: { toolName: string }) {
         >
           <label className="min-w-0 flex-1 space-y-1 text-xs font-medium text-muted-foreground">
             {t('Sudah aktif di perangkat lain? Tempel link pasangannya', 'Already on at another device? Paste its pairing link')}
-            <input value={code} onChange={(e) => setCode(e.target.value)} className={inputCls} placeholder="https://toowl.my.id/…#sync=…" autoComplete="off" spellCheck={false} />
+            <input value={code} onChange={(e) => setCode(e.target.value)} className={inputCls} placeholder="https://lab.covatom.com/…#sync=…" autoComplete="off" spellCheck={false} />
           </label>
           <button type="submit" disabled={!pasted || busy} className="rounded-xl border px-4 py-2 text-sm hover:bg-muted disabled:opacity-50">
             {t('Sambungkan', 'Connect')}

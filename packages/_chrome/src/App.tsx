@@ -287,8 +287,8 @@ function Footer() {
   return (
     <footer className="border-t px-4 py-3 text-center text-[11px] text-muted-foreground">
       {t('Berjalan 100% di perangkatmu · ', 'Runs 100% on your device · ')}
-      <a href="https://toowl.my.id/?ref=chrome" target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">
-        {t('100+ tool lain di toowl.my.id', '100+ more tools at toowl.my.id')}
+      <a href="https://lab.covatom.com/?ref=chrome" target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">
+        {t('100+ tool lain di lab.covatom.com', '100+ more tools at lab.covatom.com')}
       </a>
     </footer>
   )

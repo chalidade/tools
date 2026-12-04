@@ -38,7 +38,7 @@ RIGHT-CLICK ANYWHERE
 PRIVATE BY DESIGN
 Your files are processed by WebAssembly and JavaScript inside the extension. Nothing is sent to a server, so it's safe for contracts, invoices, IDs and personal photos. The extension doesn't read the pages you visit.
 
-toowl Pro is $3/month or $24/year and unlocks every Pro tool without limits. More tools (100+) are free at https://toowl.my.id
+toowl Pro is $3/month or $24/year and unlocks every Pro tool without limits. More tools (100+) are free at https://lab.covatom.com
 ```
 
 **Description (Indonesian):**
@@ -67,7 +67,7 @@ KLIK KANAN DI MANA SAJA
 PRIVASI SEJAK AWAL
 File diolah oleh WebAssembly dan JavaScript di dalam ekstensi. Tidak ada yang dikirim ke server, jadi aman untuk kontrak, invoice, KTP, dan foto pribadi. Ekstensi tidak membaca halaman yang kamu buka.
 
-toowl Pro $3/bulan atau $24/tahun, membuka semua tool Pro tanpa batas. 100+ tool lain gratis di https://toowl.my.id
+toowl Pro $3/bulan atau $24/tahun, membuka semua tool Pro tanpa batas. 100+ tool lain gratis di https://lab.covatom.com
 ```
 
 **Graphics** (`node packages/_chrome/store/render.mjs` → `packages/_chrome/out/store/`):
@@ -76,7 +76,7 @@ toowl Pro $3/bulan atau $24/tahun, membuka semua tool Pro tanpa batas. 100+ tool
 - Small promo tile 440×280: `promo-small-440x280.png`
 - Marquee promo tile 1400×560: `promo-marquee-1400x560.png`
 
-**Official URL / Homepage:** https://toowl.my.id/
+**Official URL / Homepage:** https://lab.covatom.com/
 **Support URL:** https://github.com/chalidade/tools/issues
 
 ## Privacy practices
@@ -98,4 +98,4 @@ Process files (images, PDFs) and create or read QR codes locally in the browser,
 - Everything else: **no**.
 - Certify: not sold to third parties, not used for unrelated purposes, not used for creditworthiness.
 
-**Privacy policy URL:** https://toowl.my.id/privacy/ (section "Chrome extension")
+**Privacy policy URL:** https://lab.covatom.com/privacy/ (section "Chrome extension")

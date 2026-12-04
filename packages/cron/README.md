@@ -2,7 +2,7 @@
 
 A cron explainer for any website: one `<script>` tag, one element. Type an expression and it says in plain words when it runs and lists the next runs in the visitor's time zone and UTC; a builder writes common schedules for you. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Cron Expression](https://toowl.my.id/cron/) tool from
+This is the [Cron Expression](https://lab.covatom.com/cron/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

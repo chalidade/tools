@@ -2,7 +2,7 @@
 
 A YAML to JSON (and back) converter for any website: one `<script>` tag, one element. Errors point at the line and column, several YAML documents split by `---` become one array, and anchors and aliases are expanded. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [YAML ↔ JSON](https://toowl.my.id/yaml-json/) tool from
+This is the [YAML ↔ JSON](https://lab.covatom.com/yaml-json/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

@@ -53,13 +53,13 @@ const OPTIMIZER_TEXT = [
 const PRO_PITCH = [
   '**toowl Pro**',
   '',
-  `This plugin has ${FREE.length} free tools and nothing in it is locked. toowl Pro is a separate plugin with ${TOOLS.length} tools: PDF (compress, merge, sign, PDF to Word), Office to PDF, image (remove background, compress, passport photo), video and audio, music, business and Islamic tools. A license opens one tool, a theme pack or all of them, from $19: https://toowl.my.id/wordpress/`,
+  `This plugin has ${FREE.length} free tools and nothing in it is locked. toowl Pro is a separate plugin with ${TOOLS.length} tools: PDF (compress, merge, sign, PDF to Word), Office to PDF, image (remove background, compress, passport photo), video and audio, music, business and Islamic tools. A license opens one tool, a theme pack or all of them, from $19: https://lab.covatom.com/wordpress/`,
 ].join('\n')
 
 const EDITIONS = {
   optimizer: {
     slug: 'toowl-image-optimizer',
-    uri: 'https://toowl.my.id/compress-image/',
+    uri: 'https://lab.covatom.com/compress-image/',
     name: 'toowl Image Optimizer',
     tools: [],
     readme: 'readme-optimizer.txt',
@@ -71,7 +71,7 @@ const EDITIONS = {
   },
   free: {
     slug: 'toowl',
-    uri: 'https://toowl.my.id/wordpress/',
+    uri: 'https://lab.covatom.com/wordpress/',
     name: 'toowl – Browser Tools',
     tools: FREE,
     optimizer: false,
@@ -86,7 +86,7 @@ const EDITIONS = {
   },
   pro: {
     slug: 'toowl-pro',
-    uri: 'https://toowl.my.id/wordpress/',
+    uri: 'https://lab.covatom.com/wordpress/',
     name: 'toowl Pro – Browser Tools',
     tools: TOOLS,
     optimizer: true,
@@ -94,8 +94,8 @@ const EDITIONS = {
     description: 'Browser-only tools as blocks and shortcodes: files never leave the visitor\'s device. A license key opens the paid tools.',
     readme: 'readme.txt',
     tags: 'pdf, compress images, remove background, qr code, tools',
-    text: 'The free tools always work. The others open with a license key from https://toowl.my.id/wordpress/: one tool, a theme pack, or all tools. Enter it in Settings → toowl.',
-    external: 'To check a license key, this plugin sends the key and a toowl product id to Gumroad (https://api.gumroad.com/v2/licenses/verify), from your server, when you save the key and once a week after. Nothing about your visitors is sent. Gumroad terms: https://gumroad.com/terms, privacy: https://gumroad.com/privacy\n\nTo tell you about new versions, your server fetches https://toowl.my.id/wordpress/toowl-pro.json (the latest version number and its changelog) twice a day, like WordPress does for plugins from WordPress.org. Nothing is sent but a normal request. toowl privacy: https://toowl.my.id/privacy/',
+    text: 'The free tools always work. The others open with a license key from https://lab.covatom.com/wordpress/: one tool, a theme pack, or all tools. Enter it in Settings → toowl.',
+    external: 'To check a license key, this plugin sends the key and a toowl product id to Gumroad (https://api.gumroad.com/v2/licenses/verify), from your server, when you save the key and once a week after. Nothing about your visitors is sent. Gumroad terms: https://gumroad.com/terms, privacy: https://gumroad.com/privacy\n\nTo tell you about new versions, your server fetches https://lab.covatom.com/wordpress/toowl-pro.json (the latest version number and its changelog) twice a day, like WordPress does for plugins from WordPress.org. Nothing is sent but a normal request. toowl privacy: https://lab.covatom.com/privacy/',
   },
 }
 
@@ -205,8 +205,8 @@ async function buildElements(tools, outDir, optimizer) {
     resolve: { alias: { '@': join(ROOT, 'src') } },
     define: {
       'process.env.NODE_ENV': JSON.stringify('production'),
-      // Links inside a tool point at toowl.my.id, not at the WordPress site.
-      'import.meta.env.BASE_URL': JSON.stringify('https://toowl.my.id/'),
+      // Links inside a tool point at lab.covatom.com, not at the WordPress site.
+      'import.meta.env.BASE_URL': JSON.stringify('https://lab.covatom.com/'),
     },
     // App build with base './', like the kits: assets are files found through
     // import.meta.url, so the folder works wherever WordPress serves it from.
