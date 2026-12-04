@@ -5,7 +5,25 @@ Browser-only tools site, deployed to https://lab.covatom.com/ by
 picture; the rules that matter when editing:
 
 - **Everything runs client-side.** No backend, no uploads, no third-party
-  processing APIs — the privacy promise on the homepage depends on it.
+  processing APIs — the privacy promise on the homepage depends on it. The
+  one exception is opt-in **device sync** (below), which only ever sends
+  ciphertext.
+- **Device sync** (`src/lib/sync/`, relay in `workers/sync/`): tools whose
+  data should follow the person between devices keep it as JSON records in
+  `collection(col)` / `useCollection(col)` (IndexedDB `toowl-sync`, one store
+  for every tool) instead of `localStore`. Every write is local first and
+  marked dirty; when the device has joined a space, records are AES-GCM
+  encrypted (keys derived by HKDF from one 32-byte secret that travels only
+  in the pairing link's `#sync=` fragment) and pushed to the Cloudflare
+  Worker relay, which stores opaque id + (ts, device) + ciphertext per record
+  in a SQLite Durable Object and pings open devices over a WebSocket.
+  Merge is per-record last-writer-wins on a hybrid clock; deletes are
+  tombstones. One pairing covers every synced tool. Keep records small and
+  per item (one card, not a whole board) so edits on two devices don't
+  clobber each other; values must be JSON. `SyncPanel` is the UI. `SYNC_URL`
+  in `src/lib/sync/config.ts` is empty until the owner deploys the Worker
+  (see `workers/sync/README.md`); then the panel offers sync. Users so far:
+  `papan-tugas` (planned: catatan-keuangan, utang-piutang, kas).
 - **One tool = one folder** `src/tools/<slug>/` with a default-exported
   component, registered once in `src/tools/registry.ts` (lazy-loaded) with a
   `category` and search `keywords` (`src/tools/search.ts` matches word prefixes). When a

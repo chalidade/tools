@@ -1,0 +1,16 @@
+# toowl sync relay — stores only ciphertext. See README.md for deploying.
+name = "toowl-sync"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# Uncomment once covatom.com is a zone in your Cloudflare account; otherwise
+# the Worker lives at https://toowl-sync.<your-subdomain>.workers.dev
+# routes = [{ pattern = "sync.lab.covatom.com", custom_domain = true }]
+
+[[durable_objects.bindings]]
+name = "SPACE"
+class_name = "Space"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Space"]

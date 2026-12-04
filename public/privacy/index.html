@@ -49,6 +49,9 @@
         <h2>Yang disimpan di perangkatmu</h2>
         <p>Supaya lebih nyaman dipakai, toowl menyimpan beberapa pengaturan di penyimpanan lokal perangkatmu (localStorage dan cache): pilihan bahasa, tema terang/gelap, daftar tools yang terakhir kamu buka, dan file aplikasi agar bisa dipakai offline. Data ini tidak pernah meninggalkan perangkatmu dan bisa dihapus dengan membersihkan data situs atau aplikasi.</p>
 
+        <h2>Sinkron antar perangkat</h2>
+        <p>Beberapa tools (misalnya Papan Tugas) bisa menyinkronkan datanya antar perangkatmu kalau kamu menyalakannya sendiri. Data dienkripsi di perangkatmu sebelum dikirim, dengan kunci yang hanya ada di link atau QR pasangan (bagian setelah tanda <code>#</code> tidak pernah dikirim ke server). Server sinkron kami di Cloudflare hanya menyimpan data terenkripsi itu, beserta cap waktu dan ID perangkat acak untuk memilih versi terbaru; kami tidak bisa membacanya. Salinan di server bisa kamu hapus dari tool, dan terhapus otomatis setelah setahun tanpa perubahan. Tanpa menyalakan sinkron, tidak ada data yang dikirim.</p>
+
         <h2>Statistik kunjungan</h2>
         <p>Untuk tahu tools mana yang dipakai orang, lab.covatom.com dan aplikasi Android memakai <a href="https://www.cloudflare.com/web-analytics/" rel="noreferrer">Cloudflare Web Analytics</a>. Saat sebuah halaman dibuka, yang terkirim hanya alamat halaman, situs asal (referrer), jenis browser dan perangkat, negara (diperkirakan dari alamat IP), serta waktu muat halaman. Tidak ada cookie, tidak ada ID pengunjung, alamat IP tidak disimpan, dan isi file atau teks yang kamu masukkan ke tools tidak pernah dikirim. Kami hanya melihat angka gabungan, bukan orang per orang. Cloudflare memproses data ini sesuai <a href="https://www.cloudflare.com/privacypolicy/" rel="noreferrer">Kebijakan Privasi Cloudflare</a>. Statistik ini tidak berjalan di tools yang di-embed di situs lain.</p>
 
@@ -91,6 +94,9 @@
 
         <h2>What is stored on your device</h2>
         <p>For convenience, toowl keeps a few settings in your device's local storage (localStorage and cache): your language, light/dark theme, the tools you opened recently, and app files so it works offline. This data never leaves your device and can be removed by clearing the site's or app's data.</p>
+
+        <h2>Sync between devices</h2>
+        <p>Some tools (such as Task Board) can sync their data between your devices if you turn it on. Data is encrypted on your device before it leaves, with a key that exists only in the pairing link or QR code (the part after <code>#</code> is never sent to a server). Our sync server on Cloudflare stores only that encrypted data, plus a timestamp and a random device ID used to keep the newest version; we cannot read it. You can delete the server copy from the tool, and it is deleted automatically after a year without changes. Unless you turn sync on, nothing is sent.</p>
 
         <h2>Visit statistics</h2>
         <p>To learn which tools people use, lab.covatom.com and the Android app use <a href="https://www.cloudflare.com/web-analytics/" rel="noreferrer">Cloudflare Web Analytics</a>. When a page opens, the only things sent are the page address, the referring site, the browser and device type, the country (estimated from the IP address) and page load timing. There are no cookies and no visitor ID, IP addresses are not stored, and the contents of your files or anything you type into a tool are never sent. We only see totals, never individuals. Cloudflare processes this data under the <a href="https://www.cloudflare.com/privacypolicy/" rel="noreferrer">Cloudflare Privacy Policy</a>. These statistics do not run in tools embedded on other sites.</p>

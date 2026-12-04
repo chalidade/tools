@@ -445,6 +445,17 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Dues & cash → Group report',
     keywords: ['group fund', 'class fund', 'dues tracker', 'treasurer', 'arisan', 'rotating savings', 'rosca', 'cash book'],
   },
+  'papan-tugas': {
+    title: 'Task Board (Kanban)',
+    description: 'A Jira/Trello-style kanban board: your own columns, numbered cards (TB-12) with priority, labels, assignee, due date and checklist. Drag cards between columns (on phones too), several boards, search and filters, Excel export. Works offline and can sync between your devices with end-to-end encryption.',
+    formats: 'Tasks → Kanban board',
+    keywords: ['task board', 'kanban', 'kanban board', 'jira alternative', 'trello alternative', 'to do list', 'project management', 'scrum board', 'backlog', 'sync between devices'],
+    faq: [
+      { q: 'Is my board uploaded?', a: 'No. Boards and cards are stored in your browser (IndexedDB) and work offline. If you turn on sync between devices, data is encrypted on your device first; the server keeps only unreadable ciphertext, and the key exists only in the pairing link.' },
+      { q: 'How do I move a card on a phone?', a: 'Press and hold the card for a moment until it lifts, then drag it to another column. You can also open the card and pick its column.' },
+      { q: 'Can it replace Jira or Trello?', a: 'For personal use or a small team, yes: configurable columns (with WIP limits), numbered Task/Bug/Story cards, priority, labels, assignee, due date and checklists. Sprints, burndown and comments are not there yet.' },
+    ],
+  },
   'kalkulator-waris': {
     title: 'Islamic Inheritance Calculator',
     description: "Work out an estate's division under Islamic law (faraid): each heir's share, who is excluded, 'aul and radd, and the amount per person.",

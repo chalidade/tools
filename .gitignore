@@ -26,4 +26,5 @@ packages/_kits/.work/
 packages/_wordpress/out/
 packages/_wordpress/.work/
 apify/*/storage/
+workers/sync/.wrangler/
 dist-legacy

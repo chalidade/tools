@@ -3,6 +3,13 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-04 — Papan Tugas & sinkron antar perangkat
+
+Satu tool baru; total sekarang **189 tools**.
+
+- **Papan Tugas (Kanban)** (`/papan-tugas/`): papan ala Jira/Trello. Kolom bisa ditambah, diganti nama, digeser, diberi batas WIP, dan ditandai "selesai"; kartu bernomor otomatis per papan (`TO-12`) dengan jenis Tugas/Bug/Cerita, prioritas, label berwarna, penanggung jawab, tenggat (merah kalau lewat), deskripsi, dan checklist. Seret kartu antar kolom dengan mouse atau sentuh (tekan-tahan di HP), banyak papan, cari dan filter (orang, label, prioritas, lewat tenggat), ekspor Excel, cadangan/pulihkan JSON. Sprint dan burndown belum.
+- **Sinkron antar perangkat** (`src/lib/sync/`, relay `workers/sync/`): data tetap disimpan dulu di perangkat (offline-first), lalu dienkripsi end-to-end (AES-GCM, kunci hanya di link/QR pasangan) dan dikirim lewat Cloudflare Worker + Durable Object yang hanya menyimpan ciphertext. Gabung per record, versi terbaru menang; hapus ikut tersinkron; perangkat lain dapat kabar lewat WebSocket. Satu pasangan berlaku untuk semua tool yang mendukung sinkron, siap dipakai Catatan Keuangan, Utang Piutang, dan Kas berikutnya. Aktif setelah Worker di-deploy dan `SYNC_URL` diisi.
+
 ## 2026-12-04 — Paket bisnis dan dokumen
 
 - **8 tool bisnis dan dokumen jadi paket** (elemen + API headless): Harga Jual & HPP (`<selling-price-calculator>`), BMI (`<bmi-calculator>`), Label Pengiriman (`<shipping-label>`), Generator Surat (`<letter-generator>`), Pembuat CV (`<cv-builder>`), Gabung & Pisah Excel (`<merge-excel>`), Excel ⇄ CSV ⇄ JSON (`<convert-excel>`) dan ZIP (`<zip-archiver>`). Logikanya sudah di file `.ts` sendiri; pdf-lib, docx, ExcelJS dan JSZip (MIT) dicatat di `THIRD-PARTY-NOTICES.md`. API ZIP hanya membuat ZIP (membuka ZIP ada di elemen, karena hasilnya objek JSZip). Paket jadi 112, plugin WordPress Pro ter-build dengan 104 tool (ZIP di Gumroad belum di-upload ulang).
