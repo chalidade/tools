@@ -523,39 +523,39 @@ Didahulukan dari batch Video & nada (digeser sehari). Semua angka tarif,
 koefisien, dan aturan di satu file data per tool, dengan sumber dan
 tanggalnya, supaya mudah diperbarui saat aturan berubah.
 
-- [ ] **Kalkulator BBM & Pajak Kendaraan** (`#/bbm-kendaraan`): biaya bensin
+- [x] **Kalkulator BBM & Pajak Kendaraan** (`#/bbm-kendaraan`): biaya bensin
   per perjalanan (jarak, konsumsi km/L, harga per liter dengan pilihan jenis
   BBM yang harganya bisa diubah, dibagi beberapa orang), plus perkiraan pajak
   tahunan STNK dari NJKB (PKB progresif per kepemilikan, SWDKLLJ) dan biaya
   ganti pelat 5 tahunan. Tulis jelas bahwa tarif PKB berbeda per provinsi dan
   hasilnya perkiraan.
-- [ ] **Kalkulator Bahan Bangunan** (`#/bahan-bangunan`): dari ukuran
+- [x] **Kalkulator Bahan Bangunan** (`#/bahan-bangunan`): dari ukuran
   ruangan → kebutuhan keramik (per dus, dengan sisa potong), cat (liter per
   lapis dikali jumlah lapis), bata/hebel, dan semen-pasir plesteran. Angka
   koefisien dan sumbernya di satu file data, persen cadangan bisa diatur, dan
   ada catatan bahwa ini perkiraan untuk belanja awal.
-- [ ] **Kalkulator Pinjaman & Bunga Asli** (`#/bunga-pinjaman`): bongkar
+- [x] **Kalkulator Pinjaman & Bunga Asli** (`#/bunga-pinjaman`): bongkar
   bunga flat menjadi bunga efektif per tahun (APR) untuk pinjol, kredit
   motor, dan kartu kredit; biaya admin/provisi dipotong di depan ikut
   dihitung; tabel angsuran; bandingkan dua tawaran; peringatan bila melewati
   batas bunga harian OJK (sebut aturan dan tanggalnya).
-- [ ] **Dana Darurat & Pensiun** (`#/dana-darurat`): target dana darurat
+- [x] **Dana Darurat & Pensiun** (`#/dana-darurat`): target dana darurat
   (3–12 kali pengeluaran bulanan sesuai status lajang/menikah/anak) dan
   berapa bulan lagi tercapai; target dana pensiun dari usia, pengeluaran,
   inflasi, dan imbal hasil, lalu setoran bulanan yang dibutuhkan. Pakai ulang
   rumus bunga majemuk dari Kalkulator Tabungan (`savings.ts`).
-- [ ] **Kalkulator PPN & Pajak UMKM** (`#/pajak-umkm`): tambah atau pisahkan
+- [x] **Kalkulator PPN & Pajak UMKM** (`#/pajak-umkm`): tambah atau pisahkan
   PPN dari harga (tarif efektif yang berlaku, bisa diubah), PPh final UMKM
   0,5% dari omzet dengan batas omzet bebas pajak untuk orang pribadi, dan
   rekap per bulan. Catatan bahwa ini bukan konsultasi pajak.
-- [ ] **Kalkulator Masa Subur & Haid** (`#/masa-subur`): dari hari pertama
+- [x] **Kalkulator Masa Subur & Haid** (`#/masa-subur`): dari hari pertama
   haid terakhir dan panjang siklus (atau beberapa tanggal haid untuk
   menghitung rata-rata dan rentangnya) → perkiraan ovulasi, jendela subur,
   dan haid berikutnya dalam kalender tiga bulan. Berbagi hitungan tanggal
   dengan Hitung HPL. Riwayat hanya tersimpan di perangkat dan bisa dihapus
   dengan satu tombol. Tulis jelas bahwa ini perkiraan metode kalender, bukan
   alat kontrasepsi dan bukan nasihat medis, dan sebut sumber rumusnya. Tandai `webOnly` (aturan fitur medis Play Store).
-- [ ] **Nilai Rapor & Rata-rata** (`#/nilai-rapor`): rata-rata biasa dan
+- [x] **Nilai Rapor & Rata-rata** (`#/nilai-rapor`): rata-rata biasa dan
   berbobot (tugas, UTS, UAS), nilai yang dibutuhkan di ujian akhir agar
   mencapai target/KKM, dan rata-rata rapor per semester untuk syarat SNBP.
   Pelengkap Hitung IPK.
@@ -716,7 +716,7 @@ Tool yang dibuka setiap hari. Data hanya di perangkat (IndexedDB, foto
 ikut), dengan backup/pulihkan ke satu file, peringatan untuk mencadangkan
 secara berkala (hapus data browser = data hilang), dan ekspor Excel/PDF.
 
-- [ ] **Catatan Keuangan** (`#/catatan-keuangan`): pemasukan dan pengeluaran
+- [x] **Catatan Keuangan** (`#/catatan-keuangan`): pemasukan dan pengeluaran
   dengan kategori (bisa diubah), dompet/rekening, budget bulanan per kategori
   dengan peringatan, grafik per bulan dan per kategori, cari dan filter.
   **Foto nota**: potret atau pilih foto struk → luruskan (pakai ulang
@@ -733,11 +733,11 @@ secara berkala (hapus data browser = data hilang), dan ekspor Excel/PDF.
   Lock), satu langkah per layar, timer per langkah yang dideteksi dari teks
   ("rebus 10 menit"). Daftar belanja dari beberapa resep sekaligus,
   digabung per bahan, bisa dibagikan ke WA. Bagikan resep sebagai gambar/PDF.
-- [ ] **Catatan Utang Piutang** (`#/utang-piutang`): per orang: dipinjam,
+- [x] **Catatan Utang Piutang** (`#/utang-piutang`): per orang: dipinjam,
   dicicil, sisa, jatuh tempo; ringkasan total piutang dan utang; tombol tagih
   lewat link WA (`link-wa`) dengan beberapa templat pesan sopan; riwayat
   pembayaran dan bukti foto.
-- [ ] **Kas RT, Kas Kelas & Arisan** (`#/kas`): anggota, iuran per periode
+- [x] **Kas RT, Kas Kelas & Arisan** (`#/kas`): anggota, iuran per periode
   (centang yang sudah bayar), pemasukan/pengeluaran kas, saldo, laporan bulan
   siap dibagikan ke grup WA (teks rapi dan gambar/PDF). Mode arisan: kocok
   pemenang dari yang belum dapat (pakai ulang `undian`), riwayat putaran.
@@ -1375,7 +1375,7 @@ bermain anak.
 
 ## Hari 56 — 2026-12-12 · Hitung rumah & keluarga
 
-- [ ] **Kalkulator Waris Islam** (`#/waris`): pilih ahli waris yang ada,
+- [x] **Kalkulator Waris Islam** (`#/waris`): pilih ahli waris yang ada,
   isi harta setelah utang dan wasiat (maksimal sepertiga), lalu dapatkan
   bagian tiap ahli waris menurut faraid, termasuk hijab, 'aul, dan radd.
   Sebut sumber rumusnya (KHI dan fikih yang dipakai), uji dengan kasus contoh

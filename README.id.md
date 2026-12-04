@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **179 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **188 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -202,6 +202,15 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Generator Barcode | [`/barcode/`](https://toowl.my.id/barcode/) | EAN-13, EAN-8, UPC-A, Code 128, Code 39 dengan digit cek otomatis, unduh PNG/SVG, dan lembar label A4 siap cetak (pdf-lib). |
 | Kwitansi & Invoice | [`/kwitansi/`](https://toowl.my.id/kwitansi/) | Kwitansi atau invoice PDF dengan item, diskon, pajak, dan nominal terbilang otomatis; data terakhir tersimpan di perangkat (pdf-lib). |
 | Kalkulator Cicilan | [`/cicilan/`](https://toowl.my.id/cicilan/) | Cicilan bunga flat atau anuitas (efektif), tabel angsuran per bulan, total bunga, dan ekspor CSV. |
+| Kalkulator Pinjaman & Bunga Asli | [`/bunga-pinjaman/`](https://toowl.my.id/bunga-pinjaman/) | Bunga flat dan biaya admin jadi bunga efektif (APR), bandingkan dua tawaran, peringatan batas bunga harian OJK. |
+| Kalkulator BBM & Pajak Kendaraan | [`/bbm-kendaraan/`](https://toowl.my.id/bbm-kendaraan/) | Biaya bensin per perjalanan dibagi beberapa orang, perkiraan pajak STNK tahunan dan ganti pelat 5 tahunan. |
+| Kalkulator Bahan Bangunan | [`/bahan-bangunan/`](https://toowl.my.id/bahan-bangunan/) | Keramik per dus, cat, bata merah/hebel, semen dan pasir plesteran dari ukuran ruangan. |
+| Dana Darurat & Pensiun | [`/dana-darurat/`](https://toowl.my.id/dana-darurat/) | Target dana darurat dan kapan tercapai, dana pensiun dan setoran bulanannya. |
+| Kalkulator PPN & Pajak UMKM | [`/pajak-umkm/`](https://toowl.my.id/pajak-umkm/) | Tambah atau pisahkan PPN, PPh final 0,5% per bulan dengan omzet bebas pajak Rp500 juta, rekap setahun. |
+| Nilai Rapor & Rata-rata | [`/nilai-rapor/`](https://toowl.my.id/nilai-rapor/) | Rata-rata berbobot, nilai UAS minimal untuk KKM, rata-rata rapor per semester untuk SNBP. |
+| Catatan Keuangan | [`/catatan-keuangan/`](https://toowl.my.id/catatan-keuangan/) | Pemasukan, pengeluaran, budget, foto nota dibaca otomatis (OCR), grafik, ekspor Excel/PDF; data di perangkat. |
+| Catatan Utang Piutang | [`/utang-piutang/`](https://toowl.my.id/utang-piutang/) | Dipinjam, dicicil, sisa, jatuh tempo per orang, tagih sopan lewat WhatsApp, foto bukti. |
+| Kas RT, Kas Kelas & Arisan | [`/kas/`](https://toowl.my.id/kas/) | Centang iuran per periode, kas masuk/keluar, laporan siap kirim ke grup WA, kocok arisan. |
 | Hitung IPK | [`/ipk/`](https://toowl.my.id/ipk/) | IPS per semester dan IPK dari SKS × nilai huruf (skala A/AB/B atau A/A-/B+), simulasi butuh rata-rata berapa untuk target IPK, rata-rata nilai rapor berbobot; tersimpan di perangkat. |
 | Kalkulator Tabungan & Investasi | [`/tabungan/`](https://toowl.my.id/tabungan/) | Bunga majemuk deposito (frekuensi bunga, pajak bunga 20% opsional), nabung rutin per bulan, dan target dana; grafik SVG dan tabel per tahun. |
 | Hitung Weton | [`/weton/`](https://toowl.my.id/weton/) | Tanggal → hari pasaran (Legi/Pahing/Pon/Wage/Kliwon), neptu, wuku, dan tanggal Jawa; kebalikannya cari tanggal dengan weton tertentu. Hitungan kalender murni, tanpa ramalan. |

@@ -369,6 +369,82 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
   },
   patungan: { title: 'Bill Split', description: 'Split a group bill per item or equally, with tax and service shared proportionally, exact rounding and a summary ready for WhatsApp.', formats: 'Bill → Share per person', keywords: ['split bill', 'split', 'dutch', 'restaurant', 'tax', 'service', 'friends', 'group'] },
   undian: { title: 'Random Draw & Arisan', description: 'Draw names with secure randomness; arisan mode never repeats a winner until everyone has had a turn, with history kept on the device.', formats: 'Names → Winner', keywords: ['random picker', 'raffle', 'lottery', 'arisan', 'giveaway', 'winner', 'name picker', 'draw'] },
+  'bunga-pinjaman': {
+    title: 'True Loan Interest Calculator',
+    description: 'Turn a flat rate and upfront fees into the real yearly rate (APR) for lending apps, motorbike credit and credit cards. Repayment table, compare two offers, and a warning above OJK’s daily cap.',
+    formats: 'Loan offer → Effective rate',
+    keywords: ['apr', 'effective interest rate', 'flat rate', 'true interest', 'payday loan', 'lending app', 'loan comparison', 'admin fee', 'irr'],
+    faq: [
+      { q: 'What is the real rate of a 2% monthly flat rate?', a: 'Over 12 months, 2% flat a month works out to about 3.5% a month effective, around 42% a year as APR and 51% compounded, because flat interest is charged on the original amount even as the balance falls.' },
+      { q: 'What is OJK’s interest cap for lending apps in 2026?', a: 'Under SEOJK 19/2023, from 1 January 2026 interest plus all fees on online loans may not exceed 0.1% a day for consumer loans and 0.067% a day for business loans.' },
+    ],
+  },
+  'bbm-kendaraan': {
+    title: 'Fuel Cost & Vehicle Tax Calculator',
+    description: 'Work out the fuel cost of a trip (latest Pertamina prices, editable, split between people) and estimate the yearly STNK vehicle tax: progressive PKB, opsen, SWDKLLJ, and the 5-yearly plate renewal.',
+    formats: 'Distance / NJKB → Cost',
+    keywords: ['fuel cost', 'petrol cost', 'gas cost', 'trip cost', 'fuel calculator', 'vehicle tax', 'road tax', 'indonesia fuel price', 'pertalite price', 'pertamax price'],
+    faq: [
+      { q: 'How do I work out the fuel cost of a trip?', a: 'Divide the distance by your fuel economy (km per litre) to get litres, then multiply by the price per litre. 300 km in a car doing 12 km/L needs 25 litres; at Rp10,000 that is Rp250,000.' },
+    ],
+  },
+  'bahan-bangunan': {
+    title: 'Building Materials Calculator',
+    description: 'From a room’s size, work out floor tiles (by the box, with cutting waste), wall paint per coat, clay bricks or AAC blocks, and cement and sand for plaster and skim coat. Adjustable reserve.',
+    formats: 'Room size → Shopping list',
+    keywords: ['building materials', 'tile calculator', 'paint calculator', 'brick calculator', 'cement calculator', 'plaster', 'renovation', 'how many tiles', 'how much paint'],
+    faq: [
+      { q: 'How many bricks for 1 m² of wall?', a: 'A half-brick wall in 1:4 mortar takes about 70 clay bricks, 11.5 kg cement and 0.043 m³ sand per m² (Indonesian public works unit-price analysis). Add 5–10% for breakage.' },
+    ],
+  },
+  'dana-darurat': {
+    title: 'Emergency Fund & Retirement',
+    description: 'Set an emergency fund target (3–12× monthly spending by household) and see when you’ll reach it; work out the retirement fund you need from age, spending, inflation and returns, and the monthly saving.',
+    formats: 'Spending → Target & monthly saving',
+    keywords: ['emergency fund', 'retirement calculator', 'retirement planning', 'pension', 'how much to retire', 'fire', 'inflation', 'savings goal'],
+    faq: [
+      { q: 'How big should an emergency fund be?', a: 'A common rule: single 3–6 months of spending, married 6–9, married with children 9–12. Freelancers should aim high.' },
+    ],
+  },
+  'pajak-umkm': {
+    title: 'VAT & Small-Business Tax Calculator',
+    description: 'Add or split out Indonesian VAT (11% effective from 12% on an 11/12 base), and work out the 0.5% final small-business tax by month with the Rp500 million tax-free turnover for individuals, plus a yearly summary.',
+    formats: 'Price / turnover → VAT & tax',
+    keywords: ['vat calculator', 'ppn', 'indonesia vat', 'add vat', 'remove vat', 'small business tax', 'umkm tax', 'final tax', 'turnover tax'],
+    faq: [
+      { q: 'Is Indonesian VAT 11% or 12%?', a: 'The rate has been 12% since 1 January 2025, but for ordinary goods and services the base is 11/12 of the price (PMK 131/2024), so the VAT paid stays 11%. Only luxury goods pay the full 12%.' },
+    ],
+  },
+  'nilai-rapor': {
+    title: 'Report Card Average',
+    description: 'Plain and weighted averages (assignments, midterm, final), the final-exam score you need to reach the pass mark or a target, and per-semester report averages for SNBP.',
+    formats: 'Scores → Average & target',
+    keywords: ['grade calculator', 'weighted average', 'final exam calculator', 'what do i need on my final', 'report card', 'grade average', 'snbp'],
+    faq: [
+      { q: 'How is a weighted final grade worked out?', a: 'Multiply each part’s average by its weight, add them up, and divide by the total weight. Assignments 80 (40%), midterm 70 (30%), final 85 (30%) = 32 + 21 + 25.5 = 78.5.' },
+    ],
+  },
+  'catatan-keuangan': {
+    title: 'Money Diary',
+    description: 'Track income and spending with categories, wallets and monthly budgets. Snap a receipt and the shop, date and total are read for you. Monthly charts, search, Excel/PDF export. Data stays on your device.',
+    formats: 'Entries & receipts → Reports',
+    keywords: ['expense tracker', 'money manager', 'budget app', 'spending tracker', 'receipt scanner', 'receipt ocr', 'personal finance', 'budget'],
+    faq: [
+      { q: 'Is my financial data uploaded?', a: 'No. Entries and receipt photos are stored in your browser (IndexedDB) and receipts are read by OCR running in the browser. Save a backup now and then: clearing browser data deletes your records.' },
+    ],
+  },
+  'utang-piutang': {
+    title: 'IOU & Debt Tracker',
+    description: 'Track who owes what: lent, repaid, left and due date per person. Totals of what you owe and are owed, polite WhatsApp reminders, and a payment history with proof photos.',
+    formats: 'Loans → Balance & reminders',
+    keywords: ['debt tracker', 'iou', 'money owed', 'loan tracker', 'remind to pay back', 'lend money to friend'],
+  },
+  kas: {
+    title: 'Group Fund & Arisan',
+    description: 'Track members’ dues by month or week (tick who paid), cash in and out, and the balance. Reports ready for the WhatsApp group as text, image or PDF. Arisan mode with a fair draw.',
+    formats: 'Dues & cash → Group report',
+    keywords: ['group fund', 'class fund', 'dues tracker', 'treasurer', 'arisan', 'rotating savings', 'rosca', 'cash book'],
+  },
   'kalkulator-waris': {
     title: 'Islamic Inheritance Calculator',
     description: "Work out an estate's division under Islamic law (faraid): each heir's share, who is excluded, 'aul and radd, and the amount per person.",

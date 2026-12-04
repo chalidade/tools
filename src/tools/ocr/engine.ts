@@ -23,6 +23,29 @@ async function langData(code: 'ind' | 'eng') {
   return { code, data: new Uint8Array(await res.arrayBuffer()) }
 }
 
+// tesseract.js 7's worker names in-memory languages by their bytes when it
+// initialises (`l.data` where it means `l.code`), so Tesseract looks for a
+// file called "24,0,0,…" and gives up. Until that's fixed upstream the worker
+// script is fetched once and patched before it starts.
+const BUGGY = 'return"string"==typeof t?t:t.data})).join("+")'
+const FIXED = 'return"string"==typeof t?t:t.code})).join("+")'
+let patchedWorker: Promise<{ url: string; blob: boolean }> | null = null
+
+function workerScript(abs: string) {
+  patchedWorker ??= fetch(abs)
+    .then((r) => (r.ok ? r.text() : Promise.reject(new Error('worker'))))
+    .then((src) =>
+      src.includes(BUGGY)
+        ? { url: URL.createObjectURL(new Blob([src.replace(BUGGY, FIXED)], { type: 'text/javascript' })), blob: false }
+        : { url: abs, blob: true },
+    )
+    .catch(() => {
+      patchedWorker = null
+      return { url: abs, blob: true }
+    })
+  return patchedWorker
+}
+
 export interface OcrProgress {
   status: string
   progress: number
@@ -34,8 +57,10 @@ export async function createOcr(lang: OcrLang, onProgress: (p: OcrProgress) => v
   const codes = lang === 'ind+eng' ? (['ind', 'eng'] as const) : ([lang] as const)
   const langs = await Promise.all(codes.map(langData))
   const abs = (u: string) => new URL(u, document.baseURI).href
+  const worker = await workerScript(abs(workerUrl))
   return createWorker(langs as unknown as string[], 1, {
-    workerPath: abs(workerUrl),
+    workerPath: worker.url,
+    workerBlobURL: worker.blob,
     corePath: abs(WebAssembly.validate(SIMD_PROBE) ? coreSimd : coreBase),
     // Language data is handed over directly, so nothing is cached in IndexedDB.
     cacheMethod: 'none',

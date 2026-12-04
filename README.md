@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-179 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+188 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-toowl.my.id-c8f031)](https://toowl.my.id/)
@@ -40,7 +40,7 @@ browser's own media encoders, and a library is downloaded only when you open the
 
 ## Tools
 
-All 179, grouped the way the site groups them. Each name links to the live tool.
+All 188, grouped the way the site groups them. Each name links to the live tool.
 
 **Open Documents**
 - [PDF Reader](https://toowl.my.id/en/pdf-reader/): pages drawn by pdf.js with its text layer on top (select, copy, Ctrl+F), working links, password-protected PDFs, zoom, page jump, full screen
@@ -187,6 +187,15 @@ Each reader opens the other three formats too.
 - [Barcode Generator](https://toowl.my.id/en/barcode/): EAN-13, EAN-8, UPC-A, Code 128 and Code 39 with automatic check digit, PNG/SVG download and a print-ready A4 label sheet (pdf-lib), in-house encoders
 - [Receipt & Invoice](https://toowl.my.id/en/kwitansi/): PDF receipt or invoice with items, discount and tax, amount in words from Terbilang, last entry kept on the device (pdf-lib)
 - [Loan Instalment Calculator](https://toowl.my.id/en/cicilan/): flat or annuity interest, month-by-month schedule, total interest, CSV export
+- [True Loan Interest Calculator](https://toowl.my.id/en/bunga-pinjaman/): flat rate and upfront fees as a real APR, compare two offers, OJK daily-cap warning
+- [Fuel Cost & Vehicle Tax Calculator](https://toowl.my.id/en/bbm-kendaraan/): trip fuel cost split between people, yearly STNK tax and 5-yearly plate renewal estimate
+- [Building Materials Calculator](https://toowl.my.id/en/bahan-bangunan/): tiles by the box, paint, bricks or AAC blocks, cement and sand from a room's size
+- [Emergency Fund & Retirement](https://toowl.my.id/en/dana-darurat/): emergency fund target and when you reach it, retirement fund and monthly saving
+- [VAT & Small-Business Tax Calculator](https://toowl.my.id/en/pajak-umkm/): add or split out VAT, 0.5% final tax by month with the Rp500 million allowance
+- [Report Card Average](https://toowl.my.id/en/nilai-rapor/): weighted averages, final-exam score needed, per-semester report averages for SNBP
+- [Money Diary](https://toowl.my.id/en/catatan-keuangan/): income and spending with budgets, receipt photo OCR, charts, Excel/PDF, data on your device
+- [IOU & Debt Tracker](https://toowl.my.id/en/utang-piutang/): lent, repaid and due per person, polite WhatsApp reminders, proof photos
+- [Group Fund & Arisan](https://toowl.my.id/en/kas/): dues ticked per period, cash in and out, WhatsApp-ready reports, fair arisan draw
 - [GPA Calculator](https://toowl.my.id/en/ipk/): semester GPA and cumulative GPA from credits × letter grades (A/AB/B or A/A-/B+ scale), "what average do I need for GPA X" simulation, weighted report-card average, saved on the device
 - [Weton Calculator](https://toowl.my.id/en/weton/): date → Javanese market day (Legi/Pahing/Pon/Wage/Kliwon), neptu, wuku and Javanese date, plus finding dates for a given weton; calendar arithmetic only, checked against known dates
 - [NIK Checker](https://toowl.my.id/en/cek-nik/): reads the 16-digit NIK layout (province, regency, district from a bundled 2025 region table, birth date, sex = day + 40 for women); format only, nothing stored or sent
