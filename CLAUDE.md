@@ -205,6 +205,9 @@ picture; the rules that matter when editing:
   matter + Markdown, `{{cta}}` = the tool button) and the real screenshots
   beside it; static pages outside the app, added to sitemap.xml. The queue and
   the publishing routine are `content/guides/QUEUE.md` and `ROUTINE.md`.
+  The pages carry the site's look without the app: tokens copied from
+  `theme.css` (keep them in step), the built Geist files, the monogram read
+  from `Logo.tsx`, and the app's `theme` localStorage key.
 - The home page is one search box (`SearchHome`): type, pick a result. On a
   laptop it is a command palette in the middle of the page: `/` or ⌘/Ctrl-K
   focuses it, the arrow keys move through the rows and Enter opens the marked
