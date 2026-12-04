@@ -151,7 +151,7 @@ export default function MarkdownToPdf() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           spellCheck={false}
-          placeholder={kind === 'html' ? '<h1>Judul</h1>' : '# Judul'}
+          placeholder={kind === 'html' ? t('<h1>Judul</h1>', '<h1>Title</h1>') : t('# Judul', '# Title')}
           className="block h-56 w-full resize-y rounded-xl border bg-card p-3 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
       </label>

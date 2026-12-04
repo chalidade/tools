@@ -4,6 +4,7 @@
 // what you see is where it lands.
 
 import type { PDFFont } from 'pdf-lib'
+import { newId } from '@/lib/local-store'
 import { openPdfDoc, pdfBlob, uprightPage } from '@/lib/pdf-doc'
 
 export type FontKey = 'sans' | 'serif' | 'mono'
@@ -146,7 +147,7 @@ export async function readImage(file: File): Promise<PickedImage> {
   }
   bitmap.close()
   return {
-    id: crypto.randomUUID(),
+    id: newId(),
     bytes: new Uint8Array(await blob.arrayBuffer()),
     mime,
     url: URL.createObjectURL(blob),
