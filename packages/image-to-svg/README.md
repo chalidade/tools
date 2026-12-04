@@ -2,7 +2,7 @@
 
 Trace PNG and JPG images into SVG vectors (color or black and white) with VTracer compiled to WebAssembly. Nothing is uploaded.
 
-This is the [Image to SVG](https://toowl.my.id/#/image-to-svg) tool from
+This is the [Image to SVG](https://lab.covatom.com/#/image-to-svg) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged as a custom
 element so you can drop it into your own site. Try it there first.
 

@@ -71,7 +71,7 @@ Pay per event: you pay a small fee per successfully compressed PDF (see the Pric
 
 ## Want it in the browser instead?
 
-The same engine runs free in your browser at [toowl.my.id/en/compress-pdf](https://toowl.my.id/en/compress-pdf/) — nothing uploaded.
+The same engine runs free in your browser at [lab.covatom.com/compress-pdf](https://lab.covatom.com/compress-pdf/) — nothing uploaded.
 
 <!-- toowl-footer -->
 ## Use it from AI agents (MCP)
@@ -86,6 +86,6 @@ The agent can then pass file URLs and read the results itself.
 
 ## More toowl file APIs
 
-Speech to text & subtitles, AI vocal remover, text to speech, AI object remover, PDF to Markdown, PDF to Word & Excel, HTML/URL to PDF, OCR, Office to PDF, PDF compressor, PDF merge/split, PDF password protect, PDF to image, image to PDF, bulk watermark, image converter and compressor, background remover, AI upscaler, image to SVG, QR code and barcode generators, QR/barcode reader, favicon generator, video compressor, frame extractor and audio converter. All pay per file, all batch-friendly: [toowl.my.id/en/api](https://toowl.my.id/en/api/).
+Speech to text & subtitles, AI vocal remover, text to speech, AI object remover, PDF to Markdown, PDF to Word & Excel, HTML/URL to PDF, OCR, Office to PDF, PDF compressor, PDF merge/split, PDF password protect, PDF to image, image to PDF, bulk watermark, image converter and compressor, background remover, AI upscaler, image to SVG, QR code and barcode generators, QR/barcode reader, favicon generator, video compressor, frame extractor and audio converter. All pay per file, all batch-friendly: [lab.covatom.com/api](https://lab.covatom.com/api/).
 
 Questions or a format that fails? Open an issue on the Actor's **Issues** tab.

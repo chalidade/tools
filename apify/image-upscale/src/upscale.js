@@ -1,5 +1,5 @@
 // AI upscaling with Real-ESRGAN's compact general model (realesr-general-x4v3,
-// BSD-3-Clause), the same ONNX file and tiling as toowl.my.id/tools/upscale-image/,
+// BSD-3-Clause), the same ONNX file and tiling as lab.covatom.com/tools/upscale-image/,
 // run here with ONNX Runtime on the CPU. The model ships in this folder.
 
 import os from 'node:os'

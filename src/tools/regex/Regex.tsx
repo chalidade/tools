@@ -35,7 +35,7 @@ const EXAMPLES: { id: string; en: string; pattern: string; flags: string; text: 
     text: 'Lahir 17/08/1995, masuk kerja 1/2/2024.',
   },
   { id: 'Angka rupiah', en: 'Rupiah amount', pattern: 'Rp\\s?\\d{1,3}(?:\\.\\d{3})*(?:,\\d{2})?', flags: 'g', text: 'Total Rp 1.250.000, ongkir Rp15.000,50' },
-  { id: 'URL', en: 'URL', pattern: 'https?://[^\\s]+', flags: 'g', text: 'Buka https://toowl.my.id/regex/ dan http://contoh.com' },
+  { id: 'URL', en: 'URL', pattern: 'https?://[^\\s]+', flags: 'g', text: 'Buka https://lab.covatom.com/regex/ dan http://contoh.com' },
 ]
 
 const CHEATS = [

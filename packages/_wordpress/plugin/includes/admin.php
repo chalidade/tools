@@ -36,7 +36,7 @@ add_filter(
 	'plugin_row_meta',
 	function ( $meta, $file ) {
 		if ( plugin_basename( TOOWL_FILE ) === $file && 'free' === TOOWL_EDITION ) {
-			$meta[] = '<a href="https://toowl.my.id/wordpress/?ref=wp-plugins" target="_blank" rel="noopener">' . esc_html__( 'toowl Pro: {{PRO_TOOL_COUNT}} tools', 'toowl' ) . '</a>';
+			$meta[] = '<a href="https://lab.covatom.com/wordpress/?ref=wp-plugins" target="_blank" rel="noopener">' . esc_html__( 'toowl Pro: {{PRO_TOOL_COUNT}} tools', 'toowl' ) . '</a>';
 		}
 		return $meta;
 	},
@@ -126,7 +126,7 @@ function toowl_settings_page() {
  * other screens (WordPress.org guidelines 5 and 11).
  */
 function toowl_pro_section() {
-	$url = 'https://toowl.my.id/wordpress/?ref=wp-free';
+	$url = 'https://lab.covatom.com/wordpress/?ref=wp-free';
 	?>
 	<hr>
 	<h2><?php esc_html_e( 'More tools: toowl Pro', 'toowl' ); ?></h2>

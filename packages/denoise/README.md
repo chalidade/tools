@@ -2,7 +2,7 @@
 
 Remove background noise from voice recordings and videos with RNNoise or DeepFilterNet 3, in the browser. Nothing is uploaded.
 
-This is the [Audio Denoise](https://toowl.my.id/#/denoise) tool from
+This is the [Audio Denoise](https://lab.covatom.com/#/denoise) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged as a custom
 element so you can drop it into your own site. Try it there first.
 

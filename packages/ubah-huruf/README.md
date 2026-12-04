@@ -2,7 +2,7 @@
 
 A text case changer for any website: one `<script>` tag, one element. UPPERCASE, lowercase, Title Case and Sentence case, plus tidying: collapse extra spaces, remove blank lines, join lines. With undo. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Change Text Case](https://toowl.my.id/ubah-huruf/) tool from
+This is the [Change Text Case](https://lab.covatom.com/ubah-huruf/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

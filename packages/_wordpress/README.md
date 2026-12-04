@@ -131,7 +131,7 @@ Media Library yang asli perlu dicoba sekali di WordPress sungguhan.
 https://wordpress.org/plugins/toowl/ (SVN trunk r3836594, tag `1.0.0`).
 `toowl-image-optimizer` ditolak (guideline 18,
 kategori image optimization sudah penuh) dan **tidak boleh disubmit ulang**.
-`toowl` berisi 14 tool gratis (1.0.1 menambah kompres gambar, crop/resize, gambar ke PDF, link WhatsApp), tanpa optimizer, tanpa kode lisensi. Akun WordPress.org: `salingjaga`, kepemilikan toowl.my.id
+`toowl` berisi 14 tool gratis (1.0.1 menambah kompres gambar, crop/resize, gambar ke PDF, link WhatsApp), tanpa optimizer, tanpa kode lisensi. Akun WordPress.org: `salingjaga`, kepemilikan lab.covatom.com
 sudah diverifikasi lewat TXT `wordpressorg-salingjaga-verification`.
 
 ```bash
@@ -155,7 +155,7 @@ node packages/_wordpress/wporg/render.mjs   # banner, ikon, screenshot ke out/wp
 
 ## Jalur gratis → Pro
 
-- Halaman jualannya `public/wordpress/index.html` (https://toowl.my.id/wordpress/,
+- Halaman jualannya `public/wordpress/index.html` (https://lab.covatom.com/wordpress/,
   statis seperti `/privacy/`): gratis vs Pro, harga, tombol ke Gumroad. Harga
   di sana disalin dari `LICENSE.gumroad`, jumlah tool dari `config.mjs`:
   ubah bersama. Dua bahasa = dua blok (`#en`, `#id`) di file yang sama;

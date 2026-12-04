@@ -1,8 +1,8 @@
 import { useEffect, useSyncExternalStore } from 'react'
-import type { Lang } from '@/lib/i18n'
+import { getLang, type Lang } from '@/lib/i18n'
 
 // Every page has a real address, so a search engine can list each tool on its
-// own: /tools/<slug>/ (Indonesian) and /tools/en/<slug>/ (English). The build
+// own: /<slug>/ (English, the main language) and /id/<slug>/ (Indonesian). The build
 // writes an index.html into each of those folders (scripts/seo.mjs), which is
 // why a reload never 404s on GitHub Pages. The language is part of the
 // address: an Indonesian URL always renders Indonesian, also for a crawler
@@ -30,9 +30,9 @@ function hashParts() {
 function read(): Route {
   const hash = hashParts()
   let rest = location.pathname.startsWith(BASE) ? location.pathname.slice(BASE.length) : ''
-  let lang: Lang | null = 'id'
-  if (rest === 'en' || rest.startsWith('en/')) {
-    lang = 'en'
+  let lang: Lang | null = 'en'
+  if (rest === 'id' || rest.startsWith('id/')) {
+    lang = 'id'
     rest = rest.slice(3)
   }
   if (location.hash.startsWith('#/')) {
@@ -48,7 +48,7 @@ function read(): Route {
 
 /** The address of a page: home when slug is empty. */
 export function pageUrl(slug: string, lang: Lang, query = '') {
-  return `${BASE}${lang === 'en' ? 'en/' : ''}${slug ? `${slug}/` : ''}${query ? `?${query}` : ''}`
+  return `${BASE}${lang === 'id' ? 'id/' : ''}${slug ? `${slug}/` : ''}${query ? `?${query}` : ''}`
 }
 
 /**
@@ -62,7 +62,7 @@ export function settleUrl() {
   if (location.hash.startsWith('#/') && !hash.query.has('embed')) {
     const asked = hash.query.get('lang')
     hash.query.delete('lang')
-    const lang: Lang = asked === 'en' || asked === 'id' ? asked : storedLang() ?? 'id'
+    const lang: Lang = asked === 'en' || asked === 'id' ? asked : storedLang() ?? getLang()
     history.replaceState(null, '', pageUrl(hash.path, lang, hash.query.toString()))
   }
   const route = read()

@@ -124,7 +124,7 @@ export function printHtml(title: string, body: string) {
   const doc = frame.contentDocument!
   doc.open()
   doc.write(
-    `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:A4;margin:14mm}body{font:12px system-ui,sans-serif;color:#000}h1{font-size:18px;margin:0 0 4px}h2{font-size:14px;margin:16px 0 6px}p{margin:0 0 8px;color:#444}table{width:100%;border-collapse:collapse;margin-bottom:8px}th,td{border-bottom:1px solid #ddd;padding:4px 6px;text-align:left}th{background:#f3f3f3}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}tfoot td{font-weight:600;border-top:2px solid #999}.foot{margin-top:16px;font-size:10px;color:#888}</style></head><body>${body}<p class="foot">toowl.my.id</p></body></html>`,
+    `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:A4;margin:14mm}body{font:12px system-ui,sans-serif;color:#000}h1{font-size:18px;margin:0 0 4px}h2{font-size:14px;margin:16px 0 6px}p{margin:0 0 8px;color:#444}table{width:100%;border-collapse:collapse;margin-bottom:8px}th,td{border-bottom:1px solid #ddd;padding:4px 6px;text-align:left}th{background:#f3f3f3}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}tfoot td{font-weight:600;border-top:2px solid #999}.foot{margin-top:16px;font-size:10px;color:#888}</style></head><body>${body}<p class="foot">lab.covatom.com</p></body></html>`,
   )
   doc.close()
   frame.contentWindow!.onafterprint = () => frame.remove()

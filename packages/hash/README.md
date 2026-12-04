@@ -2,7 +2,7 @@
 
 A checksum tool for any website: one `<script>` tag, one element. MD5, SHA-1, SHA-256, SHA-384 and SHA-512 of text or of files of any size (hashed in pieces in a worker, so multi-GB files never sit in memory), and a box to compare against a published checksum. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Hash Generator](https://toowl.my.id/hash/) tool from
+This is the [Hash Generator](https://lab.covatom.com/hash/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

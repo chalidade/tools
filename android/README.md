@@ -1,7 +1,7 @@
 # toowl di Play Store (TWA)
 
 Aplikasi Android toowl adalah **Trusted Web Activity (TWA)**: aplikasi kecil
-yang membuka https://toowl.my.id/ di Chrome tanpa address bar. Isinya tetap
+yang membuka https://lab.covatom.com/ di Chrome tanpa address bar. Isinya tetap
 situs yang sama, jadi setiap deploy ke `main` langsung sampai ke pengguna
 aplikasi tanpa perlu upload ulang ke Play Store. Upload ulang hanya perlu
 kalau `twa-manifest.json` berubah (nama, ikon, warna, shortcut, versi).
@@ -14,9 +14,9 @@ disimpan; folder proyek Gradle, hasil build, dan keystore diabaikan
 | | |
 |---|---|
 | Package name | `id.my.toowl` (**permanen** setelah upload pertama) |
-| Domain | `toowl.my.id` |
+| Domain | `lab.covatom.com` |
 | Kunci di situs | `public/.well-known/assetlinks.json` |
-| Kebijakan privasi | https://toowl.my.id/privacy/ |
+| Kebijakan privasi | https://lab.covatom.com/privacy/ |
 
 > Package name tidak bisa diganti setelah aplikasi pertama kali di-upload ke
 > Play Console. Kalau mau nama lain, ganti `packageId` di `twa-manifest.json`
@@ -36,10 +36,10 @@ Android SDK sendiri. Jawab **Yes** untuk keduanya (paling gampang).
 
 PR ini harus sudah di-merge dan ter-deploy. Cek di browser:
 
-- https://toowl.my.id/manifest.webmanifest — ada ikon `maskable` dan `monochrome`
-- https://toowl.my.id/icon-monochrome-512.png — terbuka
-- https://toowl.my.id/.well-known/assetlinks.json — terbuka (masih placeholder, tidak apa-apa)
-- https://toowl.my.id/privacy/ — terbuka
+- https://lab.covatom.com/manifest.webmanifest — ada ikon `maskable` dan `monochrome`
+- https://lab.covatom.com/icon-monochrome-512.png — terbuka
+- https://lab.covatom.com/.well-known/assetlinks.json — terbuka (masih placeholder, tidak apa-apa)
+- https://lab.covatom.com/privacy/ — terbuka
 
 Bubblewrap mengunduh ikon dari alamat-alamat di atas, jadi build gagal kalau
 belum ter-deploy.
@@ -90,7 +90,7 @@ Tanpa langkah ini aplikasi tetap jalan, tapi muncul **address bar** di atas
    fingerprint itu (format `AA:BB:CC:…`, huruf besar), commit ke `main`, tunggu
    deploy.
 4. Cek: https://developers.google.com/digital-asset-links/tools/generator
-   (isi domain `toowl.my.id`, package `id.my.toowl`, fingerprint app
+   (isi domain `lab.covatom.com`, package `id.my.toowl`, fingerprint app
    signing) → **Test statement**.
 
 Play Console juga menampilkan potongan `assetlinks.json` lengkap di halaman
@@ -100,7 +100,7 @@ App signing yang sama; isinya boleh langsung ditempel.
 
 1. **Create app** → nama *toowl*, bahasa default Indonesia, App, Free.
 2. **App content** (wajib sebelum rilis):
-   - Privacy policy: `https://toowl.my.id/privacy/`
+   - Privacy policy: `https://lab.covatom.com/privacy/`
    - Ads: tidak ada iklan
    - Data safety: **tidak mengumpulkan dan tidak membagikan data**. Semua file
      diproses di perangkat; mikrofon dipakai di perangkat saja dan tidak

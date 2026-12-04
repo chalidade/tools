@@ -2,11 +2,11 @@
 // language, so search engines can list each tool on its own and a visitor who
 // clicks a result lands straight in that tool:
 //
-//   dist/index.html, dist/en/index.html               home (id, en)
-//   dist/all/index.html, dist/en/all/index.html       all tools (id, en)
-//   dist/embed/index.html, dist/en/embed/index.html   for website owners (id, en)
-//   dist/api/index.html, dist/en/api/index.html       paid APIs on Apify (id, en)
-//   dist/<slug>/index.html, dist/en/<slug>/index.html each tool (id, en)
+//   dist/index.html, dist/id/index.html               home (en, id)
+//   dist/all/index.html, dist/id/all/index.html       all tools (en, id)
+//   dist/embed/index.html, dist/id/embed/index.html   for website owners (en, id)
+//   dist/api/index.html, dist/id/api/index.html       paid APIs on Apify (en, id)
+//   dist/<slug>/index.html, dist/id/<slug>/index.html each tool (en, id)
 //   dist/<slug>/manifest.webmanifest (+ en), app-icon-192/512.png   the tool as an app of its own
 //   dist/404.html                                     unknown paths load the app
 //   dist/sitemap.xml                                  every page, with hreflang
@@ -44,7 +44,7 @@ await vite.close()
 
 const template = readFileSync(join(DIST, 'index.html'), 'utf8')
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
-const href = (slug, lang) => `${base}${lang === 'en' ? 'en/' : ''}${slug ? `${slug}/` : ''}`
+const href = (slug, lang) => `${base}${seo.langPath(lang)}${slug ? `${slug}/` : ''}`
 
 /** Replaces one attribute of the single tag that matches `tag`; fails loudly if the template changed. */
 function setAttr(html, tag, attr, value) {
@@ -67,7 +67,7 @@ function page(meta, body, { noindex = false } = {}) {
   html = setAttr(html, 'link rel="canonical"', 'href', url)
   html = setAttr(html, 'link rel="alternate" hreflang="id"', 'href', seo.absoluteUrl(meta.slug, 'id'))
   html = setAttr(html, 'link rel="alternate" hreflang="en"', 'href', seo.absoluteUrl(meta.slug, 'en'))
-  html = setAttr(html, 'link rel="alternate" hreflang="x-default"', 'href', seo.absoluteUrl(meta.slug, 'id'))
+  html = setAttr(html, 'link rel="alternate" hreflang="x-default"', 'href', seo.absoluteUrl(meta.slug, 'en'))
   const ld = JSON.stringify(seo.structuredData(meta)).replace(/</g, '\\u003c')
   html = html.replace(/<script type="application\/ld\+json">[^<]*<\/script>/, `<script type="application/ld+json">${ld}</script>`)
   if (noindex) html = html.replace('</title>', '</title>\n    <meta name="robots" content="noindex" />')
@@ -213,29 +213,29 @@ function appManifest(tool, lang) {
 }
 for (const tool of TOOL_PAGES) {
   await appIcons(tool)
-  for (const lang of ['id', 'en']) write(`${lang === 'en' ? 'en/' : ''}${tool.slug}/manifest.webmanifest`, appManifest(tool, lang))
+  for (const lang of ['id', 'en']) write(`${seo.langPath(lang)}${tool.slug}/manifest.webmanifest`, appManifest(tool, lang))
 }
 
 const urls = []
 for (const lang of ['id', 'en']) {
-  write(lang === 'en' ? 'en/index.html' : 'index.html', page(seo.homeMeta(lang), homeBody(lang)))
+  write(`${seo.langPath(lang)}index.html`, page(seo.homeMeta(lang), homeBody(lang)))
   // /all/ is the full catalogue in the app; for crawlers it is the home page (canonical points there).
-  write(`${lang === 'en' ? 'en/' : ''}all/index.html`, page(seo.homeMeta(lang), homeBody(lang)))
-  write(`${lang === 'en' ? 'en/' : ''}${seo.EMBED_SLUG}/index.html`, page(seo.embedMeta(lang), embedBody(lang)))
-  write(`${lang === 'en' ? 'en/' : ''}${seo.API_SLUG}/index.html`, page(seo.apiMeta(lang), apiBody(lang)))
-  for (const tool of TOOL_PAGES) write(`${lang === 'en' ? 'en/' : ''}${tool.slug}/index.html`, page(seo.toolMeta(tool, lang), toolBody(tool, lang)))
+  write(`${seo.langPath(lang)}all/index.html`, page(seo.homeMeta(lang), homeBody(lang)))
+  write(`${seo.langPath(lang)}${seo.EMBED_SLUG}/index.html`, page(seo.embedMeta(lang), embedBody(lang)))
+  write(`${seo.langPath(lang)}${seo.API_SLUG}/index.html`, page(seo.apiMeta(lang), apiBody(lang)))
+  for (const tool of TOOL_PAGES) write(`${seo.langPath(lang)}${tool.slug}/index.html`, page(seo.toolMeta(tool, lang), toolBody(tool, lang)))
 }
-write('404.html', page(seo.homeMeta('id'), homeBody('id'), { noindex: true }))
+write('404.html', page(seo.homeMeta('en'), homeBody('en'), { noindex: true }))
 
 for (const slug of ['', seo.EMBED_SLUG, seo.API_SLUG, ...TOOL_PAGES.map((t) => t.slug)]) {
   const alt = ['id', 'en']
     .map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${seo.absoluteUrl(slug, l)}"/>`)
-    .concat(`<xhtml:link rel="alternate" hreflang="x-default" href="${seo.absoluteUrl(slug, 'id')}"/>`)
+    .concat(`<xhtml:link rel="alternate" hreflang="x-default" href="${seo.absoluteUrl(slug, 'en')}"/>`)
     .join('')
   for (const lang of ['id', 'en']) urls.push(`<url><loc>${seo.absoluteUrl(slug, lang)}</loc>${alt}</url>`)
 }
 // Static page for WordPress site owners (public/wordpress/index.html).
-urls.push(`<url><loc>${seo.absoluteUrl('', 'id')}wordpress/</loc></url>`)
+urls.push(`<url><loc>${seo.SITE}wordpress/</loc></url>`)
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`,

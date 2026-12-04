@@ -1,15 +1,15 @@
 {
   "id": "./",
-  "name": "toowl — tools gratis di browser",
+  "name": "toowl — free tools in your browser",
   "short_name": "toowl",
-  "description": "Kumpulan tools gratis untuk dokumen, PDF, gambar, video, audio, musik, sampai data developer — semuanya berjalan di perangkatmu.",
+  "description": "Free tools for documents, PDFs, images, video, audio, music and developer data — all running on your device.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#09090a",
   "theme_color": "#09090a",
-  "lang": "id",
+  "lang": "en",
   "dir": "ltr",
   "categories": ["productivity", "utilities", "music"],
   "icons": [

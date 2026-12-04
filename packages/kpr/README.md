@@ -2,7 +2,7 @@
 
 A mortgage calculator for any website: one `<script>` tag, one element. Fixed rate for the first years, then a floating rate, the monthly payment for both periods, total interest, a yearly table you can download as CSV, and the highest home price a monthly income can carry. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [KPR / Mortgage Calculator](https://toowl.my.id/kpr/) tool from
+This is the [KPR / Mortgage Calculator](https://lab.covatom.com/kpr/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

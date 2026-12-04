@@ -1,5 +1,5 @@
-# Builds the site and publishes it to https://toowl.my.id/.
-# The --base flag makes asset URLs resolve at the domain root (custom domain toowl.my.id); local
+# Builds the site and publishes it to https://lab.covatom.com/ (toowl.my.id until Dec 2026; see scripts/legacy.mjs).
+# The --base flag makes asset URLs resolve at the domain root (custom domain lab.covatom.com); local
 # `npm run build` keeps the default base.
 name: Pages
 

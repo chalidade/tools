@@ -2,7 +2,7 @@
 
 A regular-expression tester for any website: one `<script>` tag, one element. Matches are highlighted as you type, with numbered and named groups, a replace preview and a cheat sheet. Each run happens in a worker that is stopped after 1.5 s, so a runaway pattern can't freeze the page. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Regex Tester](https://toowl.my.id/regex/) tool from
+This is the [Regex Tester](https://lab.covatom.com/regex/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

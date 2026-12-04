@@ -1,7 +1,7 @@
 <?php
 /**
  * Pro: update notices. toowl Pro is not on WordPress.org, so WordPress would
- * never say a new version exists. This reads https://toowl.my.id/wordpress/toowl-pro.json
+ * never say a new version exists. This reads https://lab.covatom.com/wordpress/toowl-pro.json
  * (version, changelog) and adds it to the Plugins screen's update list. There is
  * no download package: buyers get the new ZIP from their Gumroad library, and the
  * notice links there.
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const TOOWL_UPDATE_URL = 'https://toowl.my.id/wordpress/toowl-pro.json';
+const TOOWL_UPDATE_URL = 'https://lab.covatom.com/wordpress/toowl-pro.json';
 
 /** The latest release as published, cached 12 hours (a failed fetch is cached 1 hour). */
 function toowl_update_info() {
@@ -42,7 +42,7 @@ add_filter(
 				'slug'         => 'toowl-pro',
 				'plugin'       => $file,
 				'new_version'  => $info['version'],
-				'url'          => 'https://toowl.my.id/wordpress/',
+				'url'          => 'https://lab.covatom.com/wordpress/',
 				'package'      => '',
 				'requires'     => $info['requires'] ?? '',
 				'tested'       => $info['tested'] ?? '',
@@ -76,8 +76,8 @@ add_filter(
 			'name'          => 'toowl Pro',
 			'slug'          => 'toowl-pro',
 			'version'       => $info['version'],
-			'author'        => '<a href="https://toowl.my.id/">Chalid Ade Rahman</a>',
-			'homepage'      => 'https://toowl.my.id/wordpress/',
+			'author'        => '<a href="https://lab.covatom.com/">Chalid Ade Rahman</a>',
+			'homepage'      => 'https://lab.covatom.com/wordpress/',
 			'requires'      => $info['requires'] ?? '',
 			'tested'        => $info['tested'] ?? '',
 			'requires_php'  => $info['requires_php'] ?? '',

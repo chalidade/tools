@@ -2,7 +2,7 @@
 
 A name draw for any website: one `<script>` tag, one element. Paste a list of names and draw one at random, or run an arisan, where each name wins once per round and the round restarts when everyone has won. Picks use the browser's cryptographic random generator, and every draw is kept in a history you can copy. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Name Draw](https://toowl.my.id/undian/) tool from
+This is the [Name Draw](https://lab.covatom.com/undian/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

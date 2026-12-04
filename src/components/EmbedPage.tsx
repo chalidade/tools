@@ -83,7 +83,7 @@ export function EmbedPage() {
   }
   const term = (p: Product) => (p.price.includes('/') ? t('bulanan, bisa berhenti kapan saja', 'monthly, cancel anytime') : t('sekali bayar', 'one-time'))
   const demo = `${import.meta.env.BASE_URL}#/${DEMO}?embed&lang=${lang}&theme=${theme === 'light' ? 'light' : 'dark'}`
-  const snippet = `<iframe src="https://toowl.my.id/#/${DEMO}?embed" style="width:100%;height:760px;border:0"></iframe>`
+  const snippet = `<iframe src="https://lab.covatom.com/#/${DEMO}?embed" style="width:100%;height:760px;border:0"></iframe>`
 
   return (
     <div className="page-in mx-auto max-w-6xl px-4 pt-6 pb-16 sm:px-6 sm:pt-12">
@@ -261,7 +261,7 @@ export function EmbedPage() {
         <ol className="mt-6 grid gap-6 sm:grid-cols-3">
           {[
             [KeyRound, ['Beli lisensi', 'Buy a license'], ['Kunci lisensi dikirim Gumroad ke email-mu.', 'Gumroad emails you a license key.']],
-            [Code2, ['Buka tool-nya', 'Open the tool'], ['Di toowl.my.id, buka "Pasang di situsmu", tempel kunci, pilih warna.', 'On toowl.my.id, expand "Add it to your site", paste the key, pick a color.']],
+            [Code2, ['Buka tool-nya', 'Open the tool'], ['Di lab.covatom.com, buka "Pasang di situsmu", tempel kunci, pilih warna.', 'On lab.covatom.com, expand "Add it to your site", paste the key, pick a color.']],
             [BadgeCheck, ['Tempel kodenya', 'Paste the code'], ['Salin kode iframe ke halamanmu: WordPress, Blogger, Webflow, HTML biasa.', 'Copy the iframe code into your page: WordPress, Blogger, Webflow, plain HTML.']],
           ].map(([Icon, title, body], i) => {
             const I = Icon as typeof KeyRound

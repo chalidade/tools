@@ -5,7 +5,7 @@ tag, one element. The Word file looks like the PDF — images, table borders and
 colours included — with the text still editable. **Everything runs in the visitor's browser** with
 PDF.js and docx; the file is never uploaded.
 
-This is the [PDF to Word](https://toowl.my.id/#/pdf-to-word) tool from
+This is the [PDF to Word](https://lab.covatom.com/#/pdf-to-word) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

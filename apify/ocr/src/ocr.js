@@ -1,5 +1,5 @@
 // OCR with Tesseract (tesseract.js 7, wasm, Apache-2.0) — the engine behind
-// toowl.my.id/tools/ocr/. Language data comes from the @tesseract.js-data
+// lab.covatom.com/tools/ocr/. Language data comes from the @tesseract.js-data
 // packages in node_modules (best_int models), never from a CDN. Scanned PDFs
 // are rendered page by page with pdf.js; pages that already have a text layer
 // can be read directly instead of OCR'd.

@@ -2,7 +2,7 @@
 
 A placeholder text generator for any website: one `<script>` tag, one element. Paragraphs, sentences or words, in classic Latin or Indonesian-looking filler, optionally wrapped in `<p>`. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Lorem Ipsum](https://toowl.my.id/lorem-ipsum/) tool from
+This is the [Lorem Ipsum](https://lab.covatom.com/lorem-ipsum/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

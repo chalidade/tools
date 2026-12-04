@@ -2,7 +2,7 @@
 
 An Islamic inheritance (faraid) calculator for any website: one `<script>` tag, one element. Enter the estate, funeral costs, debts and bequest (capped at a third) and the surviving relatives, and get each heir's share as an exact fraction and an amount, with the reason for each share, who is blocked and by whom, and any 'awl or radd. It follows the majority (jumhur) Sunni rules. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Islamic Inheritance Calculator](https://toowl.my.id/kalkulator-waris/) tool from
+This is the [Islamic Inheritance Calculator](https://lab.covatom.com/kalkulator-waris/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

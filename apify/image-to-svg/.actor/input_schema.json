@@ -9,7 +9,7 @@
       "description": "Direct links to the images: PNG, JPG, WebP, AVIF, GIF, TIFF. Logos, icons, illustrations, scans of drawings and signatures work best.",
       "editor": "requestListSources",
       "prefill": [
-        { "url": "https://toowl.my.id/icon-512.png" }
+        { "url": "https://lab.covatom.com/icon-512.png" }
       ]
     },
     "mode": {

@@ -1,7 +1,7 @@
 # toowl Commercial License
 
 **Product:** {{TITLE}} ({{ZIP}})
-**Licensor:** Chalid Ade Rahman, trading as toowl (https://toowl.my.id)
+**Licensor:** Chalid Ade Rahman, trading as toowl (https://lab.covatom.com)
 
 This license applies when you bought the product. Your Gumroad receipt shows
 which tier you bought (Indie or Team) and is your proof of license.
