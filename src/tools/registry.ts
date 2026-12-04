@@ -12,6 +12,7 @@ import {
   Dices,
   Vault,
   UsersRound,
+  SquareKanban,
   ScanText,
   AppWindow,
   AudioLines,
@@ -969,6 +970,22 @@ const ALL_TOOLS: Tool[] = [
     faq: [
       { q: 'Bagaimana cara membuat laporan kas RT?', a: 'Buat kas, isi nama anggota dan iuran, lalu centang anggota yang sudah bayar setiap periode dan catat pengeluaran. Laporan berisi siapa yang sudah dan belum bayar, kas masuk dan keluar, serta saldo, siap dikirim ke grup WhatsApp.' },
       { q: 'Bagaimana kocok arisan online yang adil?', a: 'Pemenang diundi dari anggota yang belum dapat di putaran itu dengan angka acak kriptografis browser, jadi tiap orang punya peluang sama. Riwayat putaran tersimpan, dan putaran baru dimulai setelah semua anggota dapat.' },
+    ],
+  },
+  {
+    slug: 'papan-tugas',
+    category: 'productivity',
+    keywords: ['papan tugas', 'task board', 'kanban', 'kanban board', 'jira', 'trello', 'to do list', 'daftar tugas', 'manajemen tugas', 'manajemen proyek', 'project management', 'scrum', 'sprint', 'backlog', 'todo', 'sinkron', 'sync'],
+    title: 'Papan Tugas (Kanban)',
+    description: 'Papan kanban ala Jira/Trello: kolom bebas, kartu bernomor (TB-12) dengan prioritas, label, penanggung jawab, tenggat, dan checklist. Seret kartu antar kolom (juga di HP), banyak papan, cari dan filter, ekspor Excel. Offline, dan bisa disinkronkan antar perangkat dengan enkripsi end-to-end.',
+    icon: SquareKanban,
+    formats: 'Tugas → Papan kanban',
+    badge: 'Baru',
+    component: lazy(() => import('./papan-tugas/PapanTugas')),
+    faq: [
+      { q: 'Apakah data papan tugas di-upload?', a: 'Tidak. Papan dan kartu disimpan di browser perangkatmu (IndexedDB) dan bisa dipakai offline. Kalau kamu menyalakan sinkron antar perangkat, data dienkripsi di perangkatmu dulu; server hanya menyimpan data acak yang tidak bisa dibaca, dan kuncinya cuma ada di link pasangan.' },
+      { q: 'Bagaimana memindahkan kartu di HP?', a: 'Tekan dan tahan kartu sebentar sampai terangkat, lalu geser ke kolom tujuan. Bisa juga buka kartu dan pilih kolomnya.' },
+      { q: 'Bisa dipakai sebagai pengganti Jira atau Trello?', a: 'Untuk tim kecil atau pribadi, ya: kolom bisa diatur (termasuk batas WIP), kartu bernomor dengan jenis Tugas/Bug/Cerita, prioritas, label, penanggung jawab, tenggat, dan checklist. Belum ada sprint, burndown, atau komentar.' },
     ],
   },
   {

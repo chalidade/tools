@@ -3,6 +3,13 @@
 Catatan harian apa yang berubah di [tools](https://toowl.my.id/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-04 — Papan Tugas & sinkron antar perangkat
+
+Satu tool baru; total sekarang **189 tools**.
+
+- **Papan Tugas (Kanban)** (`/papan-tugas/`): papan ala Jira/Trello. Kolom bisa ditambah, diganti nama, digeser, diberi batas WIP, dan ditandai "selesai"; kartu bernomor otomatis per papan (`TO-12`) dengan jenis Tugas/Bug/Cerita, prioritas, label berwarna, penanggung jawab, tenggat (merah kalau lewat), deskripsi, dan checklist. Seret kartu antar kolom dengan mouse atau sentuh (tekan-tahan di HP), banyak papan, cari dan filter (orang, label, prioritas, lewat tenggat), ekspor Excel, cadangan/pulihkan JSON. Sprint dan burndown belum.
+- **Sinkron antar perangkat** (`src/lib/sync/`, relay `workers/sync/`): data tetap disimpan dulu di perangkat (offline-first), lalu dienkripsi end-to-end (AES-GCM, kunci hanya di link/QR pasangan) dan dikirim lewat Cloudflare Worker + Durable Object yang hanya menyimpan ciphertext. Gabung per record, versi terbaru menang; hapus ikut tersinkron; perangkat lain dapat kabar lewat WebSocket. Satu pasangan berlaku untuk semua tool yang mendukung sinkron, siap dipakai Catatan Keuangan, Utang Piutang, dan Kas berikutnya. Aktif setelah Worker di-deploy dan `SYNC_URL` diisi.
+
 ## 2026-12-04 — Kalkulator sehari-hari & catatan keuangan
 
 Sembilan tool baru (batch Hari 45 dan sebagian 45i); total sekarang **188 tools**. Tarif dan koefisien tiap kalkulator ada di satu file data dengan sumber dan tanggalnya.
