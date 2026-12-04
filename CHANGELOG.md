@@ -3,6 +3,12 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-04 — Panduan (guides) untuk SEO internasional
+
+- Bagian baru **/guides/**: artikel how-to English, satu per tool, halaman statis (cepat, terbaca crawler) dengan data Article + Breadcrumb untuk Google, masuk sitemap; dibuat `scripts/guides.mjs` dari `content/guides/<slug>/index.md` + screenshot asli tool.
+- Artikel pertama: [How to Remove Vocals From a Song for Free](https://lab.covatom.com/guides/remove-vocals-from-song/).
+- Antrean topik di `content/guides/QUEUE.md`, cara kerja rutin Sen/Rab/Jum di `content/guides/ROUTINE.md`; link "Guides" di footer.
+
 ## 2026-12-04 — Pindah ke lab.covatom.com, English jadi bahasa utama
 
 - **Alamat baru: https://lab.covatom.com/.** Domain .id dianggap Google untuk Indonesia saja; pindah ke .com supaya bisa bersaing di pencarian luar negeri.

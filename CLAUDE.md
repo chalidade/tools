@@ -200,6 +200,11 @@ picture; the rules that matter when editing:
   `MigrateBar`); `LangSuggest` offers Indonesian readers the `/id/` page. After deploy, CI runs
   `scripts/indexnow.mjs` to submit every sitemap URL to IndexNow (key file
   `public/<key>.txt`; never fatal). A new tool needs nothing extra: its pages come from the registry.
+- **Guides** (`scripts/guides.mjs`, run after seo.mjs): English how-to
+  articles at `/guides/<slug>/` from `content/guides/<slug>/index.md` (front
+  matter + Markdown, `{{cta}}` = the tool button) and the real screenshots
+  beside it; static pages outside the app, added to sitemap.xml. The queue and
+  the publishing routine are `content/guides/QUEUE.md` and `ROUTINE.md`.
 - The home page is one search box (`SearchHome`): type, pick a result. On a
   laptop it is a command palette in the middle of the page: `/` or ⌘/Ctrl-K
   focuses it, the arrow keys move through the rows and Enter opens the marked
