@@ -18,7 +18,7 @@ for (const s of specs) {
   const dir = `packages/${s.name}`
   if (!existsSync(dir)) execFileSync('node', ['scripts/new-package.mjs', s.name, s.dir, s.tag, s.component, s.description], { stdio: 'inherit' })
   // index.ts
-  let idx = `// The headless API. The source lives with the site (src/tools/${s.dir}/),\n// so the tool on toowl.my.id and this package are the same code.\n\n`
+  let idx = `// The headless API. The source lives with the site (src/tools/${s.dir}/),\n// so the tool on lab.covatom.com and this package are the same code.\n\n`
   let dts = `// Public types of @chalidade/${s.name}. They mirror the tool's source;\n// types/check.ts fails the build if they drift.\n\n`
   const names = []
   for (const src of s.sources) {

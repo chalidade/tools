@@ -8,7 +8,7 @@
       "type": "array",
       "description": "One QR code per line: a URL, any text, or a special format such as WIFI:T:WPA;S:MyNetwork;P:secret;; or a vCard. Via the API you can also pass objects {\"text\": \"…\", \"name\": \"file-name\"}.",
       "editor": "stringList",
-      "prefill": ["https://toowl.my.id", "https://apify.com/toowl", "WIFI:T:WPA;S:Cafe Guest;P:coffee123;;"]
+      "prefill": ["https://lab.covatom.com", "https://apify.com/toowl", "WIFI:T:WPA;S:Cafe Guest;P:coffee123;;"]
     },
     "format": {
       "title": "File format",

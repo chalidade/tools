@@ -2,7 +2,7 @@
 
 A BMI and ideal weight calculator for any website: one `<script>` tag, one element. Enter weight and height and see the BMI with its category under the Asia-Pacific, Indonesian Ministry of Health (Kemenkes) or WHO cut-offs, the healthy weight range for that height, and the basal metabolic rate and daily calories by activity level. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [BMI & Ideal Weight](https://toowl.my.id/bmi/) tool from
+This is the [BMI & Ideal Weight](https://lab.covatom.com/bmi/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

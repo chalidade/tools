@@ -2,7 +2,7 @@
 
 A selling price and cost of goods (HPP) calculator for any website: one `<script>` tag, one element. Enter what a batch costs (materials, packaging, labour, other) and how many units it makes, pick a target margin, markup or your own price, add marketplace admin and service fees, tax and a discount, and see the price to list, the profit per unit and how many units cover your fixed costs. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Selling Price & HPP Calculator](https://toowl.my.id/harga-jual/) tool from
+This is the [Selling Price & HPP Calculator](https://lab.covatom.com/harga-jual/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

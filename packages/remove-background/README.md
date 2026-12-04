@@ -7,7 +7,7 @@ select, lasso, box or brush, clean the edge, then save a transparent PNG or put
 it on a new colour. The model and runtime load only when the one-tap mode runs.
 **Everything runs in the visitor's browser**: there is no server and nothing is uploaded.
 
-This is the [Remove Background](https://toowl.my.id/#/remove-background) tool from
+This is the [Remove Background](https://lab.covatom.com/#/remove-background) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

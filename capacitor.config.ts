@@ -3,7 +3,7 @@ import type { CapacitorConfig } from '@capacitor/cli'
 /*
  * The iOS app (App Store): the same site, built with `npm run build:ios` and
  * bundled inside the app, so every tool works offline and nothing is loaded
- * from toowl.my.id. See docs/IOS.md for build, signing and submission.
+ * from lab.covatom.com. See docs/IOS.md for build, signing and submission.
  */
 const config: CapacitorConfig = {
   appId: 'id.my.toowl',

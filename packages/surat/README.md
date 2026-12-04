@@ -2,7 +2,7 @@
 
 A letter generator for any website: one `<script>` tag, one element. Pick a letter (job application, leave or sick note, power of attorney, statement, resignation), fill in the form and see the letter laid out in formal Indonesian, then save it as a PDF or a Word file. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Letter Generator](https://toowl.my.id/surat/) tool from
+This is the [Letter Generator](https://lab.covatom.com/surat/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

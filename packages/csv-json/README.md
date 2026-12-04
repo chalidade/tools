@@ -2,7 +2,7 @@
 
 A CSV to JSON (and back) converter for any website: one `<script>` tag, one element. It detects the separator (comma, semicolon from Excel in decimal-comma locales, tab), reads quoted fields and line breaks inside quotes, and can keep numbers and true/false as their own type. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [CSV ↔ JSON](https://toowl.my.id/csv-json/) tool from
+This is the [CSV ↔ JSON](https://lab.covatom.com/csv-json/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

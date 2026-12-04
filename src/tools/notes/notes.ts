@@ -167,7 +167,7 @@ export function welcomeNote() {
       `Catatan tersimpan otomatis di browser ini — tidak dikirim ke mana pun.
 
 ## Bisa pakai Markdown
-**Tebal**, _miring_, \`kode\`, dan [tautan](https://toowl.my.id/).
+**Tebal**, _miring_, \`kode\`, dan [tautan](https://lab.covatom.com/).
 
 - [x] Buka tool Catatan
 - [ ] Centang kotak ini di tampilan Pratinjau
@@ -177,7 +177,7 @@ export function welcomeNote() {
       `Notes are saved automatically in this browser — never sent anywhere.
 
 ## Markdown works
-**Bold**, _italic_, \`code\`, and [links](https://toowl.my.id/).
+**Bold**, _italic_, \`code\`, and [links](https://lab.covatom.com/).
 
 - [x] Open the Notes tool
 - [ ] Tick this box in the Preview view

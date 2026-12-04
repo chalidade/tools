@@ -3,7 +3,7 @@
 // so new and changed tools are crawled within hours instead of weeks. Google
 // does not use IndexNow; it reads the sitemap submitted in Search Console.
 //
-// The key is public by design: engines fetch https://toowl.my.id/<key>.txt to
+// The key is public by design: engines fetch https://lab.covatom.com/<key>.txt to
 // check that this site sent the list. Only page addresses are sent.
 //
 //   node scripts/indexnow.mjs   (CI, after deploy-pages)
@@ -11,7 +11,7 @@
 import { readFileSync } from 'node:fs'
 
 const KEY = 'c093326b90020735a36feacdbe62f548'
-const HOST = 'toowl.my.id'
+const HOST = 'lab.covatom.com'
 
 const sitemap = readFileSync('dist/sitemap.xml', 'utf8')
 const urlList = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])

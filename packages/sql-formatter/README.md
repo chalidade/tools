@@ -2,7 +2,7 @@
 
 A SQL formatter for any website: one `<script>` tag, one element. Lays out a query with one clause per line for standard SQL, MySQL, PostgreSQL, SQLite, SQL Server or BigQuery, with upper, lower or unchanged keywords, or squeezes it onto one line. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [SQL Formatter](https://toowl.my.id/sql-formatter/) tool from
+This is the [SQL Formatter](https://lab.covatom.com/sql-formatter/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

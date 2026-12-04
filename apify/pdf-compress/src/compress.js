@@ -1,5 +1,5 @@
 // Compresses a PDF while keeping its text as text (same method as
-// toowl.my.id/tools/compress-pdf/, ported from the browser to Node):
+// lab.covatom.com/tools/compress-pdf/, ported from the browser to Node):
 //
 // 1. qpdf dumps the PDF as JSON with every stream's raw bytes inline.
 // 2. Each 8-bit RGB/Gray JPEG image is scaled down and re-encoded with sharp

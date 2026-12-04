@@ -1,4 +1,4 @@
-import { Code2, Coffee, Github, Shield, Workflow } from 'lucide-react'
+import { BookOpen, Code2, Coffee, Github, Shield, Workflow } from 'lucide-react'
 import { Logo } from '@/components/Logo'
 import { SUPPORT_URL } from '@/components/SupportToast'
 import { apifyProfileUrl } from '@/lib/apify'
@@ -35,6 +35,13 @@ export function Footer({ className, quiet = false }: { className?: string; quiet
             <a href={pageUrl('api', lang)} className={link}>
               <Workflow className="size-4" />
               API
+            </a>
+          )}
+          {/* Static guide pages (scripts/guides.mjs), not in the iOS bundle. */}
+          {!isNativeApp() && (
+            <a href={`${import.meta.env.BASE_URL}guides/`} rel="external" className={link}>
+              <BookOpen className="size-4" />
+              {t('Panduan', 'Guides')}
             </a>
           )}
           <a href={`${import.meta.env.BASE_URL}privacy/`} rel="external" className={link}>

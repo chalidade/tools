@@ -125,7 +125,7 @@ export function drawCanvas(canvas: HTMLCanvasElement, drawing: Drawing, page: La
 export async function writePdf(drawing: Drawing, page: Layout, mode: ColorMode, title: string): Promise<Blob> {
   const { jsPDF } = await import('jspdf')
   const doc = new jsPDF({ unit: 'mm', format: [page.width, page.height], orientation: page.width > page.height ? 'l' : 'p', compress: true })
-  doc.setProperties({ title, creator: 'toowl.my.id' })
+  doc.setProperties({ title, creator: 'lab.covatom.com' })
   doc.setFont('helvetica', 'normal')
   doc.setLineCap('round')
   doc.setLineJoin('round')

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Browser-only tools site, deployed to https://toowl.my.id/ by
+Browser-only tools site, deployed to https://lab.covatom.com/ by
 `.github/workflows/pages.yml` on push to `main`. See README.md for the full
 picture; the rules that matter when editing:
 
@@ -180,8 +180,10 @@ picture; the rules that matter when editing:
   back to a fixed overlay where element full screen does not exist (iPhone).
   Piano, guitar and drums put their playing surface in a `Stage`; in full
   screen they stretch it with `flex-1` and hide secondary controls.
-- **Path routing for search engines** (`src/lib/route.ts`): `/tools/<slug>/`
-  (Indonesian) and `/tools/en/<slug>/` (English); the address decides the
+- **Path routing for search engines** (`src/lib/route.ts`): `/<slug>/`
+  (English, the main language and x-default) and `/id/<slug>/` (Indonesian);
+  `langPath` in `seo.ts` is the one place that maps a language to its prefix.
+  The address decides the
   language — never pick the language of an addressed page from the browser,
   or a crawler gets the wrong one. Link with `pageUrl(slug, lang)` as plain
   `<a href>` (intercepted for pushState); read query params with
@@ -190,10 +192,22 @@ picture; the rules that matter when editing:
   `sitemap.xml` and `404.html`, using the text in `src/lib/seo.ts`; keep
   `seo.ts` the single source for titles/descriptions/about text. Old
   `#/<slug>` links are rewritten on load; embeds keep `#/<slug>?embed`.
-  `public/robots.txt` and `public/CNAME` (custom domain toowl.my.id, served
-  at the root, so `--base=/`) ship with the build. After deploy, CI runs
+  `public/robots.txt` and `public/CNAME` (custom domain lab.covatom.com, served
+  at the root, so `--base=/`) ship with the build. The site lived at
+  toowl.my.id until Dec 2026: `scripts/legacy.mjs` builds the forwarding site
+  published there from chalidade/toowl-legacy (old `/x/` → `/id/x/`, `/en/x/`
+  → `/x/`), which also hands visitors' saved data over (`src/lib/migrate.ts`,
+  `MigrateBar`); `LangSuggest` offers Indonesian readers the `/id/` page. After deploy, CI runs
   `scripts/indexnow.mjs` to submit every sitemap URL to IndexNow (key file
   `public/<key>.txt`; never fatal). A new tool needs nothing extra: its pages come from the registry.
+- **Guides** (`scripts/guides.mjs`, run after seo.mjs): English how-to
+  articles at `/guides/<slug>/` from `content/guides/<slug>/index.md` (front
+  matter + Markdown, `{{cta}}` = the tool button) and the real screenshots
+  beside it; static pages outside the app, added to sitemap.xml. The queue and
+  the publishing routine are `content/guides/QUEUE.md` and `ROUTINE.md`.
+  The pages carry the site's look without the app: tokens copied from
+  `theme.css` (keep them in step), the built Geist files, the monogram read
+  from `Logo.tsx`, and the app's `theme` localStorage key.
 - The home page is one search box (`SearchHome`): type, pick a result. On a
   laptop it is a command palette in the middle of the page: `/` or ⌘/Ctrl-K
   focuses it, the arrow keys move through the rows and Enter opens the marked
@@ -306,7 +320,7 @@ picture; the rules that matter when editing:
   privacy page's "Ekstensi Chrome" section in step.
 - **Analytics:** `src/lib/analytics.ts` loads the Cloudflare Web Analytics
   beacon (cookieless, `spa: true`) from `main.tsx`, only in production, only on
-  host toowl.my.id (so never in the iOS bundle) and never in an embed. It is the
+  host lab.covatom.com (so never in the iOS bundle) and never in an embed. It is the
   one third-party script the site loads; it never sees file contents. Keep the
   "Statistik kunjungan" section of `public/privacy/index.html` and the Play
   Data safety form in step with what it sends.

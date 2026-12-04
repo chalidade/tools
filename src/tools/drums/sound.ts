@@ -15,7 +15,7 @@ const METAL = [205.3, 304.4, 369.6, 522.7, 540, 800]
 
 export class DrumKit {
   readonly ctx: AudioContext
-  private master: GainNode
+  readonly master: GainNode
   private noise: AudioBuffer
   private openHat: GainNode | null = null
 

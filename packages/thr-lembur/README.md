@@ -2,7 +2,7 @@
 
 An Indonesian THR (religious holiday allowance) and overtime pay calculator for any website: one `<script>` tag, one element. THR is one month's wage after 12 months of service, prorated from 1 month; overtime uses the hourly wage (monthly ÷ 173) and the legal multipliers for working days, rest days and public holidays, on a 5- or 6-day week, shown step by step. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [THR & Overtime Calculator](https://toowl.my.id/thr-lembur/) tool from
+This is the [THR & Overtime Calculator](https://lab.covatom.com/thr-lembur/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

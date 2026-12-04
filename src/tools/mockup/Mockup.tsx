@@ -24,7 +24,7 @@ export default function Mockup() {
   const [shadow, setShadow] = useState(true)
   const [padding, setPadding] = useState(0.08)
   const [ratio, setRatio] = useState<Ratio>('auto')
-  const [url, setUrl] = useState('toowl.my.id')
+  const [url, setUrl] = useState('lab.covatom.com')
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const canvas = useRef<HTMLCanvasElement>(null)

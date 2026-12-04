@@ -7,7 +7,7 @@ import { useLang, useT } from '@/lib/i18n'
 import { pageUrl } from '@/lib/route'
 import { buyUrl, checkLicense, licenseEnabled, productCount, productsFor, savedLicenseKey, CUSTOM_TOOL_URL, type Product } from '@/lib/license'
 
-const SITE = 'https://toowl.my.id/'
+const SITE = 'https://lab.covatom.com/'
 const DEFAULT_ACCENT = '#c6ff3a'
 const REPO = 'https://github.com/chalidade/tools'
 

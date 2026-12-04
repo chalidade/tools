@@ -1,5 +1,5 @@
-# Builds the site and publishes it to https://toowl.my.id/.
-# The --base flag makes asset URLs resolve at the domain root (custom domain toowl.my.id); local
+# Builds the site and publishes it to https://lab.covatom.com/ (toowl.my.id until Dec 2026; see scripts/legacy.mjs).
+# The --base flag makes asset URLs resolve at the domain root (custom domain lab.covatom.com); local
 # `npm run build` keeps the default base.
 name: Pages
 
@@ -35,7 +35,7 @@ jobs:
 
       # tsc -b first: the type-check is the correctness gate.
       # seo.mjs writes a real page per tool and language, plus sitemap.xml.
-      - run: npx tsc -b && npx vite build --base=/ && node scripts/seo.mjs --base=/
+      - run: npx tsc -b && npx vite build --base=/ && node scripts/seo.mjs --base=/ && node scripts/guides.mjs
 
       # The CodeCanyon live preview of the developer kits (no store links), at /kit-preview/.
       - run: node packages/_kits/build.mjs --preview=dist/kit-preview

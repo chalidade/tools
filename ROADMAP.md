@@ -27,8 +27,8 @@ tool-nya langsung terbuka siap dipakai.
 - [x] **Google Search Console** (dikerjakan pemilik akun): verifikasi properti
   `https://chalidade.github.io/tools/` lewat meta tag, kirim sitemap, minta
   indexing untuk halaman utama dan tool terpenting.
-- [ ] **Pindah ke domain `toowl.my.id`**: daftarkan properti Domain baru di
-  Search Console (TXT DNS), kirim `https://toowl.my.id/sitemap.xml`, lalu
+- [ ] **Pindah ke domain `lab.covatom.com`**: daftarkan properti Domain baru di
+  Search Console (TXT DNS), kirim `https://lab.covatom.com/sitemap.xml`, lalu
   pakai "Change of address" dari properti lama. `robots.txt` sekarang ikut
   build (`public/robots.txt`).
 - [x] **Kata kunci yang sering dicari** di `keywords` registry dan teks
@@ -523,39 +523,39 @@ Didahulukan dari batch Video & nada (digeser sehari). Semua angka tarif,
 koefisien, dan aturan di satu file data per tool, dengan sumber dan
 tanggalnya, supaya mudah diperbarui saat aturan berubah.
 
-- [ ] **Kalkulator BBM & Pajak Kendaraan** (`#/bbm-kendaraan`): biaya bensin
+- [x] **Kalkulator BBM & Pajak Kendaraan** (`#/bbm-kendaraan`): biaya bensin
   per perjalanan (jarak, konsumsi km/L, harga per liter dengan pilihan jenis
   BBM yang harganya bisa diubah, dibagi beberapa orang), plus perkiraan pajak
   tahunan STNK dari NJKB (PKB progresif per kepemilikan, SWDKLLJ) dan biaya
   ganti pelat 5 tahunan. Tulis jelas bahwa tarif PKB berbeda per provinsi dan
   hasilnya perkiraan.
-- [ ] **Kalkulator Bahan Bangunan** (`#/bahan-bangunan`): dari ukuran
+- [x] **Kalkulator Bahan Bangunan** (`#/bahan-bangunan`): dari ukuran
   ruangan → kebutuhan keramik (per dus, dengan sisa potong), cat (liter per
   lapis dikali jumlah lapis), bata/hebel, dan semen-pasir plesteran. Angka
   koefisien dan sumbernya di satu file data, persen cadangan bisa diatur, dan
   ada catatan bahwa ini perkiraan untuk belanja awal.
-- [ ] **Kalkulator Pinjaman & Bunga Asli** (`#/bunga-pinjaman`): bongkar
+- [x] **Kalkulator Pinjaman & Bunga Asli** (`#/bunga-pinjaman`): bongkar
   bunga flat menjadi bunga efektif per tahun (APR) untuk pinjol, kredit
   motor, dan kartu kredit; biaya admin/provisi dipotong di depan ikut
   dihitung; tabel angsuran; bandingkan dua tawaran; peringatan bila melewati
   batas bunga harian OJK (sebut aturan dan tanggalnya).
-- [ ] **Dana Darurat & Pensiun** (`#/dana-darurat`): target dana darurat
+- [x] **Dana Darurat & Pensiun** (`#/dana-darurat`): target dana darurat
   (3–12 kali pengeluaran bulanan sesuai status lajang/menikah/anak) dan
   berapa bulan lagi tercapai; target dana pensiun dari usia, pengeluaran,
   inflasi, dan imbal hasil, lalu setoran bulanan yang dibutuhkan. Pakai ulang
   rumus bunga majemuk dari Kalkulator Tabungan (`savings.ts`).
-- [ ] **Kalkulator PPN & Pajak UMKM** (`#/pajak-umkm`): tambah atau pisahkan
+- [x] **Kalkulator PPN & Pajak UMKM** (`#/pajak-umkm`): tambah atau pisahkan
   PPN dari harga (tarif efektif yang berlaku, bisa diubah), PPh final UMKM
   0,5% dari omzet dengan batas omzet bebas pajak untuk orang pribadi, dan
   rekap per bulan. Catatan bahwa ini bukan konsultasi pajak.
-- [ ] **Kalkulator Masa Subur & Haid** (`#/masa-subur`): dari hari pertama
+- [x] **Kalkulator Masa Subur & Haid** (`#/masa-subur`): dari hari pertama
   haid terakhir dan panjang siklus (atau beberapa tanggal haid untuk
   menghitung rata-rata dan rentangnya) → perkiraan ovulasi, jendela subur,
   dan haid berikutnya dalam kalender tiga bulan. Berbagi hitungan tanggal
   dengan Hitung HPL. Riwayat hanya tersimpan di perangkat dan bisa dihapus
   dengan satu tombol. Tulis jelas bahwa ini perkiraan metode kalender, bukan
   alat kontrasepsi dan bukan nasihat medis, dan sebut sumber rumusnya. Tandai `webOnly` (aturan fitur medis Play Store).
-- [ ] **Nilai Rapor & Rata-rata** (`#/nilai-rapor`): rata-rata biasa dan
+- [x] **Nilai Rapor & Rata-rata** (`#/nilai-rapor`): rata-rata biasa dan
   berbobot (tugas, UTS, UAS), nilai yang dibutuhkan di ujian akhir agar
   mencapai target/KKM, dan rata-rata rapor per semester untuk syarat SNBP.
   Pelengkap Hitung IPK.
@@ -716,7 +716,7 @@ Tool yang dibuka setiap hari. Data hanya di perangkat (IndexedDB, foto
 ikut), dengan backup/pulihkan ke satu file, peringatan untuk mencadangkan
 secara berkala (hapus data browser = data hilang), dan ekspor Excel/PDF.
 
-- [ ] **Catatan Keuangan** (`#/catatan-keuangan`): pemasukan dan pengeluaran
+- [x] **Catatan Keuangan** (`#/catatan-keuangan`): pemasukan dan pengeluaran
   dengan kategori (bisa diubah), dompet/rekening, budget bulanan per kategori
   dengan peringatan, grafik per bulan dan per kategori, cari dan filter.
   **Foto nota**: potret atau pilih foto struk → luruskan (pakai ulang
@@ -733,11 +733,11 @@ secara berkala (hapus data browser = data hilang), dan ekspor Excel/PDF.
   Lock), satu langkah per layar, timer per langkah yang dideteksi dari teks
   ("rebus 10 menit"). Daftar belanja dari beberapa resep sekaligus,
   digabung per bahan, bisa dibagikan ke WA. Bagikan resep sebagai gambar/PDF.
-- [ ] **Catatan Utang Piutang** (`#/utang-piutang`): per orang: dipinjam,
+- [x] **Catatan Utang Piutang** (`#/utang-piutang`): per orang: dipinjam,
   dicicil, sisa, jatuh tempo; ringkasan total piutang dan utang; tombol tagih
   lewat link WA (`link-wa`) dengan beberapa templat pesan sopan; riwayat
   pembayaran dan bukti foto.
-- [ ] **Kas RT, Kas Kelas & Arisan** (`#/kas`): anggota, iuran per periode
+- [x] **Kas RT, Kas Kelas & Arisan** (`#/kas`): anggota, iuran per periode
   (centang yang sudah bayar), pemasukan/pengeluaran kas, saldo, laporan bulan
   siap dibagikan ke grup WA (teks rapi dan gambar/PDF). Mode arisan: kocok
   pemenang dari yang belum dapat (pakai ulang `undian`), riwayat putaran.
@@ -765,18 +765,18 @@ secara berkala (hapus data browser = data hilang), dan ekspor Excel/PDF.
 Web Audio dan DSP sendiri seperti tool musik lain (`src/lib/music.ts`);
 lagu dari file pengguna, tanpa sampel atau lagu berhak cipta bawaan.
 
-- [ ] **DJ Mixer** (`#/dj-mixer`): dua deck (buka file, waveform berjalan,
+- [x] **DJ Mixer** (`#/dj-mixer`): dua deck (buka file, waveform berjalan,
   play/cue, pitch/tempo ±8–50% dengan pengunci nada pakai `TimeStretch`),
   crossfader, EQ tiga band dan filter per deck, sync BPM dan beatgrid dari
   analisis `bpm-key` (di worker), loop 1/2/4/8 ketukan, hot cue, efek (echo,
   flanger, reverb), dan rekam hasil mix ke MP3/WAV. Tampilan lanskap layar
   penuh lewat `Stage`; kontrol sentuh di HP.
-- [ ] **Beat Maker / Launchpad** (`#/beat-maker`): grid 4×4/8×8 pad yang
+- [x] **Beat Maker / Launchpad** (`#/beat-maker`): grid 4×4/8×8 pad yang
   memutar loop dan one-shot sinkron ke tempo, sampel dibuat sendiri
   (sintesis drum dari `drums/sound.ts`, bass dan synth sederhana) atau
   direkam/dibuka pengguna; mode rekam pola, simpan proyek di perangkat, ekspor
   MP3/WAV. Layar penuh lewat `Stage`.
-- [ ] **Karaoke** (`#/karaoke`): buka lagu → hapus vokal dengan mesin
+- [x] **Karaoke** (`#/karaoke`): buka lagu → hapus vokal dengan mesin
   `vocal-remover` (opsional, WebGPU), ubah nada (dari Ubah Nada Lagu), lirik
   `.lrc` berjalan (buka file atau tempel lalu ketuk untuk menandai waktu),
   rekam suara dari mikrofon di atas musik dengan kompensasi latensi, unduh
@@ -784,17 +784,17 @@ lagu dari file pengguna, tanpa sampel atau lagu berhak cipta bawaan.
 
 ## Hari 45l — 2026-12-12 · Musik: alat musik
 
-- [ ] **Angklung & Gamelan** (`#/angklung`, `#/gamelan`): angklung satu
+- [x] **Angklung & Gamelan** (`#/angklung`, `#/gamelan`): angklung satu
   tombol per nada (diatonis/kromatis, getar berulang selama ditahan, mode
   kelas: tiap HP memegang satu nada dan dipandu nomor/warna), dan gamelan
   (saron, bonang, gong, kendang) laras slendro dan pelog dengan notasi angka.
   Suara sintesis modal sendiri; sebut sumber frekuensi laras yang dipakai.
   Lagu latihan dari lagu daerah/domain publik.
-- [ ] **Kalimba** (`#/kalimba`): 17 bilah (C mayor, bisa disetel ulang),
+- [x] **Kalimba** (`#/kalimba`): 17 bilah (C mayor, bisa disetel ulang),
   suara modal yang ditalakan sendiri, tampilan bilah seperti aslinya, notasi
   angka dan lagu latihan domain publik, rekam ke MP3. Layar penuh lewat
   `Stage`.
-- [ ] **Biola, Suling & Ukulele** (`#/biola`): ukulele dengan `pluck()`
+- [x] **Biola, Suling & Ukulele** (`#/biola`): ukulele dengan `pluck()`
   (kunci dan strum seperti Gitar), suling dan biola dengan sintesis (waveguide
   atau aditif dengan vibrato dan envelope gesek). Tulis jujur bahwa suara
   biola sintesis untuk latihan nada; kalau suatu saat ada sampel rekaman
@@ -803,29 +803,29 @@ lagu dari file pengguna, tanpa sampel atau lagu berhak cipta bawaan.
 
 ## Hari 45m — 2026-12-13 · Musik: vokal, notasi & visual
 
-- [ ] **Latihan Vokal** (`#/latihan-vokal`): nyanyi ke mikrofon → grafik
+- [x] **Latihan Vokal** (`#/latihan-vokal`): nyanyi ke mikrofon → grafik
   nada suara berjalan dibanding nada target (tangga nada, interval, atau
   melodi notasi angka), skor ketepatan dalam cent; tes jangkauan suara
   (nada terendah–tertinggi → sopran/alto/tenor/bariton/bass). Pakai ulang
   deteksi nada dari `guitar-tuner/pitch.ts`.
-- [ ] **Notasi Angka ⇄ Not Balok** (`#/not-angka`): tulis not angka (1–7,
+- [x] **Notasi Angka ⇄ Not Balok** (`#/not-angka`): tulis not angka (1–7,
   titik oktaf, garis nilai, tanda kres/mol, birama, do = C…B) → diputar
   dengan suara piano, ditampilkan sebagai not balok (renderer SVG sendiri,
   tanpa library GPL), transpos, dan cetak/PDF rapi ala buku lagu. Juga arah
   sebaliknya untuk melodi sederhana. Lagu contoh domain publik.
-- [ ] **Visualizer Audio ke Video** (`#/audio-visualizer`): lagu/podcast +
+- [x] **Visualizer Audio ke Video** (`#/audio-visualizer`): lagu/podcast +
   cover → video MP4 dengan waveform, batang spektrum, atau lingkaran bergerak,
   judul dan nama artis, ukuran 9:16/1:1/16:9. Dirender per frame di canvas
   dan di-encode lewat `src/lib/media.ts` (WebCodecs), audio ikut di-mux.
-- [ ] **Loop Station** (`#/loop-station`): 4 track rekam lapis demi lapis
+- [x] **Loop Station** (`#/loop-station`): 4 track rekam lapis demi lapis
   yang berputar sinkron (panjang loop dari rekaman pertama atau jumlah
   ketukan + metronom), overdub, undo, mute, volume per track, kompensasi
   latensi rekam, ekspor MP3/WAV.
-- [ ] **Soundboard** (`#/soundboard`): tombol efek suara dari rekaman atau
+- [x] **Soundboard** (`#/soundboard`): tombol efek suara dari rekaman atau
   file sendiri (plus beberapa bunyi sintesis bawaan: bel, tepuk, drumroll,
   buzzer benar/salah), warna dan nama per tombol, mode tahan/sekali/loop,
   pintasan keyboard, layar penuh. Tersimpan di perangkat.
-- [ ] **Spektrum & Generator Nada** (`#/spektrum`): spektrum frekuensi dan
+- [x] **Spektrum & Generator Nada** (`#/spektrum`): spektrum frekuensi dan
   spektrogram live dari mikrofon (atau file), nada dominan; generator nada
   sinus/kotak/gergaji, sapuan frekuensi, white/pink noise, dan tes kiri/kanan
   dan fase untuk speaker. Peringatan volume.
@@ -1375,7 +1375,7 @@ bermain anak.
 
 ## Hari 56 — 2026-12-12 · Hitung rumah & keluarga
 
-- [ ] **Kalkulator Waris Islam** (`#/waris`): pilih ahli waris yang ada,
+- [x] **Kalkulator Waris Islam** (`#/waris`): pilih ahli waris yang ada,
   isi harta setelah utang dan wasiat (maksimal sepertiga), lalu dapatkan
   bagian tiap ahli waris menurut faraid, termasuk hijab, 'aul, dan radd.
   Sebut sumber rumusnya (KHI dan fikih yang dipakai), uji dengan kasus contoh

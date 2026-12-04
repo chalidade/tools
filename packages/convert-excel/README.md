@@ -2,7 +2,7 @@
 
 An Excel, CSV and JSON converter for any website: one `<script>` tag, one element. Drop an .xlsx, .csv or .json file and save it as any of the other two: every sheet at once (a workbook with several sheets becomes a ZIP of CSVs or one JSON object), with a comma, semicolon or tab separator for CSV. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Excel ⇄ CSV ⇄ JSON](https://toowl.my.id/convert-excel/) tool from
+This is the [Excel ⇄ CSV ⇄ JSON](https://lab.covatom.com/convert-excel/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

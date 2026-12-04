@@ -2,7 +2,7 @@
 
 An ATS-friendly CV / resume builder for any website: one `<script>` tag, one element. Fill in the sections (summary, experience, education, skills, projects, certifications, languages), reorder them, choose a classic, modern or compact layout and headings in Indonesian or English, then save a PDF or Word file, plus a JSON file to keep editing later. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [CV Builder](https://toowl.my.id/cv/) tool from
+This is the [CV Builder](https://lab.covatom.com/cv/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

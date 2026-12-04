@@ -2,7 +2,7 @@
 
 An Indonesian severance (pesangon) calculator for any website: one `<script>` tag, one element. Pick the reason for termination, enter the monthly wage, years of service and unused leave, and see the severance pay, long-service pay (UPMK) and compensation pay under PP 35/2021, with the article that applies. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Severance Calculator](https://toowl.my.id/pesangon/) tool from
+This is the [Severance Calculator](https://lab.covatom.com/pesangon/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

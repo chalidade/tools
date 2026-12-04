@@ -55,7 +55,7 @@ Pay per event: a fee per image or **per PDF page** read (see the Pricing tab). F
 
 ## Free browser version
 
-[toowl.my.id/en/ocr](https://toowl.my.id/en/ocr/) reads text from a picture in your browser, free.
+[lab.covatom.com/ocr](https://lab.covatom.com/ocr/) reads text from a picture in your browser, free.
 
 Engine: Tesseract OCR via tesseract.js (Apache-2.0); language models from tessdata (Apache-2.0).
 
@@ -83,6 +83,6 @@ The agent can then pass file URLs and read the results itself.
 
 ## More toowl file APIs
 
-Speech to text & subtitles, AI vocal remover, text to speech, AI object remover, PDF to Markdown, PDF to Word & Excel, HTML/URL to PDF, OCR, Office to PDF, PDF compressor, PDF merge/split, PDF password protect, PDF to image, image to PDF, bulk watermark, image converter and compressor, background remover, AI upscaler, image to SVG, QR code and barcode generators, QR/barcode reader, favicon generator, video compressor, frame extractor and audio converter. All pay per file, all batch-friendly: [toowl.my.id/en/api](https://toowl.my.id/en/api/).
+Speech to text & subtitles, AI vocal remover, text to speech, AI object remover, PDF to Markdown, PDF to Word & Excel, HTML/URL to PDF, OCR, Office to PDF, PDF compressor, PDF merge/split, PDF password protect, PDF to image, image to PDF, bulk watermark, image converter and compressor, background remover, AI upscaler, image to SVG, QR code and barcode generators, QR/barcode reader, favicon generator, video compressor, frame extractor and audio converter. All pay per file, all batch-friendly: [lab.covatom.com/api](https://lab.covatom.com/api/).
 
 Questions or a format that fails? Open an issue on the Actor's **Issues** tab.

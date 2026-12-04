@@ -1,12 +1,62 @@
 # Riwayat update
 
-Catatan harian apa yang berubah di [tools](https://toowl.my.id/),
+Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 ## 2026-12-04 — Paket bisnis dan dokumen
 
 - **8 tool bisnis dan dokumen jadi paket** (elemen + API headless): Harga Jual & HPP (`<selling-price-calculator>`), BMI (`<bmi-calculator>`), Label Pengiriman (`<shipping-label>`), Generator Surat (`<letter-generator>`), Pembuat CV (`<cv-builder>`), Gabung & Pisah Excel (`<merge-excel>`), Excel ⇄ CSV ⇄ JSON (`<convert-excel>`) dan ZIP (`<zip-archiver>`). Logikanya sudah di file `.ts` sendiri; pdf-lib, docx, ExcelJS dan JSZip (MIT) dicatat di `THIRD-PARTY-NOTICES.md`. API ZIP hanya membuat ZIP (membuka ZIP ada di elemen, karena hasilnya objek JSZip). Paket jadi 112, plugin WordPress Pro ter-build dengan 104 tool (ZIP di Gumroad belum di-upload ulang).
 - **Harga Jual**: pilihan satuan % / Rp di biaya potongan tidak lagi memakan seluruh lebar sehingga kotak angkanya tinggal 26 px (juga di situs).
+
+## 2026-12-04 — Panduan (guides) untuk SEO internasional
+
+- Bagian baru **/guides/**: artikel how-to English, satu per tool, halaman statis (cepat, terbaca crawler) dengan data Article + Breadcrumb untuk Google, masuk sitemap; dibuat `scripts/guides.mjs` dari `content/guides/<slug>/index.md` + screenshot asli tool.
+- Artikel pertama: [How to Remove Vocals From a Song for Free](https://lab.covatom.com/guides/remove-vocals-from-song/).
+- Antrean topik di `content/guides/QUEUE.md`, cara kerja rutin Sen/Rab/Jum di `content/guides/ROUTINE.md`; link "Guides" di footer.
+- Tampilan /guides/ disamakan dengan tema situs: font Geist, warna dan aksen lime yang sama, logo dan header seperti app, tombol tema terang/gelap (mengikuti pilihan di app), langkah bernomor, kartu CTA, gambar dengan caption, kartu artikel di halaman daftar.
+
+## 2026-12-04 — Pindah ke lab.covatom.com, English jadi bahasa utama
+
+- **Alamat baru: https://lab.covatom.com/.** Domain .id dianggap Google untuk Indonesia saja; pindah ke .com supaya bisa bersaing di pencarian luar negeri.
+- **English di root, Indonesia di `/id/`** (`/pas-foto/` English, `/id/pas-foto/` Indonesia); hreflang x-default sekarang English. `langPath` di `seo.ts` satu-satunya tempat pemetaan bahasa → awalan alamat.
+- **toowl.my.id tetap jalan sebagai penerus** (`scripts/legacy.mjs`, repo chalidade/toowl-legacy): tiap halaman lama diteruskan ke halaman yang sama (`/x/` → `/id/x/`, `/en/x/` → `/x/`) dengan canonical + redirect, service worker lama dibersihkan.
+- **Data pengunjung ikut pindah**: kunjungan pertama dari domain lama membawa localStorage (catatan, kas, pengaturan, kunci lisensi…) lewat fragment alamat (`src/lib/migrate.ts`); Brankas (IndexedDB) dipindah dengan satu klik dari bar `MigrateBar`. Diuji end-to-end di Chromium (Playwright) dengan data dan Brankas palsu.
+- **Saran bahasa**: pembaca berbahasa Indonesia di halaman English melihat bar kecil "Buka versi Indonesia" (`LangSuggest`), tidak dipindah otomatis.
+- Semua link toowl.my.id di app, plugin WordPress, extension Chrome, app Android (TWA), README paket dan Apify diganti ke alamat baru.
+
+## 2026-12-04 — Kalkulator sehari-hari & catatan keuangan
+
+Sembilan tool baru (batch Hari 45 dan sebagian 45i); total sekarang **188 tools**. Tarif dan koefisien tiap kalkulator ada di satu file data dengan sumber dan tanggalnya.
+
+- **Kalkulator Pinjaman & Bunga Asli** (`/bunga-pinjaman/`): bunga flat/efektif per bulan atau tahun dan biaya dipotong di depan → bunga efektif (IRR dari uang yang diterima), APR dan majemuk; mode pinjol harian sekali bayar; tabel sisa utang sebenarnya; bandingkan dua tawaran; peringatan batas OJK 0,1%/hari konsumtif dan 0,067%/hari produktif (SEOJK 19/2023, berlaku 2026).
+- **Kalkulator BBM & Pajak Kendaraan** (`/bbm-kendaraan/`): harga BBM Pertamina per 1 Des 2026 (bisa diubah), jarak, konsumsi, pulang-pergi, tol, dibagi beberapa orang; pajak STNK dari NJKB × bobot × tarif progresif (preset DKI 2–6% dan batas UU HKPD 1,2% + opsen 66%), SWDKLLJ, STNK/TNKB 5 tahunan (PP 76/2020).
+- **Kalkulator Bahan Bangunan** (`/bahan-bangunan/`): keramik per dus, cat per lapis (opsional plafon), bata merah ½ bata atau hebel, plester dan acian; koefisien AHSP (Permen PUPR 8/2023), cadangan dan ukuran sak semen bisa diatur.
+- **Dana Darurat & Pensiun** (`/dana-darurat/`): target 3–12× pengeluaran sesuai status dan bulan tercapai; dana pensiun dengan inflasi sebelum dan selama pensiun, setoran bulanan dari rumus Kalkulator Tabungan (`savings.ts`).
+- **Kalkulator PPN & Pajak UMKM** (`/pajak-umkm/`): tambah/pisahkan PPN (12% × DPP 11/12 = 11%, barang mewah 12%, atau tarif lain); PPh final 0,5% per bulan (PP 55/2022 jo. PP 20/2026) dengan omzet bebas Rp500 juta untuk orang pribadi, peringatan di atas Rp4,8 miliar, rekap salin/CSV.
+- **Nilai Rapor & Rata-rata** (`/nilai-rapor/`): komponen dan bobot bebas, nilai UAS minimal untuk KKM/target, tabel rapor semester 1–5/1–6 untuk SNBP dengan tren.
+- **Catatan Keuangan** (`/catatan-keuangan/`): pemasukan/pengeluaran, kategori dan dompet bisa diubah, budget per kategori dengan peringatan, grafik per kategori dan 6 bulan, cari dan filter, ekspor Excel dan cetak/PDF. **Foto nota**: deteksi tepi Scan Dokumen → OCR `ind+eng` → tebakan toko, tanggal, total, dan item, selalu bisa dikoreksi; foto disimpan bersama transaksi. Parser diuji dengan teks struk minimarket dan SPBU; akurasi dengan foto struk asli belum diukur.
+- **Catatan Utang Piutang** (`/utang-piutang/`): per orang (dia berutang / saya berutang), pinjam lagi dan cicilan, sisa dan jatuh tempo, templat pesan WA yang sopan, foto bukti, ekspor Excel.
+- **Kas RT, Kas Kelas & Arisan** (`/kas/`): iuran per bulan/minggu dengan centang, kas masuk/keluar, saldo, laporan teks/gambar/PDF untuk grup WA, Excel; mode arisan memakai undian adil dari Undian (`draw.ts`) dengan riwayat putaran.
+- **Perbaikan OCR**: tesseract.js 7 memberi nama bahasa dari isi datanya saat inisialisasi (`l.data` seharusnya `l.code`), jadi OCR — Foto ke Teks macet di "Menyiapkan mesin OCR…". `ocr/engine.ts` sekarang mengambil skrip worker sekali dan menambalnya sebelum dijalankan; tool OCR dan foto nota kembali jalan.
+- Bersama: `src/components/tool/Form.tsx` (field angka, kartu hasil), `src/lib/ledger.ts` + `BackupBar` (cadangan/pulihkan satu file JSON termasuk foto, pengingat cadangan 14 hari, ekspor Excel, cetak).
+
+## 2026-12-04 — Musik: DJ, alat musik, vokal & visual
+
+Tiga belas tool musik baru (batch Hari 45k–45m); total sekarang **179 tools**. Semua suara disintesis sendiri atau dari file/rekaman pengguna, tanpa sampel atau lagu berhak cipta.
+
+- **DJ Mixer** (`/dj-mixer/`): dua deck dengan jam sendiri (posisi tepat sampel), waveform dan grid ketukan (BPM dari worker BPM & Kunci, fase dari sisir onset), tempo ±8/16/50% dengan kunci nada (render ulang WSOLA di latar), SYNC tempo+fase, loop ½–8 ketukan, 4 hot cue, EQ 3 band, filter LP/HP, crossfader equal-power, send echo/flanger/reverb, rekam mix.
+- **Beat Maker / Launchpad** (`/beat-maker/`): 16 pad loop/one-shot, loop menyala di awal birama, rekam pola ke 1/16 terdekat, swing, sampel sendiri di IndexedDB, proyek tersimpan.
+- **Karaoke** (`/karaoke/`): hapus vokal opsional lewat worker SCNet Penghapus Vokal, ubah nada (PitchShifter Ubah Nada), lirik `.lrc` berjalan atau tandai waktu dengan ketukan, rekam suara dengan kompensasi latensi, campuran offline + reverb ke MP3/WAV.
+- **Angklung Online** (`/angklung/`) dan **Gamelan Online** (`/gamelan/`): sintesis modal (`src/lib/modal.ts`); angklung bergetar selama ditahan, mode kelas satu HP satu nada (bisa digoyang), layar dirigen dari not angka; gamelan saron/bonang/gong/kempul/kendang laras slendro & pelog (cent perkiraan, sumber disebut) dengan pemutar balungan.
+- **Kalimba Online** (`/kalimba/`): 17 bilah bernot angka, glissando, setel ulang per bilah, lagu latihan domain publik yang dipandu.
+- **Biola, Suling & Ukulele** (`/biola/`): papan jari biola dengan penjarian posisi pertama, suling diatonis, ukulele memakai senar Karplus–Strong Gitar.
+- **Latihan Vokal** (`/latihan-vokal/`): grafik nada (detektor McLeod Stem Gitar) vs target tangga nada/interval/melodi, skor dalam sen, tes jangkauan suara.
+- **Not Angka ⇄ Not Balok** (`/not-angka/`): parser not angka bersama (`src/lib/not-angka.ts`), not balok SVG sendiri dengan angka di atasnya, putar, transpos, cetak/PDF; nama nada → not angka.
+- **Visualizer Audio ke Video** (`/audio-visualizer/`): batang/gelombang/lingkaran + cover → MP4 lewat Mediabunny.
+- **Loop Station** (`/loop-station/`): 4 track dipotong dari tangkapan mikrofon bertanda waktu sehingga tiap take tepat satu putaran; bebas atau birama dengan hitungan masuk, overdub, undo, mute, ekspor.
+- **Soundboard** (`/soundboard/`): tombol dari rekaman/file plus bunyi sintesis bawaan, mode sekali/tahan/loop, pintasan keyboard.
+- **Spektrum & Generator Nada** (`/spektrum/`): spektrum log + spektrogram dari mikrofon/file, nada dominan; generator nada, sapuan, white/pink noise, tes kiri/kanan dan fase.
+- Bersama: `MixRecorder` (rekam output instrumen ke WAV/MP3 lewat `src/lib/audio-tap.ts`), `src/lib/mic.ts`, `CipherNote`.
 
 ## 2026-12-03 — Paket keuangan
 

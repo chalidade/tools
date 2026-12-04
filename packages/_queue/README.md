@@ -23,7 +23,7 @@ batch, oleh jadwal harian atau manual.
    - komponen memakai `new Worker(new URL(...))` → plugin inline worker di
      `vite.config.ts` paketnya (contoh: `packages/hash`, `packages/bpm-key`);
    - komponen memakai `pageUrl`/`BASE_URL` → `define` `import.meta.env.BASE_URL`
-     ke `https://toowl.my.id/` (contoh: `packages/ubah-huruf`);
+     ke `https://lab.covatom.com/` (contoh: `packages/ubah-huruf`);
    - library npm yang ikut ter-bundle → baris di `THIRD-PARTY-NOTICES.md`.
      Lisensinya harus cocok dengan AGPL dan GPL-2.0-or-later (plugin
      WordPress): MIT, BSD, Apache-2.0, ISC, LGPL. GPL-3.0-only tidak.

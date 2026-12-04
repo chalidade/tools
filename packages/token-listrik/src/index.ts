@@ -1,5 +1,5 @@
 // The headless API. The source lives with the site (src/tools/token-listrik/),
-// so the tool on toowl.my.id and this package are the same code.
+// so the tool on lab.covatom.com and this package are the same code.
 
 export {
   TARIF_AS_OF,

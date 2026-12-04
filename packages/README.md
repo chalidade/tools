@@ -232,7 +232,7 @@ Situs pemasang dengan Content-Security-Policy ketat perlu mengizinkannya
 Worker yang dibuat dengan `new Worker(new URL(...))` (bpm-key) harus di-inline
 (`?worker&inline`, lihat `packages/bpm-key/vite.config.ts`), karena browser
 menolak worker dari origin lain. Link ke situs ini yang dibangun dari
-`import.meta.env.BASE_URL` perlu `define` ke `https://toowl.my.id/`
+`import.meta.env.BASE_URL` perlu `define` ke `https://lab.covatom.com/`
 di vite.config.ts paketnya, kalau tidak link itu mengarah ke situs pemasang.
 
 ## Hal yang perlu diingat saat tool dipasang di situs orang
@@ -272,7 +272,7 @@ lisensi, contoh dan teks lisensi pihak ketiga di `_kits/template/`.
 `packages/_kits/out/envato/` (Complete + 7 bundle tema, tanpa single). Bedanya
 dengan versi Gumroad: `LICENSE.md` dari `template/envato/` (lisensi Regular /
 Extended Envato, bukan lisensi Indie/Team kita), README tanpa link Gumroad dan
-tanpa link ke halaman tool di toowl.my.id, plus `documentation/index.html`
+tanpa link ke halaman tool di lab.covatom.com, plus `documentation/index.html`
 (Envato minta dokumentasi HTML/PDF). Aturan Envato melarang link ke toko lain,
 jadi jangan tambahkan link Gumroad atau /embed/ ke file kit versi ini.
 
@@ -281,6 +281,6 @@ jadi jangan tambahkan link Gumroad atau /embed/ ke file kit versi ini.
 `out/codester/`. Pendaftaran author Envato sedang ditutup (Nov 2026), jadi
 yang dipakai sekarang Codester.
 
-Live preview-nya `https://toowl.my.id/kit-preview/?kit=<kit>` (template
+Live preview-nya `https://lab.covatom.com/kit-preview/?kit=<kit>` (template
 `template/envato/preview.html`), dibangun CI lewat
 `node packages/_kits/build.mjs --preview=dist/kit-preview` di `pages.yml`.

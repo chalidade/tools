@@ -6,12 +6,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/seo.mjs",
+    "build": "tsc -b && vite build && node scripts/seo.mjs && node scripts/guides.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "og": "bash og/render.sh",
     "build:packages": "for p in packages/*/package.json; do npm run build --prefix \"$(dirname $p)\" || exit 1; done",
-    "build:ios": "tsc -b && vite build --base=/ && node scripts/seo.mjs --base=/ && cap sync ios"
+    "build:ios": "tsc -b && vite build --base=/ && node scripts/seo.mjs --base=/ && node scripts/guides.mjs && cap sync ios"
   },
   "dependencies": {
     "@capacitor/app": "^8.1.2",

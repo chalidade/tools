@@ -1,4 +1,4 @@
-// Text → speech with the same two engines as toowl.my.id/tools/text-to-speech:
+// Text → speech with the same two engines as lab.covatom.com/tools/text-to-speech:
 // eSpeak NG (wasm, every language incl. Indonesian) and a Piper neural voice
 // (en_US-joe-medium, CC0) on onnxruntime-node, with eSpeak making its
 // phonemes. Text is cut into sentence-sized pieces by the site's own code

@@ -2,7 +2,7 @@
 
 A ZIP tool for any website: one `<script>` tag, one element. Drop files or a whole folder (its paths kept) and save them as one ZIP, stored or compressed; or open a ZIP, see what is inside, and extract one file or everything. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [ZIP: Make & Open](https://toowl.my.id/zip/) tool from
+This is the [ZIP: Make & Open](https://lab.covatom.com/zip/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

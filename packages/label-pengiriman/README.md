@@ -2,7 +2,7 @@
 
 A shipping label maker for any website: one `<script>` tag, one element. Type the sender once, add recipients by hand or paste rows straight from Excel or a CSV (name, phone, address, tracking number, contents), and get a print-ready PDF: one label per A6 page, a 100 × 150 mm thermal label, or 6 to 24 labels on an A4 sticker sheet. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Shipping Label Maker](https://toowl.my.id/label-pengiriman/) tool from
+This is the [Shipping Label Maker](https://lab.covatom.com/label-pengiriman/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

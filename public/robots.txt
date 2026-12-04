@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://toowl.my.id/sitemap.xml
+Sitemap: https://lab.covatom.com/sitemap.xml

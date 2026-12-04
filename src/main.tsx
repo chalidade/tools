@@ -8,7 +8,10 @@ import { setLang } from './lib/i18n'
 import { startAnalytics } from './lib/analytics'
 import { isNativeApp, listenForOpenedFiles } from './lib/native'
 import { syncPremium } from './lib/premium'
+import { takeMigration } from './lib/migrate'
 
+// A first visit forwarded from toowl.my.id may carry that site's saved data.
+takeMigration()
 // Old #/<slug> links become paths, then the first render speaks the language
 // of the address (a crawler gets the page it asked for, not its browser's).
 settleUrl()

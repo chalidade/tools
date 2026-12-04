@@ -2,7 +2,7 @@
 
 Split a song into vocals and instrumental (or drums, bass and other) with an on-device AI model (SCNet), for karaoke and remixes. Nothing is uploaded.
 
-This is the [Vocal Remover](https://toowl.my.id/#/vocal-remover) tool from
+This is the [Vocal Remover](https://lab.covatom.com/#/vocal-remover) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged as a custom
 element so you can drop it into your own site. Try it there first.
 

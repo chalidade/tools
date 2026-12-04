@@ -2,7 +2,7 @@
 
 A tool to merge and split spreadsheets for any website: one `<script>` tag, one element. Drop several Excel (XLSX) or CSV files and stack every sheet into one table, with columns matched by their titles and an optional column saying where each row came from; or split one table into sheets or separate files by the values of a column. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Merge & Split Excel/CSV](https://toowl.my.id/merge-excel/) tool from
+This is the [Merge & Split Excel/CSV](https://lab.covatom.com/merge-excel/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

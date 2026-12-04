@@ -2,7 +2,7 @@
 
 A Javanese calendar for any website: one `<script>` tag, one element. Pick a date to get its weton (day + pasaran), neptu, wuku and Javanese date, or pick a weton to list the next dates it falls on. A calendar only: no fortune-telling. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
-This is the [Weton Calculator](https://toowl.my.id/weton/) tool from
+This is the [Weton Calculator](https://lab.covatom.com/weton/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
 it into your own site. Try it there first.
 

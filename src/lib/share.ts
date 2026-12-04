@@ -8,7 +8,7 @@ import { toolText, type Tool } from '@/tools/registry'
  * clipboard elsewhere. Nothing is sent anywhere by this site.
  */
 
-const SITE = 'toowl.my.id'
+const SITE = 'lab.covatom.com'
 
 export type Shared = 'shared' | 'copied' | 'cancelled' | 'failed'
 
