@@ -11,7 +11,8 @@ mkdirSync('/tmp/package-batch', { recursive: true })
 const specs = JSON.parse(readFileSync(process.argv[2], 'utf8'))
 const root = process.cwd()
 // 1. declarations for every source file
-const files = [...new Set(specs.flatMap((s) => s.sources.map((f) => `${root}/src/${f}.ts`)))]
+// vite/client declares the `?url` imports (pdf.js worker, qpdf wasm)
+const files = [`${root}/node_modules/vite/client.d.ts`, ...new Set(specs.flatMap((s) => s.sources.map((f) => `${root}/src/${f}.ts`)))]
 writeFileSync('/tmp/package-batch/tsconfig.json', JSON.stringify({ compilerOptions: { declaration: true, emitDeclarationOnly: true, skipLibCheck: true, outDir: '/tmp/package-batch/dts', rootDir: `${root}/src`, ignoreDeprecations: '6.0', baseUrl: root, paths: { '@/*': ['src/*'] }, jsx: 'react-jsx', module: 'esnext', moduleResolution: 'bundler', target: 'es2022', lib: ['es2022', 'dom', 'dom.iterable'], strict: true }, files }))
 execFileSync('npx', ['tsc', '-p', '/tmp/package-batch/tsconfig.json'], { stdio: 'inherit' })
 for (const s of specs) {

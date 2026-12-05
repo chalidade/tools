@@ -1,7 +1,7 @@
 # Paket: tools yang bisa dipasang di situs lain
 
 Setiap folder di sini adalah satu tool yang dikemas sebagai paket npm, supaya
-orang lain bisa memasangnya di website mereka. Semua 112 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
+orang lain bisa memasangnya di website mereka. Semua 120 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
 
 | Paket | Elemen | Status |
 | --- | --- | --- |
@@ -31,10 +31,12 @@ orang lain bisa memasangnya di website mereka. Semua 112 tool di bawah sudah pun
 | [`@chalidade/denoise`](./denoise) | `<audio-denoise>` | kit saja |
 | [`@chalidade/doc-to-pdf`](./doc-to-pdf) | `<doc-to-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/drums`](./drums) | `<drum-machine>` | siap terbit (0.1.0) |
+| [`@chalidade/edit-pdf`](./edit-pdf) | `<edit-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/encode-decode`](./encode-decode) | `<encode-decode>` | siap terbit (0.1.0) |
 | [`@chalidade/excel-to-pdf`](./excel-to-pdf) | `<excel-to-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/extract-frames`](./extract-frames) | `<extract-frames>` | siap terbit (0.1.0) |
 | [`@chalidade/favicon-generator`](./favicon-generator) | `<favicon-generator>` | siap terbit (0.1.0) |
+| [`@chalidade/fill-pdf`](./fill-pdf) | `<fill-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/gaji-bersih`](./gaji-bersih) | `<take-home-pay>` | siap terbit (0.1.0) |
 | [`@chalidade/gif-mp4`](./gif-mp4) | `<gif-mp4>` | siap terbit (0.1.0) |
 | [`@chalidade/guitar`](./guitar) | `<virtual-guitar>` | siap terbit (0.1.0) |
@@ -58,6 +60,7 @@ orang lain bisa memasangnya di website mereka. Semua 112 tool di bawah sudah pun
 | [`@chalidade/link-wa`](./link-wa) | `<link-wa>` | siap terbit (0.1.0) |
 | [`@chalidade/lorem-ipsum`](./lorem-ipsum) | `<lorem-ipsum>` | siap terbit (0.1.0) |
 | [`@chalidade/mana-lebih-murah`](./mana-lebih-murah) | `<unit-price-compare>` | siap terbit (0.1.0) |
+| [`@chalidade/markdown-to-pdf`](./markdown-to-pdf) | `<markdown-to-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/merge-audio`](./merge-audio) | `<merge-audio>` | siap terbit (0.1.0) |
 | [`@chalidade/merge-excel`](./merge-excel) | `<merge-excel>` | siap terbit (0.1.0) |
 | [`@chalidade/merge-pdf`](./merge-pdf) | `<merge-pdf>` | terbit (0.1.0) |
@@ -70,9 +73,13 @@ orang lain bisa memasangnya di website mereka. Semua 112 tool di bawah sudah pun
 | [`@chalidade/pas-foto`](./pas-foto) | `<pas-foto>` | siap terbit (0.1.0) |
 | [`@chalidade/password-generator`](./password-generator) | `<password-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/patungan`](./patungan) | `<bill-splitter>` | siap terbit (0.1.0) |
+| [`@chalidade/pdf-extract-images`](./pdf-extract-images) | `<pdf-extract-images>` | siap terbit (0.1.0) |
+| [`@chalidade/pdf-grayscale`](./pdf-grayscale) | `<pdf-grayscale>` | siap terbit (0.1.0) |
+| [`@chalidade/pdf-n-up`](./pdf-n-up) | `<pdf-n-up>` | siap terbit (0.1.0) |
 | [`@chalidade/pdf-to-excel`](./pdf-to-excel) | `<pdf-to-excel>` | siap terbit (0.1.0) |
 | [`@chalidade/pdf-to-image`](./pdf-to-image) | `<pdf-to-image>` | terbit (0.1.0) |
 | [`@chalidade/pdf-to-markdown`](./pdf-to-markdown) | `<pdf-to-markdown>` | siap terbit (0.1.0) |
+| [`@chalidade/pdf-to-pdfa`](./pdf-to-pdfa) | `<pdf-to-pdfa>` | siap terbit (0.1.0) |
 | [`@chalidade/pdf-to-ppt`](./pdf-to-ppt) | `<pdf-to-ppt>` | siap terbit (0.1.0) |
 | [`@chalidade/pdf-to-word`](./pdf-to-word) | `<pdf-to-word>` | siap terbit (0.1.0) |
 | [`@chalidade/persen`](./persen) | `<percent-calculator>` | siap terbit (0.1.0) |
@@ -84,6 +91,7 @@ orang lain bisa memasangnya di website mereka. Semua 112 tool di bawah sudah pun
 | [`@chalidade/qr-generator`](./qr-generator) | `<qr-generator>` | terbit (0.1.0) |
 | [`@chalidade/qr-reader`](./qr-reader) | `<qr-reader>` | terbit (0.1.0) |
 | [`@chalidade/qris`](./qris) | `<qris-amount>` | terbit (0.1.0) |
+| [`@chalidade/redact-pdf`](./redact-pdf) | `<redact-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/regex`](./regex) | `<regex-tester>` | siap terbit (0.1.0) |
 | [`@chalidade/remove-background`](./remove-background) | `<remove-background>` | siap terbit (0.1.0) |
 | [`@chalidade/remove-object`](./remove-object) | `<remove-object>` | kit saja |

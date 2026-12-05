@@ -20,6 +20,7 @@ import { FileDrop } from '@/components/tool/FileDrop'
 import { IconButton } from '@/components/tool/IconButton'
 import { Segmented } from '@/components/tool/Segmented'
 import { downloadBlob } from '@/lib/download'
+import { newId } from '@/lib/local-store'
 import { isPdfFile, openErrorMessage, pageThumbs, type PageThumb } from '@/lib/pdf-doc'
 import { useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
@@ -152,7 +153,7 @@ export default function EditPdf() {
       const shown = thumbs[page - 1]
       const w = Math.min(shown.width * 0.4, 200)
       add({
-        id: crypto.randomUUID(),
+        id: newId(),
         page,
         kind: 'image',
         color: '#000000',
@@ -176,7 +177,7 @@ export default function EditPdf() {
   function onBackgroundDown(e: PointerEvent<SVGSVGElement>) {
     if (!thumbs) return
     const [x, y] = toPoint(e)
-    const id = crypto.randomUUID()
+    const id = newId()
     const base = { id, page, color }
     if (tool === 'select') {
       setSelected(null)
