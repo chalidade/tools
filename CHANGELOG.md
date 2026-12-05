@@ -3,6 +3,14 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-05 — Stiker, kalender & edit foto
+
+Tiga tool baru; total sekarang **192 tools**.
+
+- **Stiker WhatsApp** (`/stiker-wa/`): foto jadi stiker 512×512 WebP di bawah 100 KB (kualitas dicari otomatis). Latar dihapus dengan mesin Hapus Latar (AI di perangkat), garis tepi putih dan bayangan opsional, teks atas/bawah. Banyak foto sekaligus diunduh sebagai ZIP bersama ikon 96×96. Cara memasukkannya ke WhatsApp ditulis apa adanya: lewat aplikasi pembuat paket stiker.
+- **Kalender Siap Cetak** (`/kalender/`): kalender setahun (1 halaman) atau per bulan (12 halaman), A4/A3, potret/lanskap, awal pekan Minggu/Senin, libur nasional dan cuti bersama, tanggal Hijriah dan pasaran Jawa per hari, logo atau foto sendiri di kepala halaman; PDF vektor. Data libur 2027 dari SKB 3 Menteri (diumumkan 15 September 2026) ditambahkan ke `holidays.json`, sehingga Kalkulator Tanggal juga mengenalnya. Catatan: SKB menetapkan 8 cuti bersama, baru 5 yang tanggalnya cocok di beberapa sumber, sisanya perlu dicek ke teks SKB.
+- **Edit Foto & Preset** (`/edit-foto/`): eksposur, kecerahan, kontras, highlight/shadow, saturasi, kehangatan, pudar, ketajaman, grain, vinyet, putar dan balik dengan pratinjau langsung dan tombol bandingkan. 20 preset buatan sendiri dengan kekuatan 0–100%, preset sendiri (di perangkat, ekspor/impor JSON), LUT 3D `.cube`, dan satu setelan untuk banyak foto sekaligus (ZIP). Hitungan piksel sendiri, tanpa filter canvas.
+
 ## 2026-12-04 — Papan Tugas & sinkron antar perangkat
 
 Satu tool baru; total sekarang **189 tools**.

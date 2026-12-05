@@ -600,17 +600,17 @@ Dipilih untuk didahulukan; batch Video & nada digeser ke 2026-12-03.
 
 ## Hari 45d — 2026-12-04 · Stiker, kalender & edit foto
 
-- [ ] **Stiker WhatsApp** (`#/stiker-wa`): foto jadi stiker 512×512 WebP
+- [x] **Stiker WhatsApp** (`#/stiker-wa`): foto jadi stiker 512×512 WebP
   (latar dihapus dengan mesin `remove-background`, garis tepi putih dan
   bayangan opsional, teks di atas/bawah), ukuran file di bawah batas WhatsApp
   (100 KB statis), banyak foto sekaligus diunduh sebagai ZIP. Tulis cara
   memasukkannya ke WhatsApp (lewat aplikasi pembuat paket stiker) dengan jujur.
-- [ ] **Kalender 2027 Siap Cetak** (`#/kalender`): kalender setahun atau per
+- [x] **Kalender 2027 Siap Cetak** (`#/kalender`): kalender setahun atau per
   bulan (A4/A3, potret/lanskap), libur nasional dan cuti bersama dari SKB
   terbaru (data di `date-calculator/holidays.json`, sebut sumber dan
   tanggalnya), opsi tanggal Hijriah dan pasaran Jawa, logo/foto sendiri di
   kepala halaman, unduh PDF. Tahun bisa dipilih. Versi interaktifnya di batch Tool dasar.
-- [ ] **Edit Foto & Preset** (`#/edit-foto`): kecerahan, kontras, eksposur,
+- [x] **Edit Foto & Preset** (`#/edit-foto`): kecerahan, kontras, eksposur,
   highlight/shadow, saturasi, kehangatan, ketajaman, grain, vinyet, putar dan
   balik, dengan pratinjau langsung dan tombol bandingkan sebelum/sesudah.
   **Preset siap pakai** (sekitar 20: film, vintage, hangat, dingin, hitam

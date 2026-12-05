@@ -158,6 +158,7 @@ import {
   LifeBuoy,
   ReceiptText,
   BookOpenCheck,
+  Sticker,
 } from 'lucide-react'
 import { isPlayApp } from '@/lib/platform'
 
@@ -1287,6 +1288,46 @@ const ALL_TOOLS: Tool[] = [
     badge: 'Baru',
     component: lazy(() => import('./strip-exif/StripExif')),
     package: { name: '@chalidade/strip-exif', element: 'strip-exif', dir: 'strip-exif', published: true },
+  },
+  {
+    slug: 'stiker-wa',
+    category: 'media',
+    keywords: ['stiker', 'stiker whatsapp', 'sticker', 'whatsapp sticker', 'stiker wa', 'wa', 'buat stiker', 'webp', 'hapus latar', 'meme', 'foto jadi stiker', 'sticker maker'],
+    title: 'Stiker WhatsApp',
+    description: 'Ubah foto jadi stiker WhatsApp 512×512 WebP di bawah 100 KB: latar dihapus AI, garis tepi putih, bayangan, dan teks. Banyak foto sekaligus jadi ZIP.',
+    icon: Sticker,
+    formats: 'JPG / PNG / WebP → WebP',
+    badge: 'Baru',
+    component: lazy(() => import('./stiker-wa/StikerWa')),
+    faq: [
+      { q: 'Bagaimana memasukkan stiker ke WhatsApp?', a: 'WhatsApp tidak mengimpor file stiker langsung. Pakai aplikasi pembuat paket stiker, pilih file WebP dari sini (minimal 3 stiker per paket, ikon 96×96 ada di ZIP sebagai tray.png).' },
+      { q: 'Apakah fotoku diunggah?', a: 'Tidak. Model AI penghapus latar berjalan di perangkatmu; foto tidak pernah dikirim ke server.' },
+    ],
+  },
+  {
+    slug: 'kalender',
+    category: 'productivity',
+    keywords: ['kalender', 'kalender 2027', 'kalender cetak', 'calendar', 'printable calendar', 'libur nasional', 'tanggal merah', 'cuti bersama', 'hijriah', 'pasaran', 'jawa', 'kalender dinding', 'a3', 'a4', 'pdf'],
+    title: 'Kalender Siap Cetak',
+    description: 'Kalender setahun atau per bulan (A4/A3, potret/lanskap) dengan libur nasional dan cuti bersama SKB 3 Menteri, tanggal Hijriah, pasaran Jawa, dan logo sendiri. Unduh PDF.',
+    icon: CalendarDays,
+    formats: 'Tahun → PDF',
+    badge: 'Baru',
+    component: lazy(() => import('./kalender/Kalender')),
+    faq: [
+      { q: 'Dari mana data libur nasionalnya?', a: 'Dari SKB 3 Menteri (Menag, Menaker, MenPANRB). Untuk 2027, SKB diumumkan 15 September 2026; daftar cuti bersama 2027 di sini belum lengkap, jadi cocokkan dengan teks SKB resmi sebelum mencetak.' },
+    ],
+  },
+  {
+    slug: 'edit-foto',
+    category: 'media',
+    keywords: ['edit foto', 'preset', 'filter foto', 'photo editor', 'filter', 'brightness', 'kontras', 'saturasi', 'vinyet', 'grain', 'hitam putih', 'lut', 'cube', 'lightroom', 'retouch', 'vintage', 'film'],
+    title: 'Edit Foto & Preset',
+    description: 'Atur kecerahan, kontras, eksposur, warna, ketajaman, grain, dan vinyet dengan pratinjau langsung. 20 preset siap pakai, preset sendiri, dan LUT .cube; terapkan ke banyak foto sekaligus.',
+    icon: SlidersHorizontal,
+    formats: 'JPG / PNG / WebP → JPG / PNG',
+    badge: 'Baru',
+    component: lazy(() => import('./edit-foto/EditFoto')),
   },
   {
     slug: 'remove-background',

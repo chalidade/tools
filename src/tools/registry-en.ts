@@ -564,6 +564,28 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
   'pas-foto': { title: 'ID Photo', description: 'Crop to 2×3, 3×4 or 4×6, swap the background to red/blue/white, then lay it out on 4R or A4 paper ready to print.', keywords: ['passport', 'id photo', 'visa', 'print'] },
   'strip-metadata': { title: 'Remove PDF & Office Metadata', description: 'See, then remove author, company, software, dates and revisions from PDF, Word, Excel and PowerPoint files before sending.', keywords: ['metadata', 'author', 'company', 'privacy', 'document properties', 'revision'], faq: [{ q: 'How do I remove the author name from a Word file or PDF?', a: 'Open the file, review the metadata found, then remove it and download. Everything is processed on your device.' }] },
   'strip-exif': { title: 'Remove Photo Metadata', description: 'See a photo’s EXIF (camera, date, GPS location), then save it again without any metadata.', keywords: ['exif', 'gps', 'privacy', 'metadata'] },
+  'stiker-wa': {
+    title: 'WhatsApp Sticker Maker',
+    description: 'Turn photos into 512×512 WebP WhatsApp stickers under 100 KB: AI background removal, white outline, shadow and captions. Many photos at once as a ZIP.',
+    keywords: ['sticker', 'whatsapp sticker', 'sticker maker', 'webp', 'remove background', 'meme'],
+    faq: [
+      { q: 'How do I add the stickers to WhatsApp?', a: 'WhatsApp cannot import sticker files directly. Use a sticker-pack maker app and pick the WebP files from here (at least 3 stickers per pack; the 96×96 icon is in the ZIP as tray.png).' },
+      { q: 'Is my photo uploaded?', a: 'No. The background-removal model runs on your device; the photo never goes to a server.' },
+    ],
+  },
+  kalender: {
+    title: 'Printable Calendar',
+    description: 'A full-year or monthly calendar (A4/A3, portrait/landscape) with Indonesian public holidays and joint leave, Hijri dates, Javanese pasaran and your own logo. Download a PDF.',
+    keywords: ['calendar', 'printable calendar', 'wall calendar', 'public holidays', 'indonesia', 'hijri', '2027', 'pdf'],
+    faq: [
+      { q: 'Where does the holiday data come from?', a: 'From the joint ministerial decree (Religious Affairs, Manpower, Administrative Reform). The 2027 decree was announced on 15 September 2026; the 2027 joint-leave list here is incomplete, so check the official text before printing.' },
+    ],
+  },
+  'edit-foto': {
+    title: 'Photo Editor & Presets',
+    description: 'Adjust brightness, contrast, exposure, color, sharpness, grain and vignette with a live preview. 20 ready presets, your own presets and .cube LUTs; apply to many photos at once.',
+    keywords: ['photo editor', 'presets', 'filters', 'lut', 'cube', 'vintage', 'black and white', 'brightness', 'contrast'],
+  },
   'remove-background': {
     title: 'Remove Background',
     description: 'Remove a background in one tap with on-device AI, or use the magic wand, lasso and brush — then make it transparent, blurred or recolored.',
