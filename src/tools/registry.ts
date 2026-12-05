@@ -1273,6 +1273,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Bingkai PNG + foto → PNG / JPG',
     badge: 'Baru',
     component: lazy(() => import('./twibbon/Twibbon')),
+    package: { name: '@chalidade/twibbon', element: 'twibbon-maker', dir: 'twibbon', published: false },
     faq: [
       { q: 'Bagaimana cara membuat twibbon?', a: 'Buka file PNG bingkai dari panitia (atau pilih template), pilih fotomu, geser dan cubit sampai pas di lubang bingkai, lalu unduh PNG atau JPG di ukuran asli bingkai.' },
       { q: 'Apakah fotoku di-upload seperti di situs twibbon lain?', a: 'Tidak. Bingkai dan foto digabung di browser perangkatmu sendiri; tidak ada yang dikirim ke server.' },
@@ -2511,6 +2512,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Video → beberapa MP4 / ZIP',
     badge: 'Baru',
     component: lazy(() => import('./status-wa/StatusWa')),
+    package: { name: '@chalidade/status-wa', element: 'whatsapp-status-splitter', dir: 'status-wa', published: false },
   },
   {
     slug: 'kolase',
@@ -2522,6 +2524,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Foto → JPG / PNG',
     badge: 'Baru',
     component: lazy(() => import('./kolase/Kolase')),
+    package: { name: '@chalidade/kolase', element: 'photo-collage', dir: 'kolase', published: false },
   },
   {
     slug: 'foto-ke-video',
@@ -2547,6 +2550,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Foto → JPG / PNG / ZIP',
     badge: 'Baru',
     component: lazy(() => import('./grid-instagram/GridInstagram')),
+    package: { name: '@chalidade/grid-instagram', element: 'instagram-grid', dir: 'grid-instagram', published: false },
     faq: [
       { q: 'Bagaimana memecah satu foto jadi grid 3x3 Instagram?', a: 'Buka fotonya, pilih Grid profil dan 9 kotak, geser area potong, lalu unduh ZIP. Unggah mulai dari angka 1 supaya profilmu tersusun benar.' },
     ],
@@ -2592,6 +2596,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Banyak foto → JPG / PNG / ZIP',
     badge: 'Baru',
     component: lazy(() => import('./watermark-foto/WatermarkFoto')),
+    package: { name: '@chalidade/watermark-foto', element: 'photo-watermark', dir: 'watermark-foto', published: false },
     faq: [
       { q: 'Bagaimana memberi watermark pada banyak foto sekaligus?', a: 'Tarik semua foto produk, ketik teks toko atau pilih logo, atur posisi, ukuran, dan opasitas, lalu klik proses. Hasilnya diunduh sebagai satu ZIP. Semua berjalan di browser, tanpa upload.' },
     ],
@@ -2621,6 +2626,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Foto → JPG / PNG',
     badge: 'Baru',
     component: lazy(() => import('./watermark-ktp/WatermarkKtp')),
+    package: { name: '@chalidade/watermark-ktp', element: 'id-watermark', dir: 'watermark-ktp', published: false },
   },
   {
     slug: 'sensor-foto',
@@ -2632,6 +2638,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Foto → JPG / PNG',
     badge: 'Baru',
     component: lazy(() => import('./sensor-foto/SensorFoto')),
+    package: { name: '@chalidade/sensor-foto', element: 'censor-photo', dir: 'sensor-foto', published: false },
   },
   {
     slug: 'kartu-medis',
@@ -2690,6 +2697,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Gambar / foto → PNG transparan',
     badge: 'Baru',
     component: lazy(() => import('./signature-png/SignaturePng')),
+    package: { name: '@chalidade/signature-png', element: 'signature-png', dir: 'signature-png', published: false },
   },
   {
     slug: 'image-to-svg',

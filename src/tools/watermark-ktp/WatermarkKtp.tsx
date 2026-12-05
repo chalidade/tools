@@ -7,50 +7,7 @@ import { Segmented } from '@/components/tool/Segmented'
 import { canvasBlob, decodeImage, newCanvas, UnreadableImageError, type DecodedImage } from '@/lib/image'
 import { downloadBlob, withExtension } from '@/lib/download'
 import { locale, useT } from '@/lib/i18n'
-import { tileCenters, watermarkText } from './tile'
-
-const COLORS = { gray: '128,128,128', black: '0,0,0', white: '255,255,255', red: '220,38,38' } as const
-type Color = keyof typeof COLORS
-
-interface Opts {
-  text: string
-  size: number // % of the shorter side
-  angle: number // degrees
-  opacity: number // 0–100
-  spacing: number // 0–100
-  color: Color
-}
-
-function render(canvas: HTMLCanvasElement, img: DecodedImage, scale: number, o: Opts) {
-  const W = Math.max(1, Math.round(img.width * scale))
-  const H = Math.max(1, Math.round(img.height * scale))
-  canvas.width = W
-  canvas.height = H
-  const ctx = canvas.getContext('2d')!
-  ctx.drawImage(img.source, 0, 0, W, H)
-  if (!o.text.trim()) return
-  const fontPx = Math.max(8, (Math.min(W, H) * o.size) / 100)
-  ctx.font = `600 ${fontPx}px Geist, system-ui, sans-serif`
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  const tw = ctx.measureText(o.text).width
-  const gap = (o.spacing / 100) * fontPx * 3
-  const centers = tileCenters(W, H, tw, fontPx, gap, gap)
-  ctx.save()
-  ctx.translate(W / 2, H / 2)
-  ctx.rotate((o.angle * Math.PI) / 180)
-  ctx.fillStyle = `rgba(${COLORS[o.color]},${o.opacity / 100})`
-  if (o.color !== 'gray') {
-    ctx.strokeStyle = `rgba(${o.color === 'white' ? '0,0,0' : '255,255,255'},${(o.opacity / 100) * 0.5})`
-    ctx.lineWidth = Math.max(1, fontPx / 14)
-    ctx.lineJoin = 'round'
-  }
-  for (const c of centers) {
-    if (o.color !== 'gray') ctx.strokeText(o.text, c.x, c.y)
-    ctx.fillText(o.text, c.x, c.y)
-  }
-  ctx.restore()
-}
+import { drawIdWatermark, watermarkText, type IdMarkColor, type IdMarkOptions } from './tile'
 
 export default function WatermarkKtp() {
   const t = useT()
@@ -63,7 +20,7 @@ export default function WatermarkKtp() {
   const [angle, setAngle] = useState(-30)
   const [opacity, setOpacity] = useState(45)
   const [spacing, setSpacing] = useState(30)
-  const [color, setColor] = useState<Color>('gray')
+  const [color, setColor] = useState<IdMarkColor>('gray')
   const [format, setFormat] = useState<'jpg' | 'png'>('jpg')
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const imgRef = useRef<DecodedImage | null>(null)
@@ -73,11 +30,11 @@ export default function WatermarkKtp() {
 
   const date = withDate ? new Date().toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' }) : null
   const text = watermarkText(purpose || t('pendaftaran', 'registration'), date, t('Hanya untuk verifikasi', 'Only for verification of'))
-  const opts: Opts = { text, size, angle, opacity, spacing, color }
+  const opts: IdMarkOptions = { text, size, angle, opacity, spacing, color }
 
   useEffect(() => {
     if (!img || !canvasRef.current) return
-    render(canvasRef.current, img, Math.min(1, 1200 / Math.max(img.width, img.height)), opts)
+    drawIdWatermark(canvasRef.current, img, Math.min(1, 1200 / Math.max(img.width, img.height)), opts)
   })
 
   async function open([f]: File[]) {
@@ -96,7 +53,7 @@ export default function WatermarkKtp() {
   async function save() {
     if (!img || !file) return
     const canvas = newCanvas(1, 1)
-    render(canvas, img, 1, opts)
+    drawIdWatermark(canvas, img, 1, opts)
     const blob = await canvasBlob(canvas, format === 'png' ? 'image/png' : 'image/jpeg', 0.92)
     downloadBlob(blob, withExtension(file.name.replace(/\.[^.]+$/, '') + '-wm', '.' + (format === 'png' ? 'png' : 'jpg')))
   }

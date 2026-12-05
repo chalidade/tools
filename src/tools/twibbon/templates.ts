@@ -41,13 +41,19 @@ export const TEMPLATES: { id: TemplateId; label: [string, string]; slug: string 
   { id: 'mpls', label: ['MPLS', 'School orientation'], slug: 'twibbon-mpls' },
 ]
 
+/** 82 → "82ND", 81 → "81ST", 111 → "111TH". */
+function ordinal(n: number) {
+  const teen = n % 100 >= 11 && n % 100 <= 13
+  return `${n}${teen ? 'TH' : (['TH', 'ST', 'ND', 'RD'][n % 10] ?? 'TH')}`
+}
+
 /** Starting texts; built when asked for, so they follow the current language. */
 export function defaultText(id: TemplateId): TemplateText {
   switch (id) {
     case '17-agustus': {
       const year = eventYear(8)
       return {
-        top: tr(`DIRGAHAYU KE-${year - 1945}`, `HAPPY ${year - 1945}TH`),
+        top: tr(`DIRGAHAYU KE-${year - 1945}`, `HAPPY ${ordinal(year - 1945)}`),
         title: tr('Republik Indonesia', 'Independence Day'),
         subtitle: tr(`17 Agustus ${year}`, `17 August ${year} · Indonesia`),
         name: tr('Nama kamu', 'Your name'),
