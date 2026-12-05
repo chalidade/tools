@@ -3,6 +3,14 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-05 — Stiker, kalender & edit foto
+
+Tiga tool baru; total sekarang **192 tools**.
+
+- **Stiker WhatsApp** (`/stiker-wa/`): foto jadi stiker 512×512 WebP di bawah 100 KB (kualitas dicari otomatis). Latar dihapus dengan mesin Hapus Latar (AI di perangkat), garis tepi putih dan bayangan opsional, teks atas/bawah. Banyak foto sekaligus diunduh sebagai ZIP bersama ikon 96×96. Cara memasukkannya ke WhatsApp ditulis apa adanya: lewat aplikasi pembuat paket stiker.
+- **Kalender Siap Cetak** (`/kalender/`): kalender setahun (1 halaman) atau per bulan (12 halaman), A4/A3, potret/lanskap, awal pekan Minggu/Senin, libur nasional dan cuti bersama, tanggal Hijriah dan pasaran Jawa per hari, logo atau foto sendiri di kepala halaman; PDF vektor. Memakai data libur 2027 di `holidays.json` (sama dengan Kalkulator Tanggal).
+- **Edit Foto & Preset** (`/edit-foto/`): eksposur, kecerahan, kontras, highlight/shadow, saturasi, kehangatan, pudar, ketajaman, grain, vinyet, putar dan balik dengan pratinjau langsung dan tombol bandingkan. 20 preset buatan sendiri dengan kekuatan 0–100%, preset sendiri (di perangkat, ekspor/impor JSON), LUT 3D `.cube`, dan satu setelan untuk banyak foto sekaligus (ZIP). Hitungan piksel sendiri, tanpa filter canvas.
+
 ## 2026-12-05 — Paket PDF
 
 - **8 tool PDF jadi paket** (elemen + API headless): Edit PDF (`<edit-pdf>`), Isi Formulir PDF (`<fill-pdf>`), N-up & Booklet (`<pdf-n-up>`), PDF ke PDF/A (`<pdf-to-pdfa>`), PDF Hitam Putih (`<pdf-grayscale>`), Sensor PDF (`<redact-pdf>`), Ambil Gambar dari PDF (`<pdf-extract-images>`) dan Markdown ke PDF (`<markdown-to-pdf>`). Semua API diuji di Node dan Chromium (hasilnya dicek dengan poppler: teks yang disensor benar-benar hilang, metadata PDF/A ada). pdf-lib, PDF.js, qpdf, JSZip, marked, DOMPurify, docx, html2canvas-pro dan jsPDF dicatat di `THIRD-PARTY-NOTICES.md`. Paket jadi 120, plugin WordPress Pro ter-build dengan 112 tool (ZIP di Gumroad belum di-upload ulang).
