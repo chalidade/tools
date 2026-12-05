@@ -487,6 +487,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'PDF → PDF + isian',
     badge: 'Baru',
     component: lazy(() => import('./edit-pdf/EditPdf')),
+    package: { name: '@chalidade/edit-pdf', element: 'edit-pdf', dir: 'edit-pdf', published: false },
   },
   {
     slug: 'fill-pdf',
@@ -498,6 +499,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'PDF formulir → PDF terisi',
     badge: 'Baru',
     component: lazy(() => import('./fill-pdf/FillPdf')),
+    package: { name: '@chalidade/fill-pdf', element: 'fill-pdf', dir: 'fill-pdf', published: false },
     faq: [
       {
         q: 'Bagaimana cara mengisi formulir PDF tanpa Adobe Acrobat?',
@@ -523,6 +525,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'PDF → PDF hemat kertas',
     badge: 'Baru',
     component: lazy(() => import('./pdf-n-up/PdfNUp')),
+    package: { name: '@chalidade/pdf-n-up', element: 'pdf-n-up', dir: 'pdf-n-up', published: false },
     faq: [
       {
         q: 'Bagaimana mencetak 2 atau 4 halaman PDF dalam satu lembar?',
@@ -544,6 +547,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'PDF → PDF/A-2b',
     badge: 'Baru',
     component: lazy(() => import('./pdf-to-pdfa/PdfToPdfa')),
+    package: { name: '@chalidade/pdf-to-pdfa', element: 'pdf-to-pdfa', dir: 'pdf-to-pdfa', published: false },
     faq: [
       { q: 'Apa itu PDF/A?', a: 'Versi PDF untuk arsip jangka panjang (ISO 19005): semua font dan warna tersimpan di dalam file, tanpa skrip atau tautan ke file luar, jadi tampilannya sama di mana pun dan kapan pun. Sering diminta untuk e-Court, e-tender, dan arsip instansi.' },
       { q: 'Kenapa hasilnya berupa gambar?', a: 'PDF/A mewajibkan semua font tertanam. Kalau PDF aslinya memakai font yang tidak tertanam atau warna CMYK, halaman dirender jadi gambar supaya tetap lolos validasi. Teksnya tidak bisa diseleksi; jalankan OCR kalau perlu.' },
@@ -2709,6 +2713,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'PDF → PDF abu-abu / hitam-putih',
     badge: 'Baru',
     component: lazy(() => import('./pdf-grayscale/PdfGrayscale')),
+    package: { name: '@chalidade/pdf-grayscale', element: 'pdf-grayscale', dir: 'pdf-grayscale', published: false },
   },
   {
     slug: 'redact-pdf',
@@ -2720,6 +2725,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'PDF → PDF dengan area dihitamkan',
     badge: 'Baru',
     component: lazy(() => import('./redact-pdf/RedactPdf')),
+    package: { name: '@chalidade/redact-pdf', element: 'redact-pdf', dir: 'redact-pdf', published: false },
   },
   {
     slug: 'encrypt-file',
@@ -2781,6 +2787,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'MD / TXT / HTML → PDF / DOCX',
     badge: 'Baru',
     component: lazy(() => import('./markdown-to-pdf/MarkdownToPdf')),
+    package: { name: '@chalidade/markdown-to-pdf', element: 'markdown-to-pdf', dir: 'markdown-to-pdf', published: false },
   },  {
     slug: 'epub-to-pdf',
     category: 'to-pdf',
@@ -2824,6 +2831,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'PDF → JPG / PNG / ZIP',
     badge: 'Baru',
     component: lazy(() => import('./pdf-extract-images/PdfExtractImages')),
+    package: { name: '@chalidade/pdf-extract-images', element: 'pdf-extract-images', dir: 'pdf-extract-images', published: false },
     faq: [
       { q: 'Bagaimana mengambil foto dari file PDF?', a: 'Buka PDF-nya; semua gambar tertanam muncul sebagai daftar. Unduh satu per satu atau semuanya sebagai ZIP, dengan kualitas aslinya.' },
     ],

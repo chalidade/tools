@@ -85,7 +85,7 @@ export function pageHtml(html: string, o: PageOptions) {
   return `<div class="docx-wrapper"><section class="docx md-page md-${o.font}" style="width:${w}px;min-height:${h}px;padding:${m}px">${html}</section></div>`
 }
 
-export const PAGE_CSS = `
+export const PAGE_CSS: string = `
 .docx-wrapper{background:#e5e7eb;padding:16px;display:flex;flex-direction:column;align-items:center;width:max-content;min-width:100%;box-sizing:border-box}
 section.docx.md-page{box-sizing:border-box;background:#fff;color:#111;font-size:15px;line-height:1.55;overflow-wrap:anywhere;box-shadow:0 1px 6px rgba(0,0,0,.25)}
 .md-sans{font-family:Helvetica,Arial,sans-serif}

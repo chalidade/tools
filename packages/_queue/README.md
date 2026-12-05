@@ -53,7 +53,7 @@ dengan ZIP yang dijual.
 - [x] **Batch 2** (2026-12-02): yaml-json, sql-formatter, regex, minify, timestamp, kontras-warna, cek-nik, weton
 - [x] **Batch 3** (2026-12-03): tabungan, patungan, undian, ipk, kalkulator-waris, token-listrik, thr-lembur, pesangon
 - [x] **Batch 4** (2026-12-04): harga-jual, bmi, label-pengiriman, surat, cv, merge-excel, convert-excel, zip
-- [ ] **Batch 5, PDF:** edit-pdf, fill-pdf, pdf-n-up, pdf-to-pdfa, pdf-grayscale, redact-pdf, pdf-extract-images, markdown-to-pdf
+- [x] **Batch 5** (2026-12-05): edit-pdf, fill-pdf, pdf-n-up, pdf-to-pdfa, pdf-grayscale, redact-pdf, pdf-extract-images, markdown-to-pdf
 - [ ] **Batch 6, foto:** watermark-foto, watermark-ktp, sensor-foto, signature-png, kolase, grid-instagram, twibbon, status-wa
 - [ ] **Batch 7, video dan media:** convert-video, compress-gif, add-music, foto-ke-video, scan, mockup, text-to-speech, compress-office
 - [ ] **Batch 8, berat dan lain-lain:** epub-to-pdf, encrypt-file, brankas, cek-perangkat, arw-to-jpg, image-to-dng
