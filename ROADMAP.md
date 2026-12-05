@@ -27,16 +27,85 @@ tool-nya langsung terbuka siap dipakai.
 - [x] **Google Search Console** (dikerjakan pemilik akun): verifikasi properti
   `https://chalidade.github.io/tools/` lewat meta tag, kirim sitemap, minta
   indexing untuk halaman utama dan tool terpenting.
-- [ ] **Pindah ke domain `lab.covatom.com`**: daftarkan properti Domain baru di
-  Search Console (TXT DNS), kirim `https://lab.covatom.com/sitemap.xml`, lalu
-  pakai "Change of address" dari properti lama. `robots.txt` sekarang ikut
-  build (`public/robots.txt`).
+- [x] **Pindah ke domain `lab.covatom.com`** (2026-12-04, lihat CHANGELOG):
+  English di root, Indonesia di `/id/`, toowl.my.id meneruskan ke alamat baru.
+  `robots.txt` ikut build (`public/robots.txt`).
+- [ ] **Search Console untuk domain baru** (dikerjakan pemilik akun): properti
+  Domain `lab.covatom.com` (TXT DNS), kirim `https://lab.covatom.com/sitemap.xml`,
+  lalu "Change of address" dari properti lama.
 - [x] **Kata kunci yang sering dicari** di `keywords` registry dan teks
   halamannya: "vn", "voice note", "whatsapp" (Kompres Audio sudah bisa .opus ke
   MP3), "video ke mp3", "rotate pdf", "jpg ke pdf", dan semacamnya.
 - [ ] **Cek kecepatan & mobile** halaman tool (Lighthouse/PageSpeed): halaman
   harus cepat dan bisa langsung dipakai di HP, karena itu ikut menentukan
   peringkat.
+
+## Perawatan data tahunan
+
+Tool yang memakai tarif atau tanggal resmi akan salah diam-diam kalau datanya
+tidak diperbarui. Cek setiap awal Desember (untuk tahun depan) dan setiap ada
+aturan baru; tulis tanggal pengecekan di file datanya.
+
+- [x] **Libur nasional & cuti bersama 2027** di
+  `src/tools/date-calculator/holidays.json` dari SKB 3 Menteri 15 Sep 2026
+  (18 libur, 8 cuti bersama; Isra Mi'raj jatuh dua kali di 2027).
+- [ ] **Tarif listrik PLN** (`token-listrik/tarif.ts`): penyesuaian tarif per
+  triwulan dan PPJ daerah.
+- [ ] **PPh 21 & BPJS** (`gaji-bersih/rates.ts`): tabel TER, PTKP, batas upah
+  BPJS. Cek juga `pesangon` dan `pajak-umkm`.
+- [ ] **THR & lembur** (`thr-lembur/rules.ts`) dan **UMP/UMK** bila ditambahkan.
+- [ ] **Nomor darurat** (`#/darurat`) dan **hari besar Islam** (`#/hijriah`,
+  imsakiyah Ramadan 1448 H).
+
+## Distribusi & monetisasi
+
+Setiap kanal punya paket sendiri yang harus dibangun ulang saat tool baru
+rilis. Catat status tiap kanal di sini (belum dikirim / review / live) dan
+cek daftarnya setiap rilis batch.
+
+- [ ] **Lisensi Pro** (`src/lib/license.ts`): isi id produk Gumroad / Lemon
+  Squeezy (`LICENSE`), lalu uji beli → `?key=` → ProGate terbuka di
+  produksi.
+- [ ] **Chrome Web Store** (`toowl-chrome`): status review, perbarui zip dan
+  screenshot ID/EN saat ada tool baru.
+- [ ] **App Store (iOS) & Play Store (Android/TWA)**: status review, IAP Pro,
+  dan jadwal update build lewat Codemagic.
+- [ ] **Apify** (`apify/`): actor yang sudah terbit vs. yang belum, dan
+  pemantauan run gagal.
+- [ ] **CodeCanyon & Codester**: status review tiap kit (complete, PDF, image,
+  media, music, office, dev, islamic) dan template situs; bangun ulang zip saat
+  kit-nya berubah.
+- [ ] **Satu skrip rilis** yang membangun semua paket di atas sekaligus dari
+  satu versi, supaya tidak ada kanal yang tertinggal.
+
+## Pasar internasional
+
+Sejak 2026-12-04 English jadi bahasa utama, tapi hampir semua tool di bawah
+ini untuk Indonesia. Sisipkan tool yang banyak dicari secara global di antara
+batch harian.
+
+- [ ] **Kalkulator global**: tip, VAT/sales tax, mortgage, loan, compound
+  interest (versi English dari `cicilan`/`tabungan` dengan mata uang bebas).
+- [ ] **Halaman kata kunci English** untuk tool yang sudah ada (mis. "heic to
+  jpg", "compress pdf to 100kb", "passport photo") lewat `VARIANTS`.
+- [ ] **Bahasa ketiga** yang paling banyak datang dari Search Console (mis.
+  Spanyol atau Portugis), mulai dari 20 tool terpopuler.
+
+## Prioritas dari data
+
+- [ ] **Urutkan ulang batch berikutnya dari data**: tool yang paling sering
+  dibuka (`src/lib/analytics.ts`) dan kueri Search Console dengan tayangan
+  tinggi tapi klik rendah. Tinjau setiap bulan.
+- [ ] **Perbarui `POPULAR` dan `seo-content.ts`** dari data yang sama.
+
+## Kualitas
+
+- [ ] **Tes otomatis**: belum ada satu pun file test. Mulai dari fungsi hitung
+  murni yang salahnya merugikan pengguna (cicilan, gaji-bersih, zakat, waris,
+  terbilang, dates.ts, CRC QRIS), lalu smoke test Playwright yang membuka
+  setiap halaman tool dan memastikan tidak ada error di console.
+- [ ] **CI**: `pages.yml` sudah menjalankan `tsc -b`; tambahkan `npm run
+  lint` dan tes sebelum build supaya deploy berhenti kalau ada yang rusak.
 
 ## Hari 2 — 2026-10-19 · Foto & gambar
 
@@ -671,7 +740,7 @@ menyesatkan.
   (digit span), ingatan urutan kotak, dan ingatan visual. Pakai
   `performance.now()`, tulis bahwa layar dan perangkat ikut memengaruhi hasil.
   Rekor tersimpan di perangkat, hasil bisa dibagikan sebagai gambar.
-- [ ] **Tes Buta Warna** (`#/tes-buta-warna`): pelat titik-titik berwarna
+- [x] **Tes Buta Warna** (`#/tes-buta-warna`): pelat titik-titik berwarna
   yang dibuat sendiri secara prosedural (bukan salinan pelat Ishihara yang
   berhak cipta), untuk merah-hijau dan biru-kuning, dengan hasil perkiraan
   di akhir. Tulis jelas bahwa layar yang belum dikalibrasi memengaruhi hasil
