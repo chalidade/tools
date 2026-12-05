@@ -170,7 +170,7 @@ Each reader opens the other three formats too.
 - [Password Generator](https://lab.covatom.com/password-generator/): random passwords and Indonesian/English passphrases from `crypto.getRandomValues`, plus a strength check with estimated guessing time
 - [Word Counter](https://lab.covatom.com/word-counter/): words, characters, sentences, paragraphs, reading/speaking time and per-platform character limits
 - [Unit Converter](https://lab.covatom.com/unit-converter/): length, weight (ons, quintal), area (hectare, are, tumbak), volume, temperature, speed and data
-- [Printable Calendar](https://lab.covatom.com/kalender/): full-year or monthly vector PDF (A4/A3, portrait/landscape), national holidays and joint leave from the SKB (2027 included, joint-leave list incomplete), optional Hijri days and Javanese pasaran, your own logo in the header
+- [Printable Calendar](https://lab.covatom.com/kalender/): full-year or monthly vector PDF (A4/A3, portrait/landscape), national holidays and joint leave from the SKB (2027 included), optional Hijri days and Javanese pasaran, your own logo in the header
 - [Date Calculator](https://lab.covatom.com/date-calculator/): exact age, days between dates, working days with bundled Indonesian public holidays, add/subtract time
 - [Prayer Times](https://lab.covatom.com/jadwal-sholat/): daily and monthly times from a bundled city list or GPS, computed from the sun's position (Kemenag angles: Fajr 20°, Isha 18°, Asr 1×, 2-minute margin), printable; no API
 - [Qibla Direction](https://lab.covatom.com/arah-kiblat/): great-circle bearing to the Kaaba plus a live phone compass via `DeviceOrientationEvent` (iOS permission, calibration warning)

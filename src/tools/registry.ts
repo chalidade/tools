@@ -1319,7 +1319,7 @@ const ALL_TOOLS: Tool[] = [
     badge: 'Baru',
     component: lazy(() => import('./kalender/Kalender')),
     faq: [
-      { q: 'Dari mana data libur nasionalnya?', a: 'Dari SKB 3 Menteri (Menag, Menaker, MenPANRB). Untuk 2027, SKB diumumkan 15 September 2026; daftar cuti bersama 2027 di sini belum lengkap, jadi cocokkan dengan teks SKB resmi sebelum mencetak.' },
+      { q: 'Dari mana data libur nasionalnya?', a: 'Dari SKB 3 Menteri (Menag, Menaker, MenPANRB). Cocokkan dengan teks SKB resmi sebelum mencetak.' },
     ],
   },
   {

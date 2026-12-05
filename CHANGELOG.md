@@ -8,7 +8,7 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 Tiga tool baru; total sekarang **192 tools**.
 
 - **Stiker WhatsApp** (`/stiker-wa/`): foto jadi stiker 512×512 WebP di bawah 100 KB (kualitas dicari otomatis). Latar dihapus dengan mesin Hapus Latar (AI di perangkat), garis tepi putih dan bayangan opsional, teks atas/bawah. Banyak foto sekaligus diunduh sebagai ZIP bersama ikon 96×96. Cara memasukkannya ke WhatsApp ditulis apa adanya: lewat aplikasi pembuat paket stiker.
-- **Kalender Siap Cetak** (`/kalender/`): kalender setahun (1 halaman) atau per bulan (12 halaman), A4/A3, potret/lanskap, awal pekan Minggu/Senin, libur nasional dan cuti bersama, tanggal Hijriah dan pasaran Jawa per hari, logo atau foto sendiri di kepala halaman; PDF vektor. Data libur 2027 dari SKB 3 Menteri (diumumkan 15 September 2026) ditambahkan ke `holidays.json`, sehingga Kalkulator Tanggal juga mengenalnya. Catatan: SKB menetapkan 8 cuti bersama, baru 5 yang tanggalnya cocok di beberapa sumber, sisanya perlu dicek ke teks SKB.
+- **Kalender Siap Cetak** (`/kalender/`): kalender setahun (1 halaman) atau per bulan (12 halaman), A4/A3, potret/lanskap, awal pekan Minggu/Senin, libur nasional dan cuti bersama, tanggal Hijriah dan pasaran Jawa per hari, logo atau foto sendiri di kepala halaman; PDF vektor. Memakai data libur 2027 di `holidays.json` (sama dengan Kalkulator Tanggal).
 - **Edit Foto & Preset** (`/edit-foto/`): eksposur, kecerahan, kontras, highlight/shadow, saturasi, kehangatan, pudar, ketajaman, grain, vinyet, putar dan balik dengan pratinjau langsung dan tombol bandingkan. 20 preset buatan sendiri dengan kekuatan 0–100%, preset sendiri (di perangkat, ekspor/impor JSON), LUT 3D `.cube`, dan satu setelan untuk banyak foto sekaligus (ZIP). Hitungan piksel sendiri, tanpa filter canvas.
 
 ## 2026-12-05 — Paket PDF
@@ -16,6 +16,7 @@ Tiga tool baru; total sekarang **192 tools**.
 - **8 tool PDF jadi paket** (elemen + API headless): Edit PDF (`<edit-pdf>`), Isi Formulir PDF (`<fill-pdf>`), N-up & Booklet (`<pdf-n-up>`), PDF ke PDF/A (`<pdf-to-pdfa>`), PDF Hitam Putih (`<pdf-grayscale>`), Sensor PDF (`<redact-pdf>`), Ambil Gambar dari PDF (`<pdf-extract-images>`) dan Markdown ke PDF (`<markdown-to-pdf>`). Semua API diuji di Node dan Chromium (hasilnya dicek dengan poppler: teks yang disensor benar-benar hilang, metadata PDF/A ada). pdf-lib, PDF.js, qpdf, JSZip, marked, DOMPurify, docx, html2canvas-pro dan jsPDF dicatat di `THIRD-PARTY-NOTICES.md`. Paket jadi 120, plugin WordPress Pro ter-build dengan 112 tool (ZIP di Gumroad belum di-upload ulang).
 - **Edit PDF**: id gambar/objek tidak lagi memakai `crypto.randomUUID`, yang tidak ada di halaman HTTP biasa, jadi elemen tetap jalan di situs tanpa HTTPS (juga di situs).
 - **Markdown ke PDF**: contoh di kotak teks kosong ("# Judul") kini ikut bahasa.
+- **Favicon di Google**: ada `/favicon.ico` (16/32/48 px) dan favicon 96 px, karena Google hanya memakai favicon kelipatan 48 px dan sebelumnya menampilkan ikon globe untuk lab.covatom.com. Gambar pratinjau tautan (`og.png`) dirender ulang dalam bahasa Inggris dengan alamat baru.
 
 ## 2026-12-04 — Papan Tugas & sinkron antar perangkat
 

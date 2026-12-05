@@ -173,8 +173,8 @@ export default function Kalender() {
         ))}
         <p className="pt-2 text-xs text-muted-foreground">
           {tr(
-            'Sumber: SKB 3 Menteri (Menag, Menaker, MenPANRB) 2027, diumumkan 15 September 2026. Daftar cuti bersama 2027 di sini belum lengkap (SKB menetapkan 8 hari): cocokkan dengan teks SKB resmi sebelum mencetak. Tanggal Hijriah memakai kalender Umm al-Qura dan bisa berbeda satu hari dari penetapan Kemenag.',
-            'Source: the 2027 joint ministerial decree (Religious Affairs, Manpower, Administrative Reform), announced 15 September 2026. The 2027 joint-leave list here is incomplete (the decree sets 8 days): check the official text before printing. Hijri days use the Umm al-Qura calendar and can differ by a day from the Ministry’s announcement.',
+            'Sumber: SKB 3 Menteri (Menag, Menaker, MenPANRB). Cocokkan dengan teks SKB resmi sebelum mencetak. Tanggal Hijriah memakai kalender Umm al-Qura dan bisa berbeda satu hari dari penetapan Kemenag.',
+            'Source: the joint ministerial decree (Religious Affairs, Manpower, Administrative Reform). Check the official text before printing. Hijri days use the Umm al-Qura calendar and can differ by a day from the Ministry’s announcement.',
           )}
         </p>
       </div>

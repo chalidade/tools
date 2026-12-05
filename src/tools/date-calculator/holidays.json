@@ -1,5 +1,5 @@
 {
-  "note": "Libur nasional dan cuti bersama menurut SKB 3 Menteri. Periksa SKB resmi untuk keputusan terbaru. 2027: SKB 3 Menteri (Menag, Menaker, MenPANRB) yang diumumkan 15 September 2026 — 18 libur nasional dan 8 cuti bersama; yang sudah tercatat di sini baru 5 cuti bersama yang tanggalnya cocok di beberapa sumber, sisanya perlu dicek ke teks SKB.",
+  "note": "Libur nasional dan cuti bersama menurut SKB 3 Menteri. Periksa SKB resmi untuk keputusan terbaru.",
   "years": {
     "2025": {
       "2025-01-01": "Tahun Baru Masehi",
@@ -57,7 +57,7 @@
       "2027-08-15": "Maulid Nabi Muhammad SAW",
       "2027-08-17": "Hari Kemerdekaan RI",
       "2027-12-25": "Hari Raya Natal",
-      "2027-12-26": "Isra Mi'raj Nabi Muhammad SAW"
+      "2027-12-26": "Isra Mi'raj Nabi Muhammad SAW 1449 H"
     }
   },
   "cutiBersama": {
@@ -84,8 +84,11 @@
       "2026-12-24": "Cuti Bersama Natal"
     },
     "2027": {
+      "2027-02-05": "Cuti Bersama Tahun Baru Imlek",
       "2027-03-09": "Cuti Bersama Idul Fitri",
       "2027-03-12": "Cuti Bersama Idul Fitri",
+      "2027-03-15": "Cuti Bersama Idul Fitri",
+      "2027-03-25": "Cuti Bersama Wafat Yesus Kristus",
       "2027-05-18": "Cuti Bersama Idul Adha",
       "2027-05-19": "Cuti Bersama Waisak",
       "2027-12-24": "Cuti Bersama Natal"

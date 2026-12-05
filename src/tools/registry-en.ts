@@ -578,7 +578,7 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     description: 'A full-year or monthly calendar (A4/A3, portrait/landscape) with Indonesian public holidays and joint leave, Hijri dates, Javanese pasaran and your own logo. Download a PDF.',
     keywords: ['calendar', 'printable calendar', 'wall calendar', 'public holidays', 'indonesia', 'hijri', '2027', 'pdf'],
     faq: [
-      { q: 'Where does the holiday data come from?', a: 'From the joint ministerial decree (Religious Affairs, Manpower, Administrative Reform). The 2027 decree was announced on 15 September 2026; the 2027 joint-leave list here is incomplete, so check the official text before printing.' },
+      { q: 'Where does the holiday data come from?', a: 'From the joint ministerial decree (Religious Affairs, Manpower, Administrative Reform). Check the official text before printing.' },
     ],
   },
   'edit-foto': {

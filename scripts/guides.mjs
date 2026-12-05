@@ -228,7 +228,8 @@ function shell({
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(url)}">
-<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <meta name="theme-color" content="#09090a">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="toowl">
