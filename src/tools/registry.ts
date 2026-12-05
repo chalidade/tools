@@ -1,7 +1,8 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 import type { Lang } from '@/lib/i18n'
 import { CATEGORIES_EN, TOOLS_EN } from './registry-en'
-import { CITY_PAGES, cityName } from './jadwal-sholat/city-pages'
+import { CITY_PAGES, IMSAKIYAH_PAGES, cityName } from './jadwal-sholat/city-pages'
+import { bridgeText, holidayListText, longWeekendText, YEARS as HOLIDAY_YEARS } from './kalender/holidays'
 import {
   FileOutput,
   TableProperties,
@@ -131,6 +132,7 @@ import {
   Shrink,
   CalendarClock,
   SunMoon,
+  MoonStar,
   Pilcrow,
   MonitorSmartphone,
   FileJson,
@@ -685,6 +687,28 @@ const ALL_TOOLS: Tool[] = [
     badge: 'Baru',
     component: lazy(() => import('./jadwal-sholat/JadwalSholat')),
     package: { name: '@chalidade/jadwal-sholat', element: 'prayer-times', dir: 'jadwal-sholat', published: true },
+  },
+  {
+    slug: 'imsakiyah',
+    category: 'productivity',
+    keywords: ['jadwal imsakiyah', 'imsakiyah', 'jadwal puasa', 'ramadan', 'ramadhan', 'imsak', 'buka puasa', 'sahur', 'maghrib', 'jadwal ramadhan 2027', 'puasa 2027', '1448 h'],
+    title: 'Jadwal Imsakiyah Ramadan',
+    description: 'Jadwal imsak, subuh, dan buka puasa sebulan Ramadan untuk kotamu, metode Kemenag. Pilih versi pemerintah atau Muhammadiyah, tambahkan nama masjid, lalu cetak atau unduh gambarnya untuk WhatsApp.',
+    icon: MoonStar,
+    formats: 'Kota → Jadwal Ramadan',
+    badge: 'Baru',
+    component: lazy(() => import('./imsakiyah/Imsakiyah')),
+  },
+  {
+    slug: 'kalender',
+    category: 'productivity',
+    keywords: ['kalender', 'kalender 2027', 'libur nasional', 'tanggal merah', 'cuti bersama', 'long weekend', 'hari kejepit', 'harpitnas', 'kalender cetak', 'kalender pdf', 'calendar', 'public holidays'],
+    title: 'Kalender & Libur Nasional',
+    description: 'Kalender setahun dengan libur nasional dan cuti bersama dari SKB 3 Menteri, daftar long weekend, dan hari kejepit yang layak diambil cuti. Siap dicetak atau disimpan PDF.',
+    icon: CalendarRange,
+    formats: 'Tahun → Kalender & libur',
+    badge: 'Baru',
+    component: lazy(() => import('./kalender/Kalender')),
   },
   {
     slug: 'arah-kiblat',
@@ -2931,6 +2955,9 @@ const VARIANTS: Tool[] = [
   convertPage('compress-image', 'compress-photo-100kb', 'Kompres Foto 100 KB', 'Foto → JPG ≤ 100 KB', 'Kecilkan foto jadi JPG di bawah 100 KB untuk upload CPNS, lamaran kerja, PPDB, atau formulir online. Kualitas terbaik yang muat dipilih otomatis; banyak foto sekaligus, tanpa upload.', ['kompres foto 100kb', 'foto 100 kb', 'perkecil foto 100kb', 'cpns', 'lamaran', 'ppdb', 'pas foto', 'compress photo 100kb'], [{ q: 'Bagaimana mengecilkan foto jadi di bawah 100 KB?', a: 'Pilih fotonya; target 100 KB dan format JPG sudah terpilih. Kualitas dicari otomatis sampai muat, dan kalau perlu ukuran foto ikut dikecilkan.' }, { q: 'Formatnya harus JPG?', a: 'Kebanyakan formulir (CPNS, PPDB, portal lowongan) meminta JPG/JPEG, jadi hasilnya JPG. Foto PNG atau HEIC dari iPhone ikut diubah ke JPG.' }, NO_UPLOAD]),
   convertPage('compress-image', 'compress-photo-200kb', 'Kompres Foto 200 KB', 'Foto → JPG ≤ 200 KB', 'Kecilkan foto jadi JPG di bawah 200 KB untuk upload CPNS, lamaran kerja, PPDB, atau formulir online. Kualitas terbaik yang muat dipilih otomatis; banyak foto sekaligus, tanpa upload.', ['kompres foto 200kb', 'foto 200 kb', 'perkecil foto 200kb', 'cpns', 'lamaran', 'ppdb', 'pas foto', 'compress photo 200kb'], [{ q: 'Bagaimana mengecilkan foto jadi di bawah 200 KB?', a: 'Pilih fotonya; target 200 KB dan format JPG sudah terpilih. Kualitas dicari otomatis sampai muat, dan kalau perlu ukuran foto ikut dikecilkan.' }, { q: 'Formatnya harus JPG?', a: 'Kebanyakan formulir (CPNS, PPDB, portal lowongan) meminta JPG/JPEG, jadi hasilnya JPG. Foto PNG atau HEIC dari iPhone ikut diubah ke JPG.' }, NO_UPLOAD]),
   convertPage('compress-image', 'compress-photo-500kb', 'Kompres Foto 500 KB', 'Foto → JPG ≤ 500 KB', 'Kecilkan foto jadi JPG di bawah 500 KB untuk upload CPNS, lamaran kerja, PPDB, atau formulir online. Kualitas terbaik yang muat dipilih otomatis; banyak foto sekaligus, tanpa upload.', ['kompres foto 500kb', 'foto 500 kb', 'perkecil foto 500kb', 'cpns', 'lamaran', 'ppdb', 'pas foto', 'compress photo 500kb'], [{ q: 'Bagaimana mengecilkan foto jadi di bawah 500 KB?', a: 'Pilih fotonya; target 500 KB dan format JPG sudah terpilih. Kualitas dicari otomatis sampai muat, dan kalau perlu ukuran foto ikut dikecilkan.' }, { q: 'Formatnya harus JPG?', a: 'Kebanyakan formulir (CPNS, PPDB, portal lowongan) meminta JPG/JPEG, jadi hasilnya JPG. Foto PNG atau HEIC dari iPhone ikut diubah ke JPG.' }, NO_UPLOAD]),
+  convertPage('compress-image', 'compress-photo-20kb', 'Kompres Foto 20 KB', 'Foto → JPG ≤ 20 KB', 'Kecilkan foto jadi JPG di bawah 20 KB untuk upload CPNS, lamaran kerja, PPDB, atau formulir online. Kualitas terbaik yang muat dipilih otomatis; banyak foto sekaligus, tanpa upload.', ['kompres foto 20kb', 'foto 20 kb', 'perkecil foto 20kb', 'cpns', 'lamaran', 'ppdb', 'pas foto', 'compress photo 20kb'], [{ q: 'Bagaimana mengecilkan foto jadi di bawah 20 KB?', a: 'Pilih fotonya; target 20 KB dan format JPG sudah terpilih. Kualitas dicari otomatis sampai muat, dan kalau perlu ukuran foto ikut dikecilkan.' }, { q: 'Formatnya harus JPG?', a: 'Kebanyakan formulir (CPNS, PPDB, portal lowongan) meminta JPG/JPEG, jadi hasilnya JPG. Foto PNG atau HEIC dari iPhone ikut diubah ke JPG.' }, NO_UPLOAD]),
+  convertPage('compress-image', 'compress-photo-300kb', 'Kompres Foto 300 KB', 'Foto → JPG ≤ 300 KB', 'Kecilkan foto jadi JPG di bawah 300 KB untuk upload CPNS, lamaran kerja, PPDB, atau formulir online. Kualitas terbaik yang muat dipilih otomatis; banyak foto sekaligus, tanpa upload.', ['kompres foto 300kb', 'foto 300 kb', 'perkecil foto 300kb', 'cpns', 'lamaran', 'ppdb', 'pas foto', 'compress photo 300kb'], [{ q: 'Bagaimana mengecilkan foto jadi di bawah 300 KB?', a: 'Pilih fotonya; target 300 KB dan format JPG sudah terpilih. Kualitas dicari otomatis sampai muat, dan kalau perlu ukuran foto ikut dikecilkan.' }, { q: 'Formatnya harus JPG?', a: 'Kebanyakan formulir (CPNS, PPDB, portal lowongan) meminta JPG/JPEG, jadi hasilnya JPG. Foto PNG atau HEIC dari iPhone ikut diubah ke JPG.' }, NO_UPLOAD]),
+  convertPage('compress-image', 'compress-photo-1mb', 'Kompres Foto 1 MB', 'Foto → JPG ≤ 1 MB', 'Kecilkan foto jadi JPG di bawah 1 MB untuk upload CPNS, lamaran kerja, PPDB, atau formulir online. Kualitas terbaik yang muat dipilih otomatis; banyak foto sekaligus, tanpa upload.', ['kompres foto 1mb', 'foto 1 mb', 'perkecil foto 1mb', 'cpns', 'lamaran', 'ppdb', 'pas foto', 'compress photo 1mb'], [{ q: 'Bagaimana mengecilkan foto jadi di bawah 1 MB?', a: 'Pilih fotonya; target 1 MB dan format JPG sudah terpilih. Kualitas dicari otomatis sampai muat, dan kalau perlu ukuran foto ikut dikecilkan.' }, { q: 'Formatnya harus JPG?', a: 'Kebanyakan formulir (CPNS, PPDB, portal lowongan) meminta JPG/JPEG, jadi hasilnya JPG. Foto PNG atau HEIC dari iPhone ikut diubah ke JPG.' }, NO_UPLOAD]),
   convertPage('compress-image', 'compress-jpg', 'Kompres JPG', 'JPG → JPG', 'Perkecil file JPG/JPEG tanpa kehilangan kualitas yang terlihat: atur kualitas dan ukuran maksimum, metadata GPS ikut dihapus. Banyak foto sekaligus, tanpa upload.', ['kompres jpg', 'kompres jpeg', 'compress jpg', 'perkecil jpg'], [NO_UPLOAD]),
   convertPage('compress-image', 'compress-png', 'Kompres PNG', 'PNG → PNG', 'Perkecil PNG sampai 60–80% dengan palet warna (seperti TinyPNG), transparansi tetap. Banyak gambar sekaligus, tanpa upload.', ['kompres png', 'compress png', 'perkecil png', 'tinypng', 'png transparan'], [{ q: 'Apakah latar transparan tetap?', a: 'Ya. PNG dikurangi jadi palet 256/128/64 warna dengan transparansi tetap; di kualitas 90%+ hanya dikompres ulang tanpa mengubah warna.' }, NO_UPLOAD]),
   convertPage('compress-video', 'compress-video-whatsapp', 'Kompres Video WhatsApp', 'Video → MP4 ≤ 16 MB', 'Kecilkan video supaya muat dikirim lewat WhatsApp, status, atau grup tanpa gagal kirim: target 16 MB sudah terpilih, resolusi diatur otomatis. Tanpa upload.', ['kompres video wa', 'kompres video whatsapp', 'video wa', 'status wa', 'video 16mb'], [{ q: 'Kenapa 16 MB?', a: 'Itu batas lama WhatsApp yang masih dipakai banyak HP dan formulir. Kalau perlu lebih kecil atau lebih besar, pilih ukuran lain atau isi sendiri.' }, NO_UPLOAD]),
@@ -2966,6 +2993,7 @@ const VARIANTS: Tool[] = [
   compressTo('compress-pdf-300kb', '300 KB'),
   compressTo('compress-pdf-500kb', '500 KB'),
   compressTo('compress-pdf-1mb', '1 MB'),
+  compressTo('compress-pdf-2mb', '2 MB'),
   pdfPage(
     'organize-pdf',
     'rotate-pdf',
@@ -3106,6 +3134,7 @@ VARIANTS.push(
   landing('pas-foto', 'pas-foto-2x3', 'Pas Foto 2x3', 'Foto → Pas foto 2×3', 'Buat pas foto 2x3 dari foto biasa: latar diganti merah, biru, atau putih, dipotong pas 2×3 cm, lalu disusun di kertas 4R atau A4 siap cetak. Tanpa upload.', ['pas foto 2x3', 'foto 2x3', 'ukuran 2x3', 'cetak pas foto 2x3', 'kartu pelajar', 'buku nikah'], [{ q: 'Berapa ukuran pas foto 2x3?', a: '2 cm × 3 cm. Di halaman ini ukuran 2×3 sudah terpilih.' }, NO_UPLOAD]),
   landing('pas-foto', 'background-merah', 'Ganti Background Foto Jadi Merah', 'Foto → Latar merah', 'Ganti latar foto jadi merah untuk pas foto, CPNS, atau lamaran kerja: latar lama dihapus otomatis di perangkatmu, lalu foto dipotong 2×3, 3×4, atau 4×6. Tanpa upload.', ['background merah', 'ganti background merah', 'latar merah', 'foto background merah', 'pas foto merah', 'tahun lahir ganjil'], [{ q: 'Kapan pas foto memakai latar merah?', a: 'Umumnya untuk tahun lahir ganjil, tapi ikuti ketentuan instansi yang meminta fotonya.' }, { q: 'Rambut atau tepi baju kurang rapi?', a: 'Geser pengatur toleransi sampai tepinya bersih. Foto dengan latar polos dan terang memberi hasil terbaik.' }, NO_UPLOAD]),
   landing('pas-foto', 'background-biru', 'Ganti Background Foto Jadi Biru', 'Foto → Latar biru', 'Ganti latar foto jadi biru untuk pas foto, CPNS, atau lamaran kerja: latar lama dihapus otomatis di perangkatmu, lalu foto dipotong 2×3, 3×4, atau 4×6. Tanpa upload.', ['background biru', 'ganti background biru', 'latar biru', 'foto background biru', 'pas foto biru', 'tahun lahir genap'], [{ q: 'Kapan pas foto memakai latar biru?', a: 'Umumnya untuk tahun lahir genap, tapi ikuti ketentuan instansi yang meminta fotonya.' }, NO_UPLOAD]),
+  landing('pas-foto', 'background-putih', 'Ganti Background Foto Jadi Putih', 'Foto → Latar putih', 'Ganti latar foto jadi putih untuk paspor, visa, KTP, atau foto produk: latar lama dihapus otomatis di perangkatmu, lalu foto dipotong sesuai ukuran. Tanpa upload.', ['background putih', 'ganti background putih', 'latar putih', 'foto background putih', 'pas foto putih', 'paspor', 'visa'], [{ q: 'Kapan pas foto memakai latar putih?', a: 'Paspor, visa, dan banyak formulir luar negeri meminta latar putih. Ikuti ketentuan instansi yang meminta fotonya.' }, NO_UPLOAD]),
   landing('convert-image', 'heic-to-png', 'HEIC ke PNG', 'HEIC → PNG', 'Ubah foto HEIC dari iPhone jadi PNG tanpa kompresi tambahan. Banyak foto sekaligus, tanpa upload.', ['heic ke png', 'heic to png', 'foto iphone', 'heif'], [NO_UPLOAD]),
   landing('convert-image', 'png-to-webp', 'PNG ke WebP', 'PNG → WebP', 'Ubah PNG jadi WebP yang jauh lebih ringan untuk website, dengan latar transparan tetap transparan. Banyak gambar sekaligus, tanpa upload.', ['png ke webp', 'png to webp', 'website', 'transparan'], [{ q: 'Latar transparan tetap?', a: 'Ya. WebP menyimpan transparansi seperti PNG, dengan ukuran file yang lebih kecil.' }, NO_UPLOAD]),
   landing('convert-image', 'avif-to-jpg', 'AVIF ke JPG', 'AVIF → JPG', 'Ubah gambar AVIF jadi JPG yang bisa dibuka dan di-upload di mana saja. Banyak gambar sekaligus, tanpa upload.', ['avif ke jpg', 'avif to jpg', 'buka avif', 'gambar avif'], [{ q: 'Kenapa gambar saya berformat AVIF?', a: 'Banyak situs menyajikan AVIF karena sangat ringan, tapi belum semua aplikasi bisa membukanya. Ubah ke JPG di sini.' }, NO_UPLOAD]),
@@ -3126,6 +3155,39 @@ VARIANTS.push(
   landing('unit-converter', 'kg-ke-pon', 'KG ke Pon (lbs)', 'kg ⇄ lb', 'Ubah kilogram ke pon (lbs) dan sebaliknya (1 kg = 2,2046 lb), untuk berat badan, bagasi, dan alat gym.', ['kg ke lbs', 'kg ke pon', 'kg to lbs', 'lbs ke kg', 'pound ke kg', '1 kg berapa lbs'], [{ q: '1 kg berapa lbs?', a: '1 kg = 2,2046 lbs, dan 1 lb = 0,4536 kg.' }]),
   landing('unit-converter', 'celsius-ke-fahrenheit', 'Celsius ke Fahrenheit', '°C ⇄ °F', 'Ubah suhu Celsius ke Fahrenheit dan sebaliknya, plus Kelvin. Untuk resep, cuaca, dan demam.', ['celsius ke fahrenheit', 'c ke f', 'celsius to fahrenheit', 'fahrenheit ke celsius', 'konversi suhu'], [{ q: 'Bagaimana rumus Celsius ke Fahrenheit?', a: '°F = °C × 9/5 + 32. Contoh: 37 °C = 98,6 °F.' }]),
   landing('unit-converter', 'km-ke-mil', 'KM ke Mil', 'km ⇄ mil', 'Ubah kilometer ke mil dan sebaliknya (1 mil = 1,609 km), untuk jarak lari, perjalanan, dan kecepatan kendaraan.', ['km ke mil', 'km to miles', 'mil ke km', 'miles to km', '1 mil berapa km'], [{ q: '1 mil berapa km?', a: '1 mil = 1,609 km. Lari 5 km = 3,1 mil; maraton 42,195 km = 26,2 mil.' }]),
+  ...HOLIDAY_YEARS.filter((y) => y >= 2027).flatMap((y) => [
+    landing('kalender', `kalender-${y}`, `Kalender ${y}`, `${y} → Kalender siap cetak`, `Kalender ${y} lengkap dengan libur nasional dan cuti bersama dari SKB 3 Menteri: tampilan setahun, tanggal merah ditandai, siap dicetak A4 atau disimpan PDF. Gratis, tanpa iklan.`, [`kalender ${y}`, `kalender ${y} pdf`, `kalender ${y} lengkap`, `kalender ${y} indonesia`, 'kalender cetak', `tanggal merah ${y}`], [
+      { q: `Apa saja tanggal merah ${y}?`, a: `${holidayListText(y, 'libur')}.` },
+      { q: `Bagaimana mencetak kalender ${y}?`, a: 'Tekan Cetak / simpan PDF: kalender setahun dicetak di satu halaman A4 lanskap, lengkap dengan daftar libur tiap bulan. Pilih "Simpan sebagai PDF" untuk file PDF.' },
+    ]),
+    landing('kalender', `libur-nasional-${y}`, `Libur Nasional ${y}`, `${y} → Daftar tanggal merah`, `Daftar lengkap libur nasional dan cuti bersama ${y} sesuai SKB 3 Menteri, dengan hari dan tanggalnya, plus long weekend dan hari kejepit. Bisa dicetak.`, [`libur nasional ${y}`, `tanggal merah ${y}`, `hari libur ${y}`, `skb 3 menteri ${y}`, `libur lebaran ${y}`], [
+      { q: `Apa saja libur nasional ${y}?`, a: `${holidayListText(y, 'libur')}.` },
+      { q: `Kapan cuti bersama ${y}?`, a: `${holidayListText(y, 'cuti')}.` },
+    ]),
+    landing('kalender', `cuti-bersama-${y}`, `Cuti Bersama ${y}`, `${y} → Daftar cuti bersama`, `Jadwal cuti bersama ${y} menurut SKB 3 Menteri, termasuk cuti bersama Lebaran, dan long weekend yang terbentuk karenanya. Bisa dicetak.`, [`cuti bersama ${y}`, `cuti bersama lebaran ${y}`, `cuti bersama idul fitri ${y}`, `skb cuti bersama ${y}`], [
+      { q: `Kapan saja cuti bersama ${y}?`, a: `${holidayListText(y, 'cuti')}.` },
+      { q: 'Apakah cuti bersama memotong cuti tahunan?', a: 'Untuk ASN, cuti bersama mengurangi hak cuti tahunan. Untuk karyawan swasta, tergantung kebijakan perusahaan dan perjanjian kerja.' },
+    ]),
+    landing('kalender', `long-weekend-${y}`, `Long Weekend ${y}`, `${y} → Libur panjang`, `Semua long weekend ${y} dari libur nasional dan cuti bersama, plus hari kejepit: tanggal yang kalau diambil cuti satu hari jadi libur panjang. Untuk rencana liburan dan mudik.`, [`long weekend ${y}`, `libur panjang ${y}`, `hari kejepit ${y}`, `harpitnas ${y}`, `rencana liburan ${y}`], [
+      { q: `Kapan saja long weekend ${y}?`, a: `${longWeekendText(y)}.` },
+      { q: `Hari kejepit mana yang sebaiknya diambil cuti di ${y}?`, a: `${bridgeText(y) || 'Tidak ada hari kejepit tahun ini.'}.` },
+    ]),
+  ]),
+  ...IMSAKIYAH_PAGES.map(({ name, slug }) => {
+    const city = cityName(name)
+    return landing(
+      'imsakiyah',
+      slug,
+      `Jadwal Imsakiyah ${city} 2027`,
+      `${city} → Jadwal Ramadan 1448 H`,
+      `Jadwal imsakiyah Ramadan 1448 H / 2027 untuk ${city}: imsak, subuh, dan buka puasa (maghrib) 30 hari, metode Kemenag. Bisa dicetak atau diunduh sebagai gambar untuk WhatsApp.`,
+      [`jadwal imsakiyah ${city.toLowerCase()}`, `jadwal imsakiyah ${city.toLowerCase()} 2027`, `jadwal puasa ${city.toLowerCase()}`, `buka puasa ${city.toLowerCase()}`, `imsak ${city.toLowerCase()}`, `jadwal sahur ${city.toLowerCase()}`, ...(name === city ? [] : [name.toLowerCase()])],
+      [
+        { q: `Jam berapa buka puasa di ${city}?`, a: `Buka puasa saat maghrib. Tabel di halaman ini memuat waktu maghrib ${city} untuk tiap hari Ramadan, dihitung dengan metode Kemenag.` },
+        { q: 'Kapan awal puasa Ramadan 2027?', a: 'Muhammadiyah menetapkan 1 Ramadan 1448 H pada 8 Februari 2027. Pemerintah menetapkannya lewat sidang isbat; perkiraannya juga 8 Februari 2027 dengan Idul Fitri 10 Maret 2027.' },
+      ],
+    )
+  }),
   ...CITY_PAGES.map(({ name, slug }) => {
     const city = cityName(name)
     return landing(

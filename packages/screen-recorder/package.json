@@ -15,7 +15,7 @@
   ],
   "license": "AGPL-3.0-only",
   "author": "Chalid Ade Rahman",
-  "homepage": "https://lab.covatom.com/#/screen-recorder",
+  "homepage": "https://lab.covatom.com/screen-recorder/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/chalidade/tools.git",

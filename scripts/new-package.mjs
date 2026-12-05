@@ -40,7 +40,7 @@ write('package.json', JSON.stringify({
   keywords: ['web component', 'custom element'],
   license: 'AGPL-3.0-only',
   author: 'Chalid Ade Rahman',
-  homepage: `https://lab.covatom.com/#/${name}`, // package name = the tool's slug
+  homepage: `https://lab.covatom.com/${name}/`, // package name = the tool's slug
   repository: { type: 'git', url: 'git+https://github.com/chalidade/tools.git', directory: `packages/${name}` },
   bugs: 'https://github.com/chalidade/tools/issues',
   type: 'module',
