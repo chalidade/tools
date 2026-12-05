@@ -3,6 +3,13 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-06 — Musim libur & Ramadan, halaman pencarian baru
+
+- **Kalender & Libur Nasional** (`/kalender/`): kalender setahun dengan libur nasional dan cuti bersama dari SKB 3 Menteri (2025–2027), daftar libur, long weekend, dan hari kejepit (cuti 1 hari → libur panjang). Cuti bersama bisa dimatikan; cetak/simpan PDF A4 (lanskap untuk setahun) lewat `printElement` di `src/lib/print.ts`, yang mencetak satu bagian halaman saja, hitam di atas putih.
+- **Jadwal Imsakiyah Ramadan 1448 H** (`/imsakiyah/`): imsak sampai isya 30 hari per kota (mesin `jadwal-sholat`, metode Kemenag), versi pemerintah (30 hari, perkiraan MABIMS) atau Muhammadiyah (29 hari), 1 Ramadan bisa digeser setelah sidang isbat, judul masjid/usaha opsional, cetak A4, dan unduh gambar PNG untuk WhatsApp/IG. Data awal Ramadan di `imsakiyah/ramadan.ts`.
+- **Halaman pencarian baru**: `kalender-2027`, `libur-nasional-2027`, `cuti-bersama-2027`, `long-weekend-2027` (FAQ di halaman statis berisi daftar tanggal lengkap, jadi terbaca Google tanpa JavaScript), `imsakiyah-<kota>` untuk 48 kota, Kompres Foto 20 KB / 300 KB / 1 MB, Kompres PDF 2 MB, dan Ganti Background Foto Jadi Putih. Judul halaman musiman di `seo-content.ts`.
+- `homepage` 120 paket npm menunjuk ke alamat tool (`/<slug>/`), bukan `/#/<slug>`, supaya backlink dari npm sampai ke halaman tool.
+
 ## 2026-12-05 — Paket PDF
 
 - **8 tool PDF jadi paket** (elemen + API headless): Edit PDF (`<edit-pdf>`), Isi Formulir PDF (`<fill-pdf>`), N-up & Booklet (`<pdf-n-up>`), PDF ke PDF/A (`<pdf-to-pdfa>`), PDF Hitam Putih (`<pdf-grayscale>`), Sensor PDF (`<redact-pdf>`), Ambil Gambar dari PDF (`<pdf-extract-images>`) dan Markdown ke PDF (`<markdown-to-pdf>`). Semua API diuji di Node dan Chromium (hasilnya dicek dengan poppler: teks yang disensor benar-benar hilang, metadata PDF/A ada). pdf-lib, PDF.js, qpdf, JSZip, marked, DOMPurify, docx, html2canvas-pro dan jsPDF dicatat di `THIRD-PARTY-NOTICES.md`. Paket jadi 120, plugin WordPress Pro ter-build dengan 112 tool (ZIP di Gumroad belum di-upload ulang).

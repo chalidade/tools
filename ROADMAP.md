@@ -674,7 +674,7 @@ Dipilih untuk didahulukan; batch Video & nada digeser ke 2026-12-03.
   bayangan opsional, teks di atas/bawah), ukuran file di bawah batas WhatsApp
   (100 KB statis), banyak foto sekaligus diunduh sebagai ZIP. Tulis cara
   memasukkannya ke WhatsApp (lewat aplikasi pembuat paket stiker) dengan jujur.
-- [ ] **Kalender 2027 Siap Cetak** (`#/kalender`): kalender setahun atau per
+- [x] **Kalender 2027 Siap Cetak** (`#/kalender`, 2026-12-06; belum: tanggal Hijriah, pasaran Jawa, logo sendiri): kalender setahun atau per
   bulan (A4/A3, potret/lanskap), libur nasional dan cuti bersama dari SKB
   terbaru (data di `date-calculator/holidays.json`, sebut sumber dan
   tanggalnya), opsi tanggal Hijriah dan pasaran Jawa, logo/foto sendiri di
@@ -1281,7 +1281,7 @@ bermain anak.
   jelas, rilis tanpa terjemahan). Dzikir pagi/petang dan doa harian dengan
   penghitung (mesin `tasbih`), sumber tiap bacaan disebut. Teks dimuat per
   bagian, tidak sekaligus.
-- [ ] **Jadwal Imsakiyah Siap Cetak** (`#/imsakiyah`): jadwal Ramadan
+- [x] **Jadwal Imsakiyah Siap Cetak** (`#/imsakiyah`, 2026-12-06; belum: logo dan pilihan desain): jadwal Ramadan
   sebulan per kota (mesin `jadwal-sholat`, metode Kemenag, imsak = subuh −
   10 menit), tanggal awal Ramadan bisa digeser (pemerintah/Muhammadiyah),
   logo dan nama masjid/usaha, beberapa desain; unduh PDF A4 dan gambar untuk

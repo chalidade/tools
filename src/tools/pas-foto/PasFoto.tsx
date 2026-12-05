@@ -21,7 +21,7 @@ export default function PasFoto() {
   // Landing pages (pas-foto-4x6, background-biru) start with that size or background picked.
   const { slug } = useRoute()
   const [sizeId, setSizeId] = useState(() => /^pas-foto-(2x3|3x4|4x6)$/.exec(slug)?.[1] ?? '3x4')
-  const [bg, setBg] = useState<Bg>(slug === 'background-biru' ? 'blue' : 'red')
+  const [bg, setBg] = useState<Bg>(slug === 'background-biru' ? 'blue' : slug === 'background-putih' ? 'white' : 'red')
   const [tolerance, setTolerance] = useState(20)
   const [zoom, setZoom] = useState(1)
   const [pan, setPan] = useState({ ox: 0, oy: 0 })
