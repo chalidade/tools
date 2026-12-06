@@ -4,7 +4,7 @@ import { useT } from '@/lib/i18n'
 import { ErrorNote } from '@/components/tool/ErrorNote'
 import type { Place } from './prayer'
 import cityData from './cities.json'
-import { citySlug } from './city-pages'
+import { citySlug, imsakiyahSlug } from './city-pages'
 
 export interface Spot extends Place {
   name: string
@@ -85,5 +85,5 @@ export function LocationPicker({ spot, onChange }: { spot: Spot; onChange: (s: S
 
 export const DEFAULT_SPOT: Spot = CITIES.find((c) => c.name === 'Jakarta')!
 
-/** A city's own page (jadwal-sholat-bandung) starts on that city. */
-export const spotForPage = (slug: string): Spot => CITIES.find((c) => citySlug(c.name) === slug) ?? DEFAULT_SPOT
+/** A city's own page (jadwal-sholat-bandung, imsakiyah-bandung) starts on that city. */
+export const spotForPage = (slug: string): Spot => CITIES.find((c) => citySlug(c.name) === slug || imsakiyahSlug(c.name) === slug) ?? DEFAULT_SPOT

@@ -1,180 +1,212 @@
-import { useMemo, useState } from 'react'
-import { Download, Loader2 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { ErrorNote } from '@/components/tool/ErrorNote'
-import { FileDrop } from '@/components/tool/FileDrop'
-import { Segmented } from '@/components/tool/Segmented'
-import { downloadBlob } from '@/lib/download'
-import { tr, useLang, useT } from '@/lib/i18n'
-import { canvasBlob, decodeImage, newCanvas } from '@/lib/image'
+import { useMemo, useRef, useState } from 'react'
+import { Printer } from 'lucide-react'
+import { useRoute } from '@/lib/route'
+import { useLang, useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
-import { MONTHS, SUPPORTED_YEARS, WEEKDAYS, monthCells, monthGrid, yearHolidays, type Cell } from './calendar'
-import { buildCalendarPdf, type PdfOpts } from './pdf'
+import { printElement } from '@/lib/print'
+import { Segmented } from '@/components/tool/Segmented'
+import { bridgeDays, daysOff, holidayName, longDate, longWeekends, YEARS } from './holidays'
 
-const inputCls =
-  'w-full rounded-lg border bg-background px-3 py-2 text-base text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring'
+type View = 'year' | 'list' | 'long'
 
-/** Scales a picked image down to a JPEG data URL for the header. */
-async function headerImage(file: File) {
-  const img = await decodeImage(file)
-  try {
-    const k = Math.min(1, 600 / Math.max(img.width, img.height))
-    const c = newCanvas(img.width * k, img.height * k)
-    const ctx = c.getContext('2d')!
-    ctx.fillStyle = '#fff'
-    ctx.fillRect(0, 0, c.width, c.height)
-    ctx.drawImage(img.source, 0, 0, c.width, c.height)
-    const blob = await canvasBlob(c, 'image/jpeg', 0.9)
-    const url = await new Promise<string>((res, rej) => {
-      const r = new FileReader()
-      r.onload = () => res(String(r.result))
-      r.onerror = rej
-      r.readAsDataURL(blob)
-    })
-    return { url, w: c.width, h: c.height }
-  } finally {
-    img.close()
-  }
+const MONTHS = [
+  ['Januari', 'January'], ['Februari', 'February'], ['Maret', 'March'], ['April', 'April'], ['Mei', 'May'], ['Juni', 'June'],
+  ['Juli', 'July'], ['Agustus', 'August'], ['September', 'September'], ['Oktober', 'October'], ['November', 'November'], ['Desember', 'December'],
+] as const
+const WEEK = [['M', 'S'], ['S', 'M'], ['S', 'T'], ['R', 'W'], ['K', 'T'], ['J', 'F'], ['S', 'S']] as const
+
+/** What a page's address picks: kalender-2027 → year view of 2027, libur-nasional-2027 → list … */
+function fromSlug(slug: string): { year?: number; view?: View; cutiOnly?: boolean } {
+  const m = /^(kalender|libur-nasional|cuti-bersama|long-weekend)-(\d{4})$/.exec(slug)
+  if (!m) return {}
+  const year = Number(m[2])
+  const view: View = m[1] === 'kalender' ? 'year' : m[1] === 'long-weekend' ? 'long' : 'list'
+  return { year, view, cutiOnly: m[1] === 'cuti-bersama' }
 }
 
 export default function Kalender() {
   const t = useT()
-  const lang = useLang()
-  const idx = lang === 'en' ? 1 : 0
-  const nowYear = new Date().getFullYear()
-  const [year, setYear] = useState(SUPPORTED_YEARS.includes(2027) ? 2027 : nowYear)
-  const [scope, setScope] = useState<'year' | 'months'>('year')
-  const [size, setSize] = useState<'a4' | 'a3'>('a4')
-  const [landscape, setLandscape] = useState(false)
-  const [mondayFirst, setMondayFirst] = useState(false)
-  const [hijri, setHijri] = useState(false)
-  const [pasaran, setPasaran] = useState(false)
-  const [title, setTitle] = useState('')
-  const [header, setHeader] = useState<PdfOpts['header']>()
-  const [headerName, setHeaderName] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const en = useLang() === 'en'
+  const { slug } = useRoute()
+  const preset = fromSlug(slug)
+  const thisYear = new Date().getFullYear()
+  // From December on, people look for next year's calendar.
+  const defaultYear = YEARS.includes(thisYear + 1) && new Date().getMonth() === 11 ? thisYear + 1 : YEARS.includes(thisYear) ? thisYear : YEARS[YEARS.length - 1]
+  const [year, setYear] = useState(preset.year && YEARS.includes(preset.year) ? preset.year : defaultYear)
+  const [view, setView] = useState<View>(preset.view ?? 'year')
+  const [withCuti, setWithCuti] = useState(true)
+  const sheet = useRef<HTMLDivElement>(null)
 
-  const hol = useMemo(() => yearHolidays(year), [year])
-  const covered = SUPPORTED_YEARS.includes(year)
-  const extras = { hijri, pasaran }
+  const all = useMemo(() => daysOff(year), [year])
+  const shown = withCuti ? all : all.filter((d) => d.kind === 'libur')
+  const byDate = useMemo(() => new Map(shown.map((d) => [d.date, d])), [shown])
+  const longs = useMemo(() => longWeekends(year, withCuti), [year, withCuti])
+  const bridges = useMemo(() => bridgeDays(year, withCuti), [year, withCuti])
+  const libur = all.filter((d) => d.kind === 'libur').length
+  const cuti = all.filter((d) => d.kind === 'cuti').length
+  const name = (n: string) => holidayName(n, en)
 
-  async function pickHeader(files: File[]) {
-    setError(null)
-    try {
-      setHeader(await headerImage(files[0]))
-      setHeaderName(files[0].name)
-    } catch {
-      setError(t('Gambar tidak bisa dibaca.', 'That image could not be read.'))
-    }
-  }
-
-  async function download() {
-    setBusy(true)
-    setError(null)
-    try {
-      const blob = await buildCalendarPdf({ year, scope, size, landscape, mondayFirst, extras, title: title.trim(), header, lang })
-      downloadBlob(blob, `kalender-${year}.pdf`)
-    } catch {
-      setError(t('PDF gagal dibuat.', 'Could not build the PDF.'))
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  const days = mondayFirst ? [...WEEKDAYS.slice(1), WEEKDAYS[0]] : WEEKDAYS
-  const items = [...hol.entries()].sort(([a], [b]) => a.localeCompare(b))
+  const list = (kind: 'libur' | 'cuti') => (
+    <ul className="divide-y rounded-xl border text-sm">
+      {all
+        .filter((d) => d.kind === kind)
+        .map((d) => (
+          <li key={d.date} className="flex flex-wrap justify-between gap-x-4 gap-y-0.5 px-3 py-2">
+            <span className={cn('font-medium tabular-nums', kind === 'libur' ? 'text-destructive print-red' : 'text-amber-600 dark:text-amber-400 print-amber')}>{longDate(d.date, en)}</span>
+            <span>{name(d.name)}</span>
+          </li>
+        ))}
+    </ul>
+  )
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="space-y-2 text-sm">
-          <span className="text-xs font-medium text-muted-foreground">{t('Tahun', 'Year')}</span>
-          <input type="number" min={2000} max={2100} value={year} onChange={(e) => setYear(Math.min(2100, Math.max(2000, Number(e.target.value) || nowYear)))} className={inputCls} />
+      <div className="flex flex-wrap items-end gap-4">
+        <Segmented label={t('Tahun', 'Year')} value={year} onChange={setYear} options={YEARS.map((y) => ({ value: y, label: String(y) }))} />
+        <Segmented
+          label={t('Tampilan', 'View')}
+          value={view}
+          onChange={setView}
+          options={[
+            { value: 'year', label: t('Kalender', 'Calendar') },
+            { value: 'list', label: t('Daftar libur', 'Holiday list') },
+            { value: 'long', label: t('Long weekend', 'Long weekends') },
+          ]}
+        />
+        <label className="flex items-center gap-2 pb-2 text-sm">
+          <input type="checkbox" checked={withCuti} onChange={(e) => setWithCuti(e.target.checked)} className="size-4 accent-primary" />
+          {t('Hitung cuti bersama', 'Count joint leave days')}
         </label>
-        <label className="space-y-2 text-sm">
-          <span className="text-xs font-medium text-muted-foreground">{t('Judul di kepala halaman (opsional)', 'Header title (optional)')}</span>
-          <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={60} placeholder={t('mis. Toko Maju Jaya', 'e.g. Acme Store')} className={inputCls} />
-        </label>
+        <button
+          type="button"
+          onClick={() => sheet.current && printElement(sheet.current, view === 'year' ? 'landscape' : 'portrait')}
+          className="inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm hover:bg-muted"
+        >
+          <Printer className="size-4" />
+          {t('Cetak / simpan PDF', 'Print / save as PDF')}
+        </button>
       </div>
 
-      {!covered && (
-        <ErrorNote message={t(
-            `Libur nasional ${year} belum ada di data, jadi hanya hari Minggu yang merah.`,
-            `National holidays for ${year} aren't in the data yet, so only Sundays are red.`,
-          )} />
-      )}
-
-      <div className="flex flex-wrap gap-4">
-        <Segmented label={t('Isi', 'Layout')} value={scope} onChange={setScope} options={[{ value: 'year', label: t('Setahun, 1 halaman', 'Full year, 1 page') }, { value: 'months', label: t('Per bulan, 12 halaman', 'By month, 12 pages') }]} />
-        <Segmented label={t('Kertas', 'Paper')} value={size} onChange={setSize} options={[{ value: 'a4', label: 'A4' }, { value: 'a3', label: 'A3' }]} />
-        <Segmented label={t('Arah', 'Orientation')} value={landscape ? 'l' : 'p'} onChange={(v) => setLandscape(v === 'l')} options={[{ value: 'p', label: t('Potret', 'Portrait') }, { value: 'l', label: t('Lanskap', 'Landscape') }]} />
-        <Segmented label={t('Awal pekan', 'Week starts')} value={mondayFirst ? 'sen' : 'min'} onChange={(v) => setMondayFirst(v === 'sen')} options={[{ value: 'min', label: t('Minggu', 'Sunday') }, { value: 'sen', label: t('Senin', 'Monday') }]} />
-      </div>
-      <div className="flex flex-wrap gap-4 text-sm">
-        <label className="flex items-center gap-2">
-          <input type="checkbox" checked={hijri} onChange={(e) => setHijri(e.target.checked)} />
-          {t('Tanggal Hijriah (per hari, hanya di tampilan per bulan)', 'Hijri day (per cell, month pages only)')}
-        </label>
-        <label className="flex items-center gap-2">
-          <input type="checkbox" checked={pasaran} onChange={(e) => setPasaran(e.target.checked)} />
-          {t('Pasaran Jawa (hanya di tampilan per bulan)', 'Javanese pasaran (month pages only)')}
-        </label>
-      </div>
-
-      <div className="space-y-2">
-        <p className="text-xs font-medium text-muted-foreground">{t('Logo atau foto di kepala halaman (opsional)', 'Logo or photo in the page header (optional)')}</p>
-        {header ? (
-          <div className="flex items-center gap-3 text-sm">
-            <img src={header.url} alt="" className="h-12 rounded border" />
-            <span className="truncate">{headerName}</span>
-            <Button variant="outline" size="sm" onClick={() => setHeader(undefined)}>{t('Hapus', 'Remove')}</Button>
-          </div>
-        ) : (
-          <FileDrop accept="image/*" label={t('Tarik logo atau foto ke sini', 'Drop a logo or photo here')} onFiles={pickHeader} />
-        )}
-      </div>
-
-      {error && <ErrorNote message={error} />}
-
-      <Button onClick={download} disabled={busy} size="lg">
-        {busy ? <Loader2 className="animate-spin" /> : <Download />}
-        {t('Unduh PDF', 'Download PDF')}
-      </Button>
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {MONTHS.map((name, i) => {
-          const rows = monthGrid(monthCells(year, i + 1, { hijri: false, pasaran: false }, hol), mondayFirst)
-          return (
-            <div key={i} className="rounded-xl border p-3">
-              <p className="mb-2 text-sm font-semibold">{name[idx]} {year}</p>
-              <div className="grid grid-cols-7 text-center text-xs">
-                {days.map((d, k) => (
-                  <span key={k} className={cn('pb-1 text-muted-foreground', (mondayFirst ? k === 6 : k === 0) && 'text-red-600')}>{d[idx]}</span>
-                ))}
-                {rows.flat().map((c: Cell | null, k) => (
-                  <span key={k} className={cn('py-0.5', c && (c.holiday ? (c.cuti ? 'font-semibold text-orange-600' : 'font-semibold text-red-600') : c.weekday === 0 && 'text-red-600'))}>
-                    {c?.day ?? ''}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )
-        })}
-      </div>
-
-      <div className="space-y-1 text-sm">
-        <p className="font-medium">{t('Libur dan cuti bersama', 'Holidays and joint leave')} {year}</p>
-        {items.length === 0 && <p className="text-muted-foreground">{t('Belum ada data.', 'No data yet.')}</p>}
-        {items.map(([iso, h]) => (
-          <p key={iso} className={h.cuti ? 'text-orange-600' : 'text-red-600'}>
-            {new Date(iso + 'T00:00:00Z').toLocaleDateString(lang === 'en' ? 'en-US' : 'id-ID', { day: 'numeric', month: 'short', timeZone: 'UTC' })} · {h.name}
+      <div ref={sheet} className="space-y-4">
+        <div>
+          <h2 className="text-lg font-semibold">
+            {view === 'year' ? t(`Kalender ${year}`, `${year} Calendar`) : view === 'list' ? t(`Libur Nasional & Cuti Bersama ${year}`, `Indonesian Public Holidays ${year}`) : t(`Long Weekend ${year}`, `Long Weekends ${year}`)}
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            {t(`${libur} libur nasional dan ${cuti} cuti bersama, menurut SKB 3 Menteri.`, `${libur} public holidays and ${cuti} joint leave days, per the joint ministerial decree (SKB 3 Menteri).`)}
           </p>
-        ))}
-        <p className="pt-2 text-xs text-muted-foreground">
-          {tr(
-            'Sumber: SKB 3 Menteri (Menag, Menaker, MenPANRB). Cocokkan dengan teks SKB resmi sebelum mencetak. Tanggal Hijriah memakai kalender Umm al-Qura dan bisa berbeda satu hari dari penetapan Kemenag.',
-            'Source: the joint ministerial decree (Religious Affairs, Manpower, Administrative Reform). Check the official text before printing. Hijri days use the Umm al-Qura calendar and can differ by a day from the Ministry’s announcement.',
+        </div>
+
+        {view === 'year' && (
+          <>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 print:grid-cols-4">
+              {MONTHS.map((mn, m) => {
+                const first = new Date(Date.UTC(year, m, 1)).getUTCDay()
+                const count = new Date(Date.UTC(year, m + 1, 0)).getUTCDate()
+                const cells = [...Array(first).fill(0), ...Array.from({ length: count }, (_, i) => i + 1)]
+                const monthOff = shown.filter((d) => Number(d.date.slice(5, 7)) === m + 1)
+                return (
+                  <div key={m} className="break-inside-avoid space-y-1.5">
+                    <p className="text-sm font-semibold">{mn[en ? 1 : 0]}</p>
+                    <div className="grid grid-cols-7 text-center text-[11px] tabular-nums">
+                      {WEEK.map((w, i) => (
+                        <span key={i} className={cn('py-0.5 text-muted-foreground', i === 0 && 'text-destructive print-red')}>
+                          {w[en ? 1 : 0]}
+                        </span>
+                      ))}
+                      {cells.map((d, i) => {
+                        if (!d) return <span key={`e${i}`} />
+                        const iso = `${year}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+                        const h = byDate.get(iso)
+                        const sunday = (first + d - 1) % 7 === 0
+                        return (
+                          <span
+                            key={iso}
+                            title={h ? name(h.name) : undefined}
+                            className={cn(
+                              'rounded py-0.5',
+                              h?.kind === 'libur' && 'bg-destructive/15 font-semibold text-destructive print-red',
+                              h?.kind === 'cuti' && 'bg-amber-500/15 font-semibold text-amber-600 dark:text-amber-400 print-amber',
+                              !h && sunday && 'text-destructive print-red',
+                            )}
+                          >
+                            {d}
+                          </span>
+                        )
+                      })}
+                    </div>
+                    {monthOff.length > 0 && (
+                      <ul className="space-y-0.5 text-[11px] leading-snug text-muted-foreground">
+                        {monthOff.map((h) => (
+                          <li key={h.date}>
+                            <span className={cn('font-semibold tabular-nums', h.kind === 'libur' ? 'text-destructive print-red' : 'text-amber-600 dark:text-amber-400 print-amber')}>{Number(h.date.slice(8))}</span> {name(h.name)}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+            <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+              <span><span className="font-semibold text-destructive print-red">■</span> {t('Libur nasional & Minggu', 'Public holiday & Sunday')}</span>
+              {withCuti && <span><span className="font-semibold text-amber-600 dark:text-amber-400 print-amber">■</span> {t('Cuti bersama', 'Joint leave')}</span>}
+            </p>
+          </>
+        )}
+
+        {view === 'list' && (
+          <div className="space-y-4">
+            {(preset.cutiOnly ? (['cuti', 'libur'] as const) : (['libur', 'cuti'] as const)).map((kind) => (
+              <section key={kind} className="space-y-2">
+                <h3 className="text-sm font-semibold">
+                  {kind === 'libur' ? t(`Libur nasional ${year}`, `Public holidays ${year}`) : t(`Cuti bersama ${year}`, `Joint leave ${year}`)}
+                </h3>
+                {list(kind)}
+              </section>
+            ))}
+          </div>
+        )}
+
+        {view === 'long' && (
+          <div className="space-y-4">
+            <section className="space-y-2">
+              <h3 className="text-sm font-semibold">{t('Libur panjang (3 hari atau lebih)', 'Long weekends (3 days or more)')}</h3>
+              <ul className="divide-y rounded-xl border text-sm">
+                {longs.map((w) => (
+                  <li key={w.from} className="flex flex-wrap justify-between gap-x-4 gap-y-0.5 px-3 py-2">
+                    <span className="font-medium tabular-nums">
+                      {longDate(w.from, en)} – {longDate(w.to, en)}
+                    </span>
+                    <span>
+                      <span className="font-semibold text-destructive print-red">{t(`${w.days} hari`, `${w.days} days`)}</span> · {w.names.map(name).join(', ')}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            {bridges.length > 0 && (
+              <section className="space-y-2">
+                <h3 className="text-sm font-semibold">{t('Hari kejepit: ambil cuti 1 hari', 'Bridge days: take 1 day of leave')}</h3>
+                <ul className="divide-y rounded-xl border text-sm">
+                  {bridges.map((b) => (
+                    <li key={b.date} className="flex flex-wrap justify-between gap-x-4 gap-y-0.5 px-3 py-2">
+                      <span className="font-medium tabular-nums">{t('Cuti', 'Leave on')} {longDate(b.date, en)}</span>
+                      <span>
+                        → <span className="font-semibold text-destructive print-red">{t(`${b.days} hari libur`, `${b.days} days off`)}</span> ({longDate(b.from, en)} – {longDate(b.to, en)})
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
+        )}
+
+        <p className="text-xs text-muted-foreground">
+          {t(
+            'Sumber: SKB Menteri Agama, Menteri Ketenagakerjaan, dan Menteri PANRB tentang hari libur nasional dan cuti bersama. Tanggal hari besar Islam bisa bergeser mengikuti sidang isbat; cuti bersama untuk ASN, swasta mengikuti kebijakan perusahaan.',
+            'Source: joint decree of the Ministers of Religious Affairs, Manpower and Administrative Reform (SKB 3 Menteri). Islamic holidays can move after the official moon sighting; joint leave applies to civil servants, private employers set their own policy.',
           )}
         </p>
       </div>

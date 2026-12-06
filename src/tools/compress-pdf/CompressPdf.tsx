@@ -39,6 +39,7 @@ const VARIANT_TARGET: Record<string, number> = {
   'compress-pdf-300kb': 300,
   'compress-pdf-500kb': 500,
   'compress-pdf-1mb': 1024,
+  'compress-pdf-2mb': 2048,
 }
 const targetLabel = (kb: number) => (kb >= 1024 ? `${kb / 1024} MB` : `${kb} KB`)
 

@@ -1,4 +1,5 @@
-import { CITY_PAGES, cityName } from './jadwal-sholat/city-pages'
+import { CITY_PAGES, IMSAKIYAH_PAGES, cityName } from './jadwal-sholat/city-pages'
+import { bridgeText, holidayListText, longWeekendText, YEARS as HOLIDAY_YEARS } from './kalender/holidays'
 // English names and descriptions for the registry. The Indonesian text lives
 // in registry.ts next to each tool; read either through toolText() /
 // categoryText() there. Keywords here are added to search in both languages.
@@ -130,6 +131,18 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     description: 'Daily and monthly prayer times for your city or location, computed on your device with the Kemenag method, no internet needed, printable.',
     formats: 'Location → Prayer times',
     keywords: ['prayer times', 'salah', 'salat', 'fajr', 'dhuhr', 'asr', 'maghrib', 'isha', 'adhan', 'azan', 'ramadan', 'iftar', 'muslim'],
+  },
+  imsakiyah: {
+    title: 'Ramadan Timetable (Imsakiyah)',
+    description: 'Imsak, fajr and iftar (maghrib) times for every day of Ramadan in your city, Kemenag method. Pick the government or Muhammadiyah dates, add your mosque’s name, then print it or save an image for WhatsApp.',
+    formats: 'City → Ramadan timetable',
+    keywords: ['ramadan timetable', 'ramadan 2027', 'imsakiyah', 'suhoor', 'sehri', 'iftar', 'fasting times', 'imsak'],
+  },
+  kalender: {
+    title: 'Calendar & Indonesian Public Holidays',
+    description: 'A full-year calendar with Indonesia’s public holidays and joint leave days from the official decree, every long weekend, and the bridge days worth taking off. Ready to print or save as PDF.',
+    formats: 'Year → Calendar & holidays',
+    keywords: ['calendar', 'calendar 2027', 'indonesia public holidays', 'bank holidays indonesia', 'long weekend', 'printable calendar'],
   },
   'arah-kiblat': {
     title: 'Qibla Direction',
@@ -573,7 +586,7 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'Is my photo uploaded?', a: 'No. The background-removal model runs on your device; the photo never goes to a server.' },
     ],
   },
-  kalender: {
+  'kalender-cetak': {
     title: 'Printable Calendar',
     description: 'A full-year or monthly calendar (A4/A3, portrait/landscape) with Indonesian public holidays and joint leave, Hijri dates, Javanese pasaran and your own logo. Download a PDF.',
     keywords: ['calendar', 'printable calendar', 'wall calendar', 'public holidays', 'indonesia', 'hijri', '2027', 'pdf'],
@@ -722,6 +735,11 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     title: 'Compress PDF to 1 MB',
     description: 'Shrink a PDF to under 1 MB for job applications or online forms. Picks the best quality that fits, right in your browser, no upload.',
     faq: [{ q: 'How do I get a PDF under 1 MB?', a: 'Pick the PDF; the 1 MB target is already chosen. Press Compress: the photos inside are shrunk step by step until it fits, at the highest quality that does.' }],
+  },
+  'compress-pdf-2mb': {
+    title: 'Compress PDF to 2 MB',
+    description: 'Shrink a PDF to under 2 MB for email attachments, job applications or online forms. Picks the best quality that fits, right in your browser, no upload.',
+    faq: [{ q: 'How do I get a PDF under 2 MB?', a: 'Pick the PDF; the 2 MB target is already chosen. Press Compress: the photos inside are shrunk step by step until it fits, at the highest quality that does.' }],
   },
   'rotate-pdf': {
     title: 'Rotate PDF',
@@ -899,6 +917,9 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
   'compress-photo-100kb': { title: 'Compress Photo to 100 KB', description: 'Shrink photos to a JPG under 100 KB for job portals, school and government forms. The best quality that fits is picked for you; many at once, no upload.', formats: 'Photo → JPG ≤ 100 KB', faq: [{ q: 'Is my file uploaded?', a: 'No. Everything runs in your browser.' }] },
   'compress-photo-200kb': { title: 'Compress Photo to 200 KB', description: 'Shrink photos to a JPG under 200 KB for job portals, school and government forms. The best quality that fits is picked for you; many at once, no upload.', formats: 'Photo → JPG ≤ 200 KB', faq: [{ q: 'Is my file uploaded?', a: 'No. Everything runs in your browser.' }] },
   'compress-photo-500kb': { title: 'Compress Photo to 500 KB', description: 'Shrink photos to a JPG under 500 KB for job portals, school and government forms. The best quality that fits is picked for you; many at once, no upload.', formats: 'Photo → JPG ≤ 500 KB', faq: [{ q: 'Is my file uploaded?', a: 'No. Everything runs in your browser.' }] },
+  'compress-photo-20kb': { title: 'Compress Photo to 20 KB', description: 'Shrink photos to a JPG under 20 KB for job portals, school and government forms. The best quality that fits is picked for you; many at once, no upload.', formats: 'Photo → JPG ≤ 20 KB', faq: [{ q: 'Is my file uploaded?', a: 'No. Everything runs in your browser.' }] },
+  'compress-photo-300kb': { title: 'Compress Photo to 300 KB', description: 'Shrink photos to a JPG under 300 KB for job portals, school and government forms. The best quality that fits is picked for you; many at once, no upload.', formats: 'Photo → JPG ≤ 300 KB', faq: [{ q: 'Is my file uploaded?', a: 'No. Everything runs in your browser.' }] },
+  'compress-photo-1mb': { title: 'Compress Photo to 1 MB', description: 'Shrink photos to a JPG under 1 MB for job portals, school and government forms. The best quality that fits is picked for you; many at once, no upload.', formats: 'Photo → JPG ≤ 1 MB', faq: [{ q: 'Is my file uploaded?', a: 'No. Everything runs in your browser.' }] },
   'compress-jpg': { title: 'Compress JPG', description: 'Shrink JPG/JPEG files with no visible quality loss: set quality and maximum size, GPS metadata removed. Many at once, no upload.', formats: 'JPG → JPG', faq: [{ q: 'Is my file uploaded?', a: 'No. Everything runs in your browser.' }] },
   'compress-png': { title: 'Compress PNG', description: 'Shrink PNGs by 60–80% with a colour palette (like TinyPNG), transparency kept. Many at once, no upload.', formats: 'PNG → PNG', faq: [{ q: 'Is my file uploaded?', a: 'No. Everything runs in your browser.' }] },
   'compress-video-whatsapp': { title: 'Compress Video for WhatsApp', description: 'Shrink a video so it sends on WhatsApp without failing: a 16 MB target is preset and the resolution is picked for you. No upload.', formats: 'Video → MP4 ≤ 16 MB', faq: [{ q: 'Is my file uploaded?', a: 'No. Everything runs in your browser.' }] },
@@ -1349,6 +1370,7 @@ Object.assign(TOOLS_EN, {
   'pas-foto-2x3': { title: '2x3 ID Photo', formats: 'Photo → 2×3 cm ID photo', description: 'Make a 2×3 cm ID photo from an ordinary picture: the background becomes red, blue or white, the photo is cropped to size and laid out on 4R or A4 paper ready to print. No upload.', faq: [{ q: 'How big is a 2x3 ID photo?', a: '2 cm × 3 cm. On this page 2×3 is already picked.' }, NO_UPLOAD_EN] },
   'background-merah': { title: 'Change Photo Background to Red', formats: 'Photo → Red background', description: 'Change a photo’s background to red for ID photos and job applications: the old background is removed on your device, then the photo is cropped to 2×3, 3×4 or 4×6. No upload.', faq: [{ q: 'The hair or collar edge looks rough?', a: 'Move the tolerance slider until the edge is clean. A plain, bright background gives the best result.' }, NO_UPLOAD_EN] },
   'background-biru': { title: 'Change Photo Background to Blue', formats: 'Photo → Blue background', description: 'Change a photo’s background to blue for ID photos and job applications: the old background is removed on your device, then the photo is cropped to 2×3, 3×4 or 4×6. No upload.', faq: [NO_UPLOAD_EN] },
+  'background-putih': { title: 'Change Photo Background to White', formats: 'Photo → White background', description: 'Change a photo’s background to white for passports, visas, ID cards or product shots: the old background is removed on your device, then the photo is cropped to size. No upload.', faq: [NO_UPLOAD_EN] },
   'heic-to-png': { title: 'HEIC to PNG', formats: 'HEIC → PNG', description: 'Turn iPhone HEIC photos into PNG with no extra compression. Many at once, no upload.', faq: [NO_UPLOAD_EN] },
   'png-to-webp': { title: 'PNG to WebP', formats: 'PNG → WebP', description: 'Turn PNG into much lighter WebP for websites; transparent backgrounds stay transparent. Many at once, no upload.', faq: [{ q: 'Does transparency survive?', a: 'Yes. WebP keeps transparency like PNG, in a smaller file.' }, NO_UPLOAD_EN] },
   'avif-to-jpg': { title: 'AVIF to JPG', formats: 'AVIF → JPG', description: 'Turn AVIF images into JPGs that open and upload anywhere. Many at once, no upload.', faq: [{ q: 'Why is my image an AVIF?', a: 'Many sites serve AVIF because it is very light, but not every app opens it yet. Convert it to JPG here.' }, NO_UPLOAD_EN] },
@@ -1379,6 +1401,58 @@ for (const { name, slug } of CITY_PAGES) {
     faq: [
       { q: `What are today’s prayer times in ${city}?`, a: `This page opens on ${city} for today, with the next prayer marked. Change the date or open the monthly view for other days.` },
       { q: 'Which method is used?', a: 'The Indonesian Ministry of Religious Affairs (Kemenag) criteria: fajr 20°, isha 18°, with a small safety margin. A minute or two of difference from a local mosque’s timetable is normal.' },
+    ],
+  }
+}
+for (const y of HOLIDAY_YEARS.filter((y) => y >= 2027)) {
+  Object.assign(TOOLS_EN, {
+    [`kalender-${y}`]: {
+      title: `${y} Calendar`,
+      formats: `${y} → Printable calendar`,
+      description: `The ${y} calendar with Indonesia’s public holidays and joint leave days from the official decree: full-year view, holidays marked, ready to print on A4 or save as PDF. Free, no ads.`,
+      faq: [
+        { q: `What are Indonesia’s public holidays in ${y}?`, a: `${holidayListText(y, 'libur', true)}.` },
+        { q: `How do I print the ${y} calendar?`, a: 'Press Print / save as PDF: the whole year prints on one A4 landscape page, with each month’s holidays listed. Choose “Save as PDF” for a PDF file.' },
+      ],
+    },
+    [`libur-nasional-${y}`]: {
+      title: `Indonesia Public Holidays ${y}`,
+      formats: `${y} → Holiday list`,
+      description: `Every Indonesian public holiday and joint leave day in ${y} from the official decree (SKB 3 Menteri), with weekdays and dates, plus long weekends and bridge days. Printable.`,
+      faq: [
+        { q: `What are Indonesia’s public holidays in ${y}?`, a: `${holidayListText(y, 'libur', true)}.` },
+        { q: `When are the joint leave days (cuti bersama) in ${y}?`, a: `${holidayListText(y, 'cuti', true)}.` },
+      ],
+    },
+    [`cuti-bersama-${y}`]: {
+      title: `Joint Leave Days (Cuti Bersama) ${y}`,
+      formats: `${y} → Joint leave list`,
+      description: `Indonesia’s ${y} joint leave days (cuti bersama) from the official decree, including the Eid leave, and the long weekends they make. Printable.`,
+      faq: [
+        { q: `When are the joint leave days in ${y}?`, a: `${holidayListText(y, 'cuti', true)}.` },
+        { q: 'Does joint leave come out of annual leave?', a: 'For civil servants it does. For private-sector employees it depends on the employer’s policy and the employment contract.' },
+      ],
+    },
+    [`long-weekend-${y}`]: {
+      title: `Indonesia Long Weekends ${y}`,
+      formats: `${y} → Long weekends`,
+      description: `Every long weekend in Indonesia in ${y} from public holidays and joint leave, plus bridge days: dates where one day of leave makes a long break. For holiday and homecoming plans.`,
+      faq: [
+        { q: `When are the long weekends in ${y}?`, a: `${longWeekendText(y, true)}.` },
+        { q: `Which bridge days are worth taking off in ${y}?`, a: `${bridgeText(y, true) || 'There are no bridge days this year.'}.` },
+      ],
+    },
+  })
+}
+for (const { name, slug } of IMSAKIYAH_PAGES) {
+  const city = cityName(name)
+  TOOLS_EN[slug] = {
+    title: `${city} Ramadan Timetable 2027`,
+    formats: `${city} → Ramadan 1448 AH timetable`,
+    description: `Ramadan 1448 AH / 2027 timetable for ${city}, Indonesia: imsak, fajr and iftar (maghrib) for all 30 days, Kemenag method. Print it or save an image for WhatsApp.`,
+    faq: [
+      { q: `What time is iftar in ${city}?`, a: `Iftar is at maghrib. The table on this page has ${city}’s maghrib time for every day of Ramadan, computed with the Kemenag method.` },
+      { q: 'When does Ramadan 2027 start?', a: 'Muhammadiyah has set 1 Ramadan 1448 AH on 8 February 2027. The government sets it at the moon-sighting meeting; its forecast is also 8 February 2027, with Eid on 10 March 2027.' },
     ],
   }
 }

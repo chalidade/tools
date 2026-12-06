@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **192 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **194 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -185,7 +185,7 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Pembuat Password | [`/password-generator/`](https://lab.covatom.com/id/password-generator/) | Password acak 4–64 karakter (huruf kecil/besar, angka, simbol, opsi hindari karakter mirip) atau passphrase 3–10 kata Indonesia/Inggris dengan pemisah dan angka opsional. Memakai `crypto.getRandomValues` dengan rejection sampling (tanpa bias), dan setiap jenis karakter yang dipilih pasti muncul. Ada bar kekuatan dengan bit entropi dan estimasi waktu menebak (10 miliar tebakan/detik), plus mode cek password ketikanmu (pola urut, pengulangan, dan kata umum dihukum; tidak dikirim atau disimpan). |
 | Penghitung Kata | [`/word-counter/`](https://lab.covatom.com/id/word-counter/) | Kata, karakter (dengan/tanpa spasi, emoji dihitung satu), kalimat, paragraf, baris, waktu baca (230 kata/menit) dan bicara (130 kata/menit), serta bilah batas karakter X, Instagram, TikTok, WhatsApp status, LinkedIn, SMS, judul SEO, dan meta description. |
 | Konversi Satuan | [`/unit-converter/`](https://lab.covatom.com/id/unit-converter/) | Panjang, berat (ons, kuintal), luas (are, hektare, tumbak = 14 m²), volume, suhu (Celsius, Fahrenheit, Kelvin, Reamur), kecepatan, dan data (desimal KB/MB dan biner KiB/MiB). Bisa mengetik koma desimal, tombol tukar, dan tabel hasil ke semua satuan sekaligus. |
-| Kalender Siap Cetak | [`/kalender/`](https://lab.covatom.com/id/kalender/) | Kalender setahun atau per bulan (PDF vektor, A4/A3, potret/lanskap) dengan libur nasional dan cuti bersama SKB 3 Menteri (2027 sudah ada), tanggal Hijriah, pasaran Jawa, dan logo sendiri di kepala halaman. |
+| Kalender Siap Cetak | [`/kalender-cetak/`](https://lab.covatom.com/id/kalender-cetak/) | Kalender setahun atau per bulan (PDF vektor, A4/A3, potret/lanskap) dengan libur nasional dan cuti bersama SKB 3 Menteri (2027 sudah ada), tanggal Hijriah, pasaran Jawa, dan logo sendiri di kepala halaman. |
 | Kalkulator Tanggal | [`/date-calculator/`](https://lab.covatom.com/id/date-calculator/) | Umur tepat (tahun, bulan, hari) dan hitung mundur ulang tahun, selisih dua tanggal, jumlah hari kerja dengan libur nasional dan cuti bersama Indonesia 2025–2026 (dibundel sebagai JSON, periksa SKB resmi), serta tambah/kurang hari, minggu, bulan, tahun, atau hari kerja. |
 | Jadwal Sholat | [`/jadwal-sholat/`](https://lab.covatom.com/id/jadwal-sholat/) | Waktu sholat harian dan sebulan dari daftar kota yang dibundel atau GPS, dihitung dari posisi matahari dengan sudut Kemenag (Subuh 20°, Isya 18°, Asar bayangan 1×, ihtiyat 2 menit), bisa dicetak, tanpa API. |
 | Arah Kiblat | [`/arah-kiblat/`](https://lab.covatom.com/id/arah-kiblat/) | Sudut kiblat dengan rumus lingkaran besar ke Ka'bah, plus kompas HP langsung lewat `DeviceOrientationEvent` (izin di iOS, peringatan kalibrasi). |
