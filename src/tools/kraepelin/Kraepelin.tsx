@@ -66,7 +66,8 @@ export default function Kraepelin() {
   }
 
   const finish = useCallback(() => {
-    const run: Run = { at: Date.now(), mode, columns, seconds, cols: results.current }
+    // Stopped early: only the columns reached count.
+    const run: Run = { at: Date.now(), mode, columns, seconds, cols: results.current.slice(0, colRef.current + 1) }
     setLast(run)
     setHistory((h) => [...h, run])
     setPhase('done')
@@ -217,7 +218,7 @@ export default function Kraepelin() {
               return (
                 <li key={r.at} className="flex flex-wrap justify-between gap-2 py-1.5">
                   <span className="text-muted-foreground">
-                    {new Date(r.at).toLocaleString(locale(), { dateStyle: 'medium', timeStyle: 'short' })} · {r.mode === 'kraepelin' ? 'Kraepelin' : 'Pauli'} {r.columns}×{r.seconds}s
+                    {new Date(r.at).toLocaleString(locale(), { dateStyle: 'medium', timeStyle: 'short' })} · {r.mode === 'kraepelin' ? 'Kraepelin' : 'Pauli'} {r.cols.length}×{r.seconds}s
                   </span>
                   <span className="font-mono">
                     {s.speed.toFixed(1)}/{t('kolom', 'col')} · {s.wrong} {t('salah', 'wrong')}

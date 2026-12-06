@@ -459,7 +459,7 @@ sesudahnya.
   langsung lewat `navigator.share` bila didukung. Foto dibaca dengan
   `decodeImage`. Tool ini tidak punya galeri twibbon (itu butuh server);
   bingkai selalu berasal dari file pengguna.
-- [ ] **Cetak KTP Ukuran Asli** (`#/cetak-ktp`): foto depan dan belakang KTP
+- [x] **Cetak KTP Ukuran Asli** (`#/cetak-ktp`): foto depan dan belakang KTP
   (atau kartu lain berukuran sama: SIM, NPWP, BPJS) diluruskan dengan
   homografi dari Scan Dokumen, lalu disusun di satu lembar A4 pada ukuran
   kartu sebenarnya (85,6 × 53,98 mm) seperti hasil fotokopi. Pilihan warna
@@ -669,7 +669,7 @@ Dipilih untuk didahulukan; batch Video & nada digeser ke 2026-12-03.
 
 ## Hari 45d — 2026-12-04 · Stiker, kalender & edit foto
 
-- [ ] **Stiker WhatsApp** (`#/stiker-wa`): foto jadi stiker 512×512 WebP
+- [x] **Stiker WhatsApp** (`#/stiker-wa`, 2026-12-07): foto jadi stiker 512×512 WebP
   (latar dihapus dengan mesin `remove-background`, garis tepi putih dan
   bayangan opsional, teks di atas/bawah), ukuran file di bawah batas WhatsApp
   (100 KB statis), banyak foto sekaligus diunduh sebagai ZIP. Tulis cara
@@ -679,7 +679,7 @@ Dipilih untuk didahulukan; batch Video & nada digeser ke 2026-12-03.
   terbaru (data di `date-calculator/holidays.json`, sebut sumber dan
   tanggalnya), opsi tanggal Hijriah dan pasaran Jawa, logo/foto sendiri di
   kepala halaman, unduh PDF. Tahun bisa dipilih. Versi interaktifnya di batch Tool dasar.
-- [ ] **Edit Foto & Preset** (`#/edit-foto`): kecerahan, kontras, eksposur,
+- [x] **Edit Foto & Preset** (`#/edit-foto`): kecerahan, kontras, eksposur,
   highlight/shadow, saturasi, kehangatan, ketajaman, grain, vinyet, putar dan
   balik, dengan pratinjau langsung dan tombol bandingkan sebelum/sesudah.
   **Preset siap pakai** (sekitar 20: film, vintage, hangat, dingin, hitam
@@ -692,16 +692,16 @@ Dipilih untuk didahulukan; batch Video & nada digeser ke 2026-12-03.
 
 ## Hari 45e — 2026-12-05 · Teks di foto & cetak usaha
 
-- [ ] **Tulis Teks di Foto & Meme** (`#/teks-foto`): beberapa kotak teks yang
+- [x] **Tulis Teks di Foto & Meme** (`#/teks-foto`): beberapa kotak teks yang
   bisa digeser, ukuran, warna, outline tebal (gaya meme), bayangan, dan latar
   teks; templat atas/bawah untuk meme. Hanya foto milik pengguna, tanpa
   kumpulan gambar meme bawaan.
-- [ ] **Invoice** (`#/invoice`): faktur untuk freelancer dan UMKM: logo,
+- [x] **Invoice** (`#/invoice`, 2026-12-07: mode invoice di Kwitansi + halaman `/invoice/`): faktur untuk freelancer dan UMKM: logo,
   data penjual dan pembeli, item dengan jumlah dan harga, diskon, PPN, uang
   muka, jatuh tempo, rekening/QRIS, nomor otomatis, terbilang (pakai ulang
   `terbilang`), mata uang rupiah atau lainnya. Data usaha disimpan di
   perangkat, unduh PDF. Pasangan dari Kwitansi.
-- [ ] **Daftar Hadir & Jadwal Piket** (`#/daftar-hadir`): daftar hadir dari
+- [x] **Daftar Hadir & Jadwal Piket** (`#/daftar-hadir`): daftar hadir dari
   daftar nama (tempel atau CSV) dengan kolom tanggal/tanda tangan, dan jadwal
   piket yang membagi nama ke hari secara rata atau acak. Judul, logo, dan
   ukuran kertas bisa diatur, unduh PDF atau Excel.
@@ -713,20 +713,20 @@ buatan sendiri dan diacak, skor disimpan hanya di perangkat. Jangan pernah
 menampilkan "skor IQ": tanpa soal baku dan norma populasi, angka itu
 menyesatkan.
 
-- [ ] **Latihan Tes Kraepelin / Pauli** (`#/kraepelin`): kolom angka acak,
+- [x] **Latihan Tes Kraepelin / Pauli** (`#/kraepelin`): kolom angka acak,
   jumlahkan dua angka bersebelahan dan tulis digit terakhirnya, pindah kolom
   tiap 15–30 detik (bisa diatur), mode Kraepelin (dari bawah ke atas) dan
   Pauli (dari atas ke bawah). Input dengan papan angka besar di HP. Hasil:
   grafik jumlah per kolom, kecepatan, ketelitian (salah), keajegan (naik turun
   grafik), dan ketahanan, dengan penjelasan arti tiap aspek. Riwayat latihan
   di perangkat.
-- [ ] **Latihan Soal Psikotes** (`#/latihan-psikotes`): deret angka dan
+- [x] **Latihan Soal Psikotes** (`#/latihan-psikotes`): deret angka dan
   huruf, padanan/sinonim/antonim kata, analogi, silogisme, hitung cepat, dan
   pola gambar (dibuat prosedural). Soal dibangkitkan atau dari bank soal
   buatan sendiri di satu file data, diacak tiap sesi, dengan timer per
   subtes, pembahasan tiap jawaban, dan skor benar/salah serta waktu. Bukan
   skor IQ.
-- [ ] **Tes Kepribadian Big Five** (`#/big-five`): butir IPIP (domain
+- [x] **Tes Kepribadian Big Five** (`#/big-five`): butir IPIP (domain
   publik; sebut sumbernya, pakai versi 50 butir) dengan terjemahan Indonesia
   kita sendiri, skala 1–5, hasil lima dimensi (keterbukaan, kehati-hatian,
   ekstraversi, keramahan, stabilitas emosi) dengan grafik dan penjelasan.
