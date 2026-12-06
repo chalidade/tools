@@ -2996,6 +2996,22 @@ const ALL_TOOLS: Tool[] = [
       { q: 'Kenapa tidak ada skor IQ?', a: 'Skor IQ butuh tes baku dan norma populasi. Di sini kamu mendapat jumlah benar, waktu, dan pembahasan, yang lebih berguna untuk latihan.' },
     ],
   },
+  {
+    slug: 'big-five',
+    category: 'productivity',
+    keywords: ['big five', 'tes kepribadian', 'kepribadian', 'ocean', 'ipip', 'personality test', 'ekstrovert', 'introvert', 'ekstraversi', 'keterbukaan', 'stabilitas emosi', 'kenali diri', 'tes psikologi'],
+    title: 'Tes Kepribadian Big Five',
+    description: '50 pernyataan IPIP (domain publik) dengan terjemahan Indonesia: lihat skor keterbukaan, kehati-hatian, ekstraversi, keramahan, dan stabilitas emosi beserta penjelasannya. Untuk mengenal diri, bukan diagnosis.',
+    icon: ListChecks,
+    formats: '50 pertanyaan → Profil',
+    badge: 'Baru',
+    component: lazy(() => import('./big-five/BigFive')),
+    faq: [
+      { q: 'Apa itu Big Five?', a: 'Model kepribadian lima dimensi yang paling banyak dipakai dalam penelitian psikologi: keterbukaan, kehati-hatian, ekstraversi, keramahan, dan stabilitas emosi.' },
+      { q: 'Dari mana butir pertanyaannya?', a: 'Dari 50 butir IPIP Big-Five Factor Markers (Goldberg, 1992) di ipip.ori.org, yang berstatus domain publik. Terjemahan Indonesia dibuat sendiri.' },
+      { q: 'Apakah ini sama dengan tes tipe kepribadian 16 huruf?', a: 'Bukan. Big Five mengukur lima dimensi sebagai skala, bukan mengelompokkan orang ke tipe. Hasilnya untuk mengenal diri, bukan diagnosis atau alat seleksi.' },
+    ],
+  },
 ]
 
 // Landing pages for the events people make twibbons for. Same tool, opened

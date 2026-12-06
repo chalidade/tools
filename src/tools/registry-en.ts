@@ -1405,6 +1405,16 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'Why is there no IQ score?', a: 'An IQ score needs a standardised test and population norms. You get right answers, time and explanations, which help more when practising.' },
     ],
   },
+  'big-five': {
+    title: 'Big Five Personality Test',
+    description: 'The 50 public-domain IPIP statements: see your openness, conscientiousness, extraversion, agreeableness and emotional stability with explanations. For self-understanding, not a diagnosis.',
+    formats: '50 questions → Profile',
+    keywords: ['big five', 'personality test', 'ocean', 'ipip', 'introvert', 'extravert', 'openness', 'conscientiousness'],
+    faq: [
+      { q: 'What is the Big Five?', a: 'The five-factor model of personality used most in psychology research: openness, conscientiousness, extraversion, agreeableness and emotional stability.' },
+      { q: 'Where do the questions come from?', a: 'The 50-item IPIP Big-Five Factor Markers (Goldberg, 1992) from ipip.ori.org, which are in the public domain.' },
+    ],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
