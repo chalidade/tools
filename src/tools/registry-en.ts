@@ -1344,6 +1344,27 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'Is my ID photo uploaded?', a: 'No. The photo is straightened and the PDF is made on your device.' },
     ],
   },
+  'stiker-wa': {
+    title: 'WhatsApp Sticker Maker',
+    description: 'Turn photos into 512×512 WhatsApp stickers: background removed automatically, white outline, shadow and top/bottom text. WebP under 100 KB, many at once.',
+    formats: 'Photo → WebP',
+    keywords: ['sticker', 'whatsapp sticker', 'sticker maker', 'photo to sticker', 'webp', 'remove background'],
+    faq: [
+      { q: 'How do I get the stickers into WhatsApp?', a: 'On WhatsApp Web or Desktop: sticker icon → Create → pick the .webp file. On a phone, use a sticker-pack maker app that imports WebP; a pack needs at least 3 stickers.' },
+      { q: 'Why under 100 KB?', a: 'That is WhatsApp’s limit for static stickers. The tool lowers the quality step by step until the file fits.' },
+    ],
+  },
+  'edit-foto': {
+    title: 'Photo Editor & Presets',
+    description: 'Adjust exposure, contrast, colour, sharpness, grain and vignette, or pick one of 21 presets (film, vintage, warm, food, black & white). Save your own presets, open .cube LUTs, apply to many photos.',
+    formats: 'Photo → JPG',
+    keywords: ['photo editor', 'photo filter', 'preset', 'lut', 'cube', 'brightness', 'contrast', 'vintage', 'film', 'black and white', 'sepia', 'batch edit'],
+    faq: [
+      { q: 'Can I use my own LUT?', a: 'Yes. Open a .cube file (3D LUT) and set its strength. The LUT never leaves your device.' },
+      { q: 'How do I apply one look to many photos?', a: 'Pick several photos at once, set the look on one of them, then press "Apply to all". They download as a ZIP.' },
+      { q: 'Are my photos uploaded?', a: 'No. All the colour maths runs in your browser.' },
+    ],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
