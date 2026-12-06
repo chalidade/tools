@@ -1375,6 +1375,16 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'Are there built-in meme pictures?', a: 'No. The tool is for your own photos, so it never uses someone else’s picture.' },
     ],
   },
+  'daftar-hadir': {
+    title: 'Attendance List & Duty Roster',
+    description: 'Paste a list of names (or open a CSV) and turn it into an attendance sheet with a signature column or date columns, or a duty roster split evenly or at random per day. Download PDF or Excel.',
+    formats: 'Names → PDF / Excel',
+    keywords: ['attendance', 'attendance sheet', 'sign in sheet', 'register', 'duty roster', 'rota', 'cleaning rota', 'excel', 'pdf'],
+    faq: [
+      { q: 'How do I make a sign-in sheet for a meeting?', a: 'Paste the names one per line, add the title and event details, choose "Signature" and download the PDF to print. Add blank rows for walk-ins.' },
+      { q: 'Can the roster be random?', a: 'Yes. Choose "Duty roster", pick the days, then "Even, random". Each day gets almost the same number of people; "Shuffle again" gives another arrangement.' },
+    ],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.

@@ -2950,6 +2950,21 @@ const ALL_TOOLS: Tool[] = [
       { q: 'Apakah ada gambar meme bawaan?', a: 'Tidak. Tool ini hanya untuk fotomu sendiri, supaya tidak memakai gambar milik orang lain.' },
     ],
   },
+  {
+    slug: 'daftar-hadir',
+    category: 'productivity',
+    keywords: ['daftar hadir', 'absensi', 'absen', 'presensi', 'tanda tangan', 'jadwal piket', 'piket kelas', 'piket', 'rapat', 'arisan', 'pengajian', 'attendance', 'sign in sheet', 'duty roster', 'excel', 'pdf'],
+    title: 'Daftar Hadir & Jadwal Piket',
+    description: 'Tempel daftar nama (atau buka CSV), lalu jadikan daftar hadir dengan kolom tanda tangan atau kolom tanggal, atau jadwal piket yang dibagi rata/acak per hari. Unduh PDF atau Excel.',
+    icon: ClipboardList,
+    formats: 'Nama → PDF / Excel',
+    badge: 'Baru',
+    component: lazy(() => import('./daftar-hadir/DaftarHadir')),
+    faq: [
+      { q: 'Bagaimana membuat daftar hadir rapat atau pengajian?', a: 'Tempel nama peserta satu per baris, isi judul dan keterangan acara, pilih bentuk "Tanda tangan", lalu unduh PDF untuk dicetak. Tambah baris kosong untuk tamu yang tidak terdaftar.' },
+      { q: 'Bisa membagi jadwal piket secara acak?', a: 'Bisa. Pilih "Jadwal piket", pilih hari, lalu "Rata, acak". Setiap hari dapat jumlah orang yang hampir sama; tekan "Acak ulang" untuk susunan lain.' },
+    ],
+  },
 ]
 
 // Landing pages for the events people make twibbons for. Same tool, opened
