@@ -1365,6 +1365,16 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'Are my photos uploaded?', a: 'No. All the colour maths runs in your browser.' },
     ],
   },
+  'teks-foto': {
+    title: 'Add Text to Photo & Meme',
+    description: 'Put draggable text on your photo: size, colour, thick meme-style outline, shadow and a background box. Includes a top/bottom meme layout.',
+    formats: 'Photo → JPG / PNG',
+    keywords: ['add text to photo', 'text on image', 'caption', 'meme', 'meme maker', 'meme generator', 'quote'],
+    faq: [
+      { q: 'How do I make a meme from my own photo?', a: 'Open the photo, press "Top/bottom meme", change the text and download. White capitals with a thick black outline, like the classic meme.' },
+      { q: 'Are there built-in meme pictures?', a: 'No. The tool is for your own photos, so it never uses someone else’s picture.' },
+    ],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
@@ -1384,6 +1394,7 @@ Object.assign(TOOLS_EN, {
   'heic-to-png': { title: 'HEIC to PNG', formats: 'HEIC → PNG', description: 'Turn iPhone HEIC photos into PNG with no extra compression. Many at once, no upload.', faq: [NO_UPLOAD_EN] },
   'png-to-webp': { title: 'PNG to WebP', formats: 'PNG → WebP', description: 'Turn PNG into much lighter WebP for websites; transparent backgrounds stay transparent. Many at once, no upload.', faq: [{ q: 'Does transparency survive?', a: 'Yes. WebP keeps transparency like PNG, in a smaller file.' }, NO_UPLOAD_EN] },
   'avif-to-jpg': { title: 'AVIF to JPG', formats: 'AVIF → JPG', description: 'Turn AVIF images into JPGs that open and upload anywhere. Many at once, no upload.', faq: [{ q: 'Why is my image an AVIF?', a: 'Many sites serve AVIF because it is very light, but not every app opens it yet. Convert it to JPG here.' }, NO_UPLOAD_EN] },
+  invoice: { title: 'Invoice Maker', formats: 'Form → PDF', description: 'Make a PDF invoice for freelancers and small businesses: logo, items, discount, VAT, down payment, due date, bank details and payment QR, automatic numbering and amount in words. Rupiah or another currency.', keywords: ['invoice', 'invoice maker', 'invoice template', 'bill', 'freelance invoice', 'pdf'], faq: [{ q: 'Can I add a logo and a payment QR?', a: 'Yes. Pick a logo and a QR picture; both print on the invoice and stay on your device for the next one.' }, { q: 'How are invoice numbers made?', a: '“New document” bumps the last number in the previous one, e.g. INV-2026-007 becomes INV-2026-008.' }, { q: 'Is my data sent to a server?', a: 'No. Everything is worked out on your own device; nothing is sent anywhere.' }] },
   'svg-to-png': { title: 'SVG to PNG', formats: 'SVG → PNG', description: 'Turn an SVG logo or icon into a PNG with a transparent background, for documents, slides and social media. No upload.', faq: [{ q: 'Does the transparent background stay?', a: 'Yes. PNG keeps transparency, so the logo stays without a background.' }, NO_UPLOAD_EN] },
   'opus-to-mp3': { title: 'WhatsApp Voice Note to MP3', formats: 'OPUS / OGG → MP3', description: 'Turn a WhatsApp voice note (.opus or .ogg) into an MP3 you can play, edit and send anywhere. No upload.', faq: [{ q: 'How do I turn a WhatsApp voice note into MP3?', a: 'Save or share the voice note to a file (.opus), pick it here, then download the MP3. MP3 is already selected.' }, NO_UPLOAD_EN] },
   'm4a-to-mp3': { title: 'M4A to MP3', formats: 'M4A → MP3', description: 'Turn M4A recordings (iPhone Voice Memos, Zoom) into MP3 that every app accepts. Pick the bitrate. No upload.', faq: [NO_UPLOAD_EN] },

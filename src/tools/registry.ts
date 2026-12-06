@@ -2935,6 +2935,21 @@ const ALL_TOOLS: Tool[] = [
       { q: 'Apakah foto saya di-upload?', a: 'Tidak. Semua hitungan warna berjalan di browsermu.' },
     ],
   },
+  {
+    slug: 'teks-foto',
+    category: 'media',
+    keywords: ['teks di foto', 'tulis di foto', 'tambah teks', 'caption foto', 'meme', 'buat meme', 'meme generator', 'tulisan di gambar', 'add text to photo', 'text on image', 'quote', 'kata-kata'],
+    title: 'Tulis Teks di Foto & Meme',
+    description: 'Tambah beberapa teks yang bisa digeser ke fotomu: ukuran, warna, garis tepi tebal ala meme, bayangan, dan kotak latar. Ada templat meme atas/bawah.',
+    icon: TypeOutline,
+    formats: 'Foto → JPG / PNG',
+    badge: 'Baru',
+    component: lazy(() => import('./teks-foto/TeksFoto')),
+    faq: [
+      { q: 'Bagaimana membuat meme dari foto sendiri?', a: 'Buka foto, tekan "Templat meme atas/bawah", ganti teksnya, lalu unduh. Teks putih bergaris hitam tebal seperti meme klasik.' },
+      { q: 'Apakah ada gambar meme bawaan?', a: 'Tidak. Tool ini hanya untuk fotomu sendiri, supaya tidak memakai gambar milik orang lain.' },
+    ],
+  },
 ]
 
 // Landing pages for the events people make twibbons for. Same tool, opened
@@ -3199,6 +3214,7 @@ VARIANTS.push(
   landing('convert-image', 'heic-to-png', 'HEIC ke PNG', 'HEIC → PNG', 'Ubah foto HEIC dari iPhone jadi PNG tanpa kompresi tambahan. Banyak foto sekaligus, tanpa upload.', ['heic ke png', 'heic to png', 'foto iphone', 'heif'], [NO_UPLOAD]),
   landing('convert-image', 'png-to-webp', 'PNG ke WebP', 'PNG → WebP', 'Ubah PNG jadi WebP yang jauh lebih ringan untuk website, dengan latar transparan tetap transparan. Banyak gambar sekaligus, tanpa upload.', ['png ke webp', 'png to webp', 'website', 'transparan'], [{ q: 'Latar transparan tetap?', a: 'Ya. WebP menyimpan transparansi seperti PNG, dengan ukuran file yang lebih kecil.' }, NO_UPLOAD]),
   landing('convert-image', 'avif-to-jpg', 'AVIF ke JPG', 'AVIF → JPG', 'Ubah gambar AVIF jadi JPG yang bisa dibuka dan di-upload di mana saja. Banyak gambar sekaligus, tanpa upload.', ['avif ke jpg', 'avif to jpg', 'buka avif', 'gambar avif'], [{ q: 'Kenapa gambar saya berformat AVIF?', a: 'Banyak situs menyajikan AVIF karena sangat ringan, tapi belum semua aplikasi bisa membukanya. Ubah ke JPG di sini.' }, NO_UPLOAD]),
+  landing('kwitansi', 'invoice', 'Invoice', 'Isian → PDF', 'Buat invoice PDF untuk freelancer dan UMKM: logo, item, diskon, PPN, uang muka, jatuh tempo, rekening dan QRIS, nomor otomatis, dan terbilang. Rupiah atau mata uang lain.', ['invoice', 'faktur', 'tagihan', 'invoice freelancer', 'invoice umkm', 'contoh invoice', 'template invoice', 'invoice pdf', 'tagihan pelanggan'], [{ q: 'Bisa menambahkan logo dan QRIS?', a: 'Bisa. Pilih gambar logo dan QRIS; keduanya tercetak di invoice dan tersimpan di perangkatmu untuk invoice berikutnya.' }, { q: 'Bagaimana nomor invoice dibuat?', a: '“Dokumen baru” menaikkan angka terakhir di nomor sebelumnya, misalnya INV-2026-007 jadi INV-2026-008.' }, ON_DEVICE]),
   landing('convert-image', 'svg-to-png', 'SVG ke PNG', 'SVG → PNG', 'Ubah logo atau ikon SVG jadi PNG dengan latar transparan, untuk dipakai di dokumen, presentasi, atau media sosial. Tanpa upload.', ['svg ke png', 'svg to png', 'logo png', 'ikon png', 'vektor ke png'], [{ q: 'Latar transparan SVG tetap transparan?', a: 'Ya. PNG menyimpan transparansi, jadi logo tetap tanpa latar.' }, NO_UPLOAD]),
   landing('compress-audio', 'opus-to-mp3', 'VN WhatsApp ke MP3', 'OPUS / OGG → MP3', 'Ubah voice note (VN) WhatsApp berformat .opus atau .ogg jadi MP3 yang bisa diputar, diedit, dan dikirim ke mana saja. Tanpa upload.', ['vn ke mp3', 'voice note ke mp3', 'opus ke mp3', 'opus to mp3', 'ogg ke mp3', 'vn whatsapp', 'pesan suara wa'], [{ q: 'Bagaimana mengubah VN WhatsApp jadi MP3?', a: 'Simpan atau bagikan VN-nya ke file (.opus), pilih di sini, lalu unduh MP3-nya. MP3 sudah terpilih.' }, NO_UPLOAD]),
   landing('compress-audio', 'm4a-to-mp3', 'M4A ke MP3', 'M4A → MP3', 'Ubah rekaman M4A (perekam suara iPhone, Zoom) jadi MP3 yang diterima semua aplikasi. Bitrate bisa diatur. Tanpa upload.', ['m4a ke mp3', 'm4a to mp3', 'rekaman iphone', 'voice memo', 'aac ke mp3'], [NO_UPLOAD]),
