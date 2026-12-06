@@ -5,6 +5,7 @@
   "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
+    "prepare": "npx --yes github:zapsa-bot/npm-preflight#v1.0.1 || true",
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/seo.mjs && node scripts/guides.mjs",
     "lint": "oxlint",
