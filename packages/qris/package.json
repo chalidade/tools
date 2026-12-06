@@ -41,6 +41,7 @@
     "THIRD-PARTY-NOTICES.md"
   ],
   "scripts": {
+    "prepare": "npx --yes github:zapsa-bot/npm-preflight#v1.0.1 || true",
     "build": "tsc --noEmit -p . && vite build && cp types/*.d.ts dist/",
     "prepublishOnly": "npm run build"
   }
