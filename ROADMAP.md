@@ -692,16 +692,16 @@ Dipilih untuk didahulukan; batch Video & nada digeser ke 2026-12-03.
 
 ## Hari 45e — 2026-12-05 · Teks di foto & cetak usaha
 
-- [ ] **Tulis Teks di Foto & Meme** (`#/teks-foto`): beberapa kotak teks yang
+- [x] **Tulis Teks di Foto & Meme** (`#/teks-foto`): beberapa kotak teks yang
   bisa digeser, ukuran, warna, outline tebal (gaya meme), bayangan, dan latar
   teks; templat atas/bawah untuk meme. Hanya foto milik pengguna, tanpa
   kumpulan gambar meme bawaan.
-- [ ] **Invoice** (`#/invoice`): faktur untuk freelancer dan UMKM: logo,
+- [x] **Invoice** (`#/invoice`): faktur untuk freelancer dan UMKM: logo,
   data penjual dan pembeli, item dengan jumlah dan harga, diskon, PPN, uang
   muka, jatuh tempo, rekening/QRIS, nomor otomatis, terbilang (pakai ulang
   `terbilang`), mata uang rupiah atau lainnya. Data usaha disimpan di
   perangkat, unduh PDF. Pasangan dari Kwitansi.
-- [ ] **Daftar Hadir & Jadwal Piket** (`#/daftar-hadir`): daftar hadir dari
+- [x] **Daftar Hadir & Jadwal Piket** (`#/daftar-hadir`): daftar hadir dari
   daftar nama (tempel atau CSV) dengan kolom tanggal/tanda tangan, dan jadwal
   piket yang membagi nama ke hari secara rata atau acak. Judul, logo, dan
   ukuran kertas bisa diatur, unduh PDF atau Excel.

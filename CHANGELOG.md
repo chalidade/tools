@@ -3,6 +3,14 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-06 — Teks di foto & cetak usaha
+
+Tiga tool baru; total sekarang **195 tools**.
+
+- **Tulis Teks di Foto & Meme** (`/teks-foto/`): beberapa kotak teks yang digeser langsung di foto, dengan ukuran, warna, garis tepi tebal gaya meme, bayangan, latar teks, huruf besar, dan templat meme atas/bawah. Hanya foto milik pengguna, tanpa gambar meme bawaan; hasil JPG/PNG pada ukuran asli (maks. 4096 px).
+- **Invoice** (`/invoice/`): faktur PDF untuk freelancer dan UMKM dengan logo, data penjual dan pembeli, item, diskon (Rp atau %), PPN, uang muka, jatuh tempo, rekening dan QRIS, nomor otomatis (INV-2026-0001) yang naik setiap "Invoice berikutnya", terbilang dari Terbilang untuk rupiah, dan mata uang lain. Data usaha, logo dan QRIS tersimpan di perangkat.
+- **Daftar Hadir & Jadwal Piket** (`/daftar-hadir/`): daftar hadir dari nama yang ditempel atau CSV dengan kolom tanggal (harian, mingguan, atau kosong) dan jadwal piket yang membagi nama ke hari secara rata (bergiliran) atau acak, tanpa orang yang sama dua kali sehari. Judul, logo, dan ukuran kertas (A4/F4/Letter) bisa diatur; unduh PDF atau Excel.
+
 ## 2026-12-05 — Stiker, kalender & edit foto
 
 Tiga tool baru; total sekarang **192 tools**.

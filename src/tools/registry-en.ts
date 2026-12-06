@@ -573,6 +573,25 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'Is my photo uploaded?', a: 'No. The background-removal model runs on your device; the photo never goes to a server.' },
     ],
   },
+  'teks-foto': {
+    title: 'Add Text to Photo & Meme Maker',
+    description: 'Put text on your photo: several draggable boxes with size, colour, thick meme-style outline, shadow and a text plate. Download JPG or PNG.',
+    formats: 'JPG / PNG / WebP → JPG / PNG',
+    keywords: ['text on photo', 'meme maker', 'caption', 'add text to image', 'impact font', 'outline text'],
+    faq: [{ q: 'Does it include meme images?', a: 'No. You use your own photo; the tool only adds text. The photo is never uploaded.' }],
+  },
+  invoice: {
+    title: 'Invoice Maker',
+    description: 'Make a PDF invoice for freelancers and small businesses: logo, items, discount, tax, down payment, due date, bank details/QRIS, automatic numbering and amount in words.',
+    formats: 'Form → PDF',
+    keywords: ['invoice', 'bill', 'freelancer', 'small business', 'tax', 'vat', 'down payment', 'due date', 'qris', 'pdf'],
+  },
+  'daftar-hadir': {
+    title: 'Attendance Sheet & Duty Roster',
+    description: 'Make an attendance sheet from a list of names (paste or CSV) with date columns, and a duty roster that spreads names over the days evenly or shuffled. Download PDF or Excel.',
+    formats: 'Names → PDF / Excel',
+    keywords: ['attendance', 'sign-in sheet', 'duty roster', 'roster', 'class list', 'meeting', 'csv', 'excel', 'pdf'],
+  },
   kalender: {
     title: 'Printable Calendar',
     description: 'A full-year or monthly calendar (A4/A3, portrait/landscape) with Indonesian public holidays and joint leave, Hijri dates, Javanese pasaran and your own logo. Download a PDF.',
