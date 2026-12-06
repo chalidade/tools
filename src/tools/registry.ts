@@ -2981,6 +2981,21 @@ const ALL_TOOLS: Tool[] = [
       { q: 'Apakah ini skor resmi?', a: 'Bukan. Ini alat latihan; setiap lembaga punya norma penilaian sendiri. Riwayat latihan hanya tersimpan di perangkatmu.' },
     ],
   },
+  {
+    slug: 'latihan-psikotes',
+    category: 'productivity',
+    keywords: ['psikotes', 'latihan psikotes', 'soal psikotes', 'tes potensi akademik', 'tpa', 'deret angka', 'deret huruf', 'sinonim', 'antonim', 'analogi', 'silogisme', 'pola gambar', 'cpns', 'bumn', 'rekrutmen', 'tes kerja', 'aptitude test'],
+    title: 'Latihan Soal Psikotes',
+    description: 'Deret angka dan huruf, sinonim, antonim, analogi, silogisme, hitung cepat, dan pola gambar. Soal diacak tiap sesi, ada timer per subtes dan pembahasan tiap jawaban.',
+    icon: Puzzle,
+    formats: 'Soal → Skor & pembahasan',
+    badge: 'Baru',
+    component: lazy(() => import('./latihan-psikotes/LatihanPsikotes')),
+    faq: [
+      { q: 'Apakah soalnya sama dengan psikotes sungguhan?', a: 'Jenisnya sama (deret, padanan kata, analogi, silogisme, hitung, pola gambar), tapi semua soal buatan sendiri dan dibuat ulang tiap sesi, jadi bisa latihan berkali-kali.' },
+      { q: 'Kenapa tidak ada skor IQ?', a: 'Skor IQ butuh tes baku dan norma populasi. Di sini kamu mendapat jumlah benar, waktu, dan pembahasan, yang lebih berguna untuk latihan.' },
+    ],
+  },
 ]
 
 // Landing pages for the events people make twibbons for. Same tool, opened

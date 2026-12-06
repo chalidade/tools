@@ -1395,6 +1395,16 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'Is this an official score?', a: 'No. It is a practice tool; every organisation has its own norms. Your history stays on your device.' },
     ],
   },
+  'latihan-psikotes': {
+    title: 'Aptitude Test Practice',
+    description: 'Number and letter series, synonyms, antonyms, analogies, syllogisms, quick arithmetic and figure patterns. New questions every session, a timer per subtest and an explanation for every answer.',
+    formats: 'Questions → Score & explanations',
+    keywords: ['aptitude test', 'psychometric test', 'number series', 'letter series', 'synonyms', 'antonyms', 'analogies', 'syllogism', 'figure pattern', 'job test', 'practice'],
+    faq: [
+      { q: 'Are these the real test questions?', a: 'They are the same kinds (series, word meaning, analogies, syllogisms, arithmetic, figure patterns), but every question is our own and made fresh each session.' },
+      { q: 'Why is there no IQ score?', a: 'An IQ score needs a standardised test and population norms. You get right answers, time and explanations, which help more when practising.' },
+    ],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
