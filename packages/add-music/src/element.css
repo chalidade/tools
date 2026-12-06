@@ -1,0 +1,3 @@
+/* Styles for <add-music-to-video>'s Shadow DOM: the shared base plus this tool's classes. */
+@import "../../_shared/base.css";
+@source "../../../src/tools/add-music";

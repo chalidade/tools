@@ -1,10 +1,11 @@
 # Paket: tools yang bisa dipasang di situs lain
 
 Setiap folder di sini adalah satu tool yang dikemas sebagai paket npm, supaya
-orang lain bisa memasangnya di website mereka. Semua 128 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
+orang lain bisa memasangnya di website mereka. Semua 135 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
 
 | Paket | Elemen | Status |
 | --- | --- | --- |
+| [`@chalidade/add-music`](./add-music) | `<add-music-to-video>` | siap terbit (0.1.0) |
 | [`@chalidade/arah-kiblat`](./arah-kiblat) | `<qibla-direction>` | siap terbit (0.1.0) |
 | [`@chalidade/audio-recorder`](./audio-recorder) | `<audio-recorder>` | terbit (0.1.0) |
 | [`@chalidade/barcode`](./barcode) | `<barcode-generator>` | siap terbit (0.1.0) |
@@ -18,11 +19,14 @@ orang lain bisa memasangnya di website mereka. Semua 128 tool di bawah sudah pun
 | [`@chalidade/cicilan`](./cicilan) | `<loan-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/color-picker`](./color-picker) | `<color-picker>` | siap terbit (0.1.0) |
 | [`@chalidade/compress-audio`](./compress-audio) | `<compress-audio>` | siap terbit (0.1.0) |
+| [`@chalidade/compress-gif`](./compress-gif) | `<compress-gif>` | siap terbit (0.1.0) |
 | [`@chalidade/compress-image`](./compress-image) | `<compress-image>` | terbit (0.1.0) |
+| [`@chalidade/compress-office`](./compress-office) | `<compress-office>` | siap terbit (0.1.0) |
 | [`@chalidade/compress-pdf`](./compress-pdf) | `<compress-pdf>` | terbit (0.1.0) |
 | [`@chalidade/compress-video`](./compress-video) | `<compress-video>` | siap terbit (0.1.0) |
 | [`@chalidade/convert-excel`](./convert-excel) | `<convert-excel>` | siap terbit (0.1.0) |
 | [`@chalidade/convert-image`](./convert-image) | `<convert-image>` | siap terbit (0.1.0) |
+| [`@chalidade/convert-video`](./convert-video) | `<convert-video>` | siap terbit (0.1.0) |
 | [`@chalidade/cron`](./cron) | `<cron-explainer>` | siap terbit (0.1.0) |
 | [`@chalidade/crop-resize-image`](./crop-resize-image) | `<crop-resize-image>` | siap terbit (0.1.0) |
 | [`@chalidade/csv-json`](./csv-json) | `<csv-json>` | siap terbit (0.1.0) |
@@ -37,6 +41,7 @@ orang lain bisa memasangnya di website mereka. Semua 128 tool di bawah sudah pun
 | [`@chalidade/extract-frames`](./extract-frames) | `<extract-frames>` | siap terbit (0.1.0) |
 | [`@chalidade/favicon-generator`](./favicon-generator) | `<favicon-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/fill-pdf`](./fill-pdf) | `<fill-pdf>` | siap terbit (0.1.0) |
+| [`@chalidade/foto-ke-video`](./foto-ke-video) | `<photo-slideshow>` | siap terbit (0.1.0) |
 | [`@chalidade/gaji-bersih`](./gaji-bersih) | `<take-home-pay>` | siap terbit (0.1.0) |
 | [`@chalidade/gif-mp4`](./gif-mp4) | `<gif-mp4>` | siap terbit (0.1.0) |
 | [`@chalidade/grid-instagram`](./grid-instagram) | `<instagram-grid>` | siap terbit (0.1.0) |
@@ -68,6 +73,7 @@ orang lain bisa memasangnya di website mereka. Semua 128 tool di bawah sudah pun
 | [`@chalidade/merge-pdf`](./merge-pdf) | `<merge-pdf>` | terbit (0.1.0) |
 | [`@chalidade/metronome`](./metronome) | `<web-metronome>` | terbit (0.1.0) |
 | [`@chalidade/minify`](./minify) | `<code-minifier>` | siap terbit (0.1.0) |
+| [`@chalidade/mockup`](./mockup) | `<screenshot-mockup>` | siap terbit (0.1.0) |
 | [`@chalidade/notes`](./notes) | `<markdown-notes>` | siap terbit (0.1.0) |
 | [`@chalidade/ocr`](./ocr) | `<image-to-text>` | kit saja |
 | [`@chalidade/organize-pdf`](./organize-pdf) | `<organize-pdf>` | siap terbit (0.1.0) |
@@ -97,6 +103,7 @@ orang lain bisa memasangnya di website mereka. Semua 128 tool di bawah sudah pun
 | [`@chalidade/regex`](./regex) | `<regex-tester>` | siap terbit (0.1.0) |
 | [`@chalidade/remove-background`](./remove-background) | `<remove-background>` | siap terbit (0.1.0) |
 | [`@chalidade/remove-object`](./remove-object) | `<remove-object>` | kit saja |
+| [`@chalidade/scan`](./scan) | `<document-scanner>` | siap terbit (0.1.0) |
 | [`@chalidade/screen-recorder`](./screen-recorder) | `<screen-recorder>` | terbit (0.1.1) |
 | [`@chalidade/sensor-foto`](./sensor-foto) | `<censor-photo>` | siap terbit (0.1.0) |
 | [`@chalidade/sign-pdf`](./sign-pdf) | `<sign-pdf>` | terbit (0.1.0) |
