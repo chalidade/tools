@@ -2965,6 +2965,22 @@ const ALL_TOOLS: Tool[] = [
       { q: 'Bisa membagi jadwal piket secara acak?', a: 'Bisa. Pilih "Jadwal piket", pilih hari, lalu "Rata, acak". Setiap hari dapat jumlah orang yang hampir sama; tekan "Acak ulang" untuk susunan lain.' },
     ],
   },
+  {
+    slug: 'kraepelin',
+    category: 'productivity',
+    keywords: ['kraepelin', 'pauli', 'tes koran', 'tes kraepelin', 'tes pauli', 'psikotes', 'latihan psikotes', 'tes kerja', 'rekrutmen', 'cpns', 'bumn', 'tes penjumlahan', 'panker', 'tianker', 'janker', 'hanker'],
+    title: 'Latihan Tes Kraepelin / Pauli',
+    description: 'Latihan tes koran: jumlahkan angka bersebelahan dan ketik digit terakhirnya, kolom pindah otomatis tiap 10–30 detik. Hasil berupa grafik dan penjelasan kecepatan, ketelitian, keajegan, dan ketahanan.',
+    icon: Brain,
+    formats: 'Latihan → Grafik',
+    badge: 'Baru',
+    component: lazy(() => import('./kraepelin/Kraepelin')),
+    faq: [
+      { q: 'Apa beda tes Kraepelin dan Pauli?', a: 'Sama-sama menjumlahkan dua angka bersebelahan. Kraepelin dikerjakan dari bawah ke atas dengan kolom pendek dan pindah kolom tiap belasan detik; Pauli dari atas ke bawah dan biasanya lebih lama.' },
+      { q: 'Apa itu panker, tianker, janker, dan hanker?', a: 'Kecepatan (rata-rata jawaban per kolom), ketelitian (jumlah salah), keajegan (seberapa rata grafiknya), dan ketahanan (apakah grafik turun menjelang akhir).' },
+      { q: 'Apakah ini skor resmi?', a: 'Bukan. Ini alat latihan; setiap lembaga punya norma penilaian sendiri. Riwayat latihan hanya tersimpan di perangkatmu.' },
+    ],
+  },
 ]
 
 // Landing pages for the events people make twibbons for. Same tool, opened

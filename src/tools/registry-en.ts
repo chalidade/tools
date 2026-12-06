@@ -1385,6 +1385,16 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'Can the roster be random?', a: 'Yes. Choose "Duty roster", pick the days, then "Even, random". Each day gets almost the same number of people; "Shuffle again" gives another arrangement.' },
     ],
   },
+  kraepelin: {
+    title: 'Kraepelin / Pauli Test Practice',
+    description: 'Practise the addition test used in Indonesian job and civil-service hiring: add neighbouring digits, type the last digit, and move columns every 10–30 seconds. Get a graph and your speed, accuracy, steadiness and endurance.',
+    formats: 'Practice → Graph',
+    keywords: ['kraepelin', 'pauli', 'addition test', 'psychometric test', 'aptitude test', 'job test', 'practice'],
+    faq: [
+      { q: 'What is the difference between Kraepelin and Pauli?', a: 'Both add neighbouring digits. Kraepelin goes bottom to top with short columns changed every few seconds; Pauli goes top to bottom and usually runs longer.' },
+      { q: 'Is this an official score?', a: 'No. It is a practice tool; every organisation has its own norms. Your history stays on your device.' },
+    ],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
