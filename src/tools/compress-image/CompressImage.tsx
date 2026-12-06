@@ -55,10 +55,13 @@ const TARGET_OPTIONS = [0, 50, 100, 200, 500, 1024]
  * forms (CPNS, job portals, school sites) that ask for a JPG under a limit.
  */
 const VARIANT_OPTS: Record<string, Partial<ImageOptions>> = {
+  'compress-photo-20kb': { format: 'jpeg', targetKB: 20 },
   'compress-photo-50kb': { format: 'jpeg', targetKB: 50 },
   'compress-photo-100kb': { format: 'jpeg', targetKB: 100 },
   'compress-photo-200kb': { format: 'jpeg', targetKB: 200 },
+  'compress-photo-300kb': { format: 'jpeg', targetKB: 300 },
   'compress-photo-500kb': { format: 'jpeg', targetKB: 500 },
+  'compress-photo-1mb': { format: 'jpeg', targetKB: 1024 },
   'compress-jpg': { format: 'jpeg', quality: 0.75 },
   'compress-png': { format: 'same', quality: 0.75 },
 }

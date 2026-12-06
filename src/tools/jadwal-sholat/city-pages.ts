@@ -8,3 +8,8 @@ export const citySlug = (name: string) => `jadwal-sholat-${cityName(name).toLowe
 
 /** Every city in the list, as it is named there, with its page's slug. */
 export const CITY_PAGES: { name: string; slug: string }[] = (cityData as [string, number, number, number][]).map(([name]) => ({ name, slug: citySlug(name) }))
+
+/** The address of a city's Ramadan timetable page: imsakiyah-bandar-lampung. */
+export const imsakiyahSlug = (name: string) => `imsakiyah-${cityName(name).toLowerCase().replace(/\s+/g, '-')}`
+
+export const IMSAKIYAH_PAGES: { name: string; slug: string }[] = CITY_PAGES.map(({ name }) => ({ name, slug: imsakiyahSlug(name) }))

@@ -9,6 +9,7 @@
 // make every answer true for the tool as it is today.
 
 import type { Lang } from '@/lib/i18n'
+import { IMSAKIYAH_PAGES, cityName } from '@/tools/jadwal-sholat/city-pages'
 
 type Faq = { q: string; a: string }
 type Copy = { title?: string; faq?: Faq[] }
@@ -217,4 +218,40 @@ export const SEO_COPY: Record<string, Partial<Record<Lang, Copy>>> = {
 
 export function seoCopy(slug: string, lang: Lang): Copy | undefined {
   return SEO_COPY[slug]?.[lang]
+}
+
+// Seasonal pages: titles in the words of the search ("kalender 2027 pdf",
+// "jadwal imsakiyah bandung 2027"), not "<tool> Online Gratis".
+Object.assign(SEO_COPY, {
+  kalender: {
+    id: { title: 'Kalender 2027 Lengkap dengan Libur Nasional & Cuti Bersama' },
+    en: { title: 'Indonesia Calendar 2027 with Public Holidays — Printable' },
+  },
+  'kalender-2027': {
+    id: { title: 'Kalender 2027 Lengkap & Tanggal Merah — Siap Cetak PDF' },
+    en: { title: 'Indonesia 2027 Calendar with Holidays — Printable PDF' },
+  },
+  'libur-nasional-2027': {
+    id: { title: 'Libur Nasional & Cuti Bersama 2027 (SKB 3 Menteri)' },
+    en: { title: 'Indonesia Public Holidays 2027 — Full List' },
+  },
+  'cuti-bersama-2027': {
+    id: { title: 'Cuti Bersama 2027: Jadwal Lengkap SKB 3 Menteri' },
+    en: { title: 'Indonesia Joint Leave Days (Cuti Bersama) 2027' },
+  },
+  'long-weekend-2027': {
+    id: { title: 'Long Weekend 2027 & Hari Kejepit — Rencana Libur' },
+    en: { title: 'Indonesia Long Weekends 2027 & Bridge Days' },
+  },
+  imsakiyah: {
+    id: { title: 'Jadwal Imsakiyah Ramadan 2027 (1448 H) — Cetak & Gambar' },
+    en: { title: 'Ramadan 2027 Timetable for Indonesia — Imsak & Iftar' },
+  },
+} satisfies Record<string, Partial<Record<Lang, Copy>>>)
+for (const { name, slug } of IMSAKIYAH_PAGES) {
+  const city = cityName(name)
+  SEO_COPY[slug] = {
+    id: { title: `Jadwal Imsakiyah ${city} 2027 — Ramadan 1448 H` },
+    en: { title: `${city} Ramadan Timetable 2027 — Imsak & Iftar` },
+  }
 }
