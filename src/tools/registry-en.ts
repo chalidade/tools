@@ -1333,6 +1333,17 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'How do I get the photos out of a PDF?', a: 'Open the PDF; every embedded image is listed. Download them one by one or all as a ZIP, at original quality.' },
     ],
   },
+  'cetak-ktp': {
+    title: 'Print ID Card at Real Size',
+    description: 'Photograph the front and back of an ID card; it is straightened and laid out on A4 at the card’s real size, like a photocopy. Black & white, several copies and a watermark optional.',
+    formats: 'Photo → A4 PDF',
+    keywords: ['print id card', 'id card copy', 'photocopy id', 'actual size', 'driving licence', 'a4', 'pdf'],
+    faq: [
+      { q: 'Why does the printed card come out smaller or bigger?', a: 'The printer is set to "Fit to page". Print at 100% or "Actual size" so the card comes out at 85.6 × 54 mm.' },
+      { q: 'Does it work for a driving licence or other cards?', a: 'Yes. Any card the size of a bank card (ID-1) works.' },
+      { q: 'Is my ID photo uploaded?', a: 'No. The photo is straightened and the PDF is made on your device.' },
+    ],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.

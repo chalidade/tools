@@ -2882,6 +2882,22 @@ const ALL_TOOLS: Tool[] = [
       { q: 'Bagaimana menghapus nama penulis dari file Word atau PDF?', a: 'Buka filenya, lihat metadata yang ditemukan, lalu klik hapus dan unduh. Semua diproses di perangkatmu.' },
     ],
   },
+  {
+    slug: 'cetak-ktp',
+    category: 'media',
+    keywords: ['cetak ktp', 'print ktp', 'fotokopi ktp', 'ktp ukuran asli', 'ktp a4', 'ktp bolak balik', 'sim', 'npwp', 'bpjs', 'kartu', 'scan ktp', 'id card', 'pdf'],
+    title: 'Cetak KTP Ukuran Asli',
+    description: 'Foto KTP depan dan belakang, diluruskan otomatis, lalu disusun di A4 seukuran kartu asli seperti fotokopi. Bisa hitam-putih, beberapa salinan, dan watermark.',
+    icon: IdCard,
+    formats: 'Foto → PDF A4',
+    badge: 'Baru',
+    component: lazy(() => import('./cetak-ktp/CetakKtp')),
+    faq: [
+      { q: 'Kenapa hasil cetaknya lebih kecil atau lebih besar dari KTP asli?', a: 'Printer diatur "Sesuaikan halaman". Cetak dengan skala 100% atau "Ukuran sebenarnya", supaya kartu keluar 85,6 × 54 mm.' },
+      { q: 'Bisa untuk SIM, NPWP, atau kartu BPJS?', a: 'Bisa. Semua kartu itu seukuran kartu ATM (ID-1), sama seperti KTP.' },
+      { q: 'Apakah foto KTP saya di-upload?', a: 'Tidak. Foto diluruskan dan PDF dibuat di perangkatmu sendiri.' },
+    ],
+  },
 ]
 
 // Landing pages for the events people make twibbons for. Same tool, opened
