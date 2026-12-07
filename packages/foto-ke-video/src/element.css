@@ -1,0 +1,3 @@
+/* Styles for <photo-slideshow>'s Shadow DOM: the shared base plus this tool's classes. */
+@import "../../_shared/base.css";
+@source "../../../src/tools/foto-ke-video";

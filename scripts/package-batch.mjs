@@ -6,13 +6,15 @@
 // (drop internals with `only`), then write the README (packages/_queue/readme.py).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
-import { mkdirSync } from 'node:fs'
+import { mkdirSync, readdirSync } from 'node:fs'
 mkdirSync('/tmp/package-batch', { recursive: true })
 const specs = JSON.parse(readFileSync(process.argv[2], 'utf8'))
 const root = process.cwd()
 // 1. declarations for every source file
 // vite/client declares the `?url` imports (pdf.js worker, qpdf wasm)
-const files = [`${root}/node_modules/vite/client.d.ts`, ...new Set(specs.flatMap((s) => s.sources.map((f) => `${root}/src/${f}.ts`)))]
+// src/types/*.d.ts declares untyped modules (gifenc, …)
+const ambient = readdirSync(`${root}/src/types`).filter((f) => f.endsWith('.d.ts')).map((f) => `${root}/src/types/${f}`)
+const files = [`${root}/node_modules/vite/client.d.ts`, ...ambient, ...new Set(specs.flatMap((s) => s.sources.map((f) => `${root}/src/${f}.ts`)))]
 writeFileSync('/tmp/package-batch/tsconfig.json', JSON.stringify({ compilerOptions: { declaration: true, emitDeclarationOnly: true, skipLibCheck: true, outDir: '/tmp/package-batch/dts', rootDir: `${root}/src`, ignoreDeprecations: '6.0', baseUrl: root, paths: { '@/*': ['src/*'] }, jsx: 'react-jsx', module: 'esnext', moduleResolution: 'bundler', target: 'es2022', lib: ['es2022', 'dom', 'dom.iterable'], strict: true }, files }))
 execFileSync('npx', ['tsc', '-p', '/tmp/package-batch/tsconfig.json'], { stdio: 'inherit' })
 for (const s of specs) {

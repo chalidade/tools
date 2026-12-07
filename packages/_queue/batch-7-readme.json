@@ -1,0 +1,44 @@
+{
+ "convert-video": {
+  "title": "Convert Video Format",
+  "intro": "A video format converter for any website: one `<script>` tag, one element. Drop an MP4, MOV, WebM or MKV video and turn it into another of those formats, optionally smaller (1080p down to 360p) and without sound. When the codecs already fit the new container, the video is copied as it is: fast and with identical quality.",
+  "code": "import { probeMedia, convertVideo, canCopy, targetSize, OUTPUTS, hasWebCodecs } from '@chalidade/convert-video'\n\ntargetSize(1920, 1080, 720) // { width: 1280, height: 720 }\nOUTPUTS.webm.ext // '.webm'\n\nif (hasWebCodecs()) {\n  const info = await probeMedia(videoFile)\n  canCopy(info, 'mov', 0) // true for an H.264 + AAC MP4: no re-encoding\n  const blob = await convertVideo(\n    videoFile,\n    info,\n    { out: 'mov', resolution: 0, quality: 'high', keepAudio: true },\n    (p) => console.log(Math.round(p * 100) + '%'),\n    (cancel) => {}, // call cancel() to stop\n  )\n}",
+  "notes": "\nMP4 and MOV only keep H.264/HEVC video with AAC/MP3 sound as they are, because VP9 or Opus inside MP4 plays badly on iPhones, WhatsApp and many TVs; anything else is re-encoded. AAC and MP3 sound get Mediabunny's wasm encoder where the browser has none. Needs WebCodecs: check `hasWebCodecs()` first. `targetSize`, `canCopy` and `OUTPUTS` also run in Node.\n"
+ },
+ "compress-gif": {
+  "title": "Compress GIF",
+  "intro": "A GIF compressor for any website: one `<script>` tag, one element. Drop an animated GIF and shrink it by making it narrower, using fewer colours or dropping frames, while transparency and timing stay right.",
+  "code": "import { compressGif, hasImageDecoder } from '@chalidade/compress-gif'\n\nif (hasImageDecoder()) {\n  const { blob, width, height, frames, sourceFrames } = await compressGif(\n    gifFile,\n    { width: 480, colors: 64, every: 2 }, // 0 keeps the width; keep every 2nd frame\n    (stage) => console.log(stage),\n  )\n}",
+  "notes": "\nFrames are decoded with the browser's `ImageDecoder` (Chrome, Edge, Firefox 133+, Safari 26+), so check `hasImageDecoder()` first; it is not available in Node. A dropped frame's time is added to the kept one, so the animation keeps its speed. Encoding uses gifenc.\n"
+ },
+ "add-music": {
+  "title": "Add Music to Video",
+  "intro": "Put background music under a video, on any website: one `<script>` tag, one element. Drop a video and a song, pick where the song starts, set both volumes, loop it, fade it in and out, and let it dip automatically when someone talks. The result is an MP4 with the picture copied as it is.",
+  "code": "import { probeMedia, addMusic, hasWebCodecs, FADE_SECONDS } from '@chalidade/add-music'\n\nFADE_SECONDS // 2\n\nif (hasWebCodecs()) {\n  const [info, musicInfo] = await Promise.all([probeMedia(videoFile), probeMedia(songFile)])\n  const mp4 = await addMusic(\n    videoFile, info, songFile, musicInfo,\n    { musicStart: 12, musicVolume: 0.6, originalVolume: 1, loop: true, fade: true, duck: true },\n    (p) => console.log(Math.round(p * 100) + '%'),\n    (cancel) => {}, // call cancel() to stop\n  )\n}",
+  "notes": "\nThe video track is copied without re-encoding; only the sound is mixed and encoded to AAC (with Mediabunny's wasm encoder where the browser has none). `duck` lowers the music while the video's own sound is loud. Needs WebCodecs: check `hasWebCodecs()` first.\n"
+ },
+ "foto-ke-video": {
+  "title": "Photos to Video",
+  "intro": "A photo slideshow maker for any website: one `<script>` tag, one element. Drop some photos and a song and get an MP4 for a story, Reels or TikTok (9:16, 1:1 or 16:9), with a set time per photo, cross-fades and a slow zoom.",
+  "code": "import { decodeImage, makeSlideshow, layersAt, totalSeconds, SIZES, hasWebCodecs } from '@chalidade/foto-ke-video'\n\nconst o = { seconds: 3, fade: 0.5, zoom: 0.1 }\ntotalSeconds(5, o) // 15\nSIZES['9:16'] // [720, 1280]\nlayersAt(3.2, 5, o) // photo 0 at full, photo 1 fading in: alpha 0.4\n\nif (hasWebCodecs()) {\n  const photos = await Promise.all(files.map(decodeImage))\n  const mp4 = await makeSlideshow(\n    { ...o, photos, ratio: '9:16', fps: 30, music: { file: songFile, start: 0, loop: true } },\n    (p) => console.log(Math.round(p * 100) + '%'),\n    () => false, // return true to cancel\n  )\n  photos.forEach((p) => p.close())\n}",
+  "notes": "\nPhotos are drawn to fill the frame (cropped like CSS `cover`) with their EXIF rotation applied; the song fades in briefly and out over the last second. Needs WebCodecs: check `hasWebCodecs()` first. The timing helpers (`layersAt`, `totalSeconds`, `effectiveFade`, `coverSource`, `gainAt`) are pure and also run in Node.\n"
+ },
+ "scan": {
+  "title": "Document Scanner",
+  "intro": "A document scanner for any website: one `<script>` tag, one element. Take a photo of a page with the phone camera or pick one from the gallery: the corners are found for you and can be dragged, the page is straightened, made crisp (colour, grey or black-and-white) and several pages are saved as one PDF.",
+  "code": "import { detectDocument, defaultQuad, outputSize, warpQuad, applyScanMode } from '@chalidade/scan'\n\n// `src` is { data, width, height } RGBA, e.g. from getImageData\nconst corners = detectDocument(src) ?? defaultQuad(src.width, src.height)\nconst { width, height } = outputSize(corners, 2000)\nconst page = warpQuad(src, corners, width, height)\napplyScanMode(page, 'bw') // in place: 'color', 'gray' or 'bw'\n// a 200×150 test picture with a light page from (40,20) to (170,30), (160,130), (30,120):\n// detectDocument → [{ x: 41.5, y: 21.5 }, { x: 168.5, y: 30.5 }, { x: 160.5, y: 128.5 }, { x: 31.5, y: 119.5 }]",
+  "notes": "\nThe geometry (`homography`, `warpQuad`, `detectDocument`, `applyScanMode`) is pure JavaScript on RGBA pixels, with no canvas, so it also runs in Node and in workers. Corners are in the order top-left, top-right, bottom-right, bottom-left. The element saves PDFs with pdf-lib.\n"
+ },
+ "mockup": {
+  "title": "Screenshot Mockup",
+  "intro": "A screenshot mockup maker for any website: one `<script>` tag, one element. Drop a screenshot and put it in a browser window, phone or laptop frame on a solid colour, a gradient or your own picture, with a soft shadow and a set aspect ratio, then save a PNG.",
+  "code": "import { drawMockup, RATIOS } from '@chalidade/mockup'\n\nRATIOS['4:5'] // 0.8\n\nconst shot = await createImageBitmap(screenshotFile)\nconst canvas = document.createElement('canvas')\ndrawMockup(canvas, shot, shot.width, shot.height, {\n  frame: 'browser', // 'phone', 'laptop' or 'none'\n  dark: false,\n  background: '#a3e635,#0ea5e9', // a colour, or a two-stop gradient \"a,b\"\n  backgroundImage: null,\n  backgroundSize: null,\n  transparent: false,\n  shadow: true,\n  padding: 0.08,\n  ratio: '16:9', // or 'auto'\n  url: 'example.com',\n})\ncanvas.toBlob((png) => { /* … */ })",
+  "notes": "\nThe frames are drawn from plain shapes (no brand artwork). `drawMockup` sizes the canvas itself. It needs a 2D canvas, so it runs in browsers (or with an OffscreenCanvas-compatible canvas), not in plain Node.\n"
+ },
+ "compress-office": {
+  "title": "Compress Word, PowerPoint & Excel",
+  "intro": "A Word, PowerPoint and Excel compressor for any website: one `<script>` tag, one element. Drop a DOCX, PPTX or XLSX (or ODT, ODP, ODS) and get the same file back, smaller: the pictures inside are scaled down and re-encoded, while the text and layout stay exactly as they were.",
+  "code": "import { compressOffice, LEVELS, OFFICE_ACCEPT, NotOfficeError } from '@chalidade/compress-office'\n\nLEVELS.medium // { maxSide: 1600, quality: 0.75, colors: 256 }\n\nconst { blob, before, after, pictures } = await compressOffice(file, 'medium', (stage) => console.log(stage))\n// a 30 KB DOCX with no pictures: before 30365, after 432, pictures { found: 0, shrunk: 0 }",
+  "notes": "\nEach picture keeps its name and format, so nothing else in the file has to change; a picture is only replaced when it got smaller. JPEGs are re-encoded, PNGs reduced to a palette with UPNG.js (transparency kept). The rest is re-zipped at the highest DEFLATE level. A file that is not an Office/OpenDocument ZIP throws `NotOfficeError`. Pictures are re-encoded with a canvas, so they need a browser; files without pictures also work in Node. Use `OFFICE_ACCEPT` as a file input's `accept`.\n"
+ }
+}

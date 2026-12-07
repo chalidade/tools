@@ -582,6 +582,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'DOCX / PPTX / XLSX → sama, lebih kecil',
     badge: 'Baru',
     component: lazy(() => import('./compress-office/CompressOffice')),
+    package: { name: '@chalidade/compress-office', element: 'compress-office', dir: 'compress-office', published: false },
     faq: [
       { q: 'Kenapa file PowerPoint atau Word saya besar sekali?', a: 'Hampir selalu karena foto di dalamnya: foto dari HP disimpan dengan resolusi penuh (4000 px atau lebih) meski tampil kecil di slide. Tool ini mengecilkan foto itu ke ukuran yang wajar tanpa mengubah posisinya.' },
       { q: 'Apakah isi dan format dokumen berubah?', a: 'Tidak. Teks, tata letak, animasi, dan ukuran gambar di halaman tetap; hanya resolusi dan kompresi gambarnya yang dikurangi.' },
@@ -1203,6 +1204,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'MP4 / MOV / WebM / MKV ⇄ MP4 / WebM / MOV / MKV',
     badge: 'Baru',
     component: lazy(() => import('./convert-video/ConvertVideo')),
+    package: { name: '@chalidade/convert-video', element: 'convert-video', dir: 'convert-video', published: false },
     faq: [
       { q: 'Kenapa MOV ke MP4 di sini cepat sekali?', a: 'Video dari iPhone dan kamera biasanya sudah H.264/HEVC, codec yang juga dipakai MP4. Isinya cukup dipindah ke wadah MP4 tanpa encode ulang, jadi selesai dalam hitungan detik dan kualitasnya sama persis.' },
       { q: 'Bisa mengecilkan resolusi sekalian?', a: 'Bisa. Pilih 1080p, 720p, 480p, atau 360p; videonya lalu di-encode ulang dengan kualitas yang kamu pilih.' },
@@ -1420,6 +1422,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'GIF → GIF',
     badge: 'Baru',
     component: lazy(() => import('./compress-gif/CompressGif')),
+    package: { name: '@chalidade/compress-gif', element: 'compress-gif', dir: 'compress-gif', published: false },
     faq: [
       { q: 'Cara paling ampuh mengecilkan GIF?', a: 'Kecilkan lebarnya dulu (mis. 320 px), lalu kurangi warna ke 64. Mengambil ½ frame juga memangkas ukuran hampir separuh, dengan gerakan sedikit kurang halus.' },
       { q: 'Apakah file saya di-upload?', a: 'Tidak. Semua proses berjalan di browsermu.' },
@@ -1624,6 +1627,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Video + Musik → MP4',
     badge: 'Baru',
     component: lazy(() => import('./add-music/AddMusic')),
+    package: { name: '@chalidade/add-music', element: 'add-music-to-video', dir: 'add-music', published: false },
   },
   {
     slug: 'merge-audio',
@@ -2355,6 +2359,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Screenshot → PNG mockup',
     badge: 'Baru',
     component: lazy(() => import('./mockup/Mockup')),
+    package: { name: '@chalidade/mockup', element: 'screenshot-mockup', dir: 'mockup', published: false },
   },
   {
     slug: 'surat',
@@ -2390,6 +2395,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Foto → PDF',
     badge: 'Baru',
     component: lazy(() => import('./scan/Scan')),
+    package: { name: '@chalidade/scan', element: 'document-scanner', dir: 'scan', published: false },
   },
   {
     slug: 'ocr',
@@ -2580,6 +2586,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Foto + musik → MP4',
     badge: 'Baru',
     component: lazy(() => import('./foto-ke-video/FotoKeVideo')),
+    package: { name: '@chalidade/foto-ke-video', element: 'photo-slideshow', dir: 'foto-ke-video', published: false },
     faq: [
       { q: 'Bagaimana membuat video dari foto untuk status WhatsApp?', a: 'Tarik foto-fotomu, urutkan, pilih rasio 9:16, tambahkan lagu bila mau, lalu buat video MP4. Semuanya diproses di perangkatmu.' },
     ],
