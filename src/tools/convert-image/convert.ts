@@ -1,7 +1,7 @@
 // Converts pictures between formats in the browser: decode (HEIC via wasm,
 // everything else with the browser), draw, encode. Nothing is uploaded.
 
-import { canvasBlob, decodeImage, newCanvas } from '@/lib/image'
+import { canvasBlob, decodeImage, isSvg, newCanvas } from '@/lib/image'
 import { decodeHeic, isHeic } from './heic'
 
 export type Target = 'image/jpeg' | 'image/png' | 'image/webp'
@@ -18,9 +18,15 @@ export interface Converted {
   height: number
 }
 
-/** PNG/WebP/AVIF/HEIC/… → the chosen format. JPG has no transparency, so it is flattened onto white. */
-export async function convertImage(file: File, target: Target, quality: number): Promise<Converted> {
-  const canvas = await draw(file)
+/** Longest side an SVG is rendered at; bigger canvases fail on phones. */
+const MAX_SIDE = 8192
+
+/**
+ * PNG/WebP/AVIF/HEIC/… → the chosen format. JPG has no transparency, so it is flattened onto white.
+ * `svgScale` multiplies an SVG's own size: it is a vector, so it is drawn again sharp at that size.
+ */
+export async function convertImage(file: File, target: Target, quality: number, svgScale = 1): Promise<Converted> {
+  const canvas = await draw(file, svgScale)
   if (target === 'image/jpeg') {
     const flat = newCanvas(canvas.width, canvas.height)
     const ctx = flat.getContext('2d')!
@@ -35,7 +41,7 @@ export async function convertImage(file: File, target: Target, quality: number):
   return { blob, width: canvas.width, height: canvas.height }
 }
 
-async function draw(file: File) {
+async function draw(file: File, svgScale: number) {
   if (isHeic(file)) {
     const pixels = await decodeHeic(file)
     const canvas = newCanvas(pixels.width, pixels.height)
@@ -44,7 +50,8 @@ async function draw(file: File) {
   }
   const img = await decodeImage(file)
   try {
-    const canvas = newCanvas(img.width, img.height)
+    const scale = isSvg(file) ? Math.min(svgScale, MAX_SIDE / Math.max(img.width, img.height, 1)) : 1
+    const canvas = newCanvas(Math.max(1, Math.round(img.width * scale)), Math.max(1, Math.round(img.height * scale)))
     canvas.getContext('2d')!.drawImage(img.source, 0, 0, canvas.width, canvas.height)
     return canvas
   } finally {
