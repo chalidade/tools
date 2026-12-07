@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-195 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+198 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -173,6 +173,9 @@ Each reader opens the other three formats too.
 - [Photo Text & Meme Maker](https://lab.covatom.com/teks-foto/): several draggable text boxes on your own photo with meme-style outline, shadow and text plate, saved at full size
 - [Invoice](https://lab.covatom.com/invoice/): PDF invoice with logo, items, discount, tax, down payment, due date, bank details and QRIS, automatic numbering and amount in words (pdf-lib)
 - [Attendance Sheet & Duty Roster](https://lab.covatom.com/daftar-hadir/): attendance sheet with date columns from pasted or CSV names, and an even or shuffled duty roster; PDF or Excel
+- [Kraepelin / Pauli Test Practice](https://lab.covatom.com/kraepelin/): digit-addition columns that change every few seconds, bottom-to-top (Kraepelin) or top-to-bottom (Pauli); speed, accuracy, steadiness and endurance chart, history on your device
+- [Aptitude Test Practice](https://lab.covatom.com/latihan-psikotes/): number and letter series, synonyms, antonyms, analogies, syllogisms, quick maths and figure patterns, shuffled, timed, with explanations (no IQ score)
+- [Big Five Personality Test](https://lab.covatom.com/big-five/): the 50-item IPIP set, five dimensions with a chart; for self-knowledge only
 - [Printable Calendar](https://lab.covatom.com/kalender/): full-year or monthly vector PDF (A4/A3, portrait/landscape), national holidays and joint leave from the SKB (2027 included), optional Hijri days and Javanese pasaran, your own logo in the header
 - [Date Calculator](https://lab.covatom.com/date-calculator/): exact age, days between dates, working days with bundled Indonesian public holidays, add/subtract time
 - [Prayer Times](https://lab.covatom.com/jadwal-sholat/): daily and monthly times from a bundled city list or GPS, computed from the sun's position (Kemenag angles: Fajr 20°, Isha 18°, Asr 1×, 2-minute margin), printable; no API

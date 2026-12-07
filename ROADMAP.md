@@ -713,20 +713,20 @@ buatan sendiri dan diacak, skor disimpan hanya di perangkat. Jangan pernah
 menampilkan "skor IQ": tanpa soal baku dan norma populasi, angka itu
 menyesatkan.
 
-- [ ] **Latihan Tes Kraepelin / Pauli** (`#/kraepelin`): kolom angka acak,
+- [x] **Latihan Tes Kraepelin / Pauli** (`#/kraepelin`): kolom angka acak,
   jumlahkan dua angka bersebelahan dan tulis digit terakhirnya, pindah kolom
   tiap 15–30 detik (bisa diatur), mode Kraepelin (dari bawah ke atas) dan
   Pauli (dari atas ke bawah). Input dengan papan angka besar di HP. Hasil:
   grafik jumlah per kolom, kecepatan, ketelitian (salah), keajegan (naik turun
   grafik), dan ketahanan, dengan penjelasan arti tiap aspek. Riwayat latihan
   di perangkat.
-- [ ] **Latihan Soal Psikotes** (`#/latihan-psikotes`): deret angka dan
+- [x] **Latihan Soal Psikotes** (`#/latihan-psikotes`): deret angka dan
   huruf, padanan/sinonim/antonim kata, analogi, silogisme, hitung cepat, dan
   pola gambar (dibuat prosedural). Soal dibangkitkan atau dari bank soal
   buatan sendiri di satu file data, diacak tiap sesi, dengan timer per
   subtes, pembahasan tiap jawaban, dan skor benar/salah serta waktu. Bukan
   skor IQ.
-- [ ] **Tes Kepribadian Big Five** (`#/big-five`): butir IPIP (domain
+- [x] **Tes Kepribadian Big Five** (`#/big-five`): butir IPIP (domain
   publik; sebut sumbernya, pakai versi 50 butir) dengan terjemahan Indonesia
   kita sendiri, skala 1–5, hasil lima dimensi (keterbukaan, kehati-hatian,
   ekstraversi, keramahan, stabilitas emosi) dengan grafik dan penjelasan.

@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **195 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **198 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -188,6 +188,9 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Tulis Teks di Foto & Meme | [`/teks-foto/`](https://lab.covatom.com/id/teks-foto/) | Beberapa kotak teks yang bisa digeser di fotomu sendiri: ukuran, warna, garis tepi tebal gaya meme, bayangan, latar teks, templat meme atas/bawah. Unduh JPG/PNG pada ukuran asli. |
 | Invoice | [`/invoice/`](https://lab.covatom.com/id/invoice/) | Invoice PDF untuk freelancer dan UMKM: logo, item, diskon, PPN, uang muka, jatuh tempo, rekening/QRIS, nomor otomatis, dan terbilang (pdf-lib). |
 | Daftar Hadir & Jadwal Piket | [`/daftar-hadir/`](https://lab.covatom.com/id/daftar-hadir/) | Daftar hadir dengan kolom tanggal dari nama yang ditempel atau CSV, dan jadwal piket yang membagi nama ke hari secara rata atau acak. Unduh PDF atau Excel. |
+| Latihan Tes Kraepelin / Pauli | [`/kraepelin/`](https://lab.covatom.com/id/kraepelin/) | Latihan tes koran: kolom angka acak dijumlahkan berpasangan dan digit terakhirnya diketik, kolom berganti tiap 15–30 detik, arah Kraepelin (bawah ke atas) atau Pauli (atas ke bawah). Hasil: grafik per kolom, kecepatan, ketelitian, keajegan, ketahanan, dan riwayat di perangkat. |
+| Latihan Soal Psikotes | [`/latihan-psikotes/`](https://lab.covatom.com/id/latihan-psikotes/) | Deret angka dan huruf, sinonim, antonim, analogi, silogisme, hitung cepat, dan pola gambar yang diacak tiap sesi, dengan timer per subtes, pembahasan, dan skor benar/salah. Bukan skor IQ. |
+| Tes Kepribadian Big Five | [`/big-five/`](https://lab.covatom.com/id/big-five/) | 50 butir IPIP (domain publik, terjemahan sendiri) menjadi lima dimensi dengan grafik dan penjelasan. Untuk mengenal diri, bukan diagnosis atau alat seleksi. |
 | Kalender Siap Cetak | [`/kalender/`](https://lab.covatom.com/id/kalender/) | Kalender setahun atau per bulan (PDF vektor, A4/A3, potret/lanskap) dengan libur nasional dan cuti bersama SKB 3 Menteri (2027 sudah ada), tanggal Hijriah, pasaran Jawa, dan logo sendiri di kepala halaman. |
 | Kalkulator Tanggal | [`/date-calculator/`](https://lab.covatom.com/id/date-calculator/) | Umur tepat (tahun, bulan, hari) dan hitung mundur ulang tahun, selisih dua tanggal, jumlah hari kerja dengan libur nasional dan cuti bersama Indonesia 2025–2026 (dibundel sebagai JSON, periksa SKB resmi), serta tambah/kurang hari, minggu, bulan, tahun, atau hari kerja. |
 | Jadwal Sholat | [`/jadwal-sholat/`](https://lab.covatom.com/id/jadwal-sholat/) | Waktu sholat harian dan sebulan dari daftar kota yang dibundel atau GPS, dihitung dari posisi matahari dengan sudut Kemenag (Subuh 20°, Isya 18°, Asar bayangan 1×, ihtiyat 2 menit), bisa dicetak, tanpa API. |

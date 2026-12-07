@@ -592,6 +592,36 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Names → PDF / Excel',
     keywords: ['attendance', 'sign-in sheet', 'duty roster', 'roster', 'class list', 'meeting', 'csv', 'excel', 'pdf'],
   },
+  kraepelin: {
+    title: 'Kraepelin / Pauli Test Practice',
+    description: 'Practise the digit-addition speed test: add two neighbouring digits and type the last digit while the column changes every few seconds. See speed, accuracy, steadiness and endurance.',
+    formats: 'Digits → chart & result',
+    keywords: ['kraepelin test', 'pauli test', 'addition test', 'speed test', 'job test practice', 'aptitude test', 'concentration test', 'digit sums'],
+    faq: [
+      { q: 'Is this the real Kraepelin test?', a: 'No. It is practice with random digit columns, so you get used to it; the result cannot be compared with official test norms.' },
+      { q: 'What is the difference between Kraepelin and Pauli?', a: 'Kraepelin goes up each column from the bottom, Pauli goes down from the top. The sums are the same.' },
+    ],
+  },
+  'latihan-psikotes': {
+    title: 'Aptitude Test Practice',
+    description: 'Practise number and letter series, synonyms, antonyms, word analogies, syllogisms, quick maths and figure patterns. Shuffled every session, with a timer and explanations. Not an IQ score.',
+    formats: 'Questions → score & explanations',
+    keywords: ['aptitude test', 'psychometric test', 'number series', 'letter series', 'syllogism', 'analogy', 'logic test', 'job test practice', 'figure patterns', 'mental arithmetic'],
+    faq: [
+      { q: 'Is there an IQ score?', a: 'No. Without standardised items and population norms an IQ number is misleading. You get the number right and the time.' },
+      { q: 'Where do the questions come from?', a: 'We wrote them: sums, series and patterns are generated at random and the word questions come from our own bank (in Indonesian). None is copied from a real test.' },
+    ],
+  },
+  'big-five': {
+    title: 'Big Five Personality Test',
+    description: '50 IPIP statements that show where you sit on five personality dimensions: openness, conscientiousness, extraversion, agreeableness and emotional stability, with a chart. For self-knowledge.',
+    formats: '50 statements → 5 dimensions',
+    keywords: ['big five', 'personality test', 'ocean', 'ipip', 'openness', 'extraversion', 'agreeableness', 'conscientiousness', 'neuroticism', 'emotional stability'],
+    faq: [
+      { q: 'Is this a diagnosis or a hiring tool?', a: 'No. It is for getting to know yourself, and must not be used to diagnose or screen people.' },
+      { q: 'Where do the statements come from?', a: 'From the IPIP Big-Five Factor Markers (Goldberg), which are in the public domain. The Indonesian translation is our own.' },
+    ],
+  },
   kalender: {
     title: 'Printable Calendar',
     description: 'A full-year or monthly calendar (A4/A3, portrait/landscape) with Indonesian public holidays and joint leave, Hijri dates, Javanese pasaran and your own logo. Download a PDF.',

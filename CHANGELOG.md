@@ -3,6 +3,14 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-07 — Persiapan tes kerja
+
+Tiga tool baru; total sekarang **198 tools**. Semua soal buatan sendiri, skor hanya tersimpan di perangkat, dan tidak ada "skor IQ".
+
+- **Latihan Tes Kraepelin / Pauli** (`/kraepelin/`): kolom angka acak yang dijumlahkan berpasangan, ketik digit terakhirnya (papan angka besar di HP, atau keyboard). Arah Kraepelin (bawah ke atas) atau Pauli (atas ke bawah), 15–30 detik per kolom, 5–30 kolom. Hasil berupa grafik jumlah per kolom, kecepatan, ketelitian (jumlah salah), keajegan (variasi antar kolom), dan ketahanan (garis tren), dengan penjelasan tiap aspek serta riwayat latihan di perangkat. Ditulis jelas bahwa ini latihan, bukan tes resmi.
+- **Latihan Soal Psikotes** (`/latihan-psikotes/`): deret angka dan huruf, sinonim, antonim, analogi kata, silogisme (kata karangan, jadi murni logika), hitung cepat, dan pola gambar (digambar dengan SVG). Soal dibangkitkan atau diambil dari bank soal buatan sendiri dan diacak tiap sesi, dengan timer per subtes, mode campuran, pembahasan tiap soal, serta skor benar/salah dan waktu. Skor terbaik per subtes tersimpan di perangkat.
+- **Tes Kepribadian Big Five** (`/big-five/`): 50 butir IPIP Big-Five Factor Markers (Goldberg; domain publik, sumber disebut) dengan terjemahan Indonesia sendiri, skala 1–5 per halaman. Hasil lima dimensi (keterbukaan, kehati-hatian, ekstraversi, keramahan, stabilitas emosi) dengan grafik dan penjelasan. Tertulis bahwa ini untuk mengenal diri, bukan diagnosis atau alat seleksi, dan tanpa nama atau tipe MBTI.
+
 ## 2026-12-06 — Teks di foto & cetak usaha
 
 Tiga tool baru; total sekarang **195 tools**.
