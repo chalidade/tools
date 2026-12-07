@@ -24,11 +24,60 @@ export interface DocData {
   notes: string
   place: string
   signer: string
+  /** Invoice: logo as a PNG/JPEG data URL. */
+  logo?: string
+  /** Invoice: due date, yyyy-mm-dd. */
+  dueDate?: string
+  /** Invoice: down payment already received, whole units. */
+  downPayment?: number
+  /** Invoice: how to pay (bank, account number, holder). */
+  payment?: string
+  /** Invoice: QRIS or other payment QR as a PNG/JPEG data URL. */
+  qris?: string
+  /** Invoice: ISO 4217 code; default IDR. Amounts are whole units. */
+  currency?: string
 }
 
 export const rupiahText = (n: number) => 'Rp ' + new Intl.NumberFormat(locale()).format(n)
 
 export const amountWords = (n: number) => toWords(parseNumber(String(n))!, { lang: getLang(), currency: true, case: 'sentence' })
+
+/** Money in the document's currency: "Rp 1.250.000", or e.g. "US$1,250" for others (whole units). */
+export function moneyText(n: number, currency = 'IDR') {
+  if (currency === 'IDR') return rupiahText(n)
+  try {
+    return new Intl.NumberFormat(locale(), { style: 'currency', currency, maximumFractionDigits: 0, minimumFractionDigits: 0 }).format(n)
+  } catch {
+    return `${currency} ${new Intl.NumberFormat(locale()).format(n)}`
+  }
+}
+
+/** The amount in words; for currencies other than rupiah the number is spelled out and the code follows. */
+export function moneyWords(n: number, currency = 'IDR') {
+  if (currency === 'IDR') return amountWords(n)
+  return `${toWords(parseNumber(String(n))!, { lang: getLang(), currency: false, case: 'sentence' })} (${currency})`
+}
+
+/** Amount still owed on an invoice after the down payment. */
+export function amountDue(total: number, downPayment = 0) {
+  return Math.max(0, total - Math.max(0, Math.round(downPayment || 0)))
+}
+
+/** "INV-2026-007" → "INV-2026-008": the last run of digits goes up by one, keeping its width. */
+export function nextNumber(n: string) {
+  const m = /(\d+)(?!.*\d)/.exec(n)
+  if (!m) return n ? `${n}-2` : '001'
+  const next = String(Number(m[1]) + 1).padStart(m[1].length, '0')
+  return n.slice(0, m.index) + next + n.slice(m.index + m[1].length)
+}
+
+function dataUrlBytes(url: string) {
+  const comma = url.indexOf(',')
+  const bin = atob(url.slice(comma + 1))
+  const out = new Uint8Array(bin.length)
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i)
+  return { bytes: out, png: url.slice(0, comma).includes('png') }
+}
 
 const longDate = (iso: string) => {
   const d = new Date(iso + 'T00:00:00')
@@ -52,6 +101,20 @@ export async function buildPdf(d: DocData): Promise<Blob> {
   const line = rgb(0.8, 0.8, 0.84)
   let page = doc.addPage([W, H])
   let y = H - M
+  const inv = d.mode === 'invoice'
+  const cur = inv ? d.currency || 'IDR' : 'IDR'
+  const money = (n: number) => moneyText(n, cur)
+  const embed = async (url?: string) => {
+    if (!url) return null
+    try {
+      const { bytes, png } = dataUrlBytes(url)
+      return png ? await doc.embedPng(bytes) : await doc.embedJpg(bytes)
+    } catch {
+      return null
+    }
+  }
+  const logo = inv ? await embed(d.logo) : null
+  const qris = inv ? await embed(d.qris) : null
 
   const widthOf = (s: string, size: number, f = font) => f.widthOfTextAtSize(clean(s), size)
   const text = (s: string, x: number, size = 10, f = font, color = ink) => page.drawText(clean(s), { x, y, size, font: f, color })
@@ -85,15 +148,30 @@ export async function buildPdf(d: DocData): Promise<Blob> {
   // Header: sender on the left, document title on the right.
   const title = d.mode === 'kwitansi' ? tr('KWITANSI', 'RECEIPT') : tr('INVOICE', 'INVOICE')
   right(title, W - M, 22, bold)
-  text(d.fromName || ' ', M, 13, bold)
+  // A logo sits at the top left, the sender's name and address beside it.
+  let fromX = M
+  let logoBottom = y
+  if (logo) {
+    const k = Math.min(56 / logo.height, 120 / logo.width)
+    const lw = logo.width * k
+    const lh = logo.height * k
+    page.drawImage(logo, { x: M, y: y + 16 - lh, width: lw, height: lh })
+    fromX = M + lw + 12
+    logoBottom = y + 16 - lh
+  }
+  text(d.fromName || ' ', fromX, 13, bold)
   y -= 16
   const top = y
-  paragraph(d.fromAddress, M, 260, 9.5, font, muted)
-  const after = y
+  paragraph(d.fromAddress, fromX, 260, 9.5, font, muted)
+  const after = Math.min(y, logoBottom - 4)
   y = top
   right(`${tr('No.', 'No.')} ${d.number}`, W - M, 10)
   y -= 14
   right(longDate(d.date), W - M, 10)
+  if (inv && d.dueDate) {
+    y -= 14
+    right(`${tr('Jatuh tempo', 'Due')}: ${longDate(d.dueDate)}`, W - M, 10, bold)
+  }
   y = Math.min(after, y) - 8
   rule()
   y -= 22
@@ -154,8 +232,8 @@ export async function buildPdf(d: DocData): Promise<Blob> {
       const yy = y
       lines.forEach((l, i) => page.drawText(l, { x: M + 6, y: yy - i * 14, size: 10, font, color: ink }))
       right(String(it.qty), colQty)
-      right(rupiahText(it.price), colPrice)
-      right(rupiahText(Math.round(it.qty * it.price)), colAmt - 6)
+      right(money(it.price), colPrice)
+      right(money(Math.round(it.qty * it.price)), colAmt - 6)
       y = yy - lines.length * 14 - 2
       rule(y + 8)
     }
@@ -167,14 +245,33 @@ export async function buildPdf(d: DocData): Promise<Blob> {
       right(v, colAmt - 6, size, f)
       y -= size + 6
     }
-    row('Subtotal', rupiahText(t.subtotal))
-    if (t.discount) row(tr('Diskon', 'Discount'), '- ' + rupiahText(t.discount))
-    if (t.tax) row(`${tr('Pajak', 'Tax')} ${d.taxPercent}%`, rupiahText(t.tax))
-    row('Total', rupiahText(t.total), bold, 12)
+    row('Subtotal', money(t.subtotal))
+    if (t.discount) row(tr('Diskon', 'Discount'), '- ' + money(t.discount))
+    if (t.tax) row(`${tr('Pajak', 'Tax')} ${d.taxPercent}%`, money(t.tax))
+    row('Total', money(t.total), bold, 12)
+    const due = amountDue(t.total, d.downPayment)
+    if (d.downPayment) {
+      row(tr('Uang muka', 'Down payment'), '- ' + money(Math.min(t.total, Math.round(d.downPayment))))
+      row(tr('Sisa tagihan', 'Balance due'), money(due), bold, 12)
+    }
     y -= 6
     text(tr('Terbilang', 'In words'), M, 9, font, muted)
     y -= 14
-    paragraph(amountWords(t.total), M, W - 2 * M, 10.5, bold)
+    paragraph(moneyWords(due, cur), M, W - 2 * M, 10.5, bold)
+    if (d.payment?.trim() || qris) {
+      y -= 8
+      const qSize = 100
+      ensure(qris ? qSize + 30 : 40)
+      text(tr('Pembayaran', 'Payment'), M, 9, font, muted)
+      y -= 14
+      const startY = y
+      if (d.payment?.trim()) paragraph(d.payment, M, qris ? W - 2 * M - qSize - 20 : W - 2 * M, 10)
+      if (qris) {
+        const k = Math.min(qSize / qris.width, qSize / qris.height)
+        page.drawImage(qris, { x: W - M - qris.width * k, y: startY + 10 - qris.height * k, width: qris.width * k, height: qris.height * k })
+        y = Math.min(y, startY + 10 - qris.height * k - 6)
+      }
+    }
     if (d.notes.trim()) {
       y -= 8
       text(tr('Catatan', 'Notes'), M, 9, font, muted)

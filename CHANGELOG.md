@@ -3,6 +3,20 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-07 — Tool yang kelewat dari roadmap
+
+Delapan tool baru; total sekarang **199 tools**.
+
+- **Cetak KTP Ukuran Asli** (`/cetak-ktp/`): foto KTP depan dan belakang (atau SIM, NPWP, BPJS) diluruskan dengan homografi Scan Dokumen, lalu disusun di A4 seukuran kartu asli 85,6 × 53,98 mm seperti fotokopi. Berwarna atau hitam-putih, 1–4 salinan per lembar, watermark "Hanya untuk …" dari Watermark KTP (`drawIdWatermark`), PDF lewat pdf-lib, dengan pengingat cetak skala 100%. Penyunting sudut Scan Dokumen dipindah ke `scan/CornerEditor.tsx` supaya dipakai bersama.
+- **Stiker WhatsApp** (`/stiker-wa/`): foto jadi stiker 512×512 WebP di bawah 100 KB (kualitas diturunkan bertahap), latar dihapus dengan mesin U²-Net-P milik Hapus Background, garis tepi putih, bayangan, teks atas/bawah; banyak foto jadi ZIP plus `tray.png` 96×96. Cara memasukkannya ke WhatsApp ditulis apa adanya (Web/Desktop: Buat stiker; HP: lewat aplikasi pembuat paket).
+- **Edit Foto & Preset** (`/edit-foto/`): eksposur, kecerahan, kontras, highlight/bayangan, saturasi, vibrance, kehangatan, tint, pudar, ketajaman, grain, vinyet, putar/balik, tahan untuk bandingkan. 21 preset dengan nama sendiri dan kekuatan 0–100%, simpan/ekspor/impor preset sendiri (JSON di perangkat), buka LUT 3D `.cube`, terapkan ke banyak foto (ZIP). Hitungan piksel sendiri (`adjust.ts`), jadi hasilnya sama di semua browser.
+- **Tulis Teks di Foto & Meme** (`/teks-foto/`): beberapa kotak teks yang bisa digeser langsung di foto, huruf Sans/Serif/Meme/Mono, ukuran, lebar baris, garis tepi, bayangan, kotak latar, huruf besar, rata; templat meme atas/bawah. Hanya foto milik pengguna, tanpa gambar meme bawaan. Simpan JPG atau PNG di resolusi asli.
+- **Invoice** (`/invoice/`, halaman baru dari Kwitansi & Invoice): logo usaha, jatuh tempo, uang muka dan sisa tagihan, cara bayar (rekening) dan gambar QRIS, mata uang selain rupiah (angka bulat, terbilang + kode mata uang), dan "Dokumen baru" menaikkan nomor (INV-2026-007 → 008). `DocData` paket `@chalidade/kwitansi` mendapat field opsional yang sama.
+- **Daftar Hadir & Jadwal Piket** (`/daftar-hadir/`): tempel nama atau buka CSV; daftar hadir dengan kolom tanda tangan (plus kolom tambahan dan baris kosong) atau kolom tanggal (lewati akhir pekan), jadwal piket Senin–Jumat/Sabtu/setiap hari dibagi rata urut atau acak. Judul, keterangan, logo, penanda tangan, kertas A4/F4/Letter; unduh PDF (pdf-lib) atau Excel (exceljs).
+- **Latihan Tes Kraepelin / Pauli** (`/kraepelin/`): mode Kraepelin (bawah → atas) dan Pauli (atas → bawah), 10–50 kolom, 10–30 detik per kolom, papan angka besar dan keyboard. Hasil: grafik jawaban dan salah per kolom, kecepatan, ketelitian, keajegan, ketahanan (kemiringan garis) dengan penjelasan; riwayat di perangkat. Bukan skor resmi.
+- **Latihan Soal Psikotes** (`/latihan-psikotes/`): deret angka dan huruf, sinonim, antonim, analogi, silogisme, hitung cepat, dan pola gambar prosedural; soal dibangkitkan atau dari bank kata buatan sendiri (`bank.ts`, ID/EN), diacak tiap sesi, timer per subtes, pembahasan tiap jawaban. Bukan skor IQ.
+- **Tes Kepribadian Big Five** (`/big-five/`): 50 butir IPIP Big-Five Factor Markers (Goldberg, 1992; domain publik, sumber disebut) dengan terjemahan Indonesia sendiri, skala 1–5, skor 10–50 per dimensi dengan penjelasan rendah/sedang/tinggi. Tertulis jelas: untuk mengenal diri, bukan diagnosis atau alat seleksi; tanpa nama tipe MBTI.
+
 ## 2026-12-06 — Musim libur & Ramadan, halaman pencarian baru
 
 - **Kalender & Libur Nasional** (`/kalender/`): kalender setahun dengan libur nasional dan cuti bersama dari SKB 3 Menteri (2025–2027), daftar libur, long weekend, dan hari kejepit (cuti 1 hari → libur panjang). Cuti bersama bisa dimatikan; cetak/simpan PDF A4 (lanskap untuk setahun) lewat `printElement` di `src/lib/print.ts`, yang mencetak satu bagian halaman saja, hitam di atas putih.
