@@ -1,0 +1,38 @@
+{
+ "epub-to-pdf": {
+  "title": "EPUB to PDF",
+  "intro": "An EPUB to PDF converter for any website: one `<script>` tag, one element. Drop an EPUB e-book (or an ODT document) and get a paged A4 or Letter PDF with its chapters, headings and pictures, ready to print or read on any device.",
+  "code": "import { readEpub, readOdt, NotEpubError } from '@chalidade/epub-to-pdf'\n\ntry {\n  const book = await readEpub(epubFile, (done, total) => console.log(`${done}/${total} chapters`))\n  book.title       // 'Test Book'\n  book.chapters[0] // '<h1>Chapter One</h1><p>Hello <b>world</b>.</p>' (sanitized HTML)\n} catch (err) {\n  if (err instanceof NotEpubError) console.log('not an EPUB')\n}\n\nconst doc = await readOdt(odtFile) // same { title, chapters } shape",
+  "notes": "\nChapters are sanitized with DOMPurify: the book's scripts, its own CSS and remote images are dropped, and pictures inside the book become `data:` URLs, so opening a book never makes the browser fetch anything. `readEpub` and `readOdt` need a DOM (browser only). The PDF itself is made by the element, as an image PDF or through the browser's print dialog for a text PDF.\n"
+ },
+ "encrypt-file": {
+  "title": "Encrypt File",
+  "intro": "A file encryptor for any website: one `<script>` tag, one element. Lock any file with a password and unlock it again later. The original file name is kept inside the locked file.",
+  "code": "import { encryptBytes, decryptBytes, isEncrypted, BadPasswordError } from '@chalidade/encrypt-file'\n\nconst data = new TextEncoder().encode('hello secret')\nconst locked = await encryptBytes(data, 'note.txt', 'pw123') // Uint8Array, 77 bytes\nisEncrypted(locked) // true\n\nconst { name, data: plain } = await decryptBytes(locked, 'pw123')\nname // 'note.txt'\n\ntry {\n  await decryptBytes(locked, 'wrong')\n} catch (err) {\n  err instanceof BadPasswordError // true\n}",
+  "notes": "\nAES-256-GCM with a key from PBKDF2-SHA-256 (600,000 iterations, random 16-byte salt). The header (magic `TWLENC1`, iteration count, salt, IV) is authenticated too, so a changed byte anywhere fails to decrypt. Uses WebCrypto: runs in the browser and in Node 20+. There is no way to recover a forgotten password.\n"
+ },
+ "brankas": {
+  "title": "File Vault",
+  "intro": "A private file vault for any website: one `<script>` tag, one element. Visitors lock a vault with a password, add photos and documents (ID cards, certificates, receipts), and open them later on the same device. Everything is encrypted before it is stored, and the whole vault can be saved as one encrypted backup file.",
+  "code": "import { createVault, unlockVault, sealItem, openItem, buildBackup, parseBackup, BadPasswordError } from '@chalidade/brankas'\n\nconst { meta, key } = await createVault('vault-pw') // store `meta` anywhere; it holds no secret\nconst rec = await sealItem(key, { name: 'id.jpg', type: 'image/jpeg', added: Date.now(), data: bytes })\nconst item = await openItem(key, rec) // { id, name: 'id.jpg', type, added, data }\n\nconst backup = buildBackup(meta, [rec]) // one Uint8Array, still encrypted\nconst restored = parseBackup(backup)\nconst key2 = await unlockVault(restored.meta, 'vault-pw') // throws BadPasswordError on a wrong password",
+  "notes": "\nAES-256-GCM, key from PBKDF2-SHA-256 (600,000 iterations); each file is sealed with its own IV, and a small encrypted marker proves the password. The element keeps the vault in the browser's IndexedDB (database `toowl-brankas`) on the site where it is embedded, so a vault stays on that device and that site; files up to 25 MB each (`MAX_FILE`). The headless API runs in the browser and in Node 20+ and leaves storage to you.\n"
+ },
+ "cek-perangkat": {
+  "title": "Device Test",
+  "intro": "A phone and laptop tester for any website: one `<script>` tag, one element. Check a device step by step before buying or selling it: dead pixels, touch screen, keyboard, speakers, microphone, camera, vibration and motion sensors, then copy a summary for the listing or the chat.",
+  "code": "import { buildSummary, keyLabel, coverage, cellAt } from '@chalidade/cek-perangkat'\n\nkeyLabel('ArrowUp') // '↑'\ncoverage(new Set([1, 2, 3]), 12) // 0.25 of the touch grid\ncellAt(50, 10, 100, 100, 4, 4) // 2: the cell a touch at (50, 10) lands in\n\nbuildSummary(\n  [{ label: 'Touch screen', verdict: 'pass' }, { label: 'Speaker', verdict: 'fail' }],\n  [['Screen', '1920×1080']],\n  { title: 'Device test', pass: 'OK', fail: 'Problem', skip: 'Skipped', pending: 'Not tested' },\n)\n// 'Device test\\n\\n✔ Touch screen: OK\\n✘ Speaker: Problem\\n\\n1/2 ok, 1 problem\\n\\nScreen: 1920×1080'",
+  "notes": "\nThe microphone and camera tests ask the visitor for permission; they need HTTPS, and inside an iframe the frame needs `allow=\"camera; microphone\"`. Vibration is not available in Safari on iPhone, and iPhones ask before sharing motion sensors. Nothing is recorded or kept: the microphone plays back on the device and the camera only shows a live preview. The headless helpers run anywhere.\n"
+ },
+ "arw-to-jpg": {
+  "title": "RAW to JPG",
+  "intro": "A camera RAW to JPG converter for any website: one `<script>` tag, one element. Drop Sony ARW, Canon CR2/CR3, Nikon NEF, Fujifilm RAF, Olympus ORF, Panasonic RW2, DNG and other RAW photos, choose full or half size and the JPG quality, and save them one by one or as a ZIP.",
+  "code": "import { decodeRaw, embeddedJpeg, isRaw, canDecodeFully, NotRawError } from '@chalidade/arw-to-jpg'\n\nisRaw(file) // true for DSC01234.ARW\ncanDecodeFully() // can this page run LibRaw's wasm threads?\n\nconst out = await decodeRaw(file, { half: true })\nif (out.kind === 'pixels') ctx.putImageData(out.image, 0, 0) // developed by LibRaw\nelse img.src = URL.createObjectURL(out.blob) // the camera's embedded JPG preview\n\nembeddedJpeg(new Uint8Array(await file.arrayBuffer())) // largest JPG inside the RAW, or undefined",
+  "notes": "\nDeveloping uses LibRaw compiled to WebAssembly (`libraw-wasm`), which runs in its own worker with wasm threads. A browser only starts that worker from the page's own origin and only where shared wasm memory is allowed, so for full decoding serve `dist/` from your own site (as the WordPress plugin does). Loaded from a CDN, or where threads are unavailable, `decodeRaw` falls back to the full-size JPG preview every RAW file carries. `isRaw` and `embeddedJpeg` also run in Node.\n"
+ },
+ "image-to-dng": {
+  "title": "Image to DNG",
+  "intro": "A JPG to DNG converter for any website: one `<script>` tag, one element. Drop JPG, PNG, WebP or HEIC photos and get DNG files that Lightroom, Camera Raw, Capture One and other RAW editors open, ready for a preset workflow.",
+  "code": "import { imageToDng, encodeDng } from '@chalidade/image-to-dng'\n\nconst { blob, width, height } = await imageToDng(photoFile, (done) => console.log(Math.round(done * 100) + '%'))\n// blob.type === 'image/x-adobe-dng'\n\n// Or from pixels you already have (runs in Node too):\nconst dng = encodeDng({ rgba, width: 300, height: 200, date: new Date() })",
+  "notes": "\nThe DNG holds 16-bit linear sRGB in lossless-JPEG tiles plus a small preview, with a colour matrix for D65 and a neutral white balance, so editors show the picture as it was. It cannot add detail a JPG never had: it makes a JPG editable in a RAW workflow. `imageToDng` decodes in the browser (HEIC through libheif) and encodes in an inline worker; `encodeDng` is plain JavaScript.\n"
+ }
+}
