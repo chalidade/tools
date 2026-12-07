@@ -5,7 +5,7 @@ publishes it, with the guide's folder name. Add ideas at the end; keep one
 tool per guide and the words people actually search with.
 
 - [x] vocal-remover: How to remove vocals from a song for free (without uploading it) → remove-vocals-from-song
-- [ ] image-to-svg: How to convert a PNG or JPG logo to SVG for free
+- [x] image-to-svg: How to convert a PNG or JPG logo to SVG for free → png-to-svg
 - [ ] compress-pdf: How to compress a PDF without uploading it
 - [ ] arw-to-jpg: How to convert Sony ARW (RAW) photos to JPG without Lightroom
 - [ ] remove-background: How to remove an image background for free, no upload
