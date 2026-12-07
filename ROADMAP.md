@@ -674,7 +674,7 @@ Dipilih untuk didahulukan; batch Video & nada digeser ke 2026-12-03.
   bayangan opsional, teks di atas/bawah), ukuran file di bawah batas WhatsApp
   (100 KB statis), banyak foto sekaligus diunduh sebagai ZIP. Tulis cara
   memasukkannya ke WhatsApp (lewat aplikasi pembuat paket stiker) dengan jujur.
-- [x] **Kalender 2027 Siap Cetak** (`#/kalender`, 2026-12-06; belum: tanggal Hijriah, pasaran Jawa, logo sendiri): kalender setahun atau per
+- [x] **Kalender 2027 Siap Cetak** (`#/kalender`, 2026-12-06; tanggal Hijriah, pasaran Jawa, A3/A4 dan logo sendiri ada di `#/kalender-cetak`): kalender setahun atau per
   bulan (A4/A3, potret/lanskap), libur nasional dan cuti bersama dari SKB
   terbaru (data di `date-calculator/holidays.json`, sebut sumber dan
   tanggalnya), opsi tanggal Hijriah dan pasaran Jawa, logo/foto sendiri di

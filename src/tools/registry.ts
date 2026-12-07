@@ -1324,6 +1324,20 @@ const ALL_TOOLS: Tool[] = [
     package: { name: '@chalidade/strip-exif', element: 'strip-exif', dir: 'strip-exif', published: true },
   },
   {
+    slug: 'kalender-cetak',
+    category: 'productivity',
+    keywords: ['kalender', 'kalender 2027', 'kalender cetak', 'calendar', 'printable calendar', 'libur nasional', 'tanggal merah', 'cuti bersama', 'hijriah', 'pasaran', 'jawa', 'kalender dinding', 'a3', 'a4', 'pdf'],
+    title: 'Kalender Siap Cetak',
+    description: 'Kalender setahun atau per bulan (A4/A3, potret/lanskap) dengan libur nasional dan cuti bersama SKB 3 Menteri, tanggal Hijriah, pasaran Jawa, dan logo sendiri. Unduh PDF.',
+    icon: CalendarDays,
+    formats: 'Tahun → PDF',
+    badge: 'Baru',
+    component: lazy(() => import('./kalender-cetak/KalenderCetak')),
+    faq: [
+      { q: 'Dari mana data libur nasionalnya?', a: 'Dari SKB 3 Menteri (Menag, Menaker, MenPANRB). Cocokkan dengan teks SKB resmi sebelum mencetak.' },
+    ],
+  },
+  {
     slug: 'remove-background',
     category: 'media',
     keywords: ['hapus latar', 'hapus background', 'remove background', 'remove bg', 'transparan', 'png', 'pas foto', 'latar merah', 'latar biru', 'foto produk', 'magic wand', 'lasso', 'hapus latar otomatis', 'ai', 'blur latar', 'potret', 'cutout'],

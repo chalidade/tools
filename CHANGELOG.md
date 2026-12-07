@@ -21,6 +21,12 @@ Delapan tool baru; total sekarang **199 tools**.
 - **Latihan Soal Psikotes** (`/latihan-psikotes/`): deret angka dan huruf, sinonim, antonim, analogi, silogisme, hitung cepat, dan pola gambar prosedural; soal dibangkitkan atau dari bank kata buatan sendiri (`bank.ts`, ID/EN), diacak tiap sesi, timer per subtes, pembahasan tiap jawaban. Bukan skor IQ.
 - **Tes Kepribadian Big Five** (`/big-five/`): 50 butir IPIP Big-Five Factor Markers (Goldberg, 1992; domain publik, sumber disebut) dengan terjemahan Indonesia sendiri, skala 1–5, skor 10–50 per dimensi dengan penjelasan rendah/sedang/tinggi. Tertulis jelas: untuk mengenal diri, bukan diagnosis atau alat seleksi; tanpa nama tipe MBTI.
 
+## 2026-12-07 — Kalender Siap Cetak
+
+Satu tool baru; total sekarang **200 tools**.
+
+- **Kalender Siap Cetak** (`/kalender-cetak/`, melengkapi Kalender & Libur Nasional di `/kalender/`): kalender setahun (1 halaman) atau per bulan (12 halaman), A4/A3, potret/lanskap, awal pekan Minggu/Senin, libur nasional dan cuti bersama, tanggal Hijriah dan pasaran Jawa per hari, logo atau foto sendiri di kepala halaman; PDF vektor. Memakai data libur 2027 di `holidays.json` (sama dengan Kalkulator Tanggal).
+
 ## 2026-12-06 — Musim libur & Ramadan, halaman pencarian baru
 
 - **Kalender & Libur Nasional** (`/kalender/`): kalender setahun dengan libur nasional dan cuti bersama dari SKB 3 Menteri (2025–2027), daftar libur, long weekend, dan hari kejepit (cuti 1 hari → libur panjang). Cuti bersama bisa dimatikan; cetak/simpan PDF A4 (lanskap untuk setahun) lewat `printElement` di `src/lib/print.ts`, yang mencetak satu bagian halaman saja, hitam di atas putih.
