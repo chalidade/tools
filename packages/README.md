@@ -1,7 +1,7 @@
 # Paket: tools yang bisa dipasang di situs lain
 
 Setiap folder di sini adalah satu tool yang dikemas sebagai paket npm, supaya
-orang lain bisa memasangnya di website mereka. Semua 120 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
+orang lain bisa memasangnya di website mereka. Semua 128 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
 
 | Paket | Elemen | Status |
 | --- | --- | --- |
@@ -39,6 +39,7 @@ orang lain bisa memasangnya di website mereka. Semua 120 tool di bawah sudah pun
 | [`@chalidade/fill-pdf`](./fill-pdf) | `<fill-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/gaji-bersih`](./gaji-bersih) | `<take-home-pay>` | siap terbit (0.1.0) |
 | [`@chalidade/gif-mp4`](./gif-mp4) | `<gif-mp4>` | siap terbit (0.1.0) |
+| [`@chalidade/grid-instagram`](./grid-instagram) | `<instagram-grid>` | siap terbit (0.1.0) |
 | [`@chalidade/guitar`](./guitar) | `<virtual-guitar>` | siap terbit (0.1.0) |
 | [`@chalidade/guitar-tuner`](./guitar-tuner) | `<guitar-tuner>` | terbit (0.1.0) |
 | [`@chalidade/harga-jual`](./harga-jual) | `<selling-price-calculator>` | siap terbit (0.1.0) |
@@ -53,6 +54,7 @@ orang lain bisa memasangnya di website mereka. Semua 120 tool di bawah sudah pun
 | [`@chalidade/json-minify`](./json-minify) | `<json-minify>` | siap terbit (0.1.0) |
 | [`@chalidade/json-xml`](./json-xml) | `<json-xml>` | siap terbit (0.1.0) |
 | [`@chalidade/kalkulator-waris`](./kalkulator-waris) | `<inheritance-calculator>` | siap terbit (0.1.0) |
+| [`@chalidade/kolase`](./kolase) | `<photo-collage>` | siap terbit (0.1.0) |
 | [`@chalidade/kontras-warna`](./kontras-warna) | `<contrast-checker>` | siap terbit (0.1.0) |
 | [`@chalidade/kpr`](./kpr) | `<mortgage-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/kwitansi`](./kwitansi) | `<receipt-invoice>` | siap terbit (0.1.0) |
@@ -96,9 +98,12 @@ orang lain bisa memasangnya di website mereka. Semua 120 tool di bawah sudah pun
 | [`@chalidade/remove-background`](./remove-background) | `<remove-background>` | siap terbit (0.1.0) |
 | [`@chalidade/remove-object`](./remove-object) | `<remove-object>` | kit saja |
 | [`@chalidade/screen-recorder`](./screen-recorder) | `<screen-recorder>` | terbit (0.1.1) |
+| [`@chalidade/sensor-foto`](./sensor-foto) | `<censor-photo>` | siap terbit (0.1.0) |
 | [`@chalidade/sign-pdf`](./sign-pdf) | `<sign-pdf>` | terbit (0.1.0) |
+| [`@chalidade/signature-png`](./signature-png) | `<signature-png>` | siap terbit (0.1.0) |
 | [`@chalidade/split-pdf`](./split-pdf) | `<split-pdf>` | terbit (0.1.0) |
 | [`@chalidade/sql-formatter`](./sql-formatter) | `<sql-formatter>` | siap terbit (0.1.0) |
+| [`@chalidade/status-wa`](./status-wa) | `<whatsapp-status-splitter>` | siap terbit (0.1.0) |
 | [`@chalidade/strip-exif`](./strip-exif) | `<strip-exif>` | terbit (0.1.0) |
 | [`@chalidade/subtitle`](./subtitle) | `<subtitle-editor>` | kit saja |
 | [`@chalidade/surat`](./surat) | `<letter-generator>` | siap terbit (0.1.0) |
@@ -111,6 +116,7 @@ orang lain bisa memasangnya di website mereka. Semua 120 tool di bawah sudah pun
 | [`@chalidade/token-listrik`](./token-listrik) | `<pln-token-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/transkrip`](./transkrip) | `<speech-to-text>` | kit saja |
 | [`@chalidade/trim-media`](./trim-media) | `<trim-media>` | siap terbit (0.1.0) |
+| [`@chalidade/twibbon`](./twibbon) | `<twibbon-maker>` | siap terbit (0.1.0) |
 | [`@chalidade/ubah-huruf`](./ubah-huruf) | `<text-case>` | siap terbit (0.1.0) |
 | [`@chalidade/undian`](./undian) | `<name-draw>` | siap terbit (0.1.0) |
 | [`@chalidade/unit-converter`](./unit-converter) | `<unit-converter>` | siap terbit (0.1.0) |
@@ -118,6 +124,8 @@ orang lain bisa memasangnya di website mereka. Semua 120 tool di bawah sudah pun
 | [`@chalidade/upscale-image`](./upscale-image) | `<upscale-image>` | kit saja |
 | [`@chalidade/uuid`](./uuid) | `<uuid-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/vocal-remover`](./vocal-remover) | `<vocal-remover>` | kit saja |
+| [`@chalidade/watermark-foto`](./watermark-foto) | `<photo-watermark>` | siap terbit (0.1.0) |
+| [`@chalidade/watermark-ktp`](./watermark-ktp) | `<id-watermark>` | siap terbit (0.1.0) |
 | [`@chalidade/watermark-pdf`](./watermark-pdf) | `<watermark-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/weton`](./weton) | `<weton-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/whiteboard`](./whiteboard) | `<web-whiteboard>` | siap terbit (0.1.0) |

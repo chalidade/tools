@@ -1,117 +1,122 @@
-// Builds a WhatsApp-sized sticker: the cut-out subject centred on a 512×512
-// transparent canvas, with an optional white outline, shadow and caption, then
-// WebP-encoded under WhatsApp's 100 KB limit for static stickers.
+// Drawing a WhatsApp sticker: 512 × 512, transparent, the subject fitted with
+// a margin, an optional white outline (the cut-out stamped around a circle)
+// and drop shadow, and an optional caption with a thick dark outline.
+// WhatsApp wants static stickers as WebP under 100 KB.
 
 import { canvasBlob, newCanvas } from '@/lib/image'
 
 export const SIZE = 512
-export const LIMIT = 100 * 1024
+export const MAX_BYTES = 100 * 1024
+const MARGIN = 16
 
-export interface StickerOpts {
-  outline: number // px, 0 = none
+export interface StickerOptions {
+  /** Outline width in px of the 512 canvas; 0 = none. */
+  outline: number
   shadow: boolean
   top: string
   bottom: string
 }
 
-/** A white silhouette of the cut-out, used to paint the outline. */
-function silhouette(cut: HTMLCanvasElement) {
-  const c = newCanvas(cut.width, cut.height)
-  const ctx = c.getContext('2d')!
-  ctx.drawImage(cut, 0, 0)
-  ctx.globalCompositeOperation = 'source-in'
-  ctx.fillStyle = '#fff'
-  ctx.fillRect(0, 0, c.width, c.height)
-  return c
+/** Smallest box holding every pixel with alpha above 8. Null when the picture is empty. */
+export function opaqueBounds(data: Uint8ClampedArray, w: number, h: number) {
+  let x0 = w, y0 = h, x1 = -1, y1 = -1
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++)
+      if (data[(y * w + x) * 4 + 3] > 8) {
+        if (x < x0) x0 = x
+        if (x > x1) x1 = x
+        if (y < y0) y0 = y
+        if (y > y1) y1 = y
+      }
+  return x1 < 0 ? null : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 }
 }
 
-function caption(ctx: CanvasRenderingContext2D, text: string, y: number, maxW: number) {
-  const s = text.trim().toUpperCase()
-  if (!s) return
-  let size = 64
-  const font = (n: number) => `900 ${n}px Impact, "Arial Black", Arial, sans-serif`
-  ctx.font = font(size)
-  while (size > 18 && ctx.measureText(s).width > maxW) ctx.font = font((size -= 2))
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  ctx.lineJoin = 'round'
-  ctx.lineWidth = Math.max(4, size / 7)
-  ctx.strokeStyle = '#000'
-  ctx.fillStyle = '#fff'
-  ctx.strokeText(s, SIZE / 2, y, maxW)
-  ctx.fillText(s, SIZE / 2, y, maxW)
-}
+/** The cut-out (any size, transparent where removed) → the finished 512² sticker. */
+export function drawSticker(cutout: HTMLCanvasElement, o: StickerOptions): HTMLCanvasElement {
+  const data = cutout.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, cutout.width, cutout.height).data
+  const box = opaqueBounds(data, cutout.width, cutout.height) ?? { x: 0, y: 0, w: cutout.width, h: cutout.height }
+  const capTop = o.top.trim() ? 78 : 0
+  const capBottom = o.bottom.trim() ? 78 : 0
+  const pad = MARGIN + o.outline
+  const availW = SIZE - 2 * pad
+  const availH = SIZE - 2 * pad - capTop - capBottom
+  const k = Math.min(availW / box.w, availH / box.h)
+  const dw = box.w * k
+  const dh = box.h * k
+  const dx = (SIZE - dw) / 2
+  const dy = pad + capTop + (availH - dh) / 2
 
-/** Centres `cut` (transparent PNG-like canvas) on the sticker canvas. */
-export function composeSticker(cut: HTMLCanvasElement, o: StickerOpts) {
   const out = newCanvas(SIZE, SIZE)
   const ctx = out.getContext('2d')!
-  const pad = 12 + o.outline + (o.shadow ? 6 : 0)
-  const topRoom = o.top.trim() ? 56 : 0
-  const bottomRoom = o.bottom.trim() ? 56 : 0
-  const boxW = SIZE - 2 * pad
-  const boxH = SIZE - 2 * pad - topRoom - bottomRoom
-  const k = Math.min(boxW / cut.width, boxH / cut.height)
-  const w = cut.width * k
-  const h = cut.height * k
-  const x = (SIZE - w) / 2
-  const y = pad + topRoom + (boxH - h) / 2
+  ctx.imageSmoothingQuality = 'high'
+
+  // The subject placed on its own layer; with an outline, its white shape is
+  // stamped around a circle underneath it.
+  const layer = newCanvas(SIZE, SIZE)
+  const l = layer.getContext('2d')!
+  l.imageSmoothingQuality = 'high'
   if (o.outline > 0) {
-    const white = silhouette(cut)
-    ctx.save()
-    if (o.shadow) {
-      ctx.shadowColor = 'rgba(0,0,0,0.45)'
-      ctx.shadowBlur = 8
-      ctx.shadowOffsetY = 3
+    const sil = newCanvas(SIZE, SIZE)
+    const s = sil.getContext('2d')!
+    s.drawImage(cutout, box.x, box.y, box.w, box.h, dx, dy, dw, dh)
+    s.globalCompositeOperation = 'source-in'
+    s.fillStyle = '#fff'
+    s.fillRect(0, 0, SIZE, SIZE)
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2
+      l.drawImage(sil, Math.cos(a) * o.outline, Math.sin(a) * o.outline)
     }
-    const steps = 32
-    for (const r of [o.outline, o.outline * 0.66, o.outline * 0.33]) {
-      for (let i = 0; i < steps; i++) {
-        const a = (i / steps) * Math.PI * 2
-        ctx.drawImage(white, x + Math.cos(a) * r, y + Math.sin(a) * r, w, h)
-      }
-    }
-    ctx.restore()
-  } else if (o.shadow) {
-    ctx.save()
-    ctx.shadowColor = 'rgba(0,0,0,0.45)'
-    ctx.shadowBlur = 8
-    ctx.shadowOffsetY = 3
-    ctx.drawImage(cut, x, y, w, h)
-    ctx.restore()
+    l.drawImage(sil, 0, 0)
   }
-  ctx.drawImage(cut, x, y, w, h)
-  caption(ctx, o.top, 34, SIZE - 24)
-  caption(ctx, o.bottom, SIZE - 34, SIZE - 24)
+  l.drawImage(cutout, box.x, box.y, box.w, box.h, dx, dy, dw, dh)
+  if (o.shadow) {
+    ctx.shadowColor = 'rgba(0,0,0,0.35)'
+    ctx.shadowBlur = 10
+    ctx.shadowOffsetY = 4
+  }
+  ctx.drawImage(layer, 0, 0)
+  ctx.shadowColor = 'transparent'
+
+  const caption = (text: string, y: number) => {
+    const t = text.trim()
+    if (!t) return
+    let size = 60
+    ctx.font = `800 ${size}px Geist, system-ui, sans-serif`
+    while (size > 20 && ctx.measureText(t).width > SIZE - 32) {
+      size -= 2
+      ctx.font = `800 ${size}px Geist, system-ui, sans-serif`
+    }
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.lineJoin = 'round'
+    ctx.lineWidth = Math.max(4, size / 6)
+    ctx.strokeStyle = '#111'
+    ctx.strokeText(t, SIZE / 2, y)
+    ctx.fillStyle = '#fff'
+    ctx.fillText(t, SIZE / 2, y)
+  }
+  caption(o.top, MARGIN + capTop / 2)
+  caption(o.bottom, SIZE - MARGIN - capBottom / 2)
   return out
 }
 
-/** Highest-quality WebP that fits `limit` bytes, found by bisection; null if the browser cannot write WebP. */
-export async function encodeWebp(c: HTMLCanvasElement, limit = LIMIT): Promise<{ blob: Blob; quality: number } | null> {
-  const probe = await canvasBlob(c, 'image/webp', 0.9)
-  if (probe.type !== 'image/webp') return null
-  if (probe.size <= limit) {
-    // Try the top quality too, it may still fit.
-    const best = await canvasBlob(c, 'image/webp', 1)
-    return best.size <= limit ? { blob: best, quality: 1 } : { blob: probe, quality: 0.9 }
+/** WebP under WhatsApp's 100 KB, lowering quality as needed. Throws 'webp' where the browser cannot encode WebP. */
+export async function encodeSticker(canvas: HTMLCanvasElement): Promise<Blob> {
+  let last: Blob | null = null
+  for (const q of [0.92, 0.85, 0.75, 0.65, 0.5, 0.35, 0.2]) {
+    const blob = await canvasBlob(canvas, 'image/webp', q)
+    if (blob.type !== 'image/webp') throw new Error('webp')
+    last = blob
+    if (blob.size <= MAX_BYTES) return blob
   }
-  let lo = 0.05
-  let hi = 0.9
-  let best: { blob: Blob; quality: number } | null = null
-  for (let i = 0; i < 7; i++) {
-    const mid = (lo + hi) / 2
-    const blob = await canvasBlob(c, 'image/webp', mid)
-    if (blob.size <= limit) {
-      best = { blob, quality: mid }
-      lo = mid
-    } else hi = mid
-  }
-  return best ?? { blob: await canvasBlob(c, 'image/webp', 0.05), quality: 0.05 }
+  return last!
 }
 
-/** The 96×96 PNG tray icon sticker-pack apps ask for (≤ 50 KB). */
-export async function trayIcon(c: HTMLCanvasElement) {
-  const t = newCanvas(96, 96)
-  t.getContext('2d')!.drawImage(c, 0, 0, 96, 96)
-  return canvasBlob(t, 'image/png')
+/** 96 × 96 PNG tray icon for a sticker pack, from the first sticker. */
+export function trayIcon(sticker: HTMLCanvasElement) {
+  const c = newCanvas(96, 96)
+  const ctx = c.getContext('2d')!
+  ctx.imageSmoothingQuality = 'high'
+  ctx.drawImage(sticker, 0, 0, 96, 96)
+  return canvasBlob(c, 'image/png')
 }

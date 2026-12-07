@@ -6,7 +6,7 @@ import { FileDrop } from '@/components/tool/FileDrop'
 import { Segmented } from '@/components/tool/Segmented'
 import { downloadBlob } from '@/lib/download'
 import { tr, useT } from '@/lib/i18n'
-import { formatBytes } from '@/lib/image'
+import { formatBytes, isSvg } from '@/lib/image'
 import { useRoute } from '@/lib/route'
 import { convertImage, targetName, type Converted, type Target } from './convert'
 import { isHeic } from './heic'
@@ -28,6 +28,7 @@ const FORMATS: { value: Target; label: string }[] = [
   { value: 'image/png', label: 'PNG' },
   { value: 'image/webp', label: 'WebP' },
 ]
+const SVG_SCALES = [1, 2, 4, 8].map((n) => ({ value: n, label: `${n}×` }))
 
 let nextId = 0
 
@@ -51,9 +52,11 @@ export default function ConvertImage() {
   const route = useRoute()
   const [target, setTarget] = useState<Target>(() => VARIANT_TARGET[route.slug] ?? 'image/jpeg')
   const [quality, setQuality] = useState(0.9)
+  // SVG icons are often tiny (24×24), so the SVG landing page starts bigger.
+  const [svgScale, setSvgScale] = useState(route.slug === 'svg-to-png' ? 4 : 1)
   const [busy, setBusy] = useState(false)
   const addRef = useRef<HTMLInputElement>(null)
-  const key = `${target}|${target === 'image/png' ? 0 : quality}`
+  const key = `${target}|${target === 'image/png' ? 0 : quality}|${svgScale}`
 
   // Convert whatever is out of date, one file at a time (HEIC decoding is heavy).
   useEffect(() => {
@@ -66,7 +69,7 @@ export default function ConvertImage() {
     setBusy(true)
     const timer = setTimeout(async () => {
       try {
-        const result = await convertImage(pending.file, target, quality)
+        const result = await convertImage(pending.file, target, quality, svgScale)
         if (!cancelled) setItems((prev) => prev.map((i) => (i.id === pending.id ? { ...i, result, doneFor: key } : i)))
       } catch {
         if (!cancelled) setItems((prev) => prev.map((i) => (i.id === pending.id ? { ...i, error: true } : i)))
@@ -76,7 +79,7 @@ export default function ConvertImage() {
       cancelled = true
       clearTimeout(timer)
     }
-  }, [items, key, target, quality])
+  }, [items, key, target, quality, svgScale])
 
   const itemsRef = useRef(items)
   itemsRef.current = items
@@ -170,6 +173,9 @@ export default function ConvertImage() {
 
       <div className="flex flex-wrap items-end gap-x-8 gap-y-4 rounded-2xl border bg-card p-4">
         <Segmented label={t('Ubah ke', 'Convert to')} value={target} options={FORMATS} onChange={setTarget} />
+        {items.some((i) => isSvg(i.file)) && (
+          <Segmented label={t('Ukuran SVG', 'SVG size')} value={svgScale} options={SVG_SCALES} onChange={setSvgScale} />
+        )}
         {target !== 'image/png' && (
           <label className="min-w-48 flex-1 space-y-2">
             <span className="flex justify-between text-xs font-medium text-muted-foreground">

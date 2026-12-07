@@ -1,352 +1,460 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Download, FlipHorizontal, FlipVertical, Loader2, RotateCw, Save, Trash2, Upload } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Download, FlipHorizontal2, FlipVertical2, Loader2, Plus, RotateCcw, RotateCw, Save, Trash2, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ErrorNote } from '@/components/tool/ErrorNote'
 import { FileDrop } from '@/components/tool/FileDrop'
-import { downloadBlob, withExtension } from '@/lib/download'
-import { tr, useLang, useT } from '@/lib/i18n'
-import { canvasBlob, decodeImage, newCanvas, type DecodedImage } from '@/lib/image'
+import { downloadBlob } from '@/lib/download'
+import { tr, useT } from '@/lib/i18n'
+import { canvasBlob, decodeImage, newCanvas } from '@/lib/image'
 import { cn } from '@/lib/utils'
-import { NEUTRAL, SLIDERS, applyEdit, combine, isNeutral, parseCube, scaled, type Key, type Lut, type Params } from './adjust'
-import { PRESETS } from './presets'
+import { applySettings, NEUTRAL, parseCube, scaleSettings, type Lut, type NumericKey, type Settings } from './adjust'
+import { PRESETS, presetSettings } from './presets'
 
-const PREVIEW_SIDE = 960
-const EXPORT_SIDE = 4096
-const STORE = 'edit-foto-presets'
-
-interface Mine {
+interface Photo {
+  id: number
+  file: File
   name: string
-  params: Params
+  /** Small copy for the live preview. */
+  preview: HTMLCanvasElement
+  fullW: number
 }
-interface Geo {
+interface Transform {
   turns: number
   flipH: boolean
   flipV: boolean
 }
+interface SavedPreset {
+  id: string
+  name: string
+  s: Settings
+}
 
-function loadMine(): Mine[] {
+const ACCEPT = 'image/*,.heic,.heif'
+const PREVIEW_SIDE = 1000
+const EXPORT_SIDE = 4096
+const STORE = 'tools.edit-foto.presets'
+let nextId = 0
+
+const SLIDERS: { key: NumericKey; label: readonly [string, string]; min: number }[] = [
+  { key: 'exposure', label: ['Eksposur', 'Exposure'], min: -100 },
+  { key: 'brightness', label: ['Kecerahan', 'Brightness'], min: -100 },
+  { key: 'contrast', label: ['Kontras', 'Contrast'], min: -100 },
+  { key: 'highlights', label: ['Highlight', 'Highlights'], min: -100 },
+  { key: 'shadows', label: ['Bayangan', 'Shadows'], min: -100 },
+  { key: 'saturation', label: ['Saturasi', 'Saturation'], min: -100 },
+  { key: 'vibrance', label: ['Vibrance', 'Vibrance'], min: -100 },
+  { key: 'warmth', label: ['Kehangatan', 'Warmth'], min: -100 },
+  { key: 'tint', label: ['Tint', 'Tint'], min: -100 },
+  { key: 'fade', label: ['Pudar (matte)', 'Fade (matte)'], min: 0 },
+  { key: 'sharpness', label: ['Ketajaman', 'Sharpness'], min: 0 },
+  { key: 'grain', label: ['Grain', 'Grain'], min: 0 },
+  { key: 'vignette', label: ['Vinyet', 'Vignette'], min: -100 },
+]
+
+function loadSaved(): SavedPreset[] {
   try {
     const v = JSON.parse(localStorage.getItem(STORE) ?? '[]')
-    return Array.isArray(v) ? v.filter((m) => m && typeof m.name === 'string' && m.params) : []
+    return Array.isArray(v) ? v.filter((p) => p && typeof p.name === 'string' && p.s && typeof p.s === 'object') : []
   } catch {
     return []
   }
 }
 
-/** Draws the photo (rotated/flipped) onto a canvas at most `maxSide` px on its long side. */
-function draw(img: DecodedImage, geo: Geo, maxSide: number) {
-  const swap = geo.turns % 2 === 1
-  const sw = swap ? img.height : img.width
-  const sh = swap ? img.width : img.height
-  const k = Math.min(1, maxSide / Math.max(sw, sh))
-  const c = newCanvas(sw * k, sh * k)
+/** Preset (scaled by strength) plus the person's own slider changes. */
+function combine(preset: Settings, strength: number, own: Settings): Settings {
+  const base = scaleSettings(preset, strength)
+  const out = { ...base }
+  for (const { key } of SLIDERS) out[key] = Math.max(-100, Math.min(100, base[key] + own[key]))
+  out.mono = base.mono || own.mono
+  return out
+}
+
+/** Draws `src` turned and flipped into a new canvas at most `max` px long. */
+function transformed(src: CanvasImageSource, w: number, h: number, t: Transform, max: number) {
+  const k = Math.min(1, max / Math.max(w, h))
+  const sw = Math.round(w * k)
+  const sh = Math.round(h * k)
+  const side = t.turns % 2 === 1
+  const c = newCanvas(side ? sh : sw, side ? sw : sh)
   const ctx = c.getContext('2d', { willReadFrequently: true })!
+  ctx.imageSmoothingQuality = 'high'
   ctx.translate(c.width / 2, c.height / 2)
-  ctx.rotate((geo.turns * Math.PI) / 2)
-  ctx.scale(geo.flipH ? -1 : 1, geo.flipV ? -1 : 1)
-  const w = (swap ? c.height : c.width)
-  const h = (swap ? c.width : c.height)
-  ctx.drawImage(img.source, -w / 2, -h / 2, w, h)
+  ctx.rotate((t.turns * Math.PI) / 2)
+  ctx.scale(t.flipH ? -1 : 1, t.flipV ? -1 : 1)
+  ctx.drawImage(src, -sw / 2, -sh / 2, sw, sh)
   return c
 }
 
-function render(img: DecodedImage, geo: Geo, params: Params, lut: Lut | null, lutStrength: number, maxSide: number) {
-  const c = draw(img, geo, maxSide)
-  if (!isNeutral(params) || lut) {
-    const ctx = c.getContext('2d', { willReadFrequently: true })!
-    const data = ctx.getImageData(0, 0, c.width, c.height)
-    applyEdit(data.data, c.width, c.height, params, lut, lutStrength)
-    ctx.putImageData(data, 0, 0)
+async function loadPhoto(file: File): Promise<Photo> {
+  const img = await decodeImage(file)
+  try {
+    const preview = transformed(img.source, img.width, img.height, { turns: 0, flipH: false, flipV: false }, PREVIEW_SIDE)
+    return { id: nextId++, file, name: file.name.replace(/\.[^.]+$/, ''), preview, fullW: img.width }
+  } finally {
+    img.close()
   }
-  return c
 }
 
 export default function EditFoto() {
   const t = useT()
-  const idx = useLang() === 'en' ? 1 : 0
-  const [files, setFiles] = useState<File[]>([])
-  const [current, setCurrent] = useState(0)
-  const [manual, setManual] = useState<Params>(NEUTRAL)
-  const [presetKey, setPresetKey] = useState<string | null>(null)
+  const [photos, setPhotos] = useState<Photo[]>([])
+  const [activeId, setActiveId] = useState(-1)
+  const [presetId, setPresetId] = useState('none')
   const [strength, setStrength] = useState(100)
-  const [geo, setGeo] = useState<Geo>({ turns: 0, flipH: false, flipV: false })
-  const [lut, setLut] = useState<Lut | null>(null)
-  const [lutName, setLutName] = useState('')
-  const [lutStrength, setLutStrength] = useState(100)
-  const [mine, setMine] = useState<Mine[]>(loadMine)
-  const [saveName, setSaveName] = useState('')
-  const [comparing, setComparing] = useState(false)
-  const [busy, setBusy] = useState<{ done: number; total: number } | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const [ready, setReady] = useState(0)
-  const imgRef = useRef<DecodedImage | null>(null)
+  const [own, setOwn] = useState<Settings>(NEUTRAL)
+  const [tf, setTf] = useState<Transform>({ turns: 0, flipH: false, flipV: false })
+  const [lut, setLut] = useState<{ name: string; lut: Lut } | null>(null)
+  const [saved, setSaved] = useState<SavedPreset[]>(loadSaved)
+  const [compare, setCompare] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const addRef = useRef<HTMLInputElement>(null)
+  const lutRef = useRef<HTMLInputElement>(null)
+  const importRef = useRef<HTMLInputElement>(null)
 
-  const presetParams = useMemo<Partial<Params> | null>(() => {
-    if (!presetKey) return null
-    return PRESETS.find((p) => p.id === presetKey)?.params ?? mine.find((m) => `m:${m.name}` === presetKey)?.params ?? null
-  }, [presetKey, mine])
-  const params = useMemo(() => combine(presetParams ? scaled(presetParams, strength / 100) : NEUTRAL, manual), [presetParams, strength, manual])
-
-  useEffect(() => () => imgRef.current?.close(), [])
+  const photo = photos.find((p) => p.id === activeId) ?? photos[0]
+  const presetBase = useMemo(() => {
+    const builtIn = PRESETS.find((p) => p.id === presetId)
+    if (builtIn) return presetSettings(builtIn.s)
+    const mine = saved.find((p) => p.id === presetId)
+    return mine ? presetSettings(mine.s) : NEUTRAL
+  }, [presetId, saved])
+  const final = useMemo(() => combine(presetBase, strength / 100, own), [presetBase, strength, own])
 
   useEffect(() => {
-    const f = files[current]
-    if (!f) return
-    let alive = true
-    decodeImage(f).then(
-      (img) => {
-        if (!alive) return img.close()
-        imgRef.current?.close()
-        imgRef.current = img
-        setReady((n) => n + 1)
-      },
-      () => alive && setError(t('Foto tidak bisa dibaca.', 'That photo could not be read.')),
-    )
-    return () => {
-      alive = false
+    try {
+      localStorage.setItem(STORE, JSON.stringify(saved))
+    } catch {
+      /* storage blocked */
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [files, current])
+  }, [saved])
 
-  // Redraw the preview on the next frame whenever anything changes.
+  // Live preview.
   useEffect(() => {
-    const img = imgRef.current
-    const target = canvasRef.current
-    if (!img || !target) return
-    const id = requestAnimationFrame(() => {
-      const c = comparing ? draw(img, geo, PREVIEW_SIDE) : render(img, geo, params, lut, lutStrength / 100, PREVIEW_SIDE)
-      target.width = c.width
-      target.height = c.height
-      target.getContext('2d')!.drawImage(c, 0, 0)
-    })
-    return () => cancelAnimationFrame(id)
-  }, [ready, geo, params, lut, lutStrength, comparing])
-
-  const setKey = (k: Key, v: number) => setManual((m) => ({ ...m, [k]: v }))
-  const reset = () => {
-    setManual(NEUTRAL)
-    setPresetKey(null)
-    setGeo({ turns: 0, flipH: false, flipV: false })
-    setLut(null)
-    setLutName('')
-  }
-
-  function pick(list: File[]) {
-    setError(null)
-    setFiles(list)
-    setCurrent(0)
-  }
-
-  async function pickLut(list: File[]) {
-    setError(null)
-    try {
-      setLut(parseCube(await list[0].text()))
-      setLutName(list[0].name)
-    } catch {
-      setError(t('File .cube tidak dikenali (hanya LUT 3D yang didukung).', 'Unrecognised .cube file (only 3D LUTs are supported).'))
-    }
-  }
-
-  const saveMine = useCallback(() => {
-    const name = saveName.trim()
-    if (!name) return
-    const next = [...mine.filter((m) => m.name !== name), { name, params: { ...params } }]
-    setMine(next)
-    setSaveName('')
-    try {
-      localStorage.setItem(STORE, JSON.stringify(next))
-    } catch {
-      /* storage blocked: the preset lasts until the tab closes */
-    }
-  }, [mine, params, saveName])
-
-  function removeMine(name: string) {
-    const next = mine.filter((m) => m.name !== name)
-    setMine(next)
-    if (presetKey === `m:${name}`) setPresetKey(null)
-    try {
-      localStorage.setItem(STORE, JSON.stringify(next))
-    } catch {
-      /* ignore */
-    }
-  }
-
-  function exportMine() {
-    downloadBlob(new Blob([JSON.stringify(mine, null, 2)], { type: 'application/json' }), 'edit-foto-preset.json')
-  }
-
-  async function importMine(list: File[]) {
-    try {
-      const v = JSON.parse(await list[0].text())
-      if (!Array.isArray(v)) throw new Error()
-      const ok: Mine[] = v
-        .filter((m) => m && typeof m.name === 'string' && m.params && typeof m.params === 'object')
-        .map((m) => ({ name: String(m.name).slice(0, 40), params: { ...NEUTRAL, ...Object.fromEntries(Object.entries(m.params).filter(([k, x]) => k in NEUTRAL && typeof x === 'number')) } }))
-      const next = [...mine.filter((m) => !ok.some((o) => o.name === m.name)), ...ok]
-      setMine(next)
-      localStorage.setItem(STORE, JSON.stringify(next))
-    } catch {
-      setError(t('File preset tidak valid.', 'Invalid preset file.'))
-    }
-  }
-
-  async function exportAll(all: boolean) {
-    const list = all ? files : [files[current]]
-    setBusy({ done: 0, total: list.length })
-    setError(null)
-    try {
-      const out: { name: string; blob: Blob }[] = []
-      for (const f of list) {
-        const img = await decodeImage(f)
-        try {
-          const png = f.type === 'image/png'
-          const c = render(img, geo, params, lut, lutStrength / 100, EXPORT_SIDE)
-          const blob = await canvasBlob(c, png ? 'image/png' : 'image/jpeg', 0.92)
-          out.push({ name: withExtension(f.name, png ? 'png' : 'jpg').replace(/(\.[^.]+)$/, '-edit$1'), blob })
-        } finally {
-          img.close()
-        }
-        setBusy((b) => b && { ...b, done: b.done + 1 })
-        await new Promise((r) => setTimeout(r))
+    const el = canvasRef.current
+    if (!el || !photo) return
+    const timer = setTimeout(() => {
+      const c = transformed(photo.preview, photo.preview.width, photo.preview.height, tf, PREVIEW_SIDE)
+      if (!compare) {
+        const ctx = c.getContext('2d', { willReadFrequently: true })!
+        const d = ctx.getImageData(0, 0, c.width, c.height)
+        applySettings(d, final, lut?.lut ?? null, strength / 100, photo.preview.width / photo.fullW)
+        ctx.putImageData(d, 0, 0)
       }
-      if (out.length === 1) downloadBlob(out[0].blob, out[0].name)
-      else {
-        const { default: JSZip } = await import('jszip')
-        const zip = new JSZip()
-        const used = new Set<string>()
-        for (const o of out) {
-          let n = o.name
-          for (let i = 2; used.has(n); i++) n = o.name.replace(/(\.[^.]+)$/, `-${i}$1`)
-          used.add(n)
-          zip.file(n, o.blob)
-        }
-        downloadBlob(await zip.generateAsync({ type: 'blob', compression: 'STORE' }), 'edit-foto.zip')
+      el.width = c.width
+      el.height = c.height
+      el.getContext('2d')!.drawImage(c, 0, 0)
+    }, 40)
+    return () => clearTimeout(timer)
+  }, [photo, tf, final, lut, strength, compare])
+
+  async function add(files: File[]) {
+    setError('')
+    const added: Photo[] = []
+    for (const f of files.filter((f) => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name))) {
+      try {
+        added.push(await loadPhoto(f))
+      } catch {
+        setError(tr(`“${f.name}” tidak bisa dibaca.`, `“${f.name}” could not be read.`))
       }
-    } catch {
-      setError(t('Foto gagal diproses.', 'Could not process the photos.'))
+    }
+    if (added.length) {
+      setPhotos((prev) => [...prev, ...added])
+      if (!photos.length) setActiveId(added[0].id)
+    }
+  }
+
+  async function render(p: Photo) {
+    const img = await decodeImage(p.file)
+    try {
+      const c = transformed(img.source, img.width, img.height, tf, EXPORT_SIDE)
+      const ctx = c.getContext('2d', { willReadFrequently: true })!
+      const d = ctx.getImageData(0, 0, c.width, c.height)
+      applySettings(d, final, lut?.lut ?? null, strength / 100, Math.min(1, EXPORT_SIDE / Math.max(img.width, img.height)))
+      ctx.putImageData(d, 0, 0)
+      return canvasBlob(c, 'image/jpeg', 0.92)
     } finally {
-      setBusy(null)
+      img.close()
     }
   }
 
-  if (!files.length) {
+  async function download(all: boolean) {
+    setBusy(true)
+    setError('')
+    try {
+      const list = all ? photos : photo ? [photo] : []
+      if (list.length === 1) return downloadBlob(await render(list[0]), `${list[0].name}-edit.jpg`)
+      const { default: JSZip } = await import('jszip')
+      const zip = new JSZip()
+      const used = new Set<string>()
+      for (const p of list) {
+        let name = `${p.name}-edit.jpg`
+        for (let n = 2; used.has(name); n++) name = `${p.name}-edit-${n}.jpg`
+        used.add(name)
+        zip.file(name, await render(p), { compression: 'STORE' })
+      }
+      downloadBlob(await zip.generateAsync({ type: 'blob' }), tr('foto-edit.zip', 'edited-photos.zip'))
+    } catch {
+      setError(t('Foto gagal disimpan. Coba foto yang lebih kecil.', 'The photo could not be saved. Try a smaller one.'))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function openLut(file: File | undefined) {
+    if (!file) return
+    try {
+      setLut({ name: file.name, lut: parseCube(await file.text()) })
+      setError('')
+    } catch {
+      setError(t('File .cube ini tidak bisa dipakai (hanya LUT 3D).', 'This .cube file cannot be used (3D LUTs only).'))
+    }
+  }
+
+  function saveMine() {
+    const name = window.prompt(t('Nama preset', 'Preset name'), t('Presetku', 'My preset'))?.trim()
+    if (!name) return
+    const id = 'mine-' + Date.now().toString(36)
+    setSaved((prev) => [...prev, { id, name, s: final }])
+    setPresetId(id)
+    setStrength(100)
+    setOwn(NEUTRAL)
+  }
+
+  async function importPresets(file: File | undefined) {
+    if (!file) return
+    try {
+      const list = JSON.parse(await file.text())
+      const ok: SavedPreset[] = (Array.isArray(list) ? list : [list])
+        .filter((p) => p && typeof p.name === 'string' && p.s && typeof p.s === 'object')
+        .map((p) => ({ id: 'mine-' + Math.random().toString(36).slice(2, 9), name: p.name.slice(0, 40), s: { ...NEUTRAL, ...p.s } }))
+      if (!ok.length) throw new Error('empty')
+      setSaved((prev) => [...prev, ...ok])
+    } catch {
+      setError(t('File preset tidak dikenali.', 'Preset file not recognised.'))
+    }
+  }
+
+  if (!photos.length)
     return (
-      <div className="space-y-4">
+      <div className="space-y-6">
+        <FileDrop accept={ACCEPT} multiple label={t('Tarik foto ke sini', 'Drop photos here')} onFiles={(f) => void add(f)} />
         {error && <ErrorNote message={error} />}
-        <FileDrop accept="image/*" multiple label={t('Tarik foto ke sini', 'Drop photos here')} onFiles={pick} />
+        <p className="text-center text-xs text-muted-foreground">
+          {t('Satu foto, atau banyak sekaligus dengan setelan yang sama. Semua diproses di perangkatmu.', 'One photo, or many at once with the same look. Everything runs on your device.')}
+        </p>
       </div>
     )
-  }
 
-  const chip = (active: boolean) =>
-    cn('rounded-lg border px-3 py-1.5 text-sm transition-colors', active ? 'border-primary bg-primary/10 font-medium' : 'hover:bg-muted')
+  const chip = (id: string, label: string, extra?: React.ReactNode) => (
+    <button
+      key={id}
+      type="button"
+      onClick={() => {
+        setPresetId(id)
+        setStrength(100)
+      }}
+      className={cn(
+        'inline-flex shrink-0 items-center gap-1 rounded-lg border px-3 py-1.5 text-sm transition-colors',
+        presetId === id ? 'border-brand-2/60 bg-card font-medium' : 'text-muted-foreground hover:text-foreground',
+      )}
+    >
+      {label}
+      {extra}
+    </button>
+  )
 
   return (
     <div className="space-y-6">
       {error && <ErrorNote message={error} />}
+
+      {photos.length > 1 && (
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          {photos.map((p) => (
+            <Thumb key={p.id} photo={p} active={p === photo} onClick={() => setActiveId(p.id)} onRemove={() => setPhotos((prev) => prev.filter((x) => x.id !== p.id))} />
+          ))}
+        </div>
+      )}
+
       <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
         <div className="space-y-3">
-          <div className="flex justify-center rounded-xl border bg-muted/40 p-2">
-            <canvas ref={canvasRef} className="max-h-[70vh] max-w-full rounded" />
+          <div className="grid place-items-center rounded-2xl border bg-muted/40 p-2">
+            <canvas ref={canvasRef} className="h-auto max-h-[70vh] w-auto max-w-full rounded-lg" />
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button
               variant="outline"
-              onPointerDown={() => setComparing(true)}
-              onPointerUp={() => setComparing(false)}
-              onPointerLeave={() => setComparing(false)}
-              onPointerCancel={() => setComparing(false)}
+              size="sm"
+              onPointerDown={() => setCompare(true)}
+              onPointerUp={() => setCompare(false)}
+              onPointerLeave={() => setCompare(false)}
+              onKeyDown={(e) => e.key === ' ' && setCompare(true)}
+              onKeyUp={() => setCompare(false)}
             >
-              {t('Tahan: lihat asli', 'Hold: show original')}
+              {t('Tahan untuk lihat aslinya', 'Hold to see original')}
             </Button>
-            <Button variant="outline" size="icon" aria-label={t('Putar 90°', 'Rotate 90°')} onClick={() => setGeo((g) => ({ ...g, turns: (g.turns + 1) % 4 }))}><RotateCw /></Button>
-            <Button variant="outline" size="icon" aria-label={t('Balik horizontal', 'Flip horizontally')} onClick={() => setGeo((g) => ({ ...g, flipH: !g.flipH }))}><FlipHorizontal /></Button>
-            <Button variant="outline" size="icon" aria-label={t('Balik vertikal', 'Flip vertically')} onClick={() => setGeo((g) => ({ ...g, flipV: !g.flipV }))}><FlipVertical /></Button>
-            <Button variant="ghost" onClick={reset}>{t('Atur ulang', 'Reset')}</Button>
-            <Button variant="ghost" onClick={() => setFiles([])}>{t('Ganti foto', 'Change photos')}</Button>
+            <Button variant="outline" size="icon" aria-label={t('Putar kiri', 'Rotate left')} onClick={() => setTf((p) => ({ ...p, turns: (p.turns + 3) % 4 }))}>
+              <RotateCcw />
+            </Button>
+            <Button variant="outline" size="icon" aria-label={t('Putar kanan', 'Rotate right')} onClick={() => setTf((p) => ({ ...p, turns: (p.turns + 1) % 4 }))}>
+              <RotateCw />
+            </Button>
+            <Button variant="outline" size="icon" aria-label={t('Balik horizontal', 'Flip horizontal')} onClick={() => setTf((p) => ({ ...p, flipH: !p.flipH }))}>
+              <FlipHorizontal2 />
+            </Button>
+            <Button variant="outline" size="icon" aria-label={t('Balik vertikal', 'Flip vertical')} onClick={() => setTf((p) => ({ ...p, flipV: !p.flipV }))}>
+              <FlipVertical2 />
+            </Button>
           </div>
-          {files.length > 1 && (
-            <div className="flex flex-wrap gap-1 text-sm">
-              {files.map((f, i) => (
-                <button key={i} onClick={() => setCurrent(i)} className={chip(i === current)}>{f.name.length > 18 ? f.name.slice(0, 16) + '…' : f.name}</button>
-              ))}
-            </div>
-          )}
         </div>
 
         <div className="space-y-5">
-          {SLIDERS.map((s) => (
-            <label key={s.key} className="block space-y-1 text-sm">
-              <span className="flex justify-between"><span>{s.label[idx]}</span><span className="tabular-nums text-muted-foreground">{manual[s.key]}</span></span>
-              <input type="range" min={s.min} max={100} value={manual[s.key]} onChange={(e) => setKey(s.key, Number(e.target.value))} onDoubleClick={() => setKey(s.key, 0)} className="w-full" />
+          <section className="space-y-2">
+            <p className="text-xs font-medium text-muted-foreground">{t('Preset', 'Presets')}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {chip('none', t('Asli', 'Original'))}
+              {PRESETS.map((p) => chip(p.id, t(p.name[0], p.name[1])))}
+              {saved.map((p) =>
+                chip(
+                  p.id,
+                  p.name,
+                  <X
+                    className="size-3.5 opacity-60 hover:opacity-100"
+                    aria-label={t('Hapus preset', 'Delete preset')}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setSaved((prev) => prev.filter((x) => x.id !== p.id))
+                      if (presetId === p.id) setPresetId('none')
+                    }}
+                  />,
+                ),
+              )}
+            </div>
+            {(presetId !== 'none' || lut) && (
+              <Slider label={t('Kekuatan', 'Strength')} value={strength} min={0} max={100} onChange={setStrength} suffix="%" />
+            )}
+          </section>
+
+          <section className="space-y-3">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-medium text-muted-foreground">{t('Atur sendiri', 'Adjust')}</p>
+              <button type="button" className="text-xs text-muted-foreground hover:text-foreground" onClick={() => setOwn(NEUTRAL)}>
+                {t('Reset', 'Reset')}
+              </button>
+            </div>
+            {SLIDERS.map((sl) => (
+              <Slider key={sl.key} label={t(sl.label[0], sl.label[1])} value={own[sl.key]} min={sl.min} max={100} onChange={(v) => setOwn((p) => ({ ...p, [sl.key]: v }))} />
+            ))}
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={own.mono} onChange={(e) => setOwn((p) => ({ ...p, mono: e.target.checked }))} className="accent-[var(--brand-2)]" />
+              {t('Hitam putih', 'Black & white')}
             </label>
-          ))}
+          </section>
+
+          <section className="space-y-2">
+            <p className="text-xs font-medium text-muted-foreground">{t('Preset & LUT milikmu', 'Your presets & LUTs')}</p>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="outline" size="sm" onClick={saveMine}>
+                <Save />
+                {t('Simpan setelan', 'Save look')}
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => lutRef.current?.click()}>
+                <Upload />
+                {lut ? lut.name : t('Buka LUT .cube', 'Open .cube LUT')}
+              </Button>
+              {lut && (
+                <Button variant="ghost" size="sm" onClick={() => setLut(null)}>
+                  <X />
+                  LUT
+                </Button>
+              )}
+              <Button variant="ghost" size="sm" onClick={() => importRef.current?.click()}>
+                {t('Impor preset', 'Import presets')}
+              </Button>
+              {saved.length > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => downloadBlob(new Blob([JSON.stringify(saved.map(({ name, s }) => ({ name, s })), null, 2)], { type: 'application/json' }), 'toowl-presets.json')}
+                >
+                  {t('Ekspor preset', 'Export presets')}
+                </Button>
+              )}
+            </div>
+            <input ref={lutRef} type="file" accept=".cube" className="sr-only" onChange={(e) => (void openLut(e.target.files?.[0]), (e.target.value = ''))} />
+            <input ref={importRef} type="file" accept=".json,application/json" className="sr-only" onChange={(e) => (void importPresets(e.target.files?.[0]), (e.target.value = ''))} />
+          </section>
         </div>
       </div>
 
-      <section className="space-y-3">
-        <h2 className="text-sm font-semibold">{t('Preset', 'Presets')}</h2>
-        <div className="flex flex-wrap gap-2">
-          <button className={chip(presetKey === null)} onClick={() => setPresetKey(null)}>{t('Tanpa preset', 'No preset')}</button>
-          {PRESETS.map((p) => (
-            <button key={p.id} className={chip(presetKey === p.id)} onClick={() => setPresetKey(p.id)}>{p.name[idx]}</button>
-          ))}
-          {mine.map((m) => (
-            <span key={m.name} className={cn(chip(presetKey === `m:${m.name}`), 'inline-flex items-center gap-1')}>
-              <button onClick={() => setPresetKey(`m:${m.name}`)}>{m.name}</button>
-              <button aria-label={t('Hapus preset', 'Delete preset')} onClick={() => removeMine(m.name)}><Trash2 className="size-3.5" /></button>
-            </span>
-          ))}
-        </div>
-        {presetKey && (
-          <label className="block max-w-sm space-y-1 text-sm">
-            <span className="flex justify-between"><span>{t('Kekuatan preset', 'Preset strength')}</span><span className="tabular-nums text-muted-foreground">{strength}%</span></span>
-            <input type="range" min={0} max={100} value={strength} onChange={(e) => setStrength(Number(e.target.value))} className="w-full" />
-          </label>
-        )}
-        <div className="flex flex-wrap items-center gap-2">
-          <input value={saveName} onChange={(e) => setSaveName(e.target.value)} maxLength={40} placeholder={t('Nama preset sendiri', 'Name for your preset')} className="rounded-lg border bg-background px-3 py-2 text-sm" />
-          <Button variant="outline" onClick={saveMine} disabled={!saveName.trim()}><Save />{t('Simpan setelan', 'Save settings')}</Button>
-          <Button variant="ghost" onClick={exportMine} disabled={!mine.length}>{t('Ekspor JSON', 'Export JSON')}</Button>
-          <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg px-3 py-2 text-sm hover:bg-muted">
-            <Upload className="size-4" />{t('Impor JSON', 'Import JSON')}
-            <input type="file" accept="application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) importMine([f]); e.target.value = '' }} />
-          </label>
-        </div>
-        <p className="text-xs text-muted-foreground">{t('Preset sendiri tersimpan di perangkat ini saja.', 'Your presets are stored on this device only.')}</p>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-sm font-semibold">{t('LUT .cube milikmu (opsional)', 'Your own .cube LUT (optional)')}</h2>
-        {lut ? (
-          <div className="flex flex-wrap items-center gap-3 text-sm">
-            <span>{lutName} · {lut.size}³</span>
-            <label className="flex items-center gap-2">{t('Kekuatan', 'Strength')}
-              <input type="range" min={0} max={100} value={lutStrength} onChange={(e) => setLutStrength(Number(e.target.value))} />
-              <span className="tabular-nums">{lutStrength}%</span>
-            </label>
-            <Button variant="ghost" size="sm" onClick={() => { setLut(null); setLutName('') }}>{t('Lepas', 'Remove')}</Button>
-          </div>
-        ) : (
-          <FileDrop accept=".cube" label={t('Tarik file .cube ke sini', 'Drop a .cube file here')} onFiles={pickLut} />
-        )}
-      </section>
-
-      <div className="flex flex-wrap gap-3">
-        <Button size="lg" disabled={!!busy} onClick={() => exportAll(false)}>
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border bg-card p-4">
+        <Button onClick={() => void download(false)} disabled={busy}>
           {busy ? <Loader2 className="animate-spin" /> : <Download />}
           {t('Unduh foto ini', 'Download this photo')}
         </Button>
-        {files.length > 1 && (
-          <Button size="lg" variant="outline" disabled={!!busy} onClick={() => exportAll(true)}>
-            {busy ? `${busy.done}/${busy.total}` : tr(`Terapkan ke ${files.length} foto (ZIP)`, `Apply to all ${files.length} photos (ZIP)`)}
+        {photos.length > 1 && (
+          <Button variant="outline" onClick={() => void download(true)} disabled={busy}>
+            <Download />
+            {t(`Terapkan ke semua (${photos.length} foto, ZIP)`, `Apply to all (${photos.length} photos, ZIP)`)}
           </Button>
         )}
+        <Button variant="outline" onClick={() => addRef.current?.click()}>
+          <Plus />
+          {t('Tambah foto', 'Add photos')}
+        </Button>
+        <Button variant="ghost" onClick={() => setPhotos([])}>
+          <Trash2 />
+          {t('Tutup semua', 'Close all')}
+        </Button>
+        <input ref={addRef} type="file" accept={ACCEPT} multiple className="sr-only" onChange={(e) => (void add(Array.from(e.target.files ?? [])), (e.target.value = ''))} />
       </div>
-      <p className="text-xs text-muted-foreground">
-        {t('Foto diproses di perangkatmu; hasil sampai 4096 px sisi terpanjang, JPG (PNG tetap PNG).', 'Photos are processed on your device; output up to 4096 px on the long side, JPG (PNG stays PNG).')}
-      </p>
+    </div>
+  )
+}
+
+function Slider(props: { label: string; value: number; min: number; max: number; onChange: (v: number) => void; suffix?: string }) {
+  return (
+    <label className="block space-y-1">
+      <span className="flex justify-between text-xs text-muted-foreground">
+        {props.label}
+        <span className="font-mono text-foreground">
+          {props.value > 0 && props.min < 0 ? '+' : ''}
+          {Math.round(props.value)}
+          {props.suffix}
+        </span>
+      </span>
+      <input
+        type="range"
+        min={props.min}
+        max={props.max}
+        value={props.value}
+        onChange={(e) => props.onChange(Number(e.target.value))}
+        onDoubleClick={() => props.onChange(props.min < 0 ? 0 : props.suffix ? 100 : 0)}
+        className="w-full accent-[var(--brand-2)]"
+      />
+    </label>
+  )
+}
+
+function Thumb({ photo, active, onClick, onRemove }: { photo: Photo; active: boolean; onClick: () => void; onRemove: () => void }) {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const k = 64 / Math.max(photo.preview.width, photo.preview.height)
+    el.width = Math.round(photo.preview.width * k)
+    el.height = Math.round(photo.preview.height * k)
+    el.getContext('2d')!.drawImage(photo.preview, 0, 0, el.width, el.height)
+  }, [photo])
+  return (
+    <div className="relative shrink-0">
+      <button type="button" onClick={onClick} className={cn('grid size-16 place-items-center overflow-hidden rounded-lg border bg-muted', active && 'border-brand-2 ring-2 ring-brand-2/40')}>
+        <canvas ref={ref} />
+      </button>
+      <button type="button" onClick={onRemove} aria-label="×" className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full border bg-background text-muted-foreground">
+        <X className="size-3" />
+      </button>
     </div>
   )
 }

@@ -43,6 +43,18 @@ export interface DocData {
   notes: string
   place: string
   signer: string
+  /** Invoice: logo as a PNG/JPEG data URL. */
+  logo?: string
+  /** Invoice: due date, yyyy-mm-dd. */
+  dueDate?: string
+  /** Invoice: down payment already received, whole units. */
+  downPayment?: number
+  /** Invoice: how to pay (bank, account number, holder). */
+  payment?: string
+  /** Invoice: QRIS or other payment QR as a PNG/JPEG data URL. */
+  qris?: string
+  /** Invoice: ISO 4217 code; default IDR. Amounts are whole units. */
+  currency?: string
 }
 
 /** "Rp 1.250.000" (grouping follows the UI language). */

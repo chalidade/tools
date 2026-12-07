@@ -54,7 +54,7 @@ dengan ZIP yang dijual.
 - [x] **Batch 3** (2026-12-03): tabungan, patungan, undian, ipk, kalkulator-waris, token-listrik, thr-lembur, pesangon
 - [x] **Batch 4** (2026-12-04): harga-jual, bmi, label-pengiriman, surat, cv, merge-excel, convert-excel, zip
 - [x] **Batch 5** (2026-12-05): edit-pdf, fill-pdf, pdf-n-up, pdf-to-pdfa, pdf-grayscale, redact-pdf, pdf-extract-images, markdown-to-pdf
-- [ ] **Batch 6, foto:** watermark-foto, watermark-ktp, sensor-foto, signature-png, kolase, grid-instagram, twibbon, status-wa
+- [x] **Batch 6** (2026-12-05): watermark-foto, watermark-ktp, sensor-foto, signature-png, kolase, grid-instagram, twibbon, status-wa
 - [ ] **Batch 7, video dan media:** convert-video, compress-gif, add-music, foto-ke-video, scan, mockup, text-to-speech, compress-office
 - [ ] **Batch 8, berat dan lain-lain:** epub-to-pdf, encrypt-file, brankas, cek-perangkat, arw-to-jpg, image-to-dng
 - [ ] **Batch 9, tool baru Hari 44–45b:** strip-metadata, edit-video, ubah-nada, tes-mengetik, batch-rename, duplicate-photos, papan-skor, teleprompter

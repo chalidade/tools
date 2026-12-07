@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-194 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+200 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -96,8 +96,6 @@ Each reader opens the other three formats too.
 - [ID Document Watermark](https://lab.covatom.com/watermark-ktp/): tiled "only for verification" text with the date over an ID photo, size/angle/opacity adjustable, re-saved without EXIF
 - [Censor Photo](https://lab.covatom.com/sensor-foto/): box or brush over ID numbers, faces or plates; black block (default), pixelate or blur, with a warning that light blur on small text can be guessed
 - [Remove Photo Metadata](https://lab.covatom.com/strip-exif/): shows camera, date and GPS; JPG/PNG are cleaned losslessly
-- [WhatsApp Sticker Maker](https://lab.covatom.com/stiker-wa/): photo to 512×512 WebP sticker under 100 KB; one-tap AI background removal (the Remove Background engine), white outline, shadow, top/bottom caption, many photos as a ZIP with the 96×96 tray icon
-- [Photo Editor & Presets](https://lab.covatom.com/edit-foto/): exposure, brightness, contrast, highlights/shadows, saturation, warmth, fade, sharpness, grain, vignette, rotate/flip; 20 own-made presets with adjustable strength, your own presets (JSON import/export), `.cube` 3D LUTs, batch to ZIP; pixel math in plain JS so every browser gives the same result
 - [Remove Background](https://lab.covatom.com/remove-background/): one-tap AI cut-out (U²-Net-P on ONNX Runtime Web, downloaded only when used), plus magic wand, color select, lasso and brush to tidy up; transparent, blurred or colored background
 - [Remove Object from Photo](https://lab.covatom.com/remove-object/): paint over people, things, text or scribbles and MI-GAN (MIT, 26 MB ONNX, WebGPU or WebAssembly, downloaded only when used) fills them from the background; each painted area is filled in its own 512 px context window and blended back, so the rest keeps full resolution; undo/redo, hold to compare
 - [Signature to PNG](https://lab.covatom.com/signature-png/): draw or photograph a signature, remove the paper and specks, recolour the ink, download a transparent PNG

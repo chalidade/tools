@@ -1,214 +1,277 @@
-// Photo adjustments done pixel by pixel in plain JS, so a photo comes out the
-// same in every browser (no canvas `filter`, which Safari lacks). Also parses
-// and applies 3D LUTs in the .cube format. Pure functions over RGBA bytes.
+// Photo adjustments computed per pixel in plain JS, so a picture comes out the
+// same in every browser (canvas filters differ between engines and Safari
+// lacks most). Order: LUT → exposure → white balance → tone → colour → split
+// tone → fade → sharpen → vignette → grain.
 
-export interface Params {
+export interface Settings {
+  /** All sliders run −100…100 unless noted. */
   exposure: number
   brightness: number
   contrast: number
   highlights: number
   shadows: number
   saturation: number
+  vibrance: number
   warmth: number
+  tint: number
+  /** Lifts the blacks for a matte look, 0…100. */
   fade: number
+  /** 0…100. */
   sharpness: number
+  /** 0…100. */
   grain: number
+  /** Negative darkens the corners, positive lightens them. */
   vignette: number
+  /** Black and white (after everything else colour-related). */
+  mono: boolean
+  /** Split toning: hue (degrees) and amount 0…100 for shadows and highlights. */
+  shadowHue: number
+  shadowTone: number
+  highlightHue: number
+  highlightTone: number
 }
-export type Key = keyof Params
 
-export const NEUTRAL: Params = {
+export const NEUTRAL: Settings = {
   exposure: 0,
   brightness: 0,
   contrast: 0,
   highlights: 0,
   shadows: 0,
   saturation: 0,
+  vibrance: 0,
   warmth: 0,
+  tint: 0,
   fade: 0,
   sharpness: 0,
   grain: 0,
   vignette: 0,
+  mono: false,
+  shadowHue: 0,
+  shadowTone: 0,
+  highlightHue: 0,
+  highlightTone: 0,
 }
 
-/** Slider keys with their range (all −100…100, except those that only go up). */
-export const SLIDERS: { key: Key; label: [string, string]; min: number }[] = [
-  { key: 'exposure', label: ['Eksposur', 'Exposure'], min: -100 },
-  { key: 'brightness', label: ['Kecerahan', 'Brightness'], min: -100 },
-  { key: 'contrast', label: ['Kontras', 'Contrast'], min: -100 },
-  { key: 'highlights', label: ['Highlight', 'Highlights'], min: -100 },
-  { key: 'shadows', label: ['Shadow', 'Shadows'], min: -100 },
-  { key: 'saturation', label: ['Saturasi', 'Saturation'], min: -100 },
-  { key: 'warmth', label: ['Kehangatan', 'Warmth'], min: -100 },
-  { key: 'fade', label: ['Pudar (matte)', 'Fade (matte)'], min: 0 },
-  { key: 'sharpness', label: ['Ketajaman', 'Sharpness'], min: 0 },
-  { key: 'grain', label: ['Grain', 'Grain'], min: 0 },
-  { key: 'vignette', label: ['Vinyet', 'Vignette'], min: -100 },
-]
+export type NumericKey = Exclude<keyof Settings, 'mono'>
 
-/** Params scaled from neutral toward `p` by `strength` (0–1). */
-export function scaled(p: Partial<Params>, strength: number): Params {
-  const out = { ...NEUTRAL }
-  for (const k of Object.keys(NEUTRAL) as Key[]) out[k] = (p[k] ?? 0) * strength
+/** A preset pulled toward neutral: strength 0 = untouched, 1 = the preset as made. */
+export function scaleSettings(s: Settings, strength: number): Settings {
+  const out = { ...s }
+  for (const k of Object.keys(NEUTRAL) as (keyof Settings)[]) {
+    if (k === 'mono' || k === 'shadowHue' || k === 'highlightHue') continue
+    out[k] = (s[k] as number) * strength
+  }
+  out.mono = s.mono && strength >= 0.5
   return out
 }
 
-/** Sum of two parameter sets, clamped to the slider range. */
-export function combine(a: Params, b: Params): Params {
-  const out = { ...NEUTRAL }
-  for (const k of Object.keys(NEUTRAL) as Key[]) out[k] = Math.max(-100, Math.min(100, a[k] + b[k]))
-  return out
-}
-
-export const isNeutral = (p: Params) => (Object.keys(NEUTRAL) as Key[]).every((k) => p[k] === 0)
-
-// ---- LUT ------------------------------------------------------------------
-
+/** A 3D colour lookup table from a .cube file: size³ RGB triples, red changing fastest. */
 export interface Lut {
   size: number
-  /** size³ × 3 floats, red varying fastest (the .cube order). */
   data: Float32Array
-  min: [number, number, number]
-  max: [number, number, number]
 }
 
+/** Reads an Adobe/Resolve .cube 3D LUT. Throws on anything it cannot use. */
 export function parseCube(text: string): Lut {
   let size = 0
-  let min: [number, number, number] = [0, 0, 0]
-  let max: [number, number, number] = [1, 1, 1]
-  const vals: number[] = []
+  let min = [0, 0, 0]
+  let max = [1, 1, 1]
+  const values: number[] = []
   for (const raw of text.split(/\r?\n/)) {
-    const line = raw.replace(/#.*/, '').trim()
-    if (!line) continue
-    const w = line.split(/\s+/)
-    if (w[0] === 'LUT_3D_SIZE') size = parseInt(w[1], 10)
-    else if (w[0] === 'LUT_1D_SIZE') throw new Error('1d')
-    else if (w[0] === 'DOMAIN_MIN') min = [Number(w[1]), Number(w[2]), Number(w[3])]
-    else if (w[0] === 'DOMAIN_MAX') max = [Number(w[1]), Number(w[2]), Number(w[3])]
-    else if (/^[-+\d.]/.test(w[0]) && w.length >= 3) vals.push(Number(w[0]), Number(w[1]), Number(w[2]))
+    const line = raw.trim()
+    if (!line || line.startsWith('#')) continue
+    const parts = line.split(/\s+/)
+    const key = parts[0].toUpperCase()
+    if (key === 'LUT_3D_SIZE') size = Number(parts[1])
+    else if (key === 'LUT_1D_SIZE') throw new Error('1d')
+    else if (key === 'DOMAIN_MIN') min = parts.slice(1, 4).map(Number)
+    else if (key === 'DOMAIN_MAX') max = parts.slice(1, 4).map(Number)
+    else if (/^[-+.\d]/.test(key)) values.push(...parts.slice(0, 3).map(Number))
   }
-  if (!(size >= 2 && size <= 129)) throw new Error('size')
-  if (vals.length !== size ** 3 * 3 || vals.some((v) => !Number.isFinite(v))) throw new Error('data')
-  return { size, data: Float32Array.from(vals), min, max }
+  if (!(size >= 2 && size <= 128) || values.length !== size ** 3 * 3 || values.some((v) => !Number.isFinite(v))) throw new Error('cube')
+  const data = new Float32Array(values.length)
+  for (let i = 0; i < values.length; i++) {
+    const c = i % 3
+    data[i] = (values[i] - min[c]) / (max[c] - min[c] || 1)
+  }
+  return { size, data }
 }
 
-/** Trilinear lookup of one colour (0–1 each) → writes into out. */
+/** Trilinear lookup of r, g, b in 0…1. Writes into `out`. */
 function lookup(lut: Lut, r: number, g: number, b: number, out: number[]) {
   const n = lut.size - 1
-  const pos = [r, g, b].map((v, c) => Math.min(1, Math.max(0, (v - lut.min[c]) / (lut.max[c] - lut.min[c]))) * n)
-  const i0 = pos.map((p) => Math.min(Math.floor(p), n - 1 < 0 ? 0 : n - 1))
-  const f = pos.map((p, c) => p - i0[c])
-  const at = (ri: number, gi: number, bi: number, c: number) => lut.data[((bi * lut.size + gi) * lut.size + ri) * 3 + c]
+  const fr = Math.min(n, Math.max(0, r * n))
+  const fg = Math.min(n, Math.max(0, g * n))
+  const fb = Math.min(n, Math.max(0, b * n))
+  const r0 = Math.floor(fr), g0 = Math.floor(fg), b0 = Math.floor(fb)
+  const r1 = Math.min(n, r0 + 1), g1 = Math.min(n, g0 + 1), b1 = Math.min(n, b0 + 1)
+  const dr = fr - r0, dg = fg - g0, db = fb - b0
+  const s = lut.size
+  const at = (ri: number, gi: number, bi: number) => (ri + gi * s + bi * s * s) * 3
   for (let c = 0; c < 3; c++) {
-    const c00 = at(i0[0], i0[1], i0[2], c) * (1 - f[0]) + at(i0[0] + 1, i0[1], i0[2], c) * f[0]
-    const c10 = at(i0[0], i0[1] + 1, i0[2], c) * (1 - f[0]) + at(i0[0] + 1, i0[1] + 1, i0[2], c) * f[0]
-    const c01 = at(i0[0], i0[1], i0[2] + 1, c) * (1 - f[0]) + at(i0[0] + 1, i0[1], i0[2] + 1, c) * f[0]
-    const c11 = at(i0[0], i0[1] + 1, i0[2] + 1, c) * (1 - f[0]) + at(i0[0] + 1, i0[1] + 1, i0[2] + 1, c) * f[0]
-    out[c] = (c00 * (1 - f[1]) + c10 * f[1]) * (1 - f[2]) + (c01 * (1 - f[1]) + c11 * f[1]) * f[2]
+    const d = lut.data
+    const c00 = d[at(r0, g0, b0) + c] * (1 - dr) + d[at(r1, g0, b0) + c] * dr
+    const c10 = d[at(r0, g1, b0) + c] * (1 - dr) + d[at(r1, g1, b0) + c] * dr
+    const c01 = d[at(r0, g0, b1) + c] * (1 - dr) + d[at(r1, g0, b1) + c] * dr
+    const c11 = d[at(r0, g1, b1) + c] * (1 - dr) + d[at(r1, g1, b1) + c] * dr
+    const c0 = c00 * (1 - dg) + c10 * dg
+    const c1 = c01 * (1 - dg) + c11 * dg
+    out[c] = c0 * (1 - db) + c1 * db
   }
 }
 
-// ---- Adjustments ----------------------------------------------------------
-
-/** Deterministic noise in −1…1 from a pixel index, so preview and export grain match. */
-function noise(i: number) {
-  let x = (i * 374761393 + 668265263) | 0
-  x = Math.imul(x ^ (x >>> 13), 1274126177)
-  x ^= x >>> 16
-  return ((x >>> 0) / 4294967295) * 2 - 1
+/** Hue (degrees) → an RGB direction centred on 0, for split toning. */
+function hueTint(h: number): [number, number, number] {
+  const f = (n: number) => {
+    const k = (n + h / 30) % 12
+    return 0.5 - 0.5 * Math.max(-1, Math.min(k - 3, 9 - k, 1))
+  }
+  return [f(0) - 0.5, f(8) - 0.5, f(4) - 0.5]
 }
 
-const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
+/** Deterministic noise so the preview and the saved file get the same grain. */
+function rng(seed: number) {
+  let s = seed >>> 0 || 1
+  return () => {
+    s ^= s << 13
+    s ^= s >>> 17
+    s ^= s << 5
+    return (s >>> 0) / 4294967296
+  }
+}
 
 /**
- * Applies the adjustments (and an optional LUT at `lutStrength` 0–1) to RGBA
- * bytes in place. Order: tone → colour → LUT → sharpen → grain → vignette.
+ * Applies `s` (and an optional LUT at `lutMix` 0…1) to RGBA pixels in place.
+ * `scale` is the picture's size relative to the full photo, so sharpening
+ * and grain look the same in the small preview and the saved file.
  */
-export function applyEdit(px: Uint8ClampedArray, W: number, H: number, p: Params, lut?: Lut | null, lutStrength = 1) {
-  const ex = 2 ** ((p.exposure / 100) * 1.5)
-  const br = (p.brightness / 100) * 0.3
-  const ct = 1 + p.contrast / 100
-  const hi = (p.highlights / 100) * 0.35
-  const sh = (p.shadows / 100) * 0.35
-  const sat = 1 + p.saturation / 100
-  const wm = (p.warmth / 100) * 0.12
-  const fade = (p.fade / 100) * 0.18
-  const useLut = !!lut && lutStrength > 0
-  const tmp = [0, 0, 0]
-  const rgb = [0, 0, 0]
-  for (let i = 0, q = 0; q < px.length; i++, q += 4) {
-    rgb[0] = px[q] / 255
-    rgb[1] = px[q + 1] / 255
-    rgb[2] = px[q + 2] / 255
-    for (let c = 0; c < 3; c++) rgb[c] = rgb[c] * ex + br
-    let l = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
-    const lc = clamp01(l)
-    const lift = hi * lc * lc + sh * (1 - lc) * (1 - lc)
-    for (let c = 0; c < 3; c++) rgb[c] = (rgb[c] + lift - 0.5) * ct + 0.5
-    l = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
-    for (let c = 0; c < 3; c++) rgb[c] = l + (rgb[c] - l) * sat
-    rgb[0] += wm
-    rgb[2] -= wm
-    if (fade) for (let c = 0; c < 3; c++) rgb[c] = rgb[c] * (1 - fade) + fade
-    if (useLut) {
-      lookup(lut!, clamp01(rgb[0]), clamp01(rgb[1]), clamp01(rgb[2]), tmp)
-      for (let c = 0; c < 3; c++) rgb[c] = clamp01(rgb[c]) * (1 - lutStrength) + tmp[c] * lutStrength
+export function applySettings(img: ImageData, s: Settings, lut: Lut | null = null, lutMix = 1, scale = 1) {
+  const { data, width: w, height: h } = img
+  const exp = Math.pow(2, s.exposure / 50)
+  const bright = s.brightness / 250
+  const con = 1 + s.contrast / 100
+  const hi = s.highlights / 100
+  const sh = s.shadows / 100
+  const sat = 1 + s.saturation / 100
+  const vib = s.vibrance / 100
+  const warm = s.warmth / 100
+  const tint = s.tint / 100
+  const fade = s.fade / 100
+  const sTone = hueTint(s.shadowHue).map((v) => (v * s.shadowTone) / 100)
+  const hTone = hueTint(s.highlightHue).map((v) => (v * s.highlightTone) / 100)
+  const lutOut = [0, 0, 0]
+
+  for (let i = 0; i < data.length; i += 4) {
+    let r = data[i] / 255
+    let g = data[i + 1] / 255
+    let b = data[i + 2] / 255
+
+    if (lut && lutMix > 0) {
+      lookup(lut, r, g, b, lutOut)
+      r += (lutOut[0] - r) * lutMix
+      g += (lutOut[1] - g) * lutMix
+      b += (lutOut[2] - b) * lutMix
     }
-    px[q] = clamp01(rgb[0]) * 255
-    px[q + 1] = clamp01(rgb[1]) * 255
-    px[q + 2] = clamp01(rgb[2]) * 255
-    void i
+
+    r *= exp
+    g *= exp
+    b *= exp
+    // White balance: warm = more red, less blue; tint = green ⇄ magenta.
+    r *= 1 + warm * 0.18
+    b *= 1 - warm * 0.18
+    g *= 1 - tint * 0.12
+
+    // Tone: highlights/shadows weighted by luma, then brightness and contrast.
+    let y = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    const yt = Math.min(1, Math.max(0, y))
+    const lift = sh * 0.45 * (1 - yt) * (1 - yt) + hi * 0.45 * yt * yt
+    r += lift + bright
+    g += lift + bright
+    b += lift + bright
+    r = (r - 0.5) * con + 0.5
+    g = (g - 0.5) * con + 0.5
+    b = (b - 0.5) * con + 0.5
+
+    // Colour: saturation, then vibrance (stronger on dull colours).
+    y = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    const mx = Math.max(r, g, b)
+    const mn = Math.min(r, g, b)
+    const k = sat * (1 + vib * (1 - Math.min(1, (mx - mn) * 2)))
+    r = y + (r - y) * k
+    g = y + (g - y) * k
+    b = y + (b - y) * k
+
+    if (s.mono) r = g = b = 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+    if (s.shadowTone || s.highlightTone) {
+      const t = Math.min(1, Math.max(0, 0.2126 * r + 0.7152 * g + 0.0722 * b))
+      const ws = (1 - t) * 0.5
+      const wh = t * 0.5
+      r += sTone[0] * ws + hTone[0] * wh
+      g += sTone[1] * ws + hTone[1] * wh
+      b += sTone[2] * ws + hTone[2] * wh
+    }
+
+    if (fade) {
+      r = r * (1 - fade * 0.25) + fade * 0.12
+      g = g * (1 - fade * 0.25) + fade * 0.12
+      b = b * (1 - fade * 0.25) + fade * 0.12
+    }
+
+    data[i] = r * 255
+    data[i + 1] = g * 255
+    data[i + 2] = b * 255
   }
-  if (p.sharpness > 0) sharpen(px, W, H, (p.sharpness / 100) * 1.5)
-  if (p.grain > 0 || p.vignette !== 0) {
-    const g = (p.grain / 100) * 0.12 * 255
-    const v = p.vignette / 100
-    const cx = (W - 1) / 2
-    const cy = (H - 1) / 2
-    const rmax = Math.hypot(cx, cy) || 1
-    for (let y = 0, i = 0, q = 0; y < H; y++) {
-      for (let x = 0; x < W; x++, i++, q += 4) {
-        let k = 1
-        let add = 0
-        if (v !== 0) {
-          const r = Math.hypot(x - cx, y - cy) / rmax
-          const e = Math.max(0, (r - 0.35) / 0.65)
-          const s = e * e * (3 - 2 * e)
-          k = 1 - v * s * 0.8
-        }
-        if (g) {
-          const lum = (px[q] * 0.2126 + px[q + 1] * 0.7152 + px[q + 2] * 0.0722) / 255
-          add = noise(i) * g * (1 - Math.abs(lum - 0.5) * 1.2)
-        }
-        px[q] = px[q] * k + add
-        px[q + 1] = px[q + 1] * k + add
-        px[q + 2] = px[q + 2] * k + add
+
+  if (s.sharpness > 0) sharpen(img, s.sharpness / 100)
+
+  if (s.vignette) {
+    const cx = w / 2
+    const cy = h / 2
+    const rmax = Math.hypot(cx, cy)
+    const amt = s.vignette / 100
+    for (let yy = 0; yy < h; yy++)
+      for (let xx = 0; xx < w; xx++) {
+        const d = Math.hypot(xx - cx, yy - cy) / rmax
+        const f = Math.max(0, (d - 0.35) / 0.65)
+        const v = f * f * amt * 0.8
+        const p = (yy * w + xx) * 4
+        if (v < 0) for (let c = 0; c < 3; c++) data[p + c] *= 1 + v
+        else for (let c = 0; c < 3; c++) data[p + c] += (255 - data[p + c]) * v
       }
-    }
+  }
+
+  if (s.grain > 0) {
+    const next = rng(w * 7919 + h)
+    const amt = (s.grain / 100) * 40
+    // Grain clumps: one noise value per `cell` px, so it scales with the picture.
+    const cell = Math.max(1, Math.round(1.5 * scale))
+    for (let yy = 0; yy < h; yy += cell)
+      for (let xx = 0; xx < w; xx += cell) {
+        const n = (next() + next() - 1) * amt
+        for (let y2 = yy; y2 < Math.min(h, yy + cell); y2++)
+          for (let x2 = xx; x2 < Math.min(w, xx + cell); x2++) {
+            const p = (y2 * w + x2) * 4
+            data[p] += n
+            data[p + 1] += n
+            data[p + 2] += n
+          }
+      }
   }
 }
 
-/** Unsharp mask against a 3×3 box blur. */
-function sharpen(px: Uint8ClampedArray, W: number, H: number, amount: number) {
-  const src = new Uint8ClampedArray(px)
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W; x++) {
-      const q = (y * W + x) * 4
+/** Unsharp mask with a 3×3 box blur. */
+function sharpen(img: ImageData, amount: number) {
+  const { data, width: w, height: h } = img
+  const src = new Uint8ClampedArray(data)
+  const k = amount * 1.2
+  for (let y = 1; y < h - 1; y++)
+    for (let x = 1; x < w - 1; x++) {
+      const p = (y * w + x) * 4
       for (let c = 0; c < 3; c++) {
-        let s = 0
-        let n = 0
-        for (let dy = -1; dy <= 1; dy++) {
-          const yy = y + dy
-          if (yy < 0 || yy >= H) continue
-          for (let dx = -1; dx <= 1; dx++) {
-            const xx = x + dx
-            if (xx < 0 || xx >= W) continue
-            s += src[(yy * W + xx) * 4 + c]
-            n++
-          }
-        }
-        px[q + c] = src[q + c] + (src[q + c] - s / n) * amount
+        let sum = 0
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) sum += src[p + (dy * w + dx) * 4 + c]
+        data[p + c] = src[p + c] + (src[p + c] - sum / 9) * k
       }
     }
-  }
 }

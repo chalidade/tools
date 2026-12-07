@@ -3,23 +3,39 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
-## 2026-12-05 — Stiker, kalender & edit foto
+## 2026-12-07 — Tool yang kelewat dari roadmap
 
-Tiga tool baru; total sekarang **194 tools**.
+Delapan tool baru; total sekarang **199 tools**.
 
-- **Stiker WhatsApp** (`/stiker-wa/`): foto jadi stiker 512×512 WebP di bawah 100 KB (kualitas dicari otomatis). Latar dihapus dengan mesin Hapus Latar (AI di perangkat), garis tepi putih dan bayangan opsional, teks atas/bawah. Banyak foto sekaligus diunduh sebagai ZIP bersama ikon 96×96. Cara memasukkannya ke WhatsApp ditulis apa adanya: lewat aplikasi pembuat paket stiker.
+- **Cetak KTP Ukuran Asli** (`/cetak-ktp/`): foto KTP depan dan belakang (atau SIM, NPWP, BPJS) diluruskan dengan homografi Scan Dokumen, lalu disusun di A4 seukuran kartu asli 85,6 × 53,98 mm seperti fotokopi. Berwarna atau hitam-putih, 1–4 salinan per lembar, watermark "Hanya untuk …" dari Watermark KTP (`drawIdWatermark`), PDF lewat pdf-lib, dengan pengingat cetak skala 100%. Penyunting sudut Scan Dokumen dipindah ke `scan/CornerEditor.tsx` supaya dipakai bersama.
+- **Stiker WhatsApp** (`/stiker-wa/`): foto jadi stiker 512×512 WebP di bawah 100 KB (kualitas diturunkan bertahap), latar dihapus dengan mesin U²-Net-P milik Hapus Background, garis tepi putih, bayangan, teks atas/bawah; banyak foto jadi ZIP plus `tray.png` 96×96. Cara memasukkannya ke WhatsApp ditulis apa adanya (Web/Desktop: Buat stiker; HP: lewat aplikasi pembuat paket).
+- **Edit Foto & Preset** (`/edit-foto/`): eksposur, kecerahan, kontras, highlight/bayangan, saturasi, vibrance, kehangatan, tint, pudar, ketajaman, grain, vinyet, putar/balik, tahan untuk bandingkan. 21 preset dengan nama sendiri dan kekuatan 0–100%, simpan/ekspor/impor preset sendiri (JSON di perangkat), buka LUT 3D `.cube`, terapkan ke banyak foto (ZIP). Hitungan piksel sendiri (`adjust.ts`), jadi hasilnya sama di semua browser.
+- **Tulis Teks di Foto & Meme** (`/teks-foto/`): beberapa kotak teks yang bisa digeser langsung di foto, huruf Sans/Serif/Meme/Mono, ukuran, lebar baris, garis tepi, bayangan, kotak latar, huruf besar, rata; templat meme atas/bawah. Hanya foto milik pengguna, tanpa gambar meme bawaan. Simpan JPG atau PNG di resolusi asli.
+- **Invoice** (`/invoice/`, halaman baru dari Kwitansi & Invoice): logo usaha, jatuh tempo, uang muka dan sisa tagihan, cara bayar (rekening) dan gambar QRIS, mata uang selain rupiah (angka bulat, terbilang + kode mata uang), dan "Dokumen baru" menaikkan nomor (INV-2026-007 → 008). `DocData` paket `@chalidade/kwitansi` mendapat field opsional yang sama.
+- **Daftar Hadir & Jadwal Piket** (`/daftar-hadir/`): tempel nama atau buka CSV; daftar hadir dengan kolom tanda tangan (plus kolom tambahan dan baris kosong) atau kolom tanggal (lewati akhir pekan), jadwal piket Senin–Jumat/Sabtu/setiap hari dibagi rata urut atau acak. Judul, keterangan, logo, penanda tangan, kertas A4/F4/Letter; unduh PDF (pdf-lib) atau Excel (exceljs).
+- **Latihan Tes Kraepelin / Pauli** (`/kraepelin/`): mode Kraepelin (bawah → atas) dan Pauli (atas → bawah), 10–50 kolom, 10–30 detik per kolom, papan angka besar dan keyboard. Hasil: grafik jawaban dan salah per kolom, kecepatan, ketelitian, keajegan, ketahanan (kemiringan garis) dengan penjelasan; riwayat di perangkat. Bukan skor resmi.
+- **Latihan Soal Psikotes** (`/latihan-psikotes/`): deret angka dan huruf, sinonim, antonim, analogi, silogisme, hitung cepat, dan pola gambar prosedural; soal dibangkitkan atau dari bank kata buatan sendiri (`bank.ts`, ID/EN), diacak tiap sesi, timer per subtes, pembahasan tiap jawaban. Bukan skor IQ.
+- **Tes Kepribadian Big Five** (`/big-five/`): 50 butir IPIP Big-Five Factor Markers (Goldberg, 1992; domain publik, sumber disebut) dengan terjemahan Indonesia sendiri, skala 1–5, skor 10–50 per dimensi dengan penjelasan rendah/sedang/tinggi. Tertulis jelas: untuk mengenal diri, bukan diagnosis atau alat seleksi; tanpa nama tipe MBTI.
+
+## 2026-12-07 — Kalender Siap Cetak
+
+Satu tool baru; total sekarang **200 tools**.
+
 - **Kalender Siap Cetak** (`/kalender-cetak/`, melengkapi Kalender & Libur Nasional di `/kalender/`): kalender setahun (1 halaman) atau per bulan (12 halaman), A4/A3, potret/lanskap, awal pekan Minggu/Senin, libur nasional dan cuti bersama, tanggal Hijriah dan pasaran Jawa per hari, logo atau foto sendiri di kepala halaman; PDF vektor. Memakai data libur 2027 di `holidays.json` (sama dengan Kalkulator Tanggal).
-- **Edit Foto & Preset** (`/edit-foto/`): eksposur, kecerahan, kontras, highlight/shadow, saturasi, kehangatan, pudar, ketajaman, grain, vinyet, putar dan balik dengan pratinjau langsung dan tombol bandingkan. 20 preset buatan sendiri dengan kekuatan 0–100%, preset sendiri (di perangkat, ekspor/impor JSON), LUT 3D `.cube`, dan satu setelan untuk banyak foto sekaligus (ZIP). Hitungan piksel sendiri, tanpa filter canvas.
+
 ## 2026-12-06 — Musim libur & Ramadan, halaman pencarian baru
 
 - **Kalender & Libur Nasional** (`/kalender/`): kalender setahun dengan libur nasional dan cuti bersama dari SKB 3 Menteri (2025–2027), daftar libur, long weekend, dan hari kejepit (cuti 1 hari → libur panjang). Cuti bersama bisa dimatikan; cetak/simpan PDF A4 (lanskap untuk setahun) lewat `printElement` di `src/lib/print.ts`, yang mencetak satu bagian halaman saja, hitam di atas putih.
 - **Jadwal Imsakiyah Ramadan 1448 H** (`/imsakiyah/`): imsak sampai isya 30 hari per kota (mesin `jadwal-sholat`, metode Kemenag), versi pemerintah (30 hari, perkiraan MABIMS) atau Muhammadiyah (29 hari), 1 Ramadan bisa digeser setelah sidang isbat, judul masjid/usaha opsional, cetak A4, dan unduh gambar PNG untuk WhatsApp/IG. Data awal Ramadan di `imsakiyah/ramadan.ts`.
 - **Halaman pencarian baru**: `kalender-2027`, `libur-nasional-2027`, `cuti-bersama-2027`, `long-weekend-2027` (FAQ di halaman statis berisi daftar tanggal lengkap, jadi terbaca Google tanpa JavaScript), `imsakiyah-<kota>` untuk 48 kota, Kompres Foto 20 KB / 300 KB / 1 MB, Kompres PDF 2 MB, dan Ganti Background Foto Jadi Putih. Judul halaman musiman di `seo-content.ts`.
+- **SVG ke PNG** (`/svg-to-png/`, bagian dari Ubah Format Gambar): pilihan **Ukuran SVG** 1×/2×/4×/8× — SVG digambar ulang tajam di ukuran itu (maks 8192 px), jadi ikon 24×24 tidak lagi keluar sekecil itu; halaman SVG ke PNG mulai di 4×. Ubah Format Gambar kini juga muncul saat orang mencari "svg".
 - `homepage` 120 paket npm menunjuk ke alamat tool (`/<slug>/`), bukan `/#/<slug>`, supaya backlink dari npm sampai ke halaman tool.
 
 ## 2026-12-05 — Paket PDF
 
 - **8 tool PDF jadi paket** (elemen + API headless): Edit PDF (`<edit-pdf>`), Isi Formulir PDF (`<fill-pdf>`), N-up & Booklet (`<pdf-n-up>`), PDF ke PDF/A (`<pdf-to-pdfa>`), PDF Hitam Putih (`<pdf-grayscale>`), Sensor PDF (`<redact-pdf>`), Ambil Gambar dari PDF (`<pdf-extract-images>`) dan Markdown ke PDF (`<markdown-to-pdf>`). Semua API diuji di Node dan Chromium (hasilnya dicek dengan poppler: teks yang disensor benar-benar hilang, metadata PDF/A ada). pdf-lib, PDF.js, qpdf, JSZip, marked, DOMPurify, docx, html2canvas-pro dan jsPDF dicatat di `THIRD-PARTY-NOTICES.md`. Paket jadi 120, plugin WordPress Pro ter-build dengan 112 tool (ZIP di Gumroad belum di-upload ulang).
+- **8 tool foto jadi paket** (elemen + API headless, batch 6): Watermark Foto Massal (`<photo-watermark>`), Watermark KTP (`<id-watermark>`), Sensor Foto (`<censor-photo>`), Tanda Tangan ke PNG (`<signature-png>`), Kolase Foto (`<photo-collage>`), Grid Instagram (`<instagram-grid>`), Twibbon (`<twibbon-maker>`) dan Potong Video Status WA (`<whatsapp-status-splitter>`). Worker Watermark Foto di-inline supaya jalan dari CDN; gambar watermark KTP kini fungsi `drawIdWatermark` di `tile.ts` (situs ikut memakainya). Semua API diuji di Node dan Chromium. JSZip dan Mediabunny dicatat di `THIRD-PARTY-NOTICES.md`. Paket jadi 128, plugin WordPress Pro ter-build dengan 120 tool (ZIP di Gumroad belum di-upload ulang).
+- **Twibbon**: teks bingkai 17 Agustus berbahasa Inggris kini "HAPPY 82ND", bukan "82TH" (juga di situs).
 - **Edit PDF**: id gambar/objek tidak lagi memakai `crypto.randomUUID`, yang tidak ada di halaman HTTP biasa, jadi elemen tetap jalan di situs tanpa HTTPS (juga di situs).
 - **Markdown ke PDF**: contoh di kotak teks kosong ("# Judul") kini ikut bahasa.
 - **Favicon di Google**: ada `/favicon.ico` (16/32/48 px) dan favicon 96 px, karena Google hanya memakai favicon kelipatan 48 px dan sebelumnya menampilkan ikon globe untuk lab.covatom.com. Gambar pratinjau tautan (`og.png`) dirender ulang dalam bahasa Inggris dengan alamat baru.

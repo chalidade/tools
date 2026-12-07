@@ -539,7 +539,7 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
   },
   'compress-video': { title: 'Compress Video', description: "Shrink a video with your device's own encoder — fast, and nothing is uploaded.", keywords: ['shrink', 'reduce', 'smaller'] },
   'crop-resize-image': { title: 'Crop & Resize Image', description: 'Crop freely or to 1:1, 16:9, 4:5; rotate, flip and resize in pixels.', keywords: ['crop', 'resize', 'rotate'] },
-  'convert-image': { title: 'Convert Image Format', description: 'Turn HEIC (iPhone photos), WebP, AVIF, PNG or JPG into JPG, PNG or WebP — many files at once.', keywords: ['heic', 'convert', 'format'] },
+  'convert-image': { title: 'Convert Image Format', description: 'Turn HEIC (iPhone photos), WebP, AVIF, SVG, PNG or JPG into JPG, PNG or WebP — many files at once.', keywords: ['heic', 'convert', 'format', 'svg to png'] },
   'arw-to-jpg': {
     title: 'ARW to JPG',
     description: 'Turn Sony RAW photos (ARW) — and CR2, NEF, RAF, DNG — into full-size JPG or PNG, many at once.',
@@ -577,15 +577,6 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
   'pas-foto': { title: 'ID Photo', description: 'Crop to 2×3, 3×4 or 4×6, swap the background to red/blue/white, then lay it out on 4R or A4 paper ready to print.', keywords: ['passport', 'id photo', 'visa', 'print'] },
   'strip-metadata': { title: 'Remove PDF & Office Metadata', description: 'See, then remove author, company, software, dates and revisions from PDF, Word, Excel and PowerPoint files before sending.', keywords: ['metadata', 'author', 'company', 'privacy', 'document properties', 'revision'], faq: [{ q: 'How do I remove the author name from a Word file or PDF?', a: 'Open the file, review the metadata found, then remove it and download. Everything is processed on your device.' }] },
   'strip-exif': { title: 'Remove Photo Metadata', description: 'See a photo’s EXIF (camera, date, GPS location), then save it again without any metadata.', keywords: ['exif', 'gps', 'privacy', 'metadata'] },
-  'stiker-wa': {
-    title: 'WhatsApp Sticker Maker',
-    description: 'Turn photos into 512×512 WebP WhatsApp stickers under 100 KB: AI background removal, white outline, shadow and captions. Many photos at once as a ZIP.',
-    keywords: ['sticker', 'whatsapp sticker', 'sticker maker', 'webp', 'remove background', 'meme'],
-    faq: [
-      { q: 'How do I add the stickers to WhatsApp?', a: 'WhatsApp cannot import sticker files directly. Use a sticker-pack maker app and pick the WebP files from here (at least 3 stickers per pack; the 96×96 icon is in the ZIP as tray.png).' },
-      { q: 'Is my photo uploaded?', a: 'No. The background-removal model runs on your device; the photo never goes to a server.' },
-    ],
-  },
   'kalender-cetak': {
     title: 'Printable Calendar',
     description: 'A full-year or monthly calendar (A4/A3, portrait/landscape) with Indonesian public holidays and joint leave, Hijri dates, Javanese pasaran and your own logo. Download a PDF.',
@@ -593,11 +584,6 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     faq: [
       { q: 'Where does the holiday data come from?', a: 'From the joint ministerial decree (Religious Affairs, Manpower, Administrative Reform). Check the official text before printing.' },
     ],
-  },
-  'edit-foto': {
-    title: 'Photo Editor & Presets',
-    description: 'Adjust brightness, contrast, exposure, color, sharpness, grain and vignette with a live preview. 20 ready presets, your own presets and .cube LUTs; apply to many photos at once.',
-    keywords: ['photo editor', 'presets', 'filters', 'lut', 'cube', 'vintage', 'black and white', 'brightness', 'contrast'],
   },
   'remove-background': {
     title: 'Remove Background',
@@ -1355,6 +1341,88 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'How do I get the photos out of a PDF?', a: 'Open the PDF; every embedded image is listed. Download them one by one or all as a ZIP, at original quality.' },
     ],
   },
+  'cetak-ktp': {
+    title: 'Print ID Card at Real Size',
+    description: 'Photograph the front and back of an ID card; it is straightened and laid out on A4 at the card’s real size, like a photocopy. Black & white, several copies and a watermark optional.',
+    formats: 'Photo → A4 PDF',
+    keywords: ['print id card', 'id card copy', 'photocopy id', 'actual size', 'driving licence', 'a4', 'pdf'],
+    faq: [
+      { q: 'Why does the printed card come out smaller or bigger?', a: 'The printer is set to "Fit to page". Print at 100% or "Actual size" so the card comes out at 85.6 × 54 mm.' },
+      { q: 'Does it work for a driving licence or other cards?', a: 'Yes. Any card the size of a bank card (ID-1) works.' },
+      { q: 'Is my ID photo uploaded?', a: 'No. The photo is straightened and the PDF is made on your device.' },
+    ],
+  },
+  'stiker-wa': {
+    title: 'WhatsApp Sticker Maker',
+    description: 'Turn photos into 512×512 WhatsApp stickers: background removed automatically, white outline, shadow and top/bottom text. WebP under 100 KB, many at once.',
+    formats: 'Photo → WebP',
+    keywords: ['sticker', 'whatsapp sticker', 'sticker maker', 'photo to sticker', 'webp', 'remove background'],
+    faq: [
+      { q: 'How do I get the stickers into WhatsApp?', a: 'On WhatsApp Web or Desktop: sticker icon → Create → pick the .webp file. On a phone, use a sticker-pack maker app that imports WebP; a pack needs at least 3 stickers.' },
+      { q: 'Why under 100 KB?', a: 'That is WhatsApp’s limit for static stickers. The tool lowers the quality step by step until the file fits.' },
+    ],
+  },
+  'edit-foto': {
+    title: 'Photo Editor & Presets',
+    description: 'Adjust exposure, contrast, colour, sharpness, grain and vignette, or pick one of 21 presets (film, vintage, warm, food, black & white). Save your own presets, open .cube LUTs, apply to many photos.',
+    formats: 'Photo → JPG',
+    keywords: ['photo editor', 'photo filter', 'preset', 'lut', 'cube', 'brightness', 'contrast', 'vintage', 'film', 'black and white', 'sepia', 'batch edit'],
+    faq: [
+      { q: 'Can I use my own LUT?', a: 'Yes. Open a .cube file (3D LUT) and set its strength. The LUT never leaves your device.' },
+      { q: 'How do I apply one look to many photos?', a: 'Pick several photos at once, set the look on one of them, then press "Apply to all". They download as a ZIP.' },
+      { q: 'Are my photos uploaded?', a: 'No. All the colour maths runs in your browser.' },
+    ],
+  },
+  'teks-foto': {
+    title: 'Add Text to Photo & Meme',
+    description: 'Put draggable text on your photo: size, colour, thick meme-style outline, shadow and a background box. Includes a top/bottom meme layout.',
+    formats: 'Photo → JPG / PNG',
+    keywords: ['add text to photo', 'text on image', 'caption', 'meme', 'meme maker', 'meme generator', 'quote'],
+    faq: [
+      { q: 'How do I make a meme from my own photo?', a: 'Open the photo, press "Top/bottom meme", change the text and download. White capitals with a thick black outline, like the classic meme.' },
+      { q: 'Are there built-in meme pictures?', a: 'No. The tool is for your own photos, so it never uses someone else’s picture.' },
+    ],
+  },
+  'daftar-hadir': {
+    title: 'Attendance List & Duty Roster',
+    description: 'Paste a list of names (or open a CSV) and turn it into an attendance sheet with a signature column or date columns, or a duty roster split evenly or at random per day. Download PDF or Excel.',
+    formats: 'Names → PDF / Excel',
+    keywords: ['attendance', 'attendance sheet', 'sign in sheet', 'register', 'duty roster', 'rota', 'cleaning rota', 'excel', 'pdf'],
+    faq: [
+      { q: 'How do I make a sign-in sheet for a meeting?', a: 'Paste the names one per line, add the title and event details, choose "Signature" and download the PDF to print. Add blank rows for walk-ins.' },
+      { q: 'Can the roster be random?', a: 'Yes. Choose "Duty roster", pick the days, then "Even, random". Each day gets almost the same number of people; "Shuffle again" gives another arrangement.' },
+    ],
+  },
+  kraepelin: {
+    title: 'Kraepelin / Pauli Test Practice',
+    description: 'Practise the addition test used in Indonesian job and civil-service hiring: add neighbouring digits, type the last digit, and move columns every 10–30 seconds. Get a graph and your speed, accuracy, steadiness and endurance.',
+    formats: 'Practice → Graph',
+    keywords: ['kraepelin', 'pauli', 'addition test', 'psychometric test', 'aptitude test', 'job test', 'practice'],
+    faq: [
+      { q: 'What is the difference between Kraepelin and Pauli?', a: 'Both add neighbouring digits. Kraepelin goes bottom to top with short columns changed every few seconds; Pauli goes top to bottom and usually runs longer.' },
+      { q: 'Is this an official score?', a: 'No. It is a practice tool; every organisation has its own norms. Your history stays on your device.' },
+    ],
+  },
+  'latihan-psikotes': {
+    title: 'Aptitude Test Practice',
+    description: 'Number and letter series, synonyms, antonyms, analogies, syllogisms, quick arithmetic and figure patterns. New questions every session, a timer per subtest and an explanation for every answer.',
+    formats: 'Questions → Score & explanations',
+    keywords: ['aptitude test', 'psychometric test', 'number series', 'letter series', 'synonyms', 'antonyms', 'analogies', 'syllogism', 'figure pattern', 'job test', 'practice'],
+    faq: [
+      { q: 'Are these the real test questions?', a: 'They are the same kinds (series, word meaning, analogies, syllogisms, arithmetic, figure patterns), but every question is our own and made fresh each session.' },
+      { q: 'Why is there no IQ score?', a: 'An IQ score needs a standardised test and population norms. You get right answers, time and explanations, which help more when practising.' },
+    ],
+  },
+  'big-five': {
+    title: 'Big Five Personality Test',
+    description: 'The 50 public-domain IPIP statements: see your openness, conscientiousness, extraversion, agreeableness and emotional stability with explanations. For self-understanding, not a diagnosis.',
+    formats: '50 questions → Profile',
+    keywords: ['big five', 'personality test', 'ocean', 'ipip', 'introvert', 'extravert', 'openness', 'conscientiousness'],
+    faq: [
+      { q: 'What is the Big Five?', a: 'The five-factor model of personality used most in psychology research: openness, conscientiousness, extraversion, agreeableness and emotional stability.' },
+      { q: 'Where do the questions come from?', a: 'The 50-item IPIP Big-Five Factor Markers (Goldberg, 1992) from ipip.ori.org, which are in the public domain.' },
+    ],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
@@ -1374,7 +1442,8 @@ Object.assign(TOOLS_EN, {
   'heic-to-png': { title: 'HEIC to PNG', formats: 'HEIC → PNG', description: 'Turn iPhone HEIC photos into PNG with no extra compression. Many at once, no upload.', faq: [NO_UPLOAD_EN] },
   'png-to-webp': { title: 'PNG to WebP', formats: 'PNG → WebP', description: 'Turn PNG into much lighter WebP for websites; transparent backgrounds stay transparent. Many at once, no upload.', faq: [{ q: 'Does transparency survive?', a: 'Yes. WebP keeps transparency like PNG, in a smaller file.' }, NO_UPLOAD_EN] },
   'avif-to-jpg': { title: 'AVIF to JPG', formats: 'AVIF → JPG', description: 'Turn AVIF images into JPGs that open and upload anywhere. Many at once, no upload.', faq: [{ q: 'Why is my image an AVIF?', a: 'Many sites serve AVIF because it is very light, but not every app opens it yet. Convert it to JPG here.' }, NO_UPLOAD_EN] },
-  'svg-to-png': { title: 'SVG to PNG', formats: 'SVG → PNG', description: 'Turn an SVG logo or icon into a PNG with a transparent background, for documents, slides and social media. No upload.', faq: [{ q: 'Does the transparent background stay?', a: 'Yes. PNG keeps transparency, so the logo stays without a background.' }, NO_UPLOAD_EN] },
+  invoice: { title: 'Invoice Maker', formats: 'Form → PDF', description: 'Make a PDF invoice for freelancers and small businesses: logo, items, discount, VAT, down payment, due date, bank details and payment QR, automatic numbering and amount in words. Rupiah or another currency.', keywords: ['invoice', 'invoice maker', 'invoice template', 'bill', 'freelance invoice', 'pdf'], faq: [{ q: 'Can I add a logo and a payment QR?', a: 'Yes. Pick a logo and a QR picture; both print on the invoice and stay on your device for the next one.' }, { q: 'How are invoice numbers made?', a: '“New document” bumps the last number in the previous one, e.g. INV-2026-007 becomes INV-2026-008.' }, { q: 'Is my data sent to a server?', a: 'No. Everything is worked out on your own device; nothing is sent anywhere.' }] },
+  'svg-to-png': { title: 'SVG to PNG', formats: 'SVG → PNG', description: 'Turn an SVG logo or icon into a PNG with a transparent background, for documents, slides and social media. No upload.', faq: [{ q: 'Does the transparent background stay?', a: 'Yes. PNG keeps transparency, so the logo stays without a background.' }, { q: 'My SVG icon comes out tiny. Can I make it bigger?', a: 'Yes. Pick 2×, 4× or 8× under SVG size. An SVG is a vector, so it is drawn again at that size and stays sharp (up to 8192 px on the longest side).' }, NO_UPLOAD_EN] },
   'opus-to-mp3': { title: 'WhatsApp Voice Note to MP3', formats: 'OPUS / OGG → MP3', description: 'Turn a WhatsApp voice note (.opus or .ogg) into an MP3 you can play, edit and send anywhere. No upload.', faq: [{ q: 'How do I turn a WhatsApp voice note into MP3?', a: 'Save or share the voice note to a file (.opus), pick it here, then download the MP3. MP3 is already selected.' }, NO_UPLOAD_EN] },
   'm4a-to-mp3': { title: 'M4A to MP3', formats: 'M4A → MP3', description: 'Turn M4A recordings (iPhone Voice Memos, Zoom) into MP3 that every app accepts. Pick the bitrate. No upload.', faq: [NO_UPLOAD_EN] },
   'potong-mp3': { title: 'MP3 Cutter', formats: 'MP3 / M4A / WAV → clip', description: 'Cut a song or recording: drag the start and end on its waveform, listen, then download. For ringtones, backing sound or trimming silence. No upload.', faq: [{ q: 'How do I cut a song for a ringtone?', a: 'Pick the song, drag the start and end markers (usually 30 seconds), listen first, then download the clip.' }, NO_UPLOAD_EN] },

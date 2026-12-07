@@ -11,7 +11,7 @@ export interface DecodedImage {
   close: () => void
 }
 
-const isSvg = (file: File) => file.type === 'image/svg+xml' || /\.svg$/i.test(file.name)
+export const isSvg = (file: File) => file.type === 'image/svg+xml' || /\.svg$/i.test(file.name)
 
 /**
  * Decodes an image file with its EXIF rotation applied, so phone photos come
