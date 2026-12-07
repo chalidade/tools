@@ -3,6 +3,10 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-07 — Panduan: PNG/JPG ke SVG
+
+- Panduan baru: [How to Convert a PNG or JPG Logo to SVG for Free](https://lab.covatom.com/guides/png-to-svg/), dengan screenshot asli Image to SVG (mode warna dan hitam-putih).
+
 ## 2026-12-07 — Tool yang kelewat dari roadmap
 
 Delapan tool baru; total sekarang **199 tools**.
