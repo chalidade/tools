@@ -1,15 +1,10 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Header } from '@/components/Header'
-import { Hero } from '@/components/Hero'
-import { ToolGrid } from '@/components/ToolGrid'
-import { HowItWorks } from '@/components/HowItWorks'
 import { ToolView } from '@/components/ToolView'
 import { Footer } from '@/components/Footer'
 import { SearchHome } from '@/components/SearchHome'
 import { SupportToast } from '@/components/SupportToast'
 import { PaywallHost } from '@/components/Paywall'
-import { EmbedPage } from '@/components/EmbedPage'
-import { ApiPage } from '@/components/ApiPage'
 import { LangSuggest } from '@/components/LangSuggest'
 import { MigrateBar } from '@/components/MigrateBar'
 import { routeQuery, useLinkNavigation, useRoute } from '@/lib/route'
@@ -18,6 +13,12 @@ import { isNativeApp } from '@/lib/native'
 import { isPlayApp } from '@/lib/platform'
 import { findTool } from '@/tools/registry'
 import { getLang, setLang, useLang } from '@/lib/i18n'
+import { DownloadProgress } from '@/components/DownloadProgress'
+
+// Pages most visits never open load on their own, keeping the first download small.
+const AllTools = lazy(() => import('@/components/AllTools').then((m) => ({ default: m.AllTools })))
+const EmbedPage = lazy(() => import('@/components/EmbedPage').then((m) => ({ default: m.EmbedPage })))
+const ApiPage = lazy(() => import('@/components/ApiPage').then((m) => ({ default: m.ApiPage })))
 
 function App() {
   useLinkNavigation()
@@ -44,7 +45,12 @@ function App() {
   if (tool && route.embed) {
     const theme = routeQuery().get('theme')
     if (theme === 'light' || theme === 'dark') document.documentElement.classList.toggle('dark', theme === 'dark')
-    return <ToolView tool={tool} embed />
+    return (
+      <>
+        <ToolView tool={tool} embed />
+        <DownloadProgress embed />
+      </>
+    )
   }
 
   return (
@@ -53,26 +59,25 @@ function App() {
       <LangSuggest />
       <Header tool={tool} />
       <main className="flex-1">
-        {tool ? (
-          <ToolView tool={tool} />
-        ) : embedPage ? (
-          <EmbedPage />
-        ) : apiPage ? (
-          <ApiPage />
-        ) : route.slug === 'all' ? (
-          <div className="page-in">
-            <Hero />
-            <ToolGrid />
-            <HowItWorks />
-          </div>
-        ) : (
-          <SearchHome />
-        )}
+        <Suspense fallback={<div className="min-h-dvh" />}>
+          {tool ? (
+            <ToolView tool={tool} />
+          ) : embedPage ? (
+            <EmbedPage />
+          ) : apiPage ? (
+            <ApiPage />
+          ) : route.slug === 'all' ? (
+            <AllTools />
+          ) : (
+            <SearchHome />
+          )}
+        </Suspense>
       </main>
       {/* The home page's search bar is fixed to the bottom of a phone's screen: leave room for it. */}
       <Footer quiet={!!tool} className={!tool && route.slug === '' ? 'max-lg:pb-24' : undefined} />
       <SupportToast />
       <PaywallHost />
+      <DownloadProgress />
     </div>
   )
 }
