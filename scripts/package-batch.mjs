@@ -13,7 +13,8 @@ const root = process.cwd()
 // 1. declarations for every source file
 // vite/client declares the `?url` imports (pdf.js worker, qpdf wasm)
 // src/types/*.d.ts declares untyped modules (gifenc, …)
-const ambient = readdirSync(`${root}/src/types`).filter((f) => f.endsWith('.d.ts')).map((f) => `${root}/src/types/${f}`)
+// src/*.d.ts too (heic.d.ts declares libheif-js)
+const ambient = [...readdirSync(`${root}/src/types`).filter((f) => f.endsWith('.d.ts')).map((f) => `${root}/src/types/${f}`), ...readdirSync(`${root}/src`).filter((f) => f.endsWith('.d.ts')).map((f) => `${root}/src/${f}`)]
 const files = [`${root}/node_modules/vite/client.d.ts`, ...ambient, ...new Set(specs.flatMap((s) => s.sources.map((f) => `${root}/src/${f}.ts`)))]
 writeFileSync('/tmp/package-batch/tsconfig.json', JSON.stringify({ compilerOptions: { declaration: true, emitDeclarationOnly: true, skipLibCheck: true, outDir: '/tmp/package-batch/dts', rootDir: `${root}/src`, ignoreDeprecations: '6.0', baseUrl: root, paths: { '@/*': ['src/*'] }, jsx: 'react-jsx', module: 'esnext', moduleResolution: 'bundler', target: 'es2022', lib: ['es2022', 'dom', 'dom.iterable'], strict: true }, files }))
 execFileSync('npx', ['tsc', '-p', '/tmp/package-batch/tsconfig.json'], { stdio: 'inherit' })

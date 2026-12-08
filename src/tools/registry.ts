@@ -763,6 +763,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Perangkat → Ringkasan',
     badge: 'Baru',
     component: lazy(() => import('./cek-perangkat/CekPerangkat')),
+    package: { name: '@chalidade/cek-perangkat', element: 'device-test', dir: 'cek-perangkat', published: false },
   },
   {
     slug: 'tasbih',
@@ -1246,6 +1247,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'ARW / CR2 / NEF / RAF / DNG → JPG / PNG',
     badge: 'Baru',
     component: lazy(() => import('./arw-to-jpg/ArwToJpg')),
+    package: { name: '@chalidade/arw-to-jpg', element: 'raw-to-jpg', dir: 'arw-to-jpg', published: false },
     faq: [
       {
         q: 'Bagaimana cara membuka file ARW tanpa Lightroom?',
@@ -1268,6 +1270,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'JPG / PNG / HEIC → DNG',
     badge: 'Baru',
     component: lazy(() => import('./image-to-dng/ImageToDng')),
+    package: { name: '@chalidade/image-to-dng', element: 'image-to-dng', dir: 'image-to-dng', published: false },
     faq: [
       {
         q: 'Bisakah JPG diubah jadi ARW?',
@@ -2796,6 +2799,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'File apa saja ↔ file .enc',
     badge: 'Baru',
     component: lazy(() => import('./encrypt-file/EncryptFile')),
+    package: { name: '@chalidade/encrypt-file', element: 'encrypt-file', dir: 'encrypt-file', published: false },
   },
   {
     slug: 'brankas',
@@ -2807,6 +2811,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Foto/PDF dokumen → brankas terenkripsi (.twlvault)',
     badge: 'Baru',
     component: lazy(() => import('./brankas/Brankas')),
+    package: { name: '@chalidade/brankas', element: 'file-vault', dir: 'brankas', published: false },
   },
   {
     slug: 'merge-excel',
@@ -2857,6 +2862,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'EPUB / ODT → PDF',
     badge: 'Baru',
     component: lazy(() => import('./epub-to-pdf/EpubToPdf')),
+    package: { name: '@chalidade/epub-to-pdf', element: 'epub-to-pdf', dir: 'epub-to-pdf', published: false },
     faq: [
       { q: 'Bagaimana mengubah EPUB jadi PDF?', a: 'Buka file .epub-nya, pilih ukuran kertas dan huruf, lalu tekan “Cetak / Simpan PDF” dan pilih “Simpan sebagai PDF”. Teksnya tetap bisa diseleksi.' },
       { q: 'EPUB dari toko buku tidak bisa dibuka?', a: 'EPUB yang dikunci DRM hanya bisa dibuka di aplikasi tokonya. Tool ini membaca EPUB bebas DRM.' },

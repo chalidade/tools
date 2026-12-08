@@ -38,7 +38,8 @@ export default function Brankas() {
   const backupInput = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    getMeta().then(setMeta, () => {
+    // No vault yet: IndexedDB answers undefined, which here means "loading".
+    getMeta().then((m) => setMeta(m ?? null), () => {
       setMeta(null)
       setError(t('Penyimpanan browser tidak tersedia (mode privat?). Brankas butuh IndexedDB.', 'Browser storage is unavailable (private mode?). The vault needs IndexedDB.'))
     })
