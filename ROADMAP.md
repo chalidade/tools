@@ -1333,7 +1333,7 @@ bermain anak.
   bahwa tool ini alat belajar, bukan penerjemah kalimat penuh, dan bahwa
   BISINDO dan SIBI berbeda (BISINDO = bahasa komunitas Tuli).
 
-## Hari 46 — 2026-12-02 · Audio & suara
+## Hari 46 — tanpa tanggal · Audio & suara
 
 - [x] **Teks ke Suara** (`#/text-to-speech`, dirilis lebih awal 2026-11-28):
   bukan `speechSynthesis` (tidak bisa direkam), tapi mesin suara yang jalan di
@@ -1346,14 +1346,14 @@ bermain anak.
   huggingface.co, lalu tambahkan sebagai suara di `tts.ts` (pemetaan fonem
   Piper sudah ada di `piper.ts`).
 
-## Hari 47 — 2026-12-03 · Kelas & latihan
+## Hari 47 — 2026-12-09 · Kelas & latihan
 
 - [ ] **Roda Putar & Bagi Kelompok** di `#/undian`: mode roda yang diputar
   (animasi CSS, hasil tetap dari angka acak aman yang dipilih lebih dulu) dan
   mode bagi kelompok (jumlah kelompok atau jumlah orang per kelompok, bisa
   diacak ulang dan disalin). Cocok untuk guru dan acara kantor.
 
-## Hari 49 — 2026-12-05 · Waktu
+## Hari 49 — 2026-12-09 · Waktu
 
 - [ ] **Timer Pomodoro** (`#/pomodoro`): fokus/istirahat yang bisa diatur,
   hitungan dari jam (bukan interval, jadi tetap tepat saat tab di latar),
@@ -1372,12 +1372,16 @@ bermain anak.
   jadi pilih yang lisensinya cocok atau tulis sendiri. Jelaskan bahwa foto
   biasa tidak cocok dijiplak.
 
-## Hari 51 — 2026-12-07 · Utilitas
+## Hari 51 — 2026-12-10 · Utilitas
 
 - [ ] **Tulisan Keren** (`#/tulisan-keren`): ubah teks ke huruf Unicode
   bergaya (tebal, miring, script, double-struck, bulat, dan lainnya) untuk bio
   IG/TikTok, salin dengan satu ketukan. Beri tahu bahwa pembaca layar dan
   pencarian tidak membacanya sebagai huruf biasa.
+- [ ] **Angka Romawi & Ukuran Baju/Sepatu** di `#/unit-converter`: Romawi ⇄
+  angka (1–3999, validasi bentuk yang salah seperti IIII), dan tabel ukuran
+  sepatu (EU/US/UK/cm, pria/wanita/anak) serta baju (S–XXL ⇄ lingkar dada)
+  dengan catatan bahwa ukuran tiap merek bisa beda.
 
 ## Hari 52 — 2026-12-08 · Developer: data
 
@@ -1499,7 +1503,47 @@ bermain anak.
   iPhone perlu izin sensor) dan perkiraan tingkat suara dari mikrofon dalam
   dB. Tulis jelas bahwa angka desibel tidak terkalibrasi dan hanya untuk
   perbandingan.
-- [ ] **Angka Romawi & Ukuran Baju/Sepatu** di `#/unit-converter`: Romawi ⇄
-  angka (1–3999, validasi bentuk yang salah seperti IIII), dan tabel ukuran
-  sepatu (EU/US/UK/cm, pria/wanita/anak) serta baju (S–XXL ⇄ lingkar dada)
-  dengan catatan bahwa ukuran tiap merek bisa beda.
+
+## Hari 62 — 2026-12-11 · UMKM: stok & antrian
+
+- [ ] **Stok Barang** (`#/stok-barang`): daftar barang (nama, SKU, satuan,
+  harga beli/jual, stok minimum), catatan barang masuk/keluar per tanggal,
+  stok berjalan, peringatan stok menipis, nilai persediaan, impor/ekspor
+  Excel/CSV, dan cetak kartu stok PDF. Data lewat `collection()` (satu record
+  per barang dan per mutasi) supaya ikut device sync seperti `papan-tugas`.
+  Tautkan ke Kas, Harga Jual & HPP, dan Label Pengiriman.
+- [ ] **Nomor Antrian** (`#/antrian`): ambil nomor (beberapa loket/layanan
+  dengan awalan A/B/C), layar panggil layar penuh dengan nomor besar dan
+  suara "Nomor antrian A-12, silakan ke loket 2" lewat `speechSynthesis`
+  (atau bel), riwayat panggilan, dan cetak tiket ke printer termal 58/80 mm.
+  Satu perangkat jadi layar, perangkat lain memanggil lewat device sync bila
+  sudah dipasangkan; tanpa sync semuanya di satu layar. Untuk klinik, warung,
+  dan kantor kelurahan.
+
+## Hari 63 — 2026-12-12 · PDF & teks
+
+- [ ] **Crop PDF** (`#/crop-pdf`): potong margin halaman dengan kotak yang
+  digeser di pratinjau, satu ukuran untuk semua halaman atau per halaman,
+  tombol "potong margin putih otomatis" (batas isi dibaca dari render
+  pdf.js), dan pilihan ukuran kertas tujuan. Lewat `src/lib/pdf-doc.ts`
+  (set CropBox/MediaBox, isi tidak diubah); halaman terkunci ditolak seperti
+  tool PDF lain.
+- [ ] **Rapikan Teks** di `#/ubah-huruf`: hapus baris duplikat (abaikan
+  huruf besar/spasi, opsional), urutkan baris (A–Z, Z–A, angka, panjang,
+  acak), balik urutan, cari & ganti (biasa atau regex, semua sekaligus), dan
+  tambah awalan/akhiran per baris. Sekali ketuk lalu salin.
+- [ ] **Landing "Video ke MP3"** (`video-ke-mp3`, `landing()` dari
+  `compress-audio`, yang sudah bisa mengambil suara dari video): judul, FAQ,
+  dan preset keluaran MP3 sendiri untuk pencarian "convert video ke mp3".
+
+## Hari 64 — 2026-12-13 · Pajak & tagihan
+
+- [ ] **Invoice lengkap** di `#/kwitansi`: preset PPN 12% dengan DPP 11/12
+  (rumus dari `pajak-umkm`), diskon per item atau total, nomor invoice
+  berurutan dengan awalan, tanggal jatuh tempo, info rekening/QRIS di kaki
+  dokumen, dan status LUNAS. Kwitansi yang sudah ada tetap jadi mode pertama.
+- [ ] **PPh 23 & PPh 4(2)** di `#/pajak-umkm`: potongan PPh 23 (jasa 2%,
+  dividen/bunga/royalti 15%, tarif 2× tanpa NPWP/NIK) dan PPh final 4(2)
+  sewa tanah/bangunan 10%, dari bruto atau dari yang diterima (gross-up),
+  dengan rincian per langkah. Tarif di satu file dengan tanggal berlaku seperti
+  `gaji-bersih/rates.ts`. PPN dan PPh 21 tetap di tool yang sudah ada.
