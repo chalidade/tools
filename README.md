@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-200 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+202 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -219,6 +219,8 @@ Each reader opens the other three formats too.
 - [Pregnancy Due Date Calculator](https://lab.covatom.com/hpl/): due date from the last period (Naegele's rule, adjustable cycle) or an ultrasound, with gestational age, trimester and milestones; an estimate only
 - [Fertile Window & Period Calculator](https://lab.covatom.com/masa-subur/): ovulation, fertile window and next period from one or several period dates, on a three-month calendar; calendar-method estimate only, dates kept on the device
 - [Colour Blindness Test](https://lab.covatom.com/tes-buta-warna/): red-green and blue-yellow dot plates generated on the device, with an estimated result; a rough screening, not an official test
+- [Reaction Time & Memory Test](https://lab.covatom.com/tes-reaksi/): reaction time (average of 5 taps from `performance.now()`), digit span, square-sequence and visual memory games, records kept on the device, result shareable as an image
+- [Hearing Test & Headphone Check](https://lab.covatom.com/tes-pendengaran/): pure tones 125 Hz–16 kHz per ear rising from very quiet to a safe cap (Web Audio), a simple chart, left/right headset check; not an audiogram
 - [Typing Test](https://lab.covatom.com/tes-mengetik/): 15/30/60 second tests with common Indonesian or English words, words per minute and accuracy, mistakes highlighted, history and records kept on the device; the clock is read from `performance.now()`, not an interval
 - [Batch Rename Files](https://lab.covatom.com/batch-rename/): name pattern with running number, original name, file date or EXIF photo date, live preview, downloaded as a ZIP of renamed copies
 - [Scoreboard](https://lab.covatom.com/papan-skor/): two to six teams with names and colours, tap to add and swipe to subtract, sets/rounds, stopwatch or countdown, full screen with Wake Lock, saved on the device

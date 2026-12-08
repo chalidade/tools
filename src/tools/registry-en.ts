@@ -248,6 +248,25 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'Is an online colour blindness test accurate?', a: 'Only as a rough screening: an uncalibrated screen changes the result. For a driving licence, a service academy or a job you still need an official test by an eye doctor or optometrist.' },
     ],
   },
+  'tes-reaksi': {
+    title: 'Reaction Time & Memory Test',
+    description: 'Measure your reaction time (average of 5 taps, in ms) and test your memory: digits, square sequences and visual patterns. Records stay on your device and results can be shared as an image.',
+    formats: 'Taps → ms & records',
+    keywords: ['reaction time', 'reaction test', 'reflex test', 'memory test', 'digit span', 'visual memory', 'sequence memory', 'brain training', 'human benchmark'],
+    faq: [
+      { q: 'What is a normal reaction time?', a: 'For a visual cue most healthy people land around 200–300 ms. Screen lag, touch versus mouse and tiredness all change it, so only compare results on the same device.' },
+      { q: 'Is this memory test an IQ test?', a: 'No. It is a simple practice game (digit span and visual memory) for tracking your own progress, not a clinical assessment.' },
+    ],
+  },
+  'tes-pendengaran': {
+    title: 'Hearing Test & Headphone Check',
+    description: 'Pure tones from 125 Hz to 16 kHz for the left and right ear, rising slowly from very quiet, with a simple chart. Also checks which side of your headset is which. Not an audiogram.',
+    formats: 'Pure tones → Chart',
+    keywords: ['hearing test', 'ear test', 'audiogram', 'pure tone', 'headphone test', 'left right check', 'frequency test', 'hearing check', 'earphone test'],
+    faq: [
+      { q: 'Is an online hearing test accurate?', a: 'Only as a rough guide: the device volume and headset are not calibrated, so the numbers are relative. For hearing complaints see an ENT doctor or audiologist.' },
+    ],
+  },
   'bmi': {
     title: 'BMI & Ideal Weight',
     description: 'Work out your BMI with Asia-Pacific, Indonesian MoH or WHO categories, a healthy weight range, and daily calorie needs.',

@@ -3,6 +3,13 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-08 — Tes ringan: reaksi, daya ingat, pendengaran
+
+Dua tool baru; total sekarang **202 tools**.
+
+- **Tes Waktu Reaksi & Daya Ingat** (`/tes-reaksi/`): waktu reaksi (layar merah → hijau, ketuk; rata-rata 5 percobaan dalam ms, terlalu cepat diulang, median dan penilaian), ingatan angka (digit span), ingatan urutan kotak 3×3, dan ingatan visual 4×4. Waktu dibaca dari `performance.now()`; rekor di perangkat; hasil disimpan atau dibagikan sebagai gambar (canvas, tanpa jaringan). Tertulis bahwa layar dan perangkat memengaruhi hasil.
+- **Tes Pendengaran & Cek Headset** (`/tes-pendengaran/`): nada murni 125 Hz–16 kHz per telinga (Web Audio, `StereoPannerNode`) naik 4 dB tiap 0,65 detik dari sangat pelan sampai batas aman −14 dBFS; ketuk atau Spasi saat terdengar, grafik kiri/kanan sederhana dan catatan beda antartelinga. Ada peringatan volume, langkah atur volume dengan nada 1 kHz, dan cek kiri/kanan headset. Bukan audiometri. Ditandai `webOnly` bersama Tes Buta Warna (aturan fitur medis Play Store).
+
 ## 2026-12-07 — Panduan: PNG/JPG ke SVG
 
 - Panduan baru: [How to Convert a PNG or JPG Logo to SVG for Free](https://lab.covatom.com/guides/png-to-svg/), dengan screenshot asli Image to SVG (mode warna dan hitam-putih).
