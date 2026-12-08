@@ -735,7 +735,7 @@ menyesatkan.
 
 ## Hari 45g — 2026-12-07 · Tes ringan
 
-- [ ] **Tes Waktu Reaksi & Daya Ingat** (`#/tes-reaksi`): waktu reaksi
+- [x] **Tes Waktu Reaksi & Daya Ingat** (`#/tes-reaksi`): waktu reaksi
   (layar berubah warna → ketuk, rata-rata 5 kali dalam ms), ingatan angka
   (digit span), ingatan urutan kotak, dan ingatan visual. Pakai
   `performance.now()`, tulis bahwa layar dan perangkat ikut memengaruhi hasil.
@@ -745,7 +745,7 @@ menyesatkan.
   berhak cipta), untuk merah-hijau dan biru-kuning, dengan hasil perkiraan
   di akhir. Tulis jelas bahwa layar yang belum dikalibrasi memengaruhi hasil
   dan ini bukan pengganti tes resmi untuk SIM atau kerja. Tandai `webOnly`.
-- [ ] **Tes Pendengaran** (`#/tes-pendengaran`): nada murni dari 125 Hz
+- [x] **Tes Pendengaran** (`#/tes-pendengaran`): nada murni dari 125 Hz
   sampai 16 kHz per telinga kiri/kanan (Web Audio), naikkan pelan sampai
   terdengar, hasil grafik sederhana; sekalian cek headset kiri/kanan.
   Peringatan volume di awal, catatan bahwa ini bukan audiometri dan headset
