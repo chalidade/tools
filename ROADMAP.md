@@ -1547,3 +1547,92 @@ bermain anak.
   sewa tanah/bangunan 10%, dari bruto atau dari yang diterima (gross-up),
   dengan rincian per langkah. Tarif di satu file dengan tanggal berlaku seperti
   `gaji-bersih/rates.ts`. PPN dan PPh 21 tetap di tool yang sudah ada.
+
+## Hari 65 — 2026-12-14 · Dipakai tiap hari
+
+- [ ] **Kasir** (`#/kasir`): daftar menu/barang dengan harga dan foto
+  opsional, keranjang dengan ketuk-tambah, diskon, uang diterima →
+  kembalian, metode bayar (tunai/QRIS/transfer, hanya dicatat), struk ke
+  printer termal 58/80 mm atau PDF, dan rekap harian (omzet, item terlaris,
+  per metode bayar). Data lewat `collection()` (satu record per barang dan per
+  transaksi) supaya ikut device sync; penjualan mengurangi Stok Barang dan
+  bisa dikirim ke Kas. Bukan aplikasi pembayaran: tidak menerima uang.
+- [ ] **Pengingat Tagihan** (`#/tagihan`): tagihan rutin (listrik, air,
+  internet, cicilan, BPJS, sekolah) dengan nominal, tanggal jatuh tempo, dan
+  pengulangan bulanan/tahunan; daftar "jatuh tempo minggu ini", centang lunas
+  dengan riwayat, total per bulan, dan notifikasi H-3/H-1 saat situs dibuka
+  atau terpasang sebagai aplikasi (tanpa server push). Device sync.
+- [ ] **Tebak Kata Harian** (`#/kata-harian`): satu kata bahasa Indonesia 5
+  huruf yang sama untuk semua orang tiap hari (dipilih dari tanggal, tanpa
+  server), enam tebakan dengan petunjuk warna, statistik dan rentetan menang
+  di perangkat, dan hasil berupa kotak warna untuk dibagikan ke WA. Daftar
+  kata disusun sendiri (bukan salinan KBBI), dengan daftar kata sah yang
+  lebih luas untuk tebakan; mode latihan tanpa batas. Jangan pakai nama
+  atau tampilan game lain.
+
+## Hari 66 — 2026-12-15 · Usaha rumahan
+
+- [ ] **Manajer Kos** (`#/kos`): kamar (tipe, harga, fasilitas), penyewa
+  (kontak, tanggal masuk, deposit), tagihan bulanan otomatis plus tambahan
+  (listrik, air), status bayar, pengingat lewat link WhatsApp berisi rincian,
+  kwitansi PDF (pakai ulang `kwitansi`), dan ringkasan kamar kosong serta
+  pemasukan per bulan. Device sync, supaya pemilik dan penjaga kos melihat
+  data yang sama.
+- [ ] **Catatan Servis Kendaraan** (`#/servis-kendaraan`): beberapa
+  kendaraan, riwayat servis dan ganti oli/suku cadang dengan km dan biaya,
+  jadwal berikutnya per km atau per bulan (oli, aki, ban, pajak STNK
+  tahunan dan 5 tahunan), pengingat saat jatuh tempo, dan total biaya per
+  tahun. Tautkan ke BBM Kendaraan. Device sync.
+
+## Hari 67 — 2026-12-16 · Sekolah & kampus
+
+- [ ] **Aksara Nusantara** (`#/aksara`): Latin ⇄ aksara Jawa (Hanacaraka),
+  Sunda, dan Bali dengan aturan sandhangan/pasangan, papan ketik aksara,
+  tabel huruf, dan unduh gambar/PNG untuk tugas. Font Noto Sans
+  Javanese/Sundanese/Balinese (OFL) disajikan dari situs sendiri. Uji dengan
+  contoh dari buku pelajaran; sebut bahwa ejaan bisa berbeda antardaerah.
+- [ ] **Daftar Pustaka** (`#/daftar-pustaka`): isi sumber (buku, jurnal,
+  situs, skripsi, berita) lewat formulir atau tempel BibTeX/RIS, pilih gaya
+  APA 7, Harvard, IEEE, Chicago, atau MLA, urutkan otomatis, kutipan dalam
+  teks, salin dengan format miring, dan ekspor DOCX/BibTeX. Tanpa pencarian
+  DOI (butuh API). Daftar tersimpan per proyek di perangkat.
+- [ ] **Koreksi LJK** (`#/koreksi-ljk`): buat dan cetak lembar jawaban
+  (jumlah soal, pilihan A–E, kotak nomor peserta) dengan penanda sudut,
+  isi kunci jawaban, lalu foto LJK lewat kamera: luruskan dari penanda sudut,
+  baca bulatan yang dihitamkan, tampilkan skor dan jawaban salah untuk dicek
+  guru, dan ekspor rekap nilai ke Excel. Pengolahan gambar ditulis sendiri
+  (tanpa OpenCV) di worker; uji dengan foto miring, redup, dan bulatan tipis.
+
+## Hari 68 — 2026-12-17 · Lapangan & lomba
+
+- [ ] **Ukur Luas Tanah** (`#/luas-tanah`): jalan mengelilingi lahan sambil
+  menandai titik GPS, atau ketik koordinat/panjang sisi; luas (rumus
+  shoelace di proyeksi lokal) dan keliling dalam m², are, hektare, tumbak, dan
+  bata, gambar bentuk lahan, dan ekspor PDF/KML. Tulis jelas akurasi GPS HP
+  (beberapa meter) dan bahwa hasilnya bukan ukuran resmi BPN.
+- [ ] **Bel Cerdas Cermat** (`#/cerdas-cermat`): satu layar juri dan tiap
+  regu memakai HP sebagai bel (lewat device sync, satu ruang sekali pakai)
+  atau satu perangkat dengan tombol keyboard per regu; tampilkan regu yang
+  menekan pertama dengan bunyi, kunci bel sampai juri membuka lagi, skor per
+  regu, dan timer per soal. Catat batas latensi jaringan bila lewat HP.
+- [ ] **Lomba 17-an** (`#/lomba`): daftar lomba dan peserta, undian
+  pasangan atau grup (pakai ulang Undian), bagan gugur yang terisi sendiri
+  saat pemenang dipilih, papan skor (pakai ulang Papan Skor), rekap juara,
+  dan sertifikat/piagam massal PDF. Juga untuk class meeting dan turnamen
+  kantor.
+
+## Hari 69 — 2026-12-18 · Hiburan: iseng & kumpul
+
+- [ ] **2048 & Puzzle Angka** (`#/2048`): 2048 dengan geser jari/keyboard,
+  ukuran papan 4×4 sampai 6×6, batal satu langkah, skor terbaik di perangkat;
+  plus puzzle geser 15 angka (atau foto sendiri). Animasi CSS saja.
+- [ ] **Kuis Survei** (`#/kuis-survei`): gaya "100 orang ditanya": papan
+  jawaban yang dibuka satu per satu dengan poin, tanda silang untuk salah,
+  dua tim dan skornya, untuk acara kantor, keluarga, dan sekolah. Paket soal
+  ditulis sendiri plus mode buat soal sendiri dan simpan/bagikan sebagai file.
+  Tanpa nama, logo, atau musik acara TV mana pun.
+- [ ] **Tebak Gambar & Emoji** (`#/tebak-emoji`): tebak kata, film, lagu,
+  atau peribahasa dari deretan emoji, dengan petunjuk huruf, tingkat, dan
+  mode buat soal sendiri untuk dimainkan bersama satu layar. Soal ditulis
+  sendiri; judul film/lagu hanya disebut, tanpa gambar atau potongan karya.
+
