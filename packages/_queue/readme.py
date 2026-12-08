@@ -31,7 +31,7 @@ Paste this into any HTML page (WordPress, Blogger, Webflow, plain HTML):
 | --- | --- | --- |
 | `theme` | `auto` (follows the system), `light`, `dark` | `auto` |
 | `lang` | `en` or `id`, the UI language | the visitor's browser language |
-
+{''.join(f"| `{a}` | {v} | {d} |\n" for a, v, d in e.get('attributes', []))}
 ### Colors
 
 The element uses Shadow DOM, so your site's CSS can't break it (and vice versa).

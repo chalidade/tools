@@ -4,31 +4,30 @@ import { Button } from '@/components/ui/button'
 import { Stage, StageButton, useStage } from '@/components/tool/Stage'
 import { useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
+import { advance, clampSpeed, PROMPTER_DEFAULTS, restoreSettings, scrollMinutes, SPEED_MAX, SPEED_MIN, SPEED_STEP, wordCount, type PrompterSettings } from './prompter'
 
 const KEY = 'tools:teleprompter'
-interface Saved {
-  text: string
-  speed: number
-  size: number
-  margin: number
-  mirror: boolean
-}
-const DEFAULTS: Saved = { text: '', speed: 40, size: 48, margin: 12, mirror: false }
+type Saved = PrompterSettings
 
 const load = (): Saved => {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) ?? '')
-    if (s && typeof s.text === 'string') return { ...DEFAULTS, ...s }
+    return restoreSettings(JSON.parse(localStorage.getItem(KEY) ?? ''))
   } catch {
     /* storage blocked or empty */
   }
-  return DEFAULTS
+  return PROMPTER_DEFAULTS
 }
 
-export default function Teleprompter() {
+export interface TeleprompterProps {
+  /** Keep the script and settings in localStorage between visits (default true). */
+  persist?: boolean
+}
+
+export default function Teleprompter({ persist = true }: TeleprompterProps = {}) {
   const t = useT()
   const stage = useStage({ landscape: false })
-  const [s, setS] = useState(load)
+  const [s, setS] = useState(() => (persist ? load() : PROMPTER_DEFAULTS))
+  const root = useRef<HTMLDivElement>(null)
   const [running, setRunning] = useState(false)
   const [count, setCount] = useState(0)
   const box = useRef<HTMLDivElement>(null)
@@ -39,12 +38,13 @@ export default function Teleprompter() {
   const set = (p: Partial<Saved>) => setS((c) => ({ ...c, ...p }))
 
   useEffect(() => {
+    if (!persist) return
     try {
       localStorage.setItem(KEY, JSON.stringify(s))
     } catch {
       /* storage blocked */
     }
-  }, [s])
+  }, [persist, s])
 
   const rewind = useCallback(() => {
     pos.current = 0
@@ -76,10 +76,10 @@ export default function Teleprompter() {
     let last = performance.now()
     const step = (now: number) => {
       const el = box.current
-      const dt = Math.min(0.1, (now - last) / 1000)
+      const dt = (now - last) / 1000
       last = now
       if (el) {
-        pos.current += speed.current * dt
+        pos.current = advance(pos.current, speed.current, dt)
         el.scrollTop = pos.current
         // scrollTop snaps to whole pixels on some screens; stop when it cannot move any more.
         if (pos.current >= el.scrollHeight - el.clientHeight) {
@@ -119,14 +119,18 @@ export default function Teleprompter() {
   // Keyboard: space starts/pauses, arrows change speed, R rewinds.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).closest('textarea, input, select')) return
+      // composedPath: inside a Shadow DOM (the npm element) e.target is the host element, not the text box.
+      const path = e.composedPath()
+      // Embedded on someone else's page: only while focus is inside the prompter, so the page keeps Space and the arrows.
+      if (root.current?.getRootNode() instanceof ShadowRoot && !path.includes(root.current)) return
+      if ((path[0] as HTMLElement | undefined)?.closest?.('textarea, input, select')) return
       if (e.key === ' ') {
         e.preventDefault()
         if (running) setRunning(false)
         else if (pos.current > 0 && count === 0) setRunning(true)
         else start()
-      } else if (e.key === 'ArrowUp') setS((c) => ({ ...c, speed: Math.min(300, c.speed + 5) }))
-      else if (e.key === 'ArrowDown') setS((c) => ({ ...c, speed: Math.max(5, c.speed - 5) }))
+      } else if (e.key === 'ArrowUp') setS((c) => ({ ...c, speed: clampSpeed(c.speed + SPEED_STEP) }))
+      else if (e.key === 'ArrowDown') setS((c) => ({ ...c, speed: clampSpeed(c.speed - SPEED_STEP) }))
       else if (e.key.toLowerCase() === 'r') {
         setRunning(false)
         rewind()
@@ -136,8 +140,8 @@ export default function Teleprompter() {
     return () => window.removeEventListener('keydown', onKey)
   }, [running, count, start, rewind])
 
-  const words = s.text.trim() ? s.text.trim().split(/\s+/).length : 0
-  const minutes = words && s.speed ? Math.round(((box.current?.scrollHeight ?? 0) / s.speed) / 60) : 0
+  const words = wordCount(s.text)
+  const minutes = words ? scrollMinutes(box.current?.scrollHeight ?? 0, s.speed) : 0
 
   const screen = (
     <div className="relative min-h-0 flex-1">
@@ -178,7 +182,7 @@ export default function Teleprompter() {
       >
         <RotateCcw /> {t('Ulang', 'Rewind')}
       </Button>
-      <Range label={t('Kecepatan', 'Speed')} value={s.speed} min={5} max={300} step={5} onChange={(v) => set({ speed: v })} />
+      <Range label={t('Kecepatan', 'Speed')} value={s.speed} min={SPEED_MIN} max={SPEED_MAX} step={SPEED_STEP} onChange={(v) => set({ speed: v })} />
       <Range label={t('Ukuran huruf', 'Font size')} value={s.size} min={20} max={120} step={2} onChange={(v) => set({ size: v })} />
       <Range label={t('Margin', 'Margin')} value={s.margin} min={0} max={30} step={1} onChange={(v) => set({ margin: v })} />
       <Button variant={s.mirror ? 'default' : 'outline'} onClick={() => set({ mirror: !s.mirror })} aria-pressed={s.mirror}>
@@ -188,7 +192,7 @@ export default function Teleprompter() {
   )
 
   return (
-    <div className="space-y-4">
+    <div ref={root} tabIndex={-1} className="space-y-4 outline-none">
       <Stage stage={stage} title="Teleprompter" className="space-y-3">
         {screen}
         {controls}
