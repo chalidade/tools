@@ -1636,3 +1636,55 @@ bermain anak.
   mode buat soal sendiri untuk dimainkan bersama satu layar. Soal ditulis
   sendiri; judul film/lagu hanya disebut, tanpa gambar atau potongan karya.
 
+## Hari 70 — 2026-12-19 · Rumah & usaha: hitung
+
+- [ ] **Kalkulator AC & Daya Listrik** (`#/listrik-rumah`): kebutuhan AC
+  (PK/BTU) dari luas ruangan, tinggi plafon, jendela, dan jumlah orang;
+  daftar alat rumah (watt, jam pakai per hari) → beban total vs daya
+  terpasang PLN (VA) dan perkiraan kWh dan tagihan per bulan per alat, dengan
+  tarif dari `token-listrik/tarif.ts`. Angka panduan, bukan pengganti
+  pengecekan teknisi.
+- [ ] **Berat Volumetrik & Ongkir** (`#/berat-volumetrik`): panjang × lebar ×
+  tinggi → berat volumetrik per pembagi kurir (6000, 5000, 4000; satu file
+  data dengan tanggal cek), berat yang ditagih (yang lebih besar), dan
+  perkiraan ongkir dari tarif per kg yang diketik sendiri. Tanpa API kurir;
+  saran ukuran kardus supaya tidak rugi. Tautkan ke Label Pengiriman.
+- [ ] **Laporan Laba Rugi** (`#/laba-rugi`): dari transaksi Kas, Catatan
+  Keuangan, dan Kasir (atau isian manual): pendapatan, HPP, beban per
+  kategori, laba kotor dan bersih per bulan/tahun, perbandingan bulan lalu,
+  dan ekspor PDF/Excel. Format sederhana untuk UMKM (SAK EMKM sebagai acuan
+  istilah), bukan laporan audit.
+
+## Hari 71 — 2026-12-20 · Acara & dokumen
+
+- [ ] **Templat tambahan** di `#/surat`: berita acara (serah terima,
+  pemeriksaan), tanda terima barang/dokumen, surat keterangan (domisili dari
+  RT, kerja, aktif organisasi), surat undangan rapat, dan kop surat sendiri
+  (logo, nama, alamat, garis) yang dipakai semua templat.
+- [ ] **Rundown & Naskah MC** (`#/rundown`): susunan acara dengan jam mulai
+  dan durasi (jam berikutnya dihitung otomatis), PIC dan catatan per sesi,
+  templat nikahan, akad, khitan, acara kantor, wisuda, dan 17-an, naskah MC
+  per sesi dalam bahasa Indonesia formal/santai, mode panggung (sesi
+  sekarang dan berikutnya, hitung mundur), dan ekspor PDF.
+- [ ] **Denah Tempat Duduk** (`#/denah-duduk`): ruangan berisi meja/kursi
+  (baris kelas, meja bundar, U-shape), seret nama ke kursi atau acak
+  (dengan aturan pisahkan/dekatkan), nomor kursi ujian, cari nama, dan
+  cetak denah plus daftar per meja (PDF). Untuk kelas, ujian, resepsi, dan
+  rapat.
+
+## Hari 72 — 2026-12-21 · Keluarga & kerja
+
+- [ ] **Pohon Keluarga** (`#/silsilah`): tambah orang (nama, foto opsional,
+  tahun lahir/wafat) dan hubungannya (orang tua, pasangan, anak), tata
+  letak otomatis beberapa generasi, sebutan kekerabatan dalam bahasa
+  Indonesia ("pakde", "sepupu dua kali"), dan ekspor PDF/PNG ukuran besar.
+  Simpan dan bagikan sebagai file; device sync untuk keluarga.
+- [ ] **Email Signature** (`#/email-signature`): nama, jabatan, kontak,
+  logo/foto, tautan sosial, dan beberapa gaya; pratinjau, salin sebagai HTML
+  siap tempel ke Gmail/Outlook/Apple Mail (tabel dan gaya inline, gambar
+  sebagai URL milik pengguna atau data kecil), plus cara memasangnya.
+- [ ] **Kode ke Gambar** (`#/kode-ke-gambar`): tempel kode → gambar rapi
+  dengan bingkai jendela, tema warna, nomor baris, sorot baris, dan latar,
+  ekspor PNG/SVG untuk slide dan konten. Penyorot sintaks kecil berlisensi
+  MIT lewat `import()`; font mono dari situs (Geist Mono).
+
