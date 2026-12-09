@@ -11,6 +11,10 @@ Tiga tool baru; total sekarang **205 tools**.
 - **Tes Gaya Belajar** (`/gaya-belajar/`): kuesioner 15 soal buatan sendiri (bukan VARK) dengan persen visual, auditori, kinestetik dan tips belajar per gaya. Tertulis bahwa gaya belajar bukan ukuran kemampuan dan buktinya terbatas; jawaban tidak disimpan.
 - **Tes Stres, Cemas & Depresi** (`/dass-21/`): DASS-21 (Lovibond & Lovibond, 1995), skor dikali dua per skala dengan kategori normal sampai sangat berat. Terjemahan Indonesia disusun sendiri (versi tervalidasi: Damanik, 2006), sumber disebut. Skrining, bukan diagnosis; tidak ada yang disimpan, ada saran ke psikolog dan kontak bantuan (119 ext. 8, 112). Ditandai `webOnly` bersama tes kesehatan lainnya.
 
+## 2026-12-09 — Panduan: kompres PDF tanpa upload
+
+- Panduan baru: [How to Compress a PDF Without Uploading It](https://lab.covatom.com/guides/compress-pdf/), dengan screenshot asli Compress PDF (mode tingkat dan target ukuran).
+
 ## 2026-12-08 — Tes ringan: reaksi, daya ingat, pendengaran
 
 Dua tool baru; total sekarang **202 tools**.

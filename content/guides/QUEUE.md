@@ -6,7 +6,7 @@ tool per guide and the words people actually search with.
 
 - [x] vocal-remover: How to remove vocals from a song for free (without uploading it) → remove-vocals-from-song
 - [x] image-to-svg: How to convert a PNG or JPG logo to SVG for free → png-to-svg
-- [ ] compress-pdf: How to compress a PDF without uploading it
+- [x] compress-pdf: How to compress a PDF without uploading it → compress-pdf
 - [ ] arw-to-jpg: How to convert Sony ARW (RAW) photos to JPG without Lightroom
 - [ ] remove-background: How to remove an image background for free, no upload
 - [ ] transkrip: How to transcribe audio to text for free in your browser
