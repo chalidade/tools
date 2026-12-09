@@ -754,26 +754,26 @@ menyesatkan.
 
 ## Hari 45h — 2026-12-08 · Tes lainnya
 
-- [ ] **Tes Kecepatan Membaca** (`#/tes-membaca`): teks bacaan Indonesia/
+- [x] **Tes Kecepatan Membaca** (`#/tes-membaca`): teks bacaan Indonesia/
   Inggris buatan sendiri (beberapa tingkat), hitung kata per menit, lalu soal
   pemahaman → kecepatan efektif (WPM × % benar). Pasangan dari Tes Mengetik.
-- [ ] **Tes Gaya Belajar** (`#/gaya-belajar`): kuesioner visual, auditori,
+- [x] **Tes Gaya Belajar** (`#/gaya-belajar`): kuesioner visual, auditori,
   kinestetik (soal buatan sendiri; jangan menyalin VARK yang berhak cipta),
   hasil persen per gaya dengan tips belajar. Tulis bahwa gaya belajar
   bukan ukuran kemampuan dan bukti ilmiahnya terbatas.
-- [ ] **Tes Stres, Cemas & Depresi** (`#/dass-21`): DASS-21 (bebas dipakai;
+- [x] **Tes Stres, Cemas & Depresi** (`#/dass-21`): DASS-21 (bebas dipakai;
   sebut sumbernya dan versi Indonesia yang tervalidasi), skor per skala dengan
   kategori normal sampai sangat berat. Skrining, bukan diagnosis; selalu
   tampilkan kontak bantuan (layanan kesehatan jiwa 119 ext 8 dan sejenisnya,
   cek nomornya saat dibuat) dan saran ke psikolog bila skor tinggi. Tidak ada
   yang tersimpan kecuali pengguna memilih. Tandai `webOnly`.
-- [ ] **Tes Pendengaran Musik** (`#/tes-nada`): mana nada yang lebih tinggi
+- [x] **Tes Pendengaran Musik** (`#/tes-nada`): mana nada yang lebih tinggi
   (selisih makin kecil sampai batas kemampuan, dalam cent), tebak interval,
   dan ulangi ritme. Pakai `src/lib/music.ts` (`pluck()`). Hasil per bagian.
-- [ ] **Tes Kecepatan Klik & Aim** (`#/tes-klik`): klik per detik (5/10/30
+- [x] **Tes Kecepatan Klik & Aim** (`#/tes-klik`): klik per detik (5/10/30
   detik), target aim yang muncul acak (waktu dan akurasi), dan tes ketuk di
   HP. Rekor di perangkat, hasil bisa dibagikan sebagai gambar.
-- [ ] **Tes Layar** di `#/cek-perangkat`: Cek HP/Laptop Bekas sudah punya
+- [x] **Tes Layar** di `#/cek-perangkat`: Cek HP/Laptop Bekas sudah punya
   dead pixel; tambahkan backlight bleed (layar hitam penuh), gradasi warna
   (banding), keseragaman abu-abu, ketajaman teks, dan uji sentuh banyak jari,
   semua layar penuh. Buat halaman varian `tes-layar` (`variantOf:

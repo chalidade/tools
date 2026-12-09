@@ -267,6 +267,36 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'Is an online hearing test accurate?', a: 'Only as a rough guide: the device volume and headset are not calibrated, so the numbers are relative. For hearing complaints see an ENT doctor or audiologist.' },
     ],
   },
+  'tes-membaca': {
+    title: 'Reading Speed Test',
+    description: 'Read an Indonesian or English passage at three levels, get your words per minute, then answer comprehension questions for an effective speed. Passages and results stay on your device.',
+    formats: 'Passage → Words/min',
+    keywords: ['reading speed', 'speed reading', 'words per minute', 'wpm', 'reading test', 'reading comprehension', 'how fast do i read'],
+    faq: [
+      { q: 'What is a normal reading speed?', a: 'Adults read non-fiction at about 200–250 words per minute with good understanding. Much higher numbers usually mean the text was skimmed, which is why this tool reports effective speed: words per minute times the share of correct answers.' },
+      { q: 'Are the passages taken from the internet?', a: 'No. Every passage and question was written for this tool and is inside the page; nothing is sent or downloaded during the test.' },
+    ],
+  },
+  'gaya-belajar': {
+    title: 'Learning Style Quiz',
+    description: 'A 15-question quiz for your visual, auditory or kinesthetic leaning, with study tips. Not a measure of ability, and your answers are never sent anywhere.',
+    formats: 'Quiz → Style percentages',
+    keywords: ['learning style', 'learning styles quiz', 'visual auditory kinesthetic', 'study tips', 'how do i learn best', 'study method'],
+    faq: [
+      { q: 'Is the learning style idea scientifically proven?', a: 'People do have preferences, but evidence that teaching to a style improves results is limited. Use the result as ideas for trying new ways of studying, not as a permanent label.' },
+      { q: 'Is this the VARK test?', a: 'No. VARK is copyrighted; this quiz was written from scratch with three options per question.' },
+    ],
+  },
+  'dass-21': {
+    title: 'Stress, Anxiety & Depression Test (DASS-21)',
+    description: 'DASS-21 screening: 21 statements, with depression, anxiety and stress scores from normal to extremely severe. Not a diagnosis; nothing is stored and help lines are shown.',
+    formats: 'Questionnaire → DASS scores',
+    keywords: ['dass 21', 'dass-21', 'depression test', 'anxiety test', 'stress test', 'mental health screening', 'depression anxiety stress scales', 'mental health check'],
+    faq: [
+      { q: 'Can the DASS-21 diagnose depression?', a: 'No. It is only a screening tool showing how severe symptoms were over the past week. A diagnosis can only come from a psychologist, psychiatrist or doctor.' },
+      { q: 'Are my answers saved?', a: 'No. They are scored on your device and disappear when you close the page.' },
+    ],
+  },
   'bmi': {
     title: 'BMI & Ideal Weight',
     description: 'Work out your BMI with Asia-Pacific, Indonesian MoH or WHO categories, a healthy weight range, and daily calorie needs.',

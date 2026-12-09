@@ -3,6 +3,14 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-09 — Tes lainnya: membaca, gaya belajar, DASS-21
+
+Tiga tool baru; total sekarang **205 tools**.
+
+- **Tes Kecepatan Membaca** (`/tes-membaca/`): bacaan Indonesia dan Inggris buatan sendiri di tiga tingkat (mudah, sedang, sulit); waktu baca dihitung dari `performance.now()` jadi kata per menit, lalu tiga soal pemahaman memberi kecepatan efektif (WPM × persen benar) dengan penilaian kasar. Waktu yang terlalu singkat ditandai sebagai membaca sekilas. Tanpa jaringan.
+- **Tes Gaya Belajar** (`/gaya-belajar/`): kuesioner 15 soal buatan sendiri (bukan VARK) dengan persen visual, auditori, kinestetik dan tips belajar per gaya. Tertulis bahwa gaya belajar bukan ukuran kemampuan dan buktinya terbatas; jawaban tidak disimpan.
+- **Tes Stres, Cemas & Depresi** (`/dass-21/`): DASS-21 (Lovibond & Lovibond, 1995), skor dikali dua per skala dengan kategori normal sampai sangat berat. Terjemahan Indonesia disusun sendiri (versi tervalidasi: Damanik, 2006), sumber disebut. Skrining, bukan diagnosis; tidak ada yang disimpan, ada saran ke psikolog dan kontak bantuan (119 ext. 8, 112). Ditandai `webOnly` bersama tes kesehatan lainnya.
+
 ## 2026-12-08 — Tes ringan: reaksi, daya ingat, pendengaran
 
 Dua tool baru; total sekarang **202 tools**.
