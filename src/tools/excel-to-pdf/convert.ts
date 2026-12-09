@@ -165,6 +165,8 @@ function displayValue(cell: Cell, numfmt: NumFmt, locale: string): { text: strin
   if (value && typeof value === 'object' && !(value instanceof Date)) {
     const v = value as Record<string, unknown>
     if ('result' in v) value = v.result // formula: show its cached result
+    // A formula saved without a result (files written by scripts, e.g. openpyxl) has nothing to show; Excel would recalculate.
+    else if ('formula' in v || 'sharedFormula' in v) return { text: '', numeric: false }
     else if ('richText' in v) return { text: (v.richText as { text: string }[]).map((r) => r.text).join(''), numeric: false }
     else if ('text' in v) return { text: String(v.text), numeric: false } // hyperlink
     else if ('error' in v) return { text: String(v.error), numeric: false }

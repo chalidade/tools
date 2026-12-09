@@ -3,25 +3,19 @@ import { Loader2 } from 'lucide-react'
 import { ErrorNote } from '@/components/tool/ErrorNote'
 import { FileDrop } from '@/components/tool/FileDrop'
 import { useT } from '@/lib/i18n'
+import { acceptAll, detectDocument, type DocKind } from './detect'
 
 // One reader for four formats. Each tool page (PDF, Word, Excel, PowerPoint)
 // leads with its own format, but any of them opens whatever file is dropped,
 // so a visitor never has to go looking for the right page. Everything is read
 // in the browser; each format's libraries load only when such a file opens.
 
-export type DocKind = 'pdf' | 'docx' | 'xlsx' | 'pptx'
+export type { DocKind } from './detect'
 
 const PdfView = lazy(() => import('./PdfView'))
 const DocxView = lazy(() => import('./DocxView'))
 const SheetView = lazy(() => import('./SheetView'))
 const SlidesView = lazy(() => import('./SlidesView'))
-
-const ACCEPT: Record<DocKind, string> = {
-  pdf: '.pdf,application/pdf',
-  docx: '.docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  xlsx: '.xlsx,.xlsm,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-  pptx: '.pptx,.ppt,application/vnd.openxmlformats-officedocument.presentationml.presentation',
-}
 
 const LABEL: Record<DocKind, [string, string]> = {
   pdf: ['Tarik file PDF ke sini', 'Drag a PDF here'],
@@ -30,26 +24,13 @@ const LABEL: Record<DocKind, [string, string]> = {
   pptx: ['Tarik file PowerPoint (.pptx) ke sini', 'Drag a PowerPoint file (.pptx) here'],
 }
 
-type Detected = { kind: DocKind } | { legacy: 'doc' | 'xls' | 'ppt' } | null
-
-function detect(file: File): Detected {
-  const name = file.name.toLowerCase()
-  const ext = name.slice(name.lastIndexOf('.') + 1)
-  if (ext === 'pdf' || file.type === 'application/pdf') return { kind: 'pdf' }
-  if (ext === 'docx' || file.type.includes('wordprocessingml')) return { kind: 'docx' }
-  if (ext === 'xlsx' || ext === 'xlsm' || ext === 'csv' || file.type === 'text/csv' || file.type.includes('spreadsheetml')) return { kind: 'xlsx' }
-  if (ext === 'pptx' || file.type.includes('presentationml')) return { kind: 'pptx' }
-  if (ext === 'doc' || ext === 'xls' || ext === 'ppt') return { legacy: ext }
-  return null
-}
-
 export function Reader({ kind }: { kind: DocKind }) {
   const t = useT()
   const [opened, setOpened] = useState<{ file: File; kind: DocKind } | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   function open(file: File) {
-    const found = detect(file)
+    const found = detectDocument(file)
     if (found && 'kind' in found) {
       setError(null)
       setOpened({ file, kind: found.kind })
@@ -95,7 +76,7 @@ export function Reader({ kind }: { kind: DocKind }) {
   }
 
   // The page's own format first, then the others it also opens.
-  const accept = [kind, ...(['pdf', 'docx', 'xlsx', 'pptx'] as const).filter((k) => k !== kind)].map((k) => ACCEPT[k]).join(',')
+  const accept = acceptAll(kind)
 
   return (
     <div className="space-y-4">

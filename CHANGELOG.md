@@ -3,6 +3,10 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-10 — Paket: pembaca dokumen
+
+- **4 tool jadi paket** (elemen + API headless, batch 10, batch terakhir antrean): Baca PDF (`<pdf-reader>`), Baca Word (`<word-reader>`), Baca Excel (`<excel-reader>`) dan Baca PowerPoint (`<ppt-reader>`). Keempatnya satu `Reader` yang membuka semua format; deteksi format dipisah ke `reader/detect.ts` (`detectDocument`, `acceptAll`) untuk API headless, dan CSS lapisan teks PDF ikut masuk Shadow DOM. Perbaikan di situs: Baca Excel dan Excel ke PDF menampilkan `[object Object]` untuk rumus yang disimpan tanpa hasil (file dari skrip seperti openpyxl); sekarang sel itu kosong. Elemen dicek di Chromium dengan file PDF, Word, Excel dan PowerPoint asli sampai tampil. Paket jadi 153, plugin WordPress Pro ter-build dengan 145 tool (ZIP di Gumroad belum di-upload ulang).
+
 ## 2026-12-09 — Panduan: kompres PDF tanpa upload
 
 - Panduan baru: [How to Compress a PDF Without Uploading It](https://lab.covatom.com/guides/compress-pdf/), dengan screenshot asli Compress PDF (mode tingkat dan target ukuran).

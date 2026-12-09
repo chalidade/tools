@@ -267,6 +267,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'PDF',
     badge: 'Baru',
     component: lazy(() => import('./reader/PdfReader')),
+    package: { name: '@chalidade/pdf-reader', element: 'pdf-reader', dir: 'pdf-reader', published: false },
   },
   {
     slug: 'word-reader',
@@ -278,6 +279,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'DOCX',
     badge: 'Baru',
     component: lazy(() => import('./reader/WordReader')),
+    package: { name: '@chalidade/word-reader', element: 'word-reader', dir: 'word-reader', published: false },
   },
   {
     slug: 'excel-reader',
@@ -289,6 +291,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'XLSX / CSV',
     badge: 'Baru',
     component: lazy(() => import('./reader/ExcelReader')),
+    package: { name: '@chalidade/excel-reader', element: 'excel-reader', dir: 'excel-reader', published: false },
   },
   {
     slug: 'ppt-reader',
@@ -300,6 +303,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'PPTX',
     badge: 'Baru',
     component: lazy(() => import('./reader/PptReader')),
+    package: { name: '@chalidade/ppt-reader', element: 'ppt-reader', dir: 'ppt-reader', published: false },
   },
   {
     slug: 'doc-to-pdf',

@@ -1,7 +1,7 @@
 # Paket: tools yang bisa dipasang di situs lain
 
 Setiap folder di sini adalah satu tool yang dikemas sebagai paket npm, supaya
-orang lain bisa memasangnya di website mereka. Semua 149 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
+orang lain bisa memasangnya di website mereka. Semua 153 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
 
 | Paket | Elemen | Status |
 | --- | --- | --- |
@@ -45,6 +45,7 @@ orang lain bisa memasangnya di website mereka. Semua 149 tool di bawah sudah pun
 | [`@chalidade/encode-decode`](./encode-decode) | `<encode-decode>` | siap terbit (0.1.0) |
 | [`@chalidade/encrypt-file`](./encrypt-file) | `<encrypt-file>` | siap terbit (0.1.0) |
 | [`@chalidade/epub-to-pdf`](./epub-to-pdf) | `<epub-to-pdf>` | siap terbit (0.1.0) |
+| [`@chalidade/excel-reader`](./excel-reader) | `<excel-reader>` | siap terbit (0.1.0) |
 | [`@chalidade/excel-to-pdf`](./excel-to-pdf) | `<excel-to-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/extract-frames`](./extract-frames) | `<extract-frames>` | siap terbit (0.1.0) |
 | [`@chalidade/favicon-generator`](./favicon-generator) | `<favicon-generator>` | siap terbit (0.1.0) |
@@ -94,6 +95,7 @@ orang lain bisa memasangnya di website mereka. Semua 149 tool di bawah sudah pun
 | [`@chalidade/pdf-extract-images`](./pdf-extract-images) | `<pdf-extract-images>` | siap terbit (0.1.0) |
 | [`@chalidade/pdf-grayscale`](./pdf-grayscale) | `<pdf-grayscale>` | siap terbit (0.1.0) |
 | [`@chalidade/pdf-n-up`](./pdf-n-up) | `<pdf-n-up>` | siap terbit (0.1.0) |
+| [`@chalidade/pdf-reader`](./pdf-reader) | `<pdf-reader>` | siap terbit (0.1.0) |
 | [`@chalidade/pdf-to-excel`](./pdf-to-excel) | `<pdf-to-excel>` | siap terbit (0.1.0) |
 | [`@chalidade/pdf-to-image`](./pdf-to-image) | `<pdf-to-image>` | terbit (0.1.0) |
 | [`@chalidade/pdf-to-markdown`](./pdf-to-markdown) | `<pdf-to-markdown>` | siap terbit (0.1.0) |
@@ -103,6 +105,7 @@ orang lain bisa memasangnya di website mereka. Semua 149 tool di bawah sudah pun
 | [`@chalidade/persen`](./persen) | `<percent-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/pesangon`](./pesangon) | `<severance-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/piano`](./piano) | `<piano-keyboard>` | siap terbit (0.1.0) |
+| [`@chalidade/ppt-reader`](./ppt-reader) | `<ppt-reader>` | siap terbit (0.1.0) |
 | [`@chalidade/ppt-to-pdf`](./ppt-to-pdf) | `<ppt-to-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/practice-recorder`](./practice-recorder) | `<practice-recorder>` | siap terbit (0.1.0) |
 | [`@chalidade/protect-pdf`](./protect-pdf) | `<protect-pdf>` | terbit (0.1.0) |
@@ -151,6 +154,7 @@ orang lain bisa memasangnya di website mereka. Semua 149 tool di bawah sudah pun
 | [`@chalidade/weton`](./weton) | `<weton-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/whiteboard`](./whiteboard) | `<web-whiteboard>` | siap terbit (0.1.0) |
 | [`@chalidade/word-counter`](./word-counter) | `<word-counter>` | siap terbit (0.1.0) |
+| [`@chalidade/word-reader`](./word-reader) | `<word-reader>` | siap terbit (0.1.0) |
 | [`@chalidade/yaml-json`](./yaml-json) | `<yaml-json>` | siap terbit (0.1.0) |
 | [`@chalidade/zakat`](./zakat) | `<zakat-calculator>` | terbit (0.1.0) |
 | [`@chalidade/zip`](./zip) | `<zip-archiver>` | siap terbit (0.1.0) |
