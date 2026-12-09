@@ -35,7 +35,9 @@ const PDF_FIELDS: [string, readonly [string, string]][] = [
 async function pdfParts(bytes: Uint8Array) {
   const lib = await import('pdf-lib')
   const doc = await openPdfDoc(bytes)
-  const info = doc.context.lookup(doc.context.trailerInfo.Info, lib.PDFDict) as import('pdf-lib').PDFDict | undefined
+  // A PDF may have no Info dictionary at all (a stripped one, some generators); lookup throws on undefined.
+  const ref = doc.context.trailerInfo.Info
+  const info = ref ? (doc.context.lookup(ref, lib.PDFDict) as import('pdf-lib').PDFDict | undefined) : undefined
   return { lib, doc, info }
 }
 

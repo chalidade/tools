@@ -4,51 +4,28 @@ import { Button } from '@/components/ui/button'
 import { Stage, StageButton, useStage } from '@/components/tool/Stage'
 import { useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
+import { addPoints, clock, freshBoard, leaders, MAX_TEAMS, newTeam, resetScores, restoreBoard, shownSeconds, winSet as winSetOf, type Board, type Team } from './board'
 
 const KEY = 'tools:papan-skor'
-const COLORS = ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#14b8a6']
 
-interface Team {
-  name: string
-  color: string
-  score: number
-  sets: number
-}
-interface Saved {
-  teams: Team[]
-  /** Timer length in seconds; 0 = stopwatch. */
-  limit: number
-  /** Seconds on the clock when last stopped. */
-  elapsed: number
-  round: number
-}
-
-const fresh = (): Saved => ({
-  teams: [
-    { name: 'Tim A', color: COLORS[0], score: 0, sets: 0 },
-    { name: 'Tim B', color: COLORS[1], score: 0, sets: 0 },
-  ],
-  limit: 0,
-  elapsed: 0,
-  round: 1,
-})
-
-const load = (): Saved => {
+const load = (label: string): Board => {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) ?? '')
-    if (s && Array.isArray(s.teams) && s.teams.length) return { ...fresh(), ...s }
+    return restoreBoard(JSON.parse(localStorage.getItem(KEY) ?? ''), label)
   } catch {
     /* storage blocked or empty */
   }
-  return fresh()
+  return freshBoard(label)
 }
 
-const clock = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+export interface PapanSkorProps {
+  /** Keep the board in localStorage between visits (default true). */
+  persist?: boolean
+}
 
-export default function PapanSkor() {
+export default function PapanSkor({ persist = true }: PapanSkorProps = {}) {
   const t = useT()
   const stage = useStage()
-  const [init] = useState(load)
+  const [init] = useState(() => (persist ? load(t('Tim', 'Team')) : freshBoard(t('Tim', 'Team'))))
   const [teams, setTeams] = useState(init.teams)
   const [limit, setLimit] = useState(init.limit)
   const [round, setRound] = useState(init.round)
@@ -58,12 +35,13 @@ export default function PapanSkor() {
   const wake = useRef<WakeLockSentinel | null>(null)
 
   useEffect(() => {
+    if (!persist) return
     try {
-      localStorage.setItem(KEY, JSON.stringify({ teams, limit, elapsed, round } satisfies Saved))
+      localStorage.setItem(KEY, JSON.stringify({ teams, limit, elapsed, round } satisfies Board))
     } catch {
       /* storage blocked */
     }
-  }, [teams, limit, elapsed, round])
+  }, [persist, teams, limit, elapsed, round])
 
   // Time comes from the clock, not from counting ticks, so a throttled tab stays right.
   useEffect(() => {
@@ -118,19 +96,19 @@ export default function PapanSkor() {
   }
 
   const patch = (i: number, p: Partial<Team>) => setTeams((c) => c.map((x, j) => (j === i ? { ...x, ...p } : x)))
-  const add = (i: number, d: number) => patch(i, { score: Math.max(0, teams[i].score + d) })
+  const add = (i: number, d: number) => setTeams((c) => addPoints(c, i, d))
   const winSet = (i: number) => {
-    setTeams((c) => c.map((x, j) => ({ ...x, score: 0, sets: j === i ? x.sets + 1 : x.sets })))
+    setTeams((c) => winSetOf(c, i))
     setRound((r) => r + 1)
   }
   const newGame = () => {
-    setTeams((c) => c.map((x) => ({ ...x, score: 0, sets: 0 })))
+    setTeams(resetScores)
     setRound(1)
     resetClock()
   }
 
-  const shown = limit > 0 ? Math.max(0, limit - elapsed) : elapsed
-  const lead = Math.max(...teams.map((x) => x.score))
+  const shown = shownSeconds(limit, elapsed)
+  const lead = leaders(teams)
 
   return (
     <div className="space-y-4">
@@ -154,7 +132,7 @@ export default function PapanSkor() {
 
         <div className={cn('grid gap-3', stage.full ? 'min-h-0 flex-1' : '', teams.length > 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2')} style={stage.full ? { gridTemplateColumns: `repeat(${Math.min(teams.length, 3)}, minmax(0, 1fr))` } : undefined}>
           {teams.map((tm, i) => (
-            <Card key={i} team={tm} full={stage.full} leading={tm.score === lead && lead > 0} onAdd={(d) => add(i, d)} onWinSet={() => winSet(i)} onName={(name) => patch(i, { name })} onColor={(color) => patch(i, { color })} onRemove={teams.length > 2 && !stage.full ? () => setTeams((c) => c.filter((_, j) => j !== i)) : undefined} />
+            <Card key={i} team={tm} full={stage.full} leading={lead.includes(i)} onAdd={(d) => add(i, d)} onWinSet={() => winSet(i)} onName={(name) => patch(i, { name })} onColor={(color) => patch(i, { color })} onRemove={teams.length > 2 && !stage.full ? () => setTeams((c) => c.filter((_, j) => j !== i)) : undefined} />
           ))}
         </div>
 
@@ -164,8 +142,8 @@ export default function PapanSkor() {
       {!stage.full && (
         <div className="flex flex-wrap items-center gap-2">
           <StageButton onClick={stage.enter} />
-          {teams.length < 6 && (
-            <Button variant="outline" onClick={() => setTeams((c) => [...c, { name: `Tim ${String.fromCharCode(65 + c.length)}`, color: COLORS[c.length % COLORS.length], score: 0, sets: 0 }])}>
+          {teams.length < MAX_TEAMS && (
+            <Button variant="outline" onClick={() => setTeams((c) => [...c, newTeam(c.length, t('Tim', 'Team'))])}>
               <UserPlus /> {t('Tambah tim', 'Add team')}
             </Button>
           )}

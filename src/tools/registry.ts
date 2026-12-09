@@ -1512,6 +1512,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'MP4 / MOV / WebM / MKV → MP4',
     badge: 'Baru',
     component: lazy(() => import('./edit-video/EditVideo')),
+    package: { name: '@chalidade/edit-video', element: 'video-editor', dir: 'edit-video', published: false },
   },
   {
     slug: 'ubah-nada',
@@ -1523,6 +1524,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'MP3 / M4A / WAV / OGG / FLAC → MP3 / M4A / WAV',
     badge: 'Baru',
     component: lazy(() => import('./ubah-nada/UbahNada')),
+    package: { name: '@chalidade/ubah-nada', element: 'pitch-shifter', dir: 'ubah-nada', published: false },
   },
   {
     slug: 'tes-mengetik',
@@ -1534,6 +1536,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Teks → KPM & akurasi',
     badge: 'Baru',
     component: lazy(() => import('./tes-mengetik/TesMengetik')),
+    package: { name: '@chalidade/tes-mengetik', element: 'typing-test', dir: 'tes-mengetik', published: false },
   },
   {
     slug: 'batch-rename',
@@ -1545,6 +1548,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Banyak file → ZIP',
     badge: 'Baru',
     component: lazy(() => import('./batch-rename/BatchRename')),
+    package: { name: '@chalidade/batch-rename', element: 'batch-rename', dir: 'batch-rename', published: false },
   },
   {
     slug: 'duplicate-photos',
@@ -1556,6 +1560,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'JPG / PNG / WebP → ZIP',
     badge: 'Baru',
     component: lazy(() => import('./duplicate-photos/DuplicatePhotos')),
+    package: { name: '@chalidade/duplicate-photos', element: 'duplicate-photo-finder', dir: 'duplicate-photos', published: false },
   },
   {
     slug: 'papan-skor',
@@ -1567,6 +1572,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Skor & waktu',
     badge: 'Baru',
     component: lazy(() => import('./papan-skor/PapanSkor')),
+    package: { name: '@chalidade/papan-skor', element: 'game-scoreboard', dir: 'papan-skor', published: false },
   },
   {
     slug: 'teleprompter',
@@ -1578,6 +1584,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Naskah → layar baca',
     badge: 'Baru',
     component: lazy(() => import('./teleprompter/Teleprompter')),
+    package: { name: '@chalidade/teleprompter', element: 'web-teleprompter', dir: 'teleprompter', published: false },
   },
   {
     slug: 'transkrip',
@@ -2942,6 +2949,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'PDF / DOCX / XLSX / PPTX → sama',
     badge: 'Baru',
     component: lazy(() => import('./strip-metadata/StripMetadata')),
+    package: { name: '@chalidade/strip-metadata', element: 'strip-metadata', dir: 'strip-metadata', published: false },
     faq: [
       { q: 'Bagaimana menghapus nama penulis dari file Word atau PDF?', a: 'Buka filenya, lihat metadata yang ditemukan, lalu klik hapus dan unduh. Semua diproses di perangkatmu.' },
     ],

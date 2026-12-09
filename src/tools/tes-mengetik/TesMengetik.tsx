@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { RotateCcw, Trophy } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Segmented } from '@/components/tool/Segmented'
-import { useT } from '@/lib/i18n'
+import { getLang, useT } from '@/lib/i18n'
 import { WORDS_EN, WORDS_ID } from './words'
 import { pickWords, score, type Score } from './typing'
 
@@ -27,16 +27,22 @@ const load = (): Saved => {
   return { history: [] }
 }
 
-export default function TesMengetik() {
+export interface TesMengetikProps {
+  /** Keep the score history in localStorage between visits (default true). */
+  persist?: boolean
+}
+
+export default function TesMengetik({ persist = true }: TesMengetikProps = {}) {
   const t = useT()
   const [seconds, setSeconds] = useState(30)
-  const [lang, setLang] = useState<Lang>('id')
-  const [words, setWords] = useState(() => pickWords(WORDS_ID, 200))
+  // Words in the language the page is shown in; the visitor can switch.
+  const [lang, setLang] = useState<Lang>(getLang)
+  const [words, setWords] = useState(() => pickWords(lang === 'id' ? WORDS_ID : WORDS_EN, 200))
   const [typed, setTyped] = useState('')
   const [startedAt, setStartedAt] = useState<number | null>(null)
   const [left, setLeft] = useState(30)
   const [result, setResult] = useState<Score | null>(null)
-  const [history, setHistory] = useState<Run[]>(() => load().history)
+  const [history, setHistory] = useState<Run[]>(() => (persist ? load().history : []))
   const inputRef = useRef<HTMLInputElement>(null)
   const typedRef = useRef('')
   typedRef.current = typed
@@ -63,7 +69,7 @@ export default function TesMengetik() {
         setResult(sc)
         setHistory((h) => {
           const next = [{ ...sc, at: Date.now(), seconds, lang }, ...h].slice(0, 50)
-          try {
+          if (persist) try {
             localStorage.setItem(KEY, JSON.stringify({ history: next }))
           } catch {
             /* storage blocked */
@@ -73,7 +79,7 @@ export default function TesMengetik() {
       } else setLeft(Math.ceil(seconds - elapsed))
     }, 100)
     return () => window.clearInterval(id)
-  }, [startedAt, result, seconds, words, lang])
+  }, [startedAt, result, seconds, words, lang, persist])
 
   const typedWords = typed.split(' ')
   const cur = typedWords.length - 1
@@ -212,7 +218,7 @@ export default function TesMengetik() {
             size="sm"
             onClick={() => {
               setHistory([])
-              try {
+              if (persist) try {
                 localStorage.removeItem(KEY)
               } catch {
                 /* storage blocked */
