@@ -314,9 +314,10 @@ const toolName = (() => {
   // Titles from the English registry, read as text so this script needs no TypeScript.
   const src = readFileSync("src/tools/registry-en.ts", "utf8");
   return (slug) => {
+    // Entries are written both on one line and spread over several.
     const m = src.match(
       new RegExp(
-        `\\n  '?${slug.replace(/[-]/g, "\\-")}'?: \\{\\n    title: '([^']+)'`,
+        `\\n  '?${slug.replace(/[-]/g, "\\-")}'?: \\{\\s*title: '([^']+)'`,
       ),
     );
     return m ? m[1] : slug;
