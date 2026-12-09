@@ -3,6 +3,10 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-09 — Panduan: kompres PDF tanpa upload
+
+- Panduan baru: [How to Compress a PDF Without Uploading It](https://lab.covatom.com/guides/compress-pdf/), dengan screenshot asli Compress PDF (mode tingkat dan target ukuran).
+
 ## 2026-12-08 — Tes ringan: reaksi, daya ingat, pendengaran
 
 Dua tool baru; total sekarang **202 tools**.
