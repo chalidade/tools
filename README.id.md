@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **202 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **205 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -227,6 +227,9 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Tes Buta Warna | [`/tes-buta-warna/`](https://lab.covatom.com/id/tes-buta-warna/) | Pelat titik-titik merah-hijau dan biru-kuning yang dibuat acak di perangkat, dengan hasil perkiraan. Skrining kasar, bukan tes resmi. |
 | Tes Waktu Reaksi & Daya Ingat | [`/tes-reaksi/`](https://lab.covatom.com/id/tes-reaksi/) | Waktu reaksi (rata-rata 5 ketukan dari `performance.now()`), ingatan angka, urutan kotak, dan pola visual; rekor di perangkat, hasil bisa dibagikan sebagai gambar. |
 | Tes Pendengaran & Cek Headset | [`/tes-pendengaran/`](https://lab.covatom.com/id/tes-pendengaran/) | Nada murni 125 Hz–16 kHz per telinga, naik dari sangat pelan sampai batas aman (Web Audio), grafik sederhana, dan cek kiri/kanan headset. Bukan audiometri. |
+| Tes Kecepatan Membaca | [`/tes-membaca/`](https://lab.covatom.com/id/tes-membaca/) | Bacaan Indonesia/Inggris buatan sendiri di tiga tingkat, hitung kata per menit, lalu soal pemahaman untuk kecepatan efektif (WPM × % benar). |
+| Tes Gaya Belajar | [`/gaya-belajar/`](https://lab.covatom.com/id/gaya-belajar/) | Kuesioner 15 soal buatan sendiri (bukan VARK): persen visual, auditori, kinestetik dengan tips belajar, plus catatan bahwa gaya belajar bukan ukuran kemampuan. |
+| Tes Stres, Cemas & Depresi (DASS-21) | [`/dass-21/`](https://lab.covatom.com/id/dass-21/) | DASS-21 (Lovibond & Lovibond; bebas dipakai nonkomersial/klinis): skor depresi, kecemasan, stres dari normal sampai sangat berat dan kontak bantuan. Skrining, bukan diagnosis; tidak ada yang disimpan. |
 | Tes Mengetik | [`/tes-mengetik/`](https://lab.covatom.com/id/tes-mengetik/) | Tes 15/30/60 detik dengan kata umum Indonesia atau Inggris; kata per menit, akurasi, kesalahan disorot, riwayat dan rekor di perangkat. Waktu dibaca dari jam, bukan interval. |
 | Ganti Nama Banyak File | [`/batch-rename/`](https://lab.covatom.com/id/batch-rename/) | Pola nama dengan nomor urut, nama asli, tanggal file, atau tanggal foto dari EXIF; pratinjau nama baru, hasil berupa ZIP salinan. |
 | Papan Skor | [`/papan-skor/`](https://lab.covatom.com/id/papan-skor/) | Dua sampai enam tim dengan nama dan warna, ketuk tambah, geser kurang, set/babak, stopwatch atau hitung mundur, layar penuh dengan Wake Lock, tersimpan di perangkat. |
