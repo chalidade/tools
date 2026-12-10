@@ -1333,7 +1333,7 @@ bermain anak.
   bahwa tool ini alat belajar, bukan penerjemah kalimat penuh, dan bahwa
   BISINDO dan SIBI berbeda (BISINDO = bahasa komunitas Tuli).
 
-## Hari 46 — 2026-12-02 · Audio & suara
+## Hari 46 — tanpa tanggal · Audio & suara
 
 - [x] **Teks ke Suara** (`#/text-to-speech`, dirilis lebih awal 2026-11-28):
   bukan `speechSynthesis` (tidak bisa direkam), tapi mesin suara yang jalan di
@@ -1346,14 +1346,14 @@ bermain anak.
   huggingface.co, lalu tambahkan sebagai suara di `tts.ts` (pemetaan fonem
   Piper sudah ada di `piper.ts`).
 
-## Hari 47 — 2026-12-03 · Kelas & latihan
+## Hari 47 — 2026-12-09 · Kelas & latihan
 
 - [ ] **Roda Putar & Bagi Kelompok** di `#/undian`: mode roda yang diputar
   (animasi CSS, hasil tetap dari angka acak aman yang dipilih lebih dulu) dan
   mode bagi kelompok (jumlah kelompok atau jumlah orang per kelompok, bisa
   diacak ulang dan disalin). Cocok untuk guru dan acara kantor.
 
-## Hari 49 — 2026-12-05 · Waktu
+## Hari 49 — 2026-12-09 · Waktu
 
 - [ ] **Timer Pomodoro** (`#/pomodoro`): fokus/istirahat yang bisa diatur,
   hitungan dari jam (bukan interval, jadi tetap tepat saat tab di latar),
@@ -1372,12 +1372,16 @@ bermain anak.
   jadi pilih yang lisensinya cocok atau tulis sendiri. Jelaskan bahwa foto
   biasa tidak cocok dijiplak.
 
-## Hari 51 — 2026-12-07 · Utilitas
+## Hari 51 — 2026-12-10 · Utilitas
 
 - [ ] **Tulisan Keren** (`#/tulisan-keren`): ubah teks ke huruf Unicode
   bergaya (tebal, miring, script, double-struck, bulat, dan lainnya) untuk bio
   IG/TikTok, salin dengan satu ketukan. Beri tahu bahwa pembaca layar dan
   pencarian tidak membacanya sebagai huruf biasa.
+- [ ] **Angka Romawi & Ukuran Baju/Sepatu** di `#/unit-converter`: Romawi ⇄
+  angka (1–3999, validasi bentuk yang salah seperti IIII), dan tabel ukuran
+  sepatu (EU/US/UK/cm, pria/wanita/anak) serta baju (S–XXL ⇄ lingkar dada)
+  dengan catatan bahwa ukuran tiap merek bisa beda.
 
 ## Hari 52 — 2026-12-08 · Developer: data
 
@@ -1499,7 +1503,188 @@ bermain anak.
   iPhone perlu izin sensor) dan perkiraan tingkat suara dari mikrofon dalam
   dB. Tulis jelas bahwa angka desibel tidak terkalibrasi dan hanya untuk
   perbandingan.
-- [ ] **Angka Romawi & Ukuran Baju/Sepatu** di `#/unit-converter`: Romawi ⇄
-  angka (1–3999, validasi bentuk yang salah seperti IIII), dan tabel ukuran
-  sepatu (EU/US/UK/cm, pria/wanita/anak) serta baju (S–XXL ⇄ lingkar dada)
-  dengan catatan bahwa ukuran tiap merek bisa beda.
+
+## Hari 62 — 2026-12-11 · UMKM: stok & antrian
+
+- [ ] **Stok Barang** (`#/stok-barang`): daftar barang (nama, SKU, satuan,
+  harga beli/jual, stok minimum), catatan barang masuk/keluar per tanggal,
+  stok berjalan, peringatan stok menipis, nilai persediaan, impor/ekspor
+  Excel/CSV, dan cetak kartu stok PDF. Data lewat `collection()` (satu record
+  per barang dan per mutasi) supaya ikut device sync seperti `papan-tugas`.
+  Tautkan ke Kas, Harga Jual & HPP, dan Label Pengiriman.
+- [ ] **Nomor Antrian** (`#/antrian`): ambil nomor (beberapa loket/layanan
+  dengan awalan A/B/C), layar panggil layar penuh dengan nomor besar dan
+  suara "Nomor antrian A-12, silakan ke loket 2" lewat `speechSynthesis`
+  (atau bel), riwayat panggilan, dan cetak tiket ke printer termal 58/80 mm.
+  Satu perangkat jadi layar, perangkat lain memanggil lewat device sync bila
+  sudah dipasangkan; tanpa sync semuanya di satu layar. Untuk klinik, warung,
+  dan kantor kelurahan.
+
+## Hari 63 — 2026-12-12 · PDF & teks
+
+- [ ] **Crop PDF** (`#/crop-pdf`): potong margin halaman dengan kotak yang
+  digeser di pratinjau, satu ukuran untuk semua halaman atau per halaman,
+  tombol "potong margin putih otomatis" (batas isi dibaca dari render
+  pdf.js), dan pilihan ukuran kertas tujuan. Lewat `src/lib/pdf-doc.ts`
+  (set CropBox/MediaBox, isi tidak diubah); halaman terkunci ditolak seperti
+  tool PDF lain.
+- [ ] **Rapikan Teks** di `#/ubah-huruf`: hapus baris duplikat (abaikan
+  huruf besar/spasi, opsional), urutkan baris (A–Z, Z–A, angka, panjang,
+  acak), balik urutan, cari & ganti (biasa atau regex, semua sekaligus), dan
+  tambah awalan/akhiran per baris. Sekali ketuk lalu salin.
+- [ ] **Landing "Video ke MP3"** (`video-ke-mp3`, `landing()` dari
+  `compress-audio`, yang sudah bisa mengambil suara dari video): judul, FAQ,
+  dan preset keluaran MP3 sendiri untuk pencarian "convert video ke mp3".
+
+## Hari 64 — 2026-12-13 · Pajak & tagihan
+
+- [ ] **Invoice lengkap** di `#/kwitansi`: preset PPN 12% dengan DPP 11/12
+  (rumus dari `pajak-umkm`), diskon per item atau total, nomor invoice
+  berurutan dengan awalan, tanggal jatuh tempo, info rekening/QRIS di kaki
+  dokumen, dan status LUNAS. Kwitansi yang sudah ada tetap jadi mode pertama.
+- [ ] **PPh 23 & PPh 4(2)** di `#/pajak-umkm`: potongan PPh 23 (jasa 2%,
+  dividen/bunga/royalti 15%, tarif 2× tanpa NPWP/NIK) dan PPh final 4(2)
+  sewa tanah/bangunan 10%, dari bruto atau dari yang diterima (gross-up),
+  dengan rincian per langkah. Tarif di satu file dengan tanggal berlaku seperti
+  `gaji-bersih/rates.ts`. PPN dan PPh 21 tetap di tool yang sudah ada.
+
+## Hari 65 — 2026-12-14 · Dipakai tiap hari
+
+- [ ] **Kasir** (`#/kasir`): daftar menu/barang dengan harga dan foto
+  opsional, keranjang dengan ketuk-tambah, diskon, uang diterima →
+  kembalian, metode bayar (tunai/QRIS/transfer, hanya dicatat), struk ke
+  printer termal 58/80 mm atau PDF, dan rekap harian (omzet, item terlaris,
+  per metode bayar). Data lewat `collection()` (satu record per barang dan per
+  transaksi) supaya ikut device sync; penjualan mengurangi Stok Barang dan
+  bisa dikirim ke Kas. Bukan aplikasi pembayaran: tidak menerima uang.
+- [ ] **Pengingat Tagihan** (`#/tagihan`): tagihan rutin (listrik, air,
+  internet, cicilan, BPJS, sekolah) dengan nominal, tanggal jatuh tempo, dan
+  pengulangan bulanan/tahunan; daftar "jatuh tempo minggu ini", centang lunas
+  dengan riwayat, total per bulan, dan notifikasi H-3/H-1 saat situs dibuka
+  atau terpasang sebagai aplikasi (tanpa server push). Device sync.
+- [ ] **Tebak Kata Harian** (`#/kata-harian`): satu kata bahasa Indonesia 5
+  huruf yang sama untuk semua orang tiap hari (dipilih dari tanggal, tanpa
+  server), enam tebakan dengan petunjuk warna, statistik dan rentetan menang
+  di perangkat, dan hasil berupa kotak warna untuk dibagikan ke WA. Daftar
+  kata disusun sendiri (bukan salinan KBBI), dengan daftar kata sah yang
+  lebih luas untuk tebakan; mode latihan tanpa batas. Jangan pakai nama
+  atau tampilan game lain.
+
+## Hari 66 — 2026-12-15 · Usaha rumahan
+
+- [ ] **Manajer Kos** (`#/kos`): kamar (tipe, harga, fasilitas), penyewa
+  (kontak, tanggal masuk, deposit), tagihan bulanan otomatis plus tambahan
+  (listrik, air), status bayar, pengingat lewat link WhatsApp berisi rincian,
+  kwitansi PDF (pakai ulang `kwitansi`), dan ringkasan kamar kosong serta
+  pemasukan per bulan. Device sync, supaya pemilik dan penjaga kos melihat
+  data yang sama.
+- [ ] **Catatan Servis Kendaraan** (`#/servis-kendaraan`): beberapa
+  kendaraan, riwayat servis dan ganti oli/suku cadang dengan km dan biaya,
+  jadwal berikutnya per km atau per bulan (oli, aki, ban, pajak STNK
+  tahunan dan 5 tahunan), pengingat saat jatuh tempo, dan total biaya per
+  tahun. Tautkan ke BBM Kendaraan. Device sync.
+
+## Hari 67 — 2026-12-16 · Sekolah & kampus
+
+- [ ] **Aksara Nusantara** (`#/aksara`): Latin ⇄ aksara Jawa (Hanacaraka),
+  Sunda, dan Bali dengan aturan sandhangan/pasangan, papan ketik aksara,
+  tabel huruf, dan unduh gambar/PNG untuk tugas. Font Noto Sans
+  Javanese/Sundanese/Balinese (OFL) disajikan dari situs sendiri. Uji dengan
+  contoh dari buku pelajaran; sebut bahwa ejaan bisa berbeda antardaerah.
+- [ ] **Daftar Pustaka** (`#/daftar-pustaka`): isi sumber (buku, jurnal,
+  situs, skripsi, berita) lewat formulir atau tempel BibTeX/RIS, pilih gaya
+  APA 7, Harvard, IEEE, Chicago, atau MLA, urutkan otomatis, kutipan dalam
+  teks, salin dengan format miring, dan ekspor DOCX/BibTeX. Tanpa pencarian
+  DOI (butuh API). Daftar tersimpan per proyek di perangkat.
+- [ ] **Koreksi LJK** (`#/koreksi-ljk`): buat dan cetak lembar jawaban
+  (jumlah soal, pilihan A–E, kotak nomor peserta) dengan penanda sudut,
+  isi kunci jawaban, lalu foto LJK lewat kamera: luruskan dari penanda sudut,
+  baca bulatan yang dihitamkan, tampilkan skor dan jawaban salah untuk dicek
+  guru, dan ekspor rekap nilai ke Excel. Pengolahan gambar ditulis sendiri
+  (tanpa OpenCV) di worker; uji dengan foto miring, redup, dan bulatan tipis.
+
+## Hari 68 — 2026-12-17 · Lapangan & lomba
+
+- [ ] **Ukur Luas Tanah** (`#/luas-tanah`): jalan mengelilingi lahan sambil
+  menandai titik GPS, atau ketik koordinat/panjang sisi; luas (rumus
+  shoelace di proyeksi lokal) dan keliling dalam m², are, hektare, tumbak, dan
+  bata, gambar bentuk lahan, dan ekspor PDF/KML. Tulis jelas akurasi GPS HP
+  (beberapa meter) dan bahwa hasilnya bukan ukuran resmi BPN.
+- [ ] **Bel Cerdas Cermat** (`#/cerdas-cermat`): satu layar juri dan tiap
+  regu memakai HP sebagai bel (lewat device sync, satu ruang sekali pakai)
+  atau satu perangkat dengan tombol keyboard per regu; tampilkan regu yang
+  menekan pertama dengan bunyi, kunci bel sampai juri membuka lagi, skor per
+  regu, dan timer per soal. Catat batas latensi jaringan bila lewat HP.
+- [ ] **Lomba 17-an** (`#/lomba`): daftar lomba dan peserta, undian
+  pasangan atau grup (pakai ulang Undian), bagan gugur yang terisi sendiri
+  saat pemenang dipilih, papan skor (pakai ulang Papan Skor), rekap juara,
+  dan sertifikat/piagam massal PDF. Juga untuk class meeting dan turnamen
+  kantor.
+
+## Hari 69 — 2026-12-18 · Hiburan: iseng & kumpul
+
+- [ ] **2048 & Puzzle Angka** (`#/2048`): 2048 dengan geser jari/keyboard,
+  ukuran papan 4×4 sampai 6×6, batal satu langkah, skor terbaik di perangkat;
+  plus puzzle geser 15 angka (atau foto sendiri). Animasi CSS saja.
+- [ ] **Kuis Survei** (`#/kuis-survei`): gaya "100 orang ditanya": papan
+  jawaban yang dibuka satu per satu dengan poin, tanda silang untuk salah,
+  dua tim dan skornya, untuk acara kantor, keluarga, dan sekolah. Paket soal
+  ditulis sendiri plus mode buat soal sendiri dan simpan/bagikan sebagai file.
+  Tanpa nama, logo, atau musik acara TV mana pun.
+- [ ] **Tebak Gambar & Emoji** (`#/tebak-emoji`): tebak kata, film, lagu,
+  atau peribahasa dari deretan emoji, dengan petunjuk huruf, tingkat, dan
+  mode buat soal sendiri untuk dimainkan bersama satu layar. Soal ditulis
+  sendiri; judul film/lagu hanya disebut, tanpa gambar atau potongan karya.
+
+## Hari 70 — 2026-12-19 · Rumah & usaha: hitung
+
+- [ ] **Kalkulator AC & Daya Listrik** (`#/listrik-rumah`): kebutuhan AC
+  (PK/BTU) dari luas ruangan, tinggi plafon, jendela, dan jumlah orang;
+  daftar alat rumah (watt, jam pakai per hari) → beban total vs daya
+  terpasang PLN (VA) dan perkiraan kWh dan tagihan per bulan per alat, dengan
+  tarif dari `token-listrik/tarif.ts`. Angka panduan, bukan pengganti
+  pengecekan teknisi.
+- [ ] **Berat Volumetrik & Ongkir** (`#/berat-volumetrik`): panjang × lebar ×
+  tinggi → berat volumetrik per pembagi kurir (6000, 5000, 4000; satu file
+  data dengan tanggal cek), berat yang ditagih (yang lebih besar), dan
+  perkiraan ongkir dari tarif per kg yang diketik sendiri. Tanpa API kurir;
+  saran ukuran kardus supaya tidak rugi. Tautkan ke Label Pengiriman.
+- [ ] **Laporan Laba Rugi** (`#/laba-rugi`): dari transaksi Kas, Catatan
+  Keuangan, dan Kasir (atau isian manual): pendapatan, HPP, beban per
+  kategori, laba kotor dan bersih per bulan/tahun, perbandingan bulan lalu,
+  dan ekspor PDF/Excel. Format sederhana untuk UMKM (SAK EMKM sebagai acuan
+  istilah), bukan laporan audit.
+
+## Hari 71 — 2026-12-20 · Acara & dokumen
+
+- [ ] **Templat tambahan** di `#/surat`: berita acara (serah terima,
+  pemeriksaan), tanda terima barang/dokumen, surat keterangan (domisili dari
+  RT, kerja, aktif organisasi), surat undangan rapat, dan kop surat sendiri
+  (logo, nama, alamat, garis) yang dipakai semua templat.
+- [ ] **Rundown & Naskah MC** (`#/rundown`): susunan acara dengan jam mulai
+  dan durasi (jam berikutnya dihitung otomatis), PIC dan catatan per sesi,
+  templat nikahan, akad, khitan, acara kantor, wisuda, dan 17-an, naskah MC
+  per sesi dalam bahasa Indonesia formal/santai, mode panggung (sesi
+  sekarang dan berikutnya, hitung mundur), dan ekspor PDF.
+- [ ] **Denah Tempat Duduk** (`#/denah-duduk`): ruangan berisi meja/kursi
+  (baris kelas, meja bundar, U-shape), seret nama ke kursi atau acak
+  (dengan aturan pisahkan/dekatkan), nomor kursi ujian, cari nama, dan
+  cetak denah plus daftar per meja (PDF). Untuk kelas, ujian, resepsi, dan
+  rapat.
+
+## Hari 72 — 2026-12-21 · Keluarga & kerja
+
+- [ ] **Pohon Keluarga** (`#/silsilah`): tambah orang (nama, foto opsional,
+  tahun lahir/wafat) dan hubungannya (orang tua, pasangan, anak), tata
+  letak otomatis beberapa generasi, sebutan kekerabatan dalam bahasa
+  Indonesia ("pakde", "sepupu dua kali"), dan ekspor PDF/PNG ukuran besar.
+  Simpan dan bagikan sebagai file; device sync untuk keluarga.
+- [ ] **Email Signature** (`#/email-signature`): nama, jabatan, kontak,
+  logo/foto, tautan sosial, dan beberapa gaya; pratinjau, salin sebagai HTML
+  siap tempel ke Gmail/Outlook/Apple Mail (tabel dan gaya inline, gambar
+  sebagai URL milik pengguna atau data kecil), plus cara memasangnya.
+- [ ] **Kode ke Gambar** (`#/kode-ke-gambar`): tempel kode → gambar rapi
+  dengan bingkai jendela, tema warna, nomor baris, sorot baris, dan latar,
+  ekspor PNG/SVG untuk slide dan konten. Penyorot sintaks kecil berlisensi
+  MIT lewat `import()`; font mono dari situs (Geist Mono).
+
