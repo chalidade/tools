@@ -1665,6 +1665,33 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Torch · Screen · Strobe',
     keywords: ['flashlight', 'torch', 'screen light', 'ring light', 'selfie light', 'strobe', 'reading light'],
   },
+  'volume-booster': {
+    title: 'Volume Booster & Equalizer',
+    description: 'Make a song, recording or video louder or quieter with a limiter so it never distorts, match loudness to −14/−16 LUFS, boost the bass and shape a 10-band equalizer with live preview. Videos keep their picture; only the sound is processed.',
+    formats: 'Audio/Video → MP3, M4A, WAV, MP4',
+    keywords: ['volume booster', 'make audio louder', 'increase volume', 'equalizer', 'bass boost', 'normalize', 'lufs', 'loudness', 'quiet audio'],
+    faq: [
+      { q: 'Can this raise my phone\'s volume?', a: 'No. A browser can\'t change the device volume. This tool raises the sound inside the file, so the result is louder wherever it is played.' },
+    ],
+  },
+  'kamera': {
+    title: 'Camera & Webcam Recorder',
+    description: 'Take photos and record video from your webcam or phone camera: pick the camera and resolution, mirror mode, 3/10-second timer, grid, burst shots and light filters. Save straight away, or open in the Photo Editor or the trimmer.',
+    formats: 'Camera → JPG, MP4/WebM',
+    keywords: ['camera', 'online camera', 'webcam', 'webcam photo', 'record webcam', 'selfie', 'photo timer', 'burst', 'camera filters'],
+  },
+  'kaca-pembesar': {
+    title: 'Magnifier',
+    description: 'The back camera as a magnifying glass: camera zoom where available, then digital zoom, the flashlight, freeze the picture to read at ease, high contrast, inverted or yellow-on-black for low vision, and save a photo.',
+    formats: 'Camera → Zoom',
+    keywords: ['magnifier', 'magnifying glass', 'zoom camera', 'read small print', 'low vision', 'loupe'],
+  },
+  'pemutar': {
+    title: 'Music & Video Player',
+    description: 'Play files or a whole folder of songs and videos from your device: playlist, shuffle and repeat, speed without changing pitch, A–B loop, SRT/VTT subtitles, picture-in-picture and lock-screen controls.',
+    formats: 'MP3, M4A, MP4, WebM…',
+    keywords: ['music player', 'video player', 'media player', 'playlist', 'play mp3', 'play mp4', 'srt subtitles', 'a-b loop', 'picture in picture'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
@@ -1702,6 +1729,8 @@ Object.assign(TOOLS_EN, {
   'pemilih-pemenang-giveaway': { title: 'Giveaway Winner Picker', formats: 'Comments → Winners', description: 'Paste Instagram or TikTok comments, set the rules (one entry per account, must tag friends, keyword, exclude accounts), then draw winners and backups with an animation. Download a hashed draw record for transparency.', keywords: ['giveaway', 'comment picker', 'random comment picker', 'instagram giveaway', 'tiktok giveaway', 'pick a winner'], faq: [{ q: 'How do I get the Instagram comments?', a: 'Copy the comments from the app or website (or export them with another tool) and paste them here. This tool never signs in to your account or fetches anything from Instagram.' }, { q: 'Is the draw fair?', a: 'Yes. Winners are picked with the browser\'s cryptographic random numbers, and the draw record lists the entrants with their SHA-256 hash.' }] },
   timer: { title: 'Online Timer', formats: 'Countdown', description: 'An online countdown timer: pick 1, 3, 5, 10, 15 or 30 minutes or type your own, run several named timers at once, with a sound and notification when done.', keywords: ['timer', 'online timer', 'countdown', '5 minute timer', '10 minute timer', 'kitchen timer'], faq: [{ q: 'Does the timer keep going if I switch tabs?', a: 'Yes. Time is read from the clock, so it stays exact. The sound may be held back if the phone sleeps for long, so keep the page open.' }] },
   penghitung: { title: 'Tally Counter', formats: 'Tap → Count', description: 'Several named counters at once for people, stock or scores: tap for +1, adjustable step and limit, vibration, full-screen tap-anywhere, undo and history.', keywords: ['counter', 'tally counter', 'click counter', 'people counter', 'hand counter'], faq: [{ q: 'Are the counts kept if I close the page?', a: 'Yes, they stay on this device until you reset them.' }] },
+  cermin: { title: 'Online Mirror', formats: 'Camera → Mirror', description: 'Your screen as a mirror from the front camera, flipped like a real one. Pick the camera, a filter, and take a photo if you like. Nothing is recorded or sent.', keywords: ['mirror', 'online mirror', 'webcam mirror'], faq: [{ q: 'Is the picture recorded?', a: 'No. The camera image is only shown on screen; a photo is kept only when you press Take photo and then Save.' }] },
+  'tes-webcam': { title: 'Webcam & Microphone Test', formats: 'Camera → Info', description: 'Check that your webcam and microphone work: live picture, camera name, resolution, frame rate and a microphone level meter. Handy before an online meeting or interview.', keywords: ['webcam test', 'test webcam', 'camera test', 'mic test', 'microphone test'], faq: [{ q: "Why doesn't my webcam show up?", a: 'Usually camera permission was denied or another app (Zoom, Meet) is using it. Close that app, allow the camera from the lock icon by the address, and try again.' }] },
   'jwt-decoder': { title: 'JWT Decoder', formats: 'JWT → Header & payload', description: 'Read a JWT: its header and payload shown as tidy JSON. The token is not sent anywhere, so production tokens are safe to paste.', faq: [{ q: 'Is it safe to paste a real token here?', a: 'Yes. The token is read in your own browser and is not sent to any server.' }] },
   'cm-ke-inci': { title: 'CM to Inches', formats: 'cm ⇄ in', description: 'Convert centimetres to inches and back (1 inch = 2.54 cm), for screens, TVs, clothing and pipes.', faq: [{ q: 'How many cm in an inch?', a: '1 inch = 2.54 cm. A 6.5-inch screen is 16.51 cm; a 32-inch TV is 81.28 cm (measured diagonally).' }] },
   'kg-ke-pon': { title: 'KG to Pounds (lbs)', formats: 'kg ⇄ lb', description: 'Convert kilograms to pounds and back (1 kg = 2.2046 lb), for body weight, luggage and gym plates.', faq: [{ q: 'How many lbs in a kg?', a: '1 kg = 2.2046 lbs, and 1 lb = 0.4536 kg.' }] },
