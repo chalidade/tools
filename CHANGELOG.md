@@ -3,6 +3,14 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-11 — Sosmed: caption otomatis, video 9:16, hapus jeda
+
+Tiga tool baru; total sekarang **210 tools**.
+
+- **Caption Otomatis ke Video** (`/caption-video/`): suara video ditranskrip dengan mesin `transkrip` (Whisper base, worker yang sama), lalu tiap kata diberi waktu dengan perataan sederhana (bagian segmen sebanding panjang kata). Teks dan waktu tiap segmen bisa dikoreksi; gaya caption: 1–3 kata per layar, kata yang diucapkan disorot, huruf Sans/Rounded/Serif/Mono, ukuran, warna, sorotan, garis tepi, posisi atas/tengah/bawah (bawah di 68% tinggi, di atas area caption aplikasi), huruf besar. Pratinjau langsung di atas video; dibakar ke MP4 lewat `src/lib/video-redraw.ts` (baru: `convertMedia` dengan hook `process`, suara ikut apa adanya atau AAC), juga unduh SRT. Lama proses di HP dan akurasi bahasa Indonesia ditulis di layar.
+- **Video ke 9:16** (`/video-vertikal/`): landscape/persegi jadi 9:16, 1:1, atau 4:5 dengan latar blur, warna, atau crop dengan titik fokus dan zoom (memakai `render.ts` dari Ukuran Sosmed per frame). Safe zone Reels, TikTok, dan Shorts digambar di pratinjau (ukuran dan tanggal cek di `zones.ts`). Halaman varian `video-ke-reels` dan `video-ke-tiktok`.
+- **Hapus Jeda Diam** (`/hapus-jeda/`): loudness tiap 20 ms dari `audioMono`, ambang awal ditebak dari lantai suara rekaman, durasi minimum dan jeda yang disisakan bisa diatur. Timeline menampilkan jeda yang dibuang (ketuk untuk menyimpan satu jeda). Pemotongan dalam satu konversi: frame video di dalam potongan dibuang, audio dipecah tepat per sampel, timestamp sesudahnya digeser. Video → MP4, audio → M4A; durasi sebelum/sesudah ditampilkan.
+
 ## 2026-12-11 — Foto & desain: ukuran sosmed, palet, gradient, before/after, proofing
 
 Lima tool baru; total sekarang **207 tools**.

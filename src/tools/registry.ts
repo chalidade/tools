@@ -5,6 +5,7 @@ import { CITY_PAGES, IMSAKIYAH_PAGES, cityName } from './jadwal-sholat/city-page
 import { bridgeText, holidayListText, longWeekendText, YEARS as HOLIDAY_YEARS } from './kalender/holidays'
 import {
   FileOutput,
+  RectangleVertical,
   SquareSplitHorizontal,
   Proportions,
   Blend,
@@ -3146,6 +3147,46 @@ const ALL_TOOLS: Tool[] = [
       { q: 'Bagaimana klien memilih foto?', a: 'Kirim contact sheet PDF atau ZIP-nya. Di ZIP ada daftar-pilihan.txt dan .csv: klien mencentang nomor foto yang dipilih lalu mengirimnya balik.' },
     ],
   },
+  {
+    slug: 'caption-video',
+    category: 'media',
+    keywords: ['caption otomatis', 'auto caption', 'subtitle otomatis', 'teks video', 'caption reels', 'caption tiktok', 'burn subtitle', 'hardsub', 'whisper', 'kata per kata', 'srt', 'subtitle video'],
+    title: 'Caption Otomatis ke Video',
+    description: 'Ucapan di video jadi caption otomatis dengan AI yang berjalan di perangkatmu: koreksi teks dan waktunya, pilih gaya (kata disorot, 1–3 kata per layar, huruf, warna, garis tepi, posisi), lalu bakar ke video MP4 atau unduh SRT.',
+    icon: Captions,
+    formats: 'Video → MP4 bercaption / SRT',
+    badge: 'Baru',
+    component: lazy(() => import('./caption-video/CaptionVideo')),
+    faq: [
+      { q: 'Apakah videonya di-upload?', a: 'Tidak. Suara dikenali oleh model Whisper yang diunduh sekali ke browsermu, dan video dirender di perangkatmu sendiri.' },
+      { q: 'Kenapa ada kata yang salah?', a: 'AI kadang salah dengar, apalagi dengan musik atau logat kuat. Perbaiki teks dan waktunya di daftar sebelum mengunduh video.' },
+    ],
+  },
+  {
+    slug: 'video-vertikal',
+    category: 'media',
+    keywords: ['video vertikal', 'video ke 9:16', 'landscape ke portrait', 'reels', 'tiktok', 'shorts', 'latar blur', 'blur background video', 'ubah rasio video', 'safe zone', '1:1', '4:5'],
+    title: 'Video ke 9:16',
+    description: 'Video landscape atau persegi jadi 9:16 (juga 1:1 dan 4:5) dengan latar blur, warna, atau dipotong dengan titik fokus yang bisa digeser. Pratinjau menampilkan safe zone Reels, TikTok, dan Shorts.',
+    icon: RectangleVertical,
+    formats: 'Video → MP4 9:16 / 1:1 / 4:5',
+    badge: 'Baru',
+    component: lazy(() => import('./video-vertikal/VideoVertikal')),
+    faq: [
+      { q: 'Bagaimana supaya video landscape tidak terpotong di Reels?', a: 'Pilih "Latar blur": video utuh di tengah, atas dan bawahnya diisi versi blur dari video itu sendiri.' },
+    ],
+  },
+  {
+    slug: 'hapus-jeda',
+    category: 'media',
+    keywords: ['hapus jeda', 'hapus hening', 'silence remover', 'potong diam', 'jump cut', 'auto cut', 'podcast', 'rekaman', 'voice over', 'video ngomong', 'talking head'],
+    title: 'Hapus Jeda Diam',
+    description: 'Bagian hening di video atau rekaman ditemukan otomatis (ambang dan durasi minimum bisa diatur, sisakan jeda kecil), ditandai di timeline yang bisa dikoreksi, lalu dipotong dan disambung ulang. Lihat durasi sebelum dan sesudah.',
+    icon: AudioLines,
+    formats: 'Video / audio → MP4 / M4A',
+    badge: 'Baru',
+    component: lazy(() => import('./hapus-jeda/HapusJeda')),
+  },
 ]
 
 // Landing pages for the events people make twibbons for. Same tool, opened
@@ -3423,6 +3464,8 @@ VARIANTS.push(
   landing('date-calculator', 'hitung-hari-kerja', 'Hitung Hari Kerja', 'Dua tanggal → Hari kerja', 'Hitung jumlah hari kerja antara dua tanggal, tanpa Sabtu, Minggu, dan libur nasional Indonesia. Untuk cuti, tenggat proyek, dan gaji harian.', ['hitung hari kerja', 'hari kerja', 'working days', 'libur nasional', 'cuti', 'tenggat'], [{ q: 'Apakah libur nasional ikut dihitung?', a: 'Libur nasional Indonesia yang tercatat dilewati, begitu juga Sabtu dan Minggu.' }, ON_DEVICE]),
   landing('encode-decode', 'base64', 'Base64 Encode & Decode', 'Teks ⇄ Base64', 'Ubah teks ke Base64 dan sebaliknya, termasuk varian URL-safe dan teks UTF-8 (emoji, huruf non-Latin). Langsung di browser, tanpa upload.', ['base64', 'base64 encode', 'base64 decode', 'decode base64', 'btoa', 'atob'], [ON_DEVICE]),
   landing('encode-decode', 'url-encode', 'URL Encode & Decode', 'Teks ⇄ URL', 'Encode dan decode teks untuk URL (percent-encoding): satu nilai query atau seluruh alamat. Langsung di browser.', ['url encode', 'url decode', 'urlencode', 'percent encoding', 'encodeuricomponent', 'query string'], [ON_DEVICE]),
+  landing('video-vertikal', 'video-ke-reels', 'Video ke Reels', 'Video → MP4 9:16', 'Ubah video landscape jadi format Reels 9:16 tanpa terpotong: latar blur atau warna, atau potong dengan titik fokus. Pratinjau safe zone Reels. Tanpa upload.', ['video ke reels', 'format reels', 'ukuran reels', 'landscape ke reels', 'reels instagram'], [{ q: 'Berapa ukuran video Reels?', a: '1080 × 1920 piksel (9:16). Tool ini menghasilkan ukuran itu, dengan safe zone Reels di pratinjau.' }, NO_UPLOAD]),
+  landing('video-vertikal', 'video-ke-tiktok', 'Video ke TikTok', 'Video → MP4 9:16', 'Ubah video landscape atau persegi jadi format TikTok 9:16: latar blur atau warna, atau potong dengan titik fokus. Pratinjau safe zone TikTok. Tanpa upload.', ['video ke tiktok', 'format tiktok', 'ukuran video tiktok', 'landscape ke tiktok'], [{ q: 'Berapa ukuran video TikTok?', a: '1080 × 1920 piksel (9:16). Teks penting sebaiknya di luar area merah safe zone di pratinjau.' }, NO_UPLOAD]),
   landing('encode-decode', 'jwt-decoder', 'JWT Decoder', 'JWT → Header & payload', 'Baca isi token JWT: header dan payload ditampilkan rapi sebagai JSON. Token tidak dikirim ke mana pun, jadi aman untuk token produksi.', ['jwt decoder', 'jwt decode', 'decode jwt', 'json web token', 'baca token', 'jwt.io'], [{ q: 'Amankah menempel token asli di sini?', a: 'Ya. Token dibaca di browsermu sendiri dan tidak dikirim ke server mana pun.' }]),
   landing('unit-converter', 'cm-ke-inci', 'CM ke Inci', 'cm ⇄ inci', 'Ubah sentimeter ke inci dan sebaliknya (1 inci = 2,54 cm), untuk ukuran layar, TV, pakaian, dan pipa.', ['cm ke inci', 'cm to inch', 'inci ke cm', 'inch to cm', 'konversi inci', '1 inci berapa cm'], [{ q: '1 inci berapa cm?', a: '1 inci = 2,54 cm. Jadi layar 6,5 inci = 16,51 cm dan TV 32 inci = 81,28 cm (diukur diagonal).' }]),
   landing('unit-converter', 'kg-ke-pon', 'KG ke Pon (lbs)', 'kg ⇄ lb', 'Ubah kilogram ke pon (lbs) dan sebaliknya (1 kg = 2,2046 lb), untuk berat badan, bagasi, dan alat gym.', ['kg ke lbs', 'kg ke pon', 'kg to lbs', 'lbs ke kg', 'pound ke kg', '1 kg berapa lbs'], [{ q: '1 kg berapa lbs?', a: '1 kg = 2,2046 lbs, dan 1 lb = 0,4536 kg.' }]),

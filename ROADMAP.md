@@ -1032,19 +1032,19 @@ ID/EN di satu file data per game, tanpa nama atau aset dari game tertentu.
 
 ## Hari 45s — 2026-12-19 · Sosmed: video
 
-- [ ] **Caption Otomatis ke Video** (`#/caption-video`): transkrip dengan
+- [x] **Caption Otomatis ke Video** (`#/caption-video`): transkrip dengan
   mesin `transkrip` (Whisper base, stempel waktu per kata dari token waktu
   atau perataan sederhana) → sunting teks dan waktu → gaya caption (kata per
   kata disorot, 1–3 kata per layar, font, warna, outline, posisi aman) →
   dibakar ke video lewat canvas + `src/lib/media.ts`. Juga ekspor SRT. Tulis
   jujur soal lama proses di HP dan akurasi bahasa Indonesia; teks selalu bisa
   dikoreksi sebelum dirender.
-- [ ] **Video ke 9:16** (`#/video-vertikal`): landscape/persegi → 9:16 (juga
+- [x] **Video ke 9:16** (`#/video-vertikal`): landscape/persegi → 9:16 (juga
   1:1, 4:5) dengan latar blur, warna, atau crop yang titik fokusnya bisa
   digeser; overlay "safe zone" Reels/TikTok/Shorts (digambar sendiri, ukuran
   di satu file data dengan tanggal cek) saat pratinjau. Variasi halaman:
   `video-ke-reels`, `video-ke-tiktok`.
-- [ ] **Hapus Jeda Diam** (`#/hapus-jeda`): deteksi bagian hening dari
+- [x] **Hapus Jeda Diam** (`#/hapus-jeda`): deteksi bagian hening dari
   `audioPeaks`/RMS (ambang dan durasi minimum bisa diatur, sisakan jeda
   kecil), tampilkan di timeline yang bisa dikoreksi, lalu potong dan gabung
   ulang video/audio. Tampilkan durasi sebelum/sesudah.

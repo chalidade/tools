@@ -1482,6 +1482,31 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'How does the client pick photos?', a: 'Send the contact sheet PDF or the ZIP. The ZIP has daftar-pilihan.txt and .csv: the client ticks the numbers they want and sends it back.' },
     ],
   },
+  'caption-video': {
+    title: 'Auto Captions for Video',
+    description: 'Turn speech in a video into captions with AI that runs on your device: fix the text and timing, pick a style (highlighted words, 1–3 words per screen, font, color, outline, position), then burn them into an MP4 or download SRT.',
+    formats: 'Video → Captioned MP4 / SRT',
+    keywords: ['auto captions', 'add captions to video', 'burn subtitles', 'caption generator', 'word by word captions', 'tiktok captions'],
+    faq: [
+      { q: 'Is my video uploaded?', a: 'No. Speech is recognized by a Whisper model downloaded once to your browser, and the video is rendered on your device.' },
+      { q: 'Why are some words wrong?', a: 'The AI can mishear, especially with music or strong accents. Fix the text and timing in the list before downloading.' },
+    ],
+  },
+  'video-vertikal': {
+    title: 'Video to 9:16',
+    description: 'Turn a landscape or square video into 9:16 (also 1:1 and 4:5) with a blurred or colored fill, or crop it with a movable focus point. The preview shows the Reels, TikTok and Shorts safe zones.',
+    formats: 'Video → MP4 9:16 / 1:1 / 4:5',
+    keywords: ['landscape to vertical video', 'video to 9:16', 'blur background video', 'reels format', 'tiktok format', 'safe zone'],
+    faq: [
+      { q: 'How do I fit a landscape video in Reels without cropping?', a: 'Choose "Blur fill": the whole video sits in the middle and the space above and below is a blurred copy of it.' },
+    ],
+  },
+  'hapus-jeda': {
+    title: 'Silence Remover',
+    description: 'Find the quiet parts of a video or recording automatically (adjustable threshold and minimum length, with a little pause kept), review them on a timeline, then cut and join the rest. See the length before and after.',
+    formats: 'Video / audio → MP4 / M4A',
+    keywords: ['remove silence', 'silence remover', 'jump cut', 'cut pauses', 'podcast editing', 'auto cut video'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
@@ -1514,6 +1539,8 @@ Object.assign(TOOLS_EN, {
   'hitung-hari-kerja': { title: 'Working Days Calculator', formats: 'Two dates → Working days', description: 'Count the working days between two dates, leaving out Saturdays, Sundays and Indonesian public holidays. For leave, project deadlines and daily pay.', faq: [{ q: 'Are public holidays left out?', a: 'Indonesian public holidays on record are skipped, as are Saturdays and Sundays.' }, ON_DEVICE_EN] },
   base64: { title: 'Base64 Encode & Decode', formats: 'Text ⇄ Base64', description: 'Turn text into Base64 and back, including the URL-safe variant and UTF-8 text (emoji, non-Latin letters). Right in the browser.', faq: [ON_DEVICE_EN] },
   'url-encode': { title: 'URL Encode & Decode', formats: 'Text ⇄ URL', description: 'Encode and decode text for URLs (percent-encoding): one query value or a whole address. Right in the browser.', faq: [ON_DEVICE_EN] },
+  'video-ke-reels': { title: 'Video to Reels', formats: 'Video → MP4 9:16', description: 'Turn a landscape video into the 9:16 Reels format without cropping: blurred or colored fill, or crop with a focus point. Reels safe zone in the preview. No upload.', faq: [{ q: 'What size is a Reels video?', a: '1080 × 1920 pixels (9:16). This tool makes exactly that, with the Reels safe zone in the preview.' }, NO_UPLOAD_EN] },
+  'video-ke-tiktok': { title: 'Video to TikTok', formats: 'Video → MP4 9:16', description: 'Turn a landscape or square video into the 9:16 TikTok format: blurred or colored fill, or crop with a focus point. TikTok safe zone in the preview. No upload.', faq: [{ q: 'What size is a TikTok video?', a: '1080 × 1920 pixels (9:16). Keep important text outside the red safe-zone areas in the preview.' }, NO_UPLOAD_EN] },
   'jwt-decoder': { title: 'JWT Decoder', formats: 'JWT → Header & payload', description: 'Read a JWT: its header and payload shown as tidy JSON. The token is not sent anywhere, so production tokens are safe to paste.', faq: [{ q: 'Is it safe to paste a real token here?', a: 'Yes. The token is read in your own browser and is not sent to any server.' }] },
   'cm-ke-inci': { title: 'CM to Inches', formats: 'cm ⇄ in', description: 'Convert centimetres to inches and back (1 inch = 2.54 cm), for screens, TVs, clothing and pipes.', faq: [{ q: 'How many cm in an inch?', a: '1 inch = 2.54 cm. A 6.5-inch screen is 16.51 cm; a 32-inch TV is 81.28 cm (measured diagonally).' }] },
   'kg-ke-pon': { title: 'KG to Pounds (lbs)', formats: 'kg ⇄ lb', description: 'Convert kilograms to pounds and back (1 kg = 2.2046 lb), for body weight, luggage and gym plates.', faq: [{ q: 'How many lbs in a kg?', a: '1 kg = 2.2046 lbs, and 1 lb = 0.4536 kg.' }] },
