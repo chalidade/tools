@@ -40,6 +40,16 @@ Tiga tool baru, tampilan bulan di Kalender, dan satu halaman varian; total sekar
 - **Stopwatch & Timer** (`/stopwatch/`, varian `timer`): lap dengan tercepat dan terlambat, beberapa timer sekaligus dengan preset, semuanya dihitung dari `Date.now()` agar tetap tepat di tab latar.
 - **Timer Pomodoro** (`/pomodoro/`): fokus/istirahat pendek/panjang yang bisa diatur, mulai otomatis, bunyi dan notifikasi, Wake Lock, grafik fokus 7 hari.
 - `src/lib/alarm.ts` baru: nada (Web Audio), dering sampai dihentikan dengan getar, notifikasi, Wake Lock, `useNow`, format durasi.
+## 2026-12-11 — Panduan: 10 panduan lagi (total 23) dan antrean untuk semua tool
+
+- Panduan baru: PDF ke Word (`/guides/pdf-to-word/`), Hapus Objek (`/guides/remove-object/`), BPM & Key (`/guides/find-bpm-and-key-of-a-song/`), Proteksi PDF (`/guides/password-protect-pdf/`), JPG ke DNG (`/guides/jpg-to-dng/`), Tuner Gitar (`/guides/tune-guitar-online/`), QR Code (`/guides/free-qr-code-that-never-expires/`), Kompres Gambar (`/guides/compress-image/`), JPG ke PDF (`/guides/jpg-to-pdf/`), Word ke PDF (`/guides/word-to-pdf/`). Screenshot asli dari build lokal dengan file contoh buatan sendiri.
+- `content/guides/QUEUE.md` sekarang memuat semua 224 tool: 23 sudah ada panduannya, 175 menyusul berurutan, 26 tool khas Indonesia dipisah karena bahasa panduannya belum diputuskan.
+
+## 2026-12-11 — Panduan: 10 panduan baru
+
+Panduan bahasa Inggris di `/guides/` sekarang **13**, masing-masing dengan screenshot asli dari tool dan file contoh buatan sendiri.
+
+- ARW ke JPG (`/guides/arw-to-jpg/`), Hapus Background (`/guides/remove-background/`), Transkrip (`/guides/transcribe-audio-to-text/`), DWG ke PDF (`/guides/dwg-to-pdf/`), Upscale (`/guides/upscale-image/`), Hapus EXIF & GPS (`/guides/remove-exif-gps-from-photos/`), Hapus Noise (`/guides/remove-background-noise/`), Gabung PDF (`/guides/merge-pdf/`), Kompres Video (`/guides/compress-video/`), Tanda Tangan PDF (`/guides/sign-pdf/`). Antrean di `content/guides/QUEUE.md` ikut dicentang; sitemap otomatis dari `scripts/guides.mjs`.
 
 ## 2026-12-11 — Sosmed: bio link, engagement rate, kalender konten, giveaway, caption
 

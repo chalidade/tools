@@ -7,20 +7,234 @@ tool per guide and the words people actually search with.
 - [x] vocal-remover: How to remove vocals from a song for free (without uploading it) → remove-vocals-from-song
 - [x] image-to-svg: How to convert a PNG or JPG logo to SVG for free → png-to-svg
 - [x] compress-pdf: How to compress a PDF without uploading it → compress-pdf
-- [ ] arw-to-jpg: How to convert Sony ARW (RAW) photos to JPG without Lightroom
-- [ ] remove-background: How to remove an image background for free, no upload
-- [ ] transkrip: How to transcribe audio to text for free in your browser
-- [ ] dwg-to-pdf: How to open a DWG file and convert it to PDF without AutoCAD
-- [ ] upscale-image: How to upscale an image 4x for free without uploading it
-- [ ] strip-exif: How to remove location (GPS) and EXIF data from photos before sharing
-- [ ] denoise: How to remove background noise from audio or video for free
-- [ ] merge-pdf: How to merge PDF files privately, without uploading them
-- [ ] compress-video: How to compress a video for email, WhatsApp or Discord
-- [ ] sign-pdf: How to sign a PDF for free without an account
-- [ ] pdf-to-word: How to convert a PDF to Word for free, without uploading it
-- [ ] remove-object: How to remove people or objects from a photo for free
-- [ ] bpm-key: How to find the BPM and key of a song
-- [ ] protect-pdf: How to password-protect a PDF for free
-- [ ] image-to-dng: How to convert JPG to DNG
-- [ ] guitar-tuner: How to tune a guitar online with your microphone
-- [ ] qr-generator: How to make a free QR code that never expires
+- [x] arw-to-jpg: How to convert Sony ARW (RAW) photos to JPG without Lightroom → arw-to-jpg
+- [x] remove-background: How to remove an image background for free, no upload → remove-background
+- [x] transkrip: How to transcribe audio to text for free in your browser → transcribe-audio-to-text
+- [x] dwg-to-pdf: How to open a DWG file and convert it to PDF without AutoCAD → dwg-to-pdf
+- [x] upscale-image: How to upscale an image 4x for free without uploading it → upscale-image
+- [x] strip-exif: How to remove location (GPS) and EXIF data from photos before sharing → remove-exif-gps-from-photos
+- [x] denoise: How to remove background noise from audio or video for free → remove-background-noise
+- [x] merge-pdf: How to merge PDF files privately, without uploading them → merge-pdf
+- [x] compress-video: How to compress a video for email, WhatsApp or Discord → compress-video
+- [x] sign-pdf: How to sign a PDF for free without an account → sign-pdf
+- [x] pdf-to-word: How to convert a PDF to Word for free, without uploading it → pdf-to-word
+- [x] remove-object: How to remove people or objects from a photo for free → remove-object
+- [x] bpm-key: How to find the BPM and key of a song → find-bpm-and-key-of-a-song
+- [x] protect-pdf: How to password-protect a PDF for free → password-protect-pdf
+- [x] image-to-dng: How to convert JPG to DNG → jpg-to-dng
+- [x] guitar-tuner: How to tune a guitar online with your microphone → tune-guitar-online
+- [x] qr-generator: How to make a free QR code that never expires → free-qr-code-that-never-expires
+- [x] compress-image: How to compress images to 100 KB, 200 KB or any size → compress-image
+- [x] image-to-pdf: How to convert JPG images to one PDF → jpg-to-pdf
+- [x] doc-to-pdf: How to convert Word to PDF without uploading → word-to-pdf
+
+## Every other tool (one guide each)
+
+The rest of the catalogue, most-searched kinds first (PDF, images, video, developer tools, music, everyday calculators). Before writing one, rewrite its line as the question people search for, as above.
+
+- [ ] split-pdf: Split PDF
+- [ ] watermark-pdf: Watermark PDF
+- [ ] organize-pdf: Organize PDF Pages
+- [ ] page-numbers: PDF Page Numbers
+- [ ] edit-pdf: Edit PDF
+- [ ] fill-pdf: Fill PDF Form
+- [ ] pdf-n-up: Save Paper: Pages per Sheet
+- [ ] pdf-to-pdfa: PDF to PDF/A
+- [ ] compress-office: Compress Word, PowerPoint & Excel
+- [ ] unlock-pdf: Unlock PDF
+- [ ] pdf-grayscale: Ink-Saver PDF
+- [ ] redact-pdf: Redact PDF
+- [ ] ppt-to-pdf: PowerPoint to PDF
+- [ ] excel-to-pdf: Excel to PDF
+- [ ] markdown-to-pdf: Markdown, Text & HTML to PDF
+- [ ] epub-to-pdf: EPUB & ODT to PDF
+- [ ] pdf-to-excel: PDF to Excel
+- [ ] pdf-to-ppt: PDF to PowerPoint
+- [ ] pdf-to-image: PDF to Images
+- [ ] pdf-to-dwg: PDF to DWG
+- [ ] pdf-to-markdown: PDF to Markdown
+- [ ] pdf-extract-images: Extract Images from PDF
+- [ ] pdf-reader: PDF Reader
+- [ ] word-reader: Word Reader
+- [ ] excel-reader: Excel Reader
+- [ ] ppt-reader: PowerPoint Reader
+- [ ] convert-video: Convert Video Format
+- [ ] crop-resize-image: Crop & Resize Image
+- [ ] convert-image: Convert Image Format
+- [ ] compress-gif: Compress GIF
+- [ ] trim-media: Trim Video & Audio
+- [ ] subtitle: Subtitle SRT ⇄ VTT
+- [ ] gif-mp4: GIF ⇄ MP4
+- [ ] extract-frames: Extract Video Frames
+- [ ] change-speed: Change Speed
+- [ ] ubah-nada: Song Key Changer
+- [ ] duplicate-photos: Find Duplicate Photos
+- [ ] add-music: Add Music to Video
+- [ ] merge-audio: Merge Audio
+- [ ] screen-recorder: Screen Recorder
+- [ ] audio-recorder: Voice Recorder
+- [ ] text-to-speech: Text to Speech
+- [ ] compress-audio: Compress Audio
+- [ ] scan: Document Scanner
+- [ ] ocr: OCR — Photo to Text
+- [ ] status-wa: Split Video for WhatsApp Status
+- [ ] kolase: Photo Collage
+- [ ] foto-ke-video: Photos to Video
+- [ ] grid-instagram: Split Photo for Grid & Carousel
+- [ ] watermark-foto: Bulk Photo Watermark
+- [ ] sensor-foto: Censor Photo
+- [ ] signature-png: Signature to PNG
+- [ ] stiker-wa: WhatsApp Sticker Maker
+- [ ] edit-foto: Photo Editor & Presets
+- [ ] teks-foto: Add Text to Photo & Meme
+- [ ] ukuran-sosmed: One Image to Every Social Media Size
+- [ ] palet-warna: Color Palette from Photo
+- [ ] mesh-gradient: Mesh Gradient & Pattern Maker
+- [ ] sebelum-sesudah: Before/After Slider Video
+- [ ] proofing: Client Proofing Gallery
+- [ ] caption-video: Auto Captions for Video
+- [ ] video-vertikal: Video to 9:16
+- [ ] hapus-jeda: Silence Remover
+- [ ] carousel-maker: Carousel Maker
+- [ ] foto-profil: Profile Picture Maker
+- [ ] thumbnail-youtube: YouTube Thumbnail Maker
+- [ ] tulisan-keren: Fancy Text (Bio Fonts)
+- [ ] caption: Caption & Hashtags
+- [ ] engagement-rate: Engagement Rate & Rate Card
+- [ ] bio-link: Bio Link
+- [ ] qr-reader: QR & Barcode Reader
+- [ ] json-beautify: JSON Beautifier
+- [ ] json-minify: JSON Minify
+- [ ] encode-decode: Encode / Decode
+- [ ] uuid: UUID Generator
+- [ ] text-diff: Text Compare
+- [ ] favicon-generator: Favicon Generator
+- [ ] image-to-base64: Image ⇄ Base64
+- [ ] color-picker: Color Picker
+- [ ] csv-json: CSV ⇄ JSON
+- [ ] yaml-json: YAML ⇄ JSON
+- [ ] json-xml: XML ⇄ JSON
+- [ ] sql-formatter: SQL Formatter
+- [ ] hash: Hash Generator
+- [ ] regex: Regex Tester
+- [ ] minify: Minify HTML/CSS/JS
+- [ ] timestamp: Unix Timestamp
+- [ ] cron: Cron Explainer
+- [ ] kontras-warna: Color Contrast Checker
+- [ ] lorem-ipsum: Lorem Ipsum
+- [ ] mockup: Screenshot Mockup
+- [ ] metronome: Metronome
+- [ ] chords: Chord Finder & Transpose
+- [ ] chord-progression: Chord Progression Builder
+- [ ] practice-recorder: Practice Recorder
+- [ ] piano: Online Piano
+- [ ] guitar: Online Guitar
+- [ ] drums: Online Drums
+- [ ] dj-mixer: DJ Mixer
+- [ ] beat-maker: Beat Maker / Launchpad
+- [ ] karaoke: Karaoke
+- [ ] kalimba: Online Kalimba
+- [ ] biola: Violin, Suling & Ukulele
+- [ ] latihan-vokal: Vocal Trainer
+- [ ] audio-visualizer: Audio Visualizer to Video
+- [ ] loop-station: Loop Station
+- [ ] soundboard: Soundboard
+- [ ] spektrum: Spectrum Analyzer & Tone Generator
+- [ ] notes: Notes
+- [ ] password-generator: Password Generator
+- [ ] word-counter: Word Counter
+- [ ] unit-converter: Unit Converter
+- [ ] date-calculator: Date Calculator
+- [ ] kalender: Calendar & Indonesian Public Holidays
+- [ ] cek-perangkat: Used Phone/Laptop Check
+- [ ] terbilang: Number to Words
+- [ ] kwitansi: Receipt & Invoice
+- [ ] cicilan: Loan Instalment Calculator
+- [ ] bunga-pinjaman: True Loan Interest Calculator
+- [ ] bbm-kendaraan: Fuel Cost & Vehicle Tax Calculator
+- [ ] bahan-bangunan: Building Materials Calculator
+- [ ] dana-darurat: Emergency Fund & Retirement
+- [ ] nilai-rapor: Report Card Average
+- [ ] catatan-keuangan: Money Diary
+- [ ] utang-piutang: IOU & Debt Tracker
+- [ ] buku-resep: Recipe Book
+- [ ] kebiasaan: Habit Tracker & Quran Reading Plan
+- [ ] papan-tugas: Task Board (Kanban)
+- [ ] ipk: GPA Calculator
+- [ ] tabungan: Savings & Investment Calculator
+- [ ] patungan: Bill Split
+- [ ] undian: Random Draw & Arisan
+- [ ] link-wa: WhatsApp Link
+- [ ] persen: Percentage & Discount Calculator
+- [ ] mana-lebih-murah: Which Is Cheaper
+- [ ] calculator: Calculator
+- [ ] whiteboard: Whiteboard
+- [ ] kalender-cetak: Printable Calendar
+- [ ] tes-mengetik: Typing Test
+- [ ] batch-rename: Batch Rename Files
+- [ ] papan-skor: Scoreboard
+- [ ] teleprompter: Teleprompter
+- [ ] surat: Letter Generator
+- [ ] ubah-huruf: Case Converter
+- [ ] cv: CV Builder
+- [ ] token-listrik: Electricity Token Calculator
+- [ ] hpl: Pregnancy Due Date Calculator
+- [ ] kurva-tumbuh: Child Growth Chart & Stunting Check
+- [ ] masa-subur: Fertile Window & Period Calculator
+- [ ] tes-buta-warna: Colour Blindness Test
+- [ ] tes-reaksi: Reaction Time & Memory Test
+- [ ] tes-pendengaran: Hearing Test & Headphone Check
+- [ ] tes-membaca: Reading Speed Test
+- [ ] gaya-belajar: Learning Style Quiz
+- [ ] dass-21: Stress, Anxiety & Depression Test (DASS-21)
+- [ ] bmi: BMI & Ideal Weight
+- [ ] harga-jual: Selling Price & Cost Calculator
+- [ ] label-pengiriman: Shipping Labels
+- [ ] barcode: Barcode Generator
+- [ ] encrypt-file: Encrypt & Decrypt File
+- [ ] brankas: Document Vault
+- [ ] merge-excel: Merge & Split Excel/CSV
+- [ ] convert-excel: Excel ⇄ CSV ⇄ JSON
+- [ ] zip: ZIP: Make & Open
+- [ ] strip-metadata: Remove PDF & Office Metadata
+- [ ] daftar-hadir: Attendance List & Duty Roster
+- [ ] kraepelin: Kraepelin / Pauli Test Practice
+- [ ] latihan-psikotes: Aptitude Test Practice
+- [ ] big-five: Big Five Personality Test
+- [ ] sos: SOS & Flashlight
+- [ ] darurat: Emergency Info
+- [ ] kartu-medis: Medical ID Card (ICE)
+- [ ] cpr: CPR Guide
+- [ ] p3k: First Aid Guide
+- [ ] panggilan-palsu: Fake Call
+- [ ] pas-foto: ID Photo
+- [ ] edit-video: Light Video Editor
+- [ ] kartu-kutipan: Quote Card Maker
+- [ ] kalender-konten: Content Calendar
+
+## Indonesia-specific tools (guide language to be decided)
+
+These answer searches made mostly in Indonesian (tax, salary, prayer times, local forms). Ask the owner whether their guides should be in Indonesian before writing them.
+
+- [ ] twibbon: Twibbon Maker
+- [ ] watermark-ktp: ID Document Watermark
+- [ ] cetak-ktp: Print ID Card at Real Size
+- [ ] angklung: Online Angklung
+- [ ] gamelan: Online Gamelan
+- [ ] not-angka: Numbered Notation ⇄ Staff
+- [ ] jadwal-sholat: Prayer Times
+- [ ] imsakiyah: Ramadan Timetable (Imsakiyah)
+- [ ] arah-kiblat: Qibla Direction
+- [ ] hijriah: Hijri ⇄ Gregorian Converter
+- [ ] zakat: Zakat Calculator
+- [ ] tasbih: Digital Tasbih
+- [ ] qris: QRIS Amount
+- [ ] kpr: Mortgage Calculator
+- [ ] kalkulator-waris: Islamic Inheritance Calculator
+- [ ] pajak-umkm: VAT & Small-Business Tax Calculator
+- [ ] kas: Group Fund & Arisan
+- [ ] weton: Weton Calculator
+- [ ] cek-nik: NIK Checker
+- [ ] gaji-bersih: Take-Home Pay Calculator
+- [ ] thr-lembur: THR & Overtime Calculator
+- [ ] pesangon: Severance Pay Calculator (Indonesia)
