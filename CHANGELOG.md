@@ -3,6 +3,10 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-11 — Panduan: 10 panduan konverter PDF (total 43)
+
+- Panduan baru: PDF ke Gambar (`/guides/pdf-to-jpg/`), Ekstrak Gambar dari PDF (`/guides/extract-images-from-pdf/`), PDF ke Excel (`/guides/pdf-to-excel/`), PDF ke PowerPoint (`/guides/pdf-to-powerpoint/`), PowerPoint ke PDF (`/guides/powerpoint-to-pdf/`), Excel ke PDF (`/guides/excel-to-pdf/`), PDF Hemat Tinta (`/guides/pdf-grayscale/`), Kompres Word/PowerPoint/Excel (`/guides/compress-word-powerpoint-excel/`), Markdown ke PDF (`/guides/markdown-to-pdf/`), EPUB & ODT ke PDF (`/guides/epub-to-pdf/`). Hasil tiap tool dicek (dibuka ulang di LibreOffice/pdftotext, total angka dicocokkan).
+
 ## 2026-12-11 — Panduan: 10 panduan PDF (total 33)
 
 - Panduan baru: Pisah PDF (`/guides/split-pdf/`), Watermark PDF (`/guides/watermark-pdf/`), Atur Halaman PDF (`/guides/organize-pdf/`), Nomor Halaman PDF (`/guides/page-numbers/`), Edit PDF (`/guides/edit-pdf/`), Isi Formulir PDF (`/guides/fill-pdf/`), Hemat Kertas (`/guides/pdf-n-up/`), PDF ke PDF/A (`/guides/pdf-to-pdfa/`), Buka Kunci PDF (`/guides/unlock-pdf/`), Sensor PDF (`/guides/redact-pdf/`). Screenshot asli dari build lokal dengan file contoh buatan sendiri; hasil tiap tool dicek (isi file keluaran dibaca ulang).
