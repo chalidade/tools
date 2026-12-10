@@ -501,6 +501,18 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Loans → Balance & reminders',
     keywords: ['debt tracker', 'iou', 'money owed', 'loan tracker', 'remind to pay back', 'lend money to friend'],
   },
+  'buku-resep': {
+    title: 'Recipe Book',
+    description: 'Save recipes with photos, paste the ingredients and scale the servings automatically. Cook mode with one step per screen, timers read from the step text and the screen kept awake. Merge several recipes into one shopping list and share by WhatsApp, image or PDF.',
+    formats: 'Recipe → Servings & shopping',
+    keywords: ['recipe book', 'recipe box', 'recipe scaler', 'scale a recipe', 'change servings', 'cooking timer', 'cook mode', 'grocery list', 'shopping list from recipes', 'family recipes'],
+  },
+  kebiasaan: {
+    title: 'Habit Tracker & Quran Reading Plan',
+    description: 'Tick daily or weekly habits and see streaks and a heat calendar. A Quran reading plan: from a target date to pages per day and per prayer, log your reading and see the estimated finish. Ramadan presets for 1, 2 or 3 readings.',
+    formats: 'Habits → Streaks & plan',
+    keywords: ['habit tracker', 'streak tracker', 'daily habits', 'quran reading plan', 'khatam planner', 'ramadan quran plan', 'pages per day quran', 'finish quran in ramadan'],
+  },
   kas: {
     title: 'Group Fund & Arisan',
     description: 'Track members’ dues by month or week (tick who paid), cash in and out, and the balance. Reports ready for the WhatsApp group as text, image or PDF. Arisan mode with a fair draw.',
