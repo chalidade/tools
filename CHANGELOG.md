@@ -3,6 +3,44 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-11 — Sosmed: bio link, engagement rate, kalender konten, giveaway, caption
+
+Lima tool baru dan satu halaman varian; total sekarang **224 tools**.
+
+- **Bio Link** (`/bio-link/`): nama, foto (diperkecil jadi JPEG 160 px), bio, tautan yang bisa diurutkan, sembilan ikon sosial, enam tema. Isi halaman dikompres (deflate-raw, base64url) ke bagian `#` alamat `/l/`, penampil ringan statis (`public/l/index.html`, noindex, tanpa React) yang hanya membuka tautan http(s)/mailto/tel. Unduh satu file HTML berisi data untuk di-host sendiri, QR bila link cukup pendek (tanpa foto), dan link edit yang memuat halaman kembali ke editor.
+- **Engagement Rate & Rate Card** (`/engagement-rate/`): ER per pengikut dan per jangkauan, kategori nano–mega dengan ER wajar tiap kelompok, perkiraan tarif endorse per format (feed, reels, story, TikTok) sebagai rentang rupiah atau dolar, rumus dan tanggal cek ditulis di layar.
+- **Kalender Konten** (`/kalender-konten/`): rencana posting per bulan, seret kartu antar tanggal, platform, status (ide, produksi, terjadwal, tayang), caption dan hashtag. Disimpan sebagai satu record per rencana di `collection('kalender-konten')`, jadi ikut sinkron antar perangkat; ekspor Excel/PDF dan backup file.
+- **Pemilih Pemenang Giveaway** (`/pemilih-pemenang-giveaway/`, varian `undian`): tempel komentar, aturan satu akun satu kesempatan, minimal tag teman, kata kunci, akun dikecualikan; pemenang dan cadangan diundi dengan `crypto.getRandomValues` beranimasi, bukti TXT berisi waktu, aturan, peserta, dan hash SHA-256 daftar peserta.
+- **Caption & Hashtag** (`/caption/`): hitung karakter (grafem) terhadap batas IG, TikTok, X, Threads, LinkedIn, YouTube, Facebook dan titik potong "lainnya" (data di `limits.ts`), baris kosong diisi U+2800 agar bertahan di IG, set hashtag tersimpan di perangkat.
+- **Tulisan Keren** (`/tulisan-keren/`): 20 gaya huruf Unicode, salin satu ketukan, catatan soal pembaca layar.
+
+## 2026-12-11 — Sosmed: carousel, foto profil, kartu kutipan, thumbnail
+
+Empat tool baru; total sekarang **219 tools**.
+
+- **Carousel Maker** (`/carousel-maker/`): teks jadi slide 1:1 atau 4:5, dipecah per blok (baris kosong = slide baru, baris pertama judul, `-` untuk poin) atau otomatis per kalimat (±200 karakter per slide). Empat templat buatan sendiri (Minimal, Bold, Gelap, Kartu), warna merek, foto profil, nama dan @akun, nomor slide, penanda geser; teks dikecilkan otomatis sampai muat (`src/lib/canvas-text.ts`, baru: bungkus baris dan cari ukuran huruf). Unduh PNG per slide (ZIP) atau PDF untuk LinkedIn.
+- **Foto Profil Maker** (`/foto-profil/`): latar dihapus dengan mesin U²-Net-P milik Hapus Background (`remove-background/cutout.ts`, baru, dipakai bersama Thumbnail), latar warna/gradient/pola (tile SVG dari Mesh Gradient), cincin polos atau gradient, bayangan, zoom dan geser posisi wajah langsung di pratinjau, pratinjau bulat 40/96/180 px, PNG 1024 × 1024.
+- **Kartu Kutipan** (`/kartu-kutipan/`): story 9:16, feed 4:5, atau 1:1 dengan empat gaya tipografi sendiri (Klasik, Bold, Mono, Pita), latar warna, gradient, atau foto sendiri yang bisa digelapkan, nama penulis dan akun. Tidak ada gaya yang meniru tampilan postingan platform.
+- **Thumbnail YouTube Maker** (`/thumbnail-youtube/`): kanvas 1280 × 720 berlapis: latar foto/gradient/warna, foto subjek dengan latar dihapus dan garis tepi putih, teks tebal ber-outline, panah, lingkaran, emoji; ketuk untuk memilih, geser untuk memindah, atur ukuran, putaran, warna, urutan. Pratinjau 246 dan 168 px dengan lencana durasi untuk cek keterbacaan; JPG diturunkan kualitasnya bertahap sampai di bawah 2 MB.
+
+## 2026-12-11 — Sosmed: caption otomatis, video 9:16, hapus jeda
+
+Tiga tool baru; total sekarang **215 tools**.
+
+- **Caption Otomatis ke Video** (`/caption-video/`): suara video ditranskrip dengan mesin `transkrip` (Whisper base, worker yang sama), lalu tiap kata diberi waktu dengan perataan sederhana (bagian segmen sebanding panjang kata). Teks dan waktu tiap segmen bisa dikoreksi; gaya caption: 1–3 kata per layar, kata yang diucapkan disorot, huruf Sans/Rounded/Serif/Mono, ukuran, warna, sorotan, garis tepi, posisi atas/tengah/bawah (bawah di 68% tinggi, di atas area caption aplikasi), huruf besar. Pratinjau langsung di atas video; dibakar ke MP4 lewat `src/lib/video-redraw.ts` (baru: `convertMedia` dengan hook `process`, suara ikut apa adanya atau AAC), juga unduh SRT. Lama proses di HP dan akurasi bahasa Indonesia ditulis di layar.
+- **Video ke 9:16** (`/video-vertikal/`): landscape/persegi jadi 9:16, 1:1, atau 4:5 dengan latar blur, warna, atau crop dengan titik fokus dan zoom (memakai `render.ts` dari Ukuran Sosmed per frame). Safe zone Reels, TikTok, dan Shorts digambar di pratinjau (ukuran dan tanggal cek di `zones.ts`). Halaman varian `video-ke-reels` dan `video-ke-tiktok`.
+- **Hapus Jeda Diam** (`/hapus-jeda/`): loudness tiap 20 ms dari `audioMono`, ambang awal ditebak dari lantai suara rekaman, durasi minimum dan jeda yang disisakan bisa diatur. Timeline menampilkan jeda yang dibuang (ketuk untuk menyimpan satu jeda). Pemotongan dalam satu konversi: frame video di dalam potongan dibuang, audio dipecah tepat per sampel, timestamp sesudahnya digeser. Video → MP4, audio → M4A; durasi sebelum/sesudah ditampilkan.
+
+## 2026-12-11 — Foto & desain: ukuran sosmed, palet, gradient, before/after, proofing
+
+Lima tool baru; total sekarang **212 tools**.
+
+- **Satu Gambar ke Semua Ukuran Sosmed** (`/ukuran-sosmed/`): satu gambar jadi 14 ukuran (feed IG 1:1 dan 4:5, story/reels, TikTok, status WA, thumbnail dan banner YouTube, sampul dan postingan Facebook, banner dan postingan LinkedIn, header dan gambar X, foto profil bulat). Tiap ukuran bisa dipotong dengan titik fokus yang digeser langsung di pratinjau plus zoom, atau diberi latar blur/warna tanpa memotong; centang yang perlu, unduh satu per satu atau ZIP. Daftar ukuran dan tanggal ceknya di `sizes.ts`; `render.ts` (crop/blur/warna) dipakai ulang oleh tool video berikutnya. Blur dibuat dengan perkecil-perbesar, bukan `ctx.filter`, supaya sama di Safari.
+- **Palet Warna dari Foto** (`/palet-warna/`): 5–8 warna dominan lewat k-means di OKLab (k-means++, di Web Worker, foto diperkecil ke 256 px dulu), dengan persentase, HEX/RGB/OKLCH yang bisa disalin, urutkan (terbanyak, terang→gelap, rona), kunci warna lalu acak sisanya. Ekspor CSS variables, Tailwind, JSON, ASE (Adobe Swatch Exchange, ditulis sendiri), dan kartu palet PNG 1080×1350. Tautan ke Color Picker dan Cek Kontras.
+- **Mesh Gradient & Pola** (`/mesh-gradient/`): 2–8 titik warna yang bisa digeser, dicampur dengan inverse-distance weighting di OKLab, ketegasan batas dan grain; atau 7 pola SVG (titik, garis miring, kotak, catur, gelombang, zigzag, segitiga). Tombol acak memilih warna yang serasi, ukuran wallpaper HP/desktop/story/1:1/bebas, ekspor PNG, SVG (pola), dan CSS (mesh sebagai pendekatan radial-gradient).
+- **Slider Sebelum/Sesudah** (`/sebelum-sesudah/`): dua foto (dipotong ke bentuk foto "sebelum") jadi video MP4 (Mediabunny, 1–4 sapuan) atau GIF loop (gifenc, 540 px, 15 fps) dengan garis geser kiri-kanan atau atas-bawah, kecepatan dan label Before/After yang bisa diubah, plus gambar berdampingan.
+- **Galeri Proofing untuk Klien** (`/proofing/`): banyak foto (urut nama file) jadi contact sheet PDF (pdf-lib, A4/F4/Letter, 2–6 kolom) dengan kop studio, logo, nomor dan/atau nama file, dan watermark berulang dari `watermark-foto`; foto diperkecil ke 600–1500 px. Juga ZIP foto proof bernomor plus `daftar-pilihan.txt`/`.csv` untuk dicentang klien.
+
 ## 2026-12-10 — Catatan harian: resep dan kebiasaan
 
 Dua tool baru; total sekarang **207 tools**.

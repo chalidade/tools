@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRoute } from '@/lib/route'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Dices, RotateCcw, Share2 } from 'lucide-react'
 import { Segmented } from '@/components/tool/Segmented'
 import { CopyButton } from '@/components/tool/CopyButton'
@@ -21,7 +22,21 @@ function load(): Saved {
   return { text: '', mode: 'random', history: [] }
 }
 
-export default function Undian() {
+const Giveaway = lazy(() => import('./Giveaway'))
+
+/** The giveaway landing page shares this tool's address family but has its own screen. */
+export default function UndianPage() {
+  const { slug } = useRoute()
+  if (slug === 'pemilih-pemenang-giveaway')
+    return (
+      <Suspense fallback={null}>
+        <Giveaway />
+      </Suspense>
+    )
+  return <Undian />
+}
+
+function Undian() {
   const t = useT()
   const [saved] = useState(load)
   const [text, setText] = useState(saved.text)

@@ -1484,6 +1484,145 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'Where do the questions come from?', a: 'The 50-item IPIP Big-Five Factor Markers (Goldberg, 1992) from ipip.ori.org, which are in the public domain.' },
     ],
   },
+  'ukuran-sosmed': {
+    title: 'One Image to Every Social Media Size',
+    description: 'Turn one image into Instagram feed 1:1 and 4:5, Stories/Reels, TikTok, YouTube thumbnail, Facebook cover, LinkedIn and X banners and a profile photo. Drag the focus or use a blurred fill, then download a ZIP.',
+    formats: 'Image → 14 sizes (ZIP)',
+    keywords: ['social media image sizes', 'instagram size', 'resize for instagram', 'story size', 'youtube thumbnail size', 'linkedin banner', 'twitter header'],
+    faq: [
+      { q: 'What size is an Instagram feed post?', a: '1080 × 1080 for square and 1080 × 1350 for 4:5 portrait. Stories and Reels are 1080 × 1920.' },
+      { q: 'How do I avoid cropping my photo?', a: 'Choose "Blur fill" or "Color fill": the whole photo sits in the middle and the rest is filled.' },
+    ],
+  },
+  'palet-warna': {
+    title: 'Color Palette from Photo',
+    description: 'The 5–8 dominant colors of a photo in HEX, RGB and OKLCH. Lock the ones you like, reshuffle the rest, then export CSS, Tailwind, ASE, JSON or a PNG palette card.',
+    formats: 'Photo → Palette (CSS / ASE / PNG)',
+    keywords: ['color palette from image', 'palette generator', 'dominant colors', 'extract colors', 'ase', 'tailwind colors'],
+    faq: [
+      { q: 'Can I use it in Photoshop or Procreate?', a: 'Yes. Download the ASE (Adobe Swatch Exchange) file and import it as swatches.' },
+    ],
+  },
+  'mesh-gradient': {
+    title: 'Mesh Gradient & Pattern Maker',
+    description: 'A mesh gradient with draggable color points and grain, or dot, stripe, grid, wave and geometric patterns. One-tap randomize, phone/desktop wallpaper sizes, export PNG, SVG and CSS.',
+    formats: '→ PNG / SVG / CSS',
+    keywords: ['mesh gradient generator', 'gradient wallpaper', 'pattern generator', 'svg pattern', 'css background'],
+  },
+  'sebelum-sesudah': {
+    title: 'Before/After Slider Video',
+    description: 'Two photos become an MP4 or GIF with an automatic sliding divider, left–right or top–bottom, Before/After labels and adjustable speed. Also a side-by-side image.',
+    formats: '2 photos → MP4 / GIF / JPG',
+    keywords: ['before after video', 'before after slider', 'comparison gif', 'before and after maker'],
+  },
+  'proofing': {
+    title: 'Client Proofing Gallery',
+    description: 'Turn a photo set into a numbered contact sheet PDF with your studio header, logo and watermark, at a low resolution so it can\'t be printed large. Also a ZIP of proofs with a pick list for the client.',
+    formats: 'Photos → PDF / ZIP',
+    keywords: ['contact sheet', 'photo proofing', 'client proof', 'proof sheet', 'photographer'],
+    faq: [
+      { q: 'How does the client pick photos?', a: 'Send the contact sheet PDF or the ZIP. The ZIP has daftar-pilihan.txt and .csv: the client ticks the numbers they want and sends it back.' },
+    ],
+  },
+  'caption-video': {
+    title: 'Auto Captions for Video',
+    description: 'Turn speech in a video into captions with AI that runs on your device: fix the text and timing, pick a style (highlighted words, 1–3 words per screen, font, color, outline, position), then burn them into an MP4 or download SRT.',
+    formats: 'Video → Captioned MP4 / SRT',
+    keywords: ['auto captions', 'add captions to video', 'burn subtitles', 'caption generator', 'word by word captions', 'tiktok captions'],
+    faq: [
+      { q: 'Is my video uploaded?', a: 'No. Speech is recognized by a Whisper model downloaded once to your browser, and the video is rendered on your device.' },
+      { q: 'Why are some words wrong?', a: 'The AI can mishear, especially with music or strong accents. Fix the text and timing in the list before downloading.' },
+    ],
+  },
+  'video-vertikal': {
+    title: 'Video to 9:16',
+    description: 'Turn a landscape or square video into 9:16 (also 1:1 and 4:5) with a blurred or colored fill, or crop it with a movable focus point. The preview shows the Reels, TikTok and Shorts safe zones.',
+    formats: 'Video → MP4 9:16 / 1:1 / 4:5',
+    keywords: ['landscape to vertical video', 'video to 9:16', 'blur background video', 'reels format', 'tiktok format', 'safe zone'],
+    faq: [
+      { q: 'How do I fit a landscape video in Reels without cropping?', a: 'Choose "Blur fill": the whole video sits in the middle and the space above and below is a blurred copy of it.' },
+    ],
+  },
+  'hapus-jeda': {
+    title: 'Silence Remover',
+    description: 'Find the quiet parts of a video or recording automatically (adjustable threshold and minimum length, with a little pause kept), review them on a timeline, then cut and join the rest. See the length before and after.',
+    formats: 'Video / audio → MP4 / M4A',
+    keywords: ['remove silence', 'silence remover', 'jump cut', 'cut pauses', 'podcast editing', 'auto cut video'],
+  },
+  'carousel-maker': {
+    title: 'Carousel Maker',
+    description: 'Write a title and points (one block per slide) or paste long text to split automatically, and get 1:1 or 4:5 slides with templates, slide numbers, a swipe hint, profile photo, handle and brand color. Download PNGs (ZIP) or a PDF for LinkedIn.',
+    formats: 'Text → PNG (ZIP) / PDF',
+    keywords: ['carousel maker', 'instagram carousel', 'linkedin carousel', 'carousel template', 'slides from text'],
+    faq: [
+      { q: 'How do I post a carousel on LinkedIn?', a: 'Download the PDF, then add a document to your LinkedIn post and upload it. Each slide becomes a swipeable page.' },
+    ],
+  },
+  'foto-profil': {
+    title: 'Profile Picture Maker',
+    description: 'Your photo\'s background is removed on your device and replaced with a color, gradient or pattern, plus a solid or gradient ring, shadow and a draggable face position. Round previews at several sizes; download a square PNG.',
+    formats: 'Photo → PNG 1024 × 1024',
+    keywords: ['profile picture maker', 'pfp maker', 'avatar maker', 'linkedin profile photo', 'background for profile picture'],
+  },
+  'kartu-kutipan': {
+    title: 'Quote Card Maker',
+    description: 'Turn text into a story, feed or 1:1 image with our own typographic templates (classic, bold, mono, band), a color, gradient or your own photo as background, plus author and handle.',
+    formats: 'Text → PNG',
+    keywords: ['quote maker', 'quote card', 'quote image', 'instagram quote', 'story quote'],
+  },
+  'thumbnail-youtube': {
+    title: 'YouTube Thumbnail Maker',
+    description: 'A 1280 × 720 thumbnail: background photo, subject photo with its background removed and a white outline, bold outlined text, arrows, circles and emoji you can drag. Check readability at small sizes and the duration badge area; download a JPG under 2 MB.',
+    formats: '→ JPG 1280 × 720 (< 2 MB)',
+    keywords: ['youtube thumbnail maker', 'thumbnail maker', 'thumbnail size', '1280x720'],
+    faq: [
+      { q: 'What size is a YouTube thumbnail?', a: '1280 × 720 pixels (16:9), at most 2 MB. This tool saves a JPG at that size and lowers the quality a little if needed to stay under 2 MB.' },
+    ],
+  },
+  'tulisan-keren': {
+    title: 'Fancy Text (Bio Fonts)',
+    description: 'Type once and get 20 Unicode letter styles (bold, italic, script, gothic, bubble, squared, strikethrough) you can paste into Instagram, TikTok and WhatsApp bios or game names. One tap to copy.',
+    formats: 'Text → 20 letter styles',
+    keywords: ['fancy text', 'cool fonts', 'bio font', 'instagram font', 'bold text', 'italic text', 'cursive', 'unicode text', 'aesthetic font'],
+    faq: [
+      { q: 'Why do some letters show as boxes on other phones?', a: 'These are Unicode characters, not fonts. Rare styles (squared, upside down) are missing on some older phones; bold, italic and script work almost everywhere.' },
+      { q: 'Is it screen-reader friendly?', a: 'Screen readers often spell these letters out or skip them. Use them sparingly, not for a whole caption.' },
+    ],
+  },
+  'caption': {
+    title: 'Caption & Hashtags',
+    description: 'Write a caption and see the Instagram, TikTok, X, Threads, LinkedIn and YouTube limits at once, including where "more" cuts it. Blank lines survive pasting, and your favourite hashtag sets are kept on this device.',
+    formats: 'Text → Paste-ready caption',
+    keywords: ['caption', 'character counter', 'hashtags', 'instagram caption', 'tiktok caption', 'line breaks', 'threads', 'linkedin', 'x'],
+    faq: [
+      { q: 'Why do my Instagram line breaks disappear?', a: 'Instagram drops lines that are completely empty. This tool fills blank lines with an invisible character (U+2800), so the gap between paragraphs stays.' },
+    ],
+  },
+  'engagement-rate': {
+    title: 'Engagement Rate & Rate Card',
+    description: 'Work out engagement rate by followers or reach, compare it with accounts your size (nano to mega), and get an estimated sponsorship rate per format: feed, reels, story, TikTok.',
+    formats: 'Account numbers → ER & rates',
+    keywords: ['engagement rate', 'er calculator', 'rate card', 'influencer rates', 'sponsorship price', 'kol', 'reach'],
+    faq: [
+      { q: 'What is a good engagement rate?', a: 'It depends on size: nano accounts (under 10k followers) often sit above 3%, large accounts are fine under 1.5%. This tool compares you with your size group.' },
+    ],
+  },
+  'kalender-konten': {
+    title: 'Content Calendar',
+    description: 'Plan a month of posts: drag cards between days, set the platform, status (idea, drafted, scheduled, posted), caption and notes. Export to Excel or PDF, and sync between devices end-to-end encrypted if you like.',
+    formats: 'Plan → Excel / PDF',
+    keywords: ['content calendar', 'posting schedule', 'content plan', 'social media planner', 'editorial calendar'],
+  },
+  'bio-link': {
+    title: 'Bio Link',
+    description: 'A link-in-bio page with no sign-up: name, photo, bio, link buttons, social icons and six themes. The content lives inside the link itself, so no server keeps your data. Also download it as a single HTML file or a QR code.',
+    formats: '→ Link, HTML, QR',
+    keywords: ['bio link', 'link in bio', 'linktree alternative', 'bio page', 'instagram link', 'tiktok link'],
+    faq: [
+      { q: 'Is this a free Linktree alternative?', a: 'Yes, for a simple page. The difference: no account and no click stats. The page lives in the link, so every change gives you a new link.' },
+      { q: 'How do I change the page later?', a: 'Keep the edit link shown in the tool. Opening it loads the page back into the editor.' },
+    ],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
@@ -1516,6 +1655,9 @@ Object.assign(TOOLS_EN, {
   'hitung-hari-kerja': { title: 'Working Days Calculator', formats: 'Two dates → Working days', description: 'Count the working days between two dates, leaving out Saturdays, Sundays and Indonesian public holidays. For leave, project deadlines and daily pay.', faq: [{ q: 'Are public holidays left out?', a: 'Indonesian public holidays on record are skipped, as are Saturdays and Sundays.' }, ON_DEVICE_EN] },
   base64: { title: 'Base64 Encode & Decode', formats: 'Text ⇄ Base64', description: 'Turn text into Base64 and back, including the URL-safe variant and UTF-8 text (emoji, non-Latin letters). Right in the browser.', faq: [ON_DEVICE_EN] },
   'url-encode': { title: 'URL Encode & Decode', formats: 'Text ⇄ URL', description: 'Encode and decode text for URLs (percent-encoding): one query value or a whole address. Right in the browser.', faq: [ON_DEVICE_EN] },
+  'video-ke-reels': { title: 'Video to Reels', formats: 'Video → MP4 9:16', description: 'Turn a landscape video into the 9:16 Reels format without cropping: blurred or colored fill, or crop with a focus point. Reels safe zone in the preview. No upload.', faq: [{ q: 'What size is a Reels video?', a: '1080 × 1920 pixels (9:16). This tool makes exactly that, with the Reels safe zone in the preview.' }, NO_UPLOAD_EN] },
+  'video-ke-tiktok': { title: 'Video to TikTok', formats: 'Video → MP4 9:16', description: 'Turn a landscape or square video into the 9:16 TikTok format: blurred or colored fill, or crop with a focus point. TikTok safe zone in the preview. No upload.', faq: [{ q: 'What size is a TikTok video?', a: '1080 × 1920 pixels (9:16). Keep important text outside the red safe-zone areas in the preview.' }, NO_UPLOAD_EN] },
+  'pemilih-pemenang-giveaway': { title: 'Giveaway Winner Picker', formats: 'Comments → Winners', description: 'Paste Instagram or TikTok comments, set the rules (one entry per account, must tag friends, keyword, exclude accounts), then draw winners and backups with an animation. Download a hashed draw record for transparency.', keywords: ['giveaway', 'comment picker', 'random comment picker', 'instagram giveaway', 'tiktok giveaway', 'pick a winner'], faq: [{ q: 'How do I get the Instagram comments?', a: 'Copy the comments from the app or website (or export them with another tool) and paste them here. This tool never signs in to your account or fetches anything from Instagram.' }, { q: 'Is the draw fair?', a: 'Yes. Winners are picked with the browser\'s cryptographic random numbers, and the draw record lists the entrants with their SHA-256 hash.' }] },
   'jwt-decoder': { title: 'JWT Decoder', formats: 'JWT → Header & payload', description: 'Read a JWT: its header and payload shown as tidy JSON. The token is not sent anywhere, so production tokens are safe to paste.', faq: [{ q: 'Is it safe to paste a real token here?', a: 'Yes. The token is read in your own browser and is not sent to any server.' }] },
   'cm-ke-inci': { title: 'CM to Inches', formats: 'cm ⇄ in', description: 'Convert centimetres to inches and back (1 inch = 2.54 cm), for screens, TVs, clothing and pipes.', faq: [{ q: 'How many cm in an inch?', a: '1 inch = 2.54 cm. A 6.5-inch screen is 16.51 cm; a 32-inch TV is 81.28 cm (measured diagonally).' }] },
   'kg-ke-pon': { title: 'KG to Pounds (lbs)', formats: 'kg ⇄ lb', description: 'Convert kilograms to pounds and back (1 kg = 2.2046 lb), for body weight, luggage and gym plates.', faq: [{ q: 'How many lbs in a kg?', a: '1 kg = 2.2046 lbs, and 1 lb = 0.4536 kg.' }] },

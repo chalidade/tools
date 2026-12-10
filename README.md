@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-207 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+224 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -184,6 +184,24 @@ Each reader opens the other three formats too.
 - [Selling Price & Cost Calculator](https://lab.covatom.com/harga-jual/): unit cost from a production run, then the price from a target margin or markup after fees, discount and tax you enter; profit per unit and break-even, last entry kept on the device
 - [Shipping Labels](https://lab.covatom.com/label-pengiriman/): sender saved once, recipients pasted from Excel/CSV, labels several per A4 sheet, one per A6 page or 100 × 150 mm stickers as PDF (pdf-lib)
 - [Twibbon Maker](https://lab.covatom.com/twibbon/): your photo behind a twibbon frame (the organiser's transparent PNG, its window found automatically, or built-in 17 August, Ramadan, Teachers' Day, graduation and school-orientation templates with editable text); drag, pinch-zoom and turn, PNG/JPG at the frame's full size or share. Each template has its own page, e.g. [/twibbon-ramadan/](https://lab.covatom.com/twibbon-ramadan/)
+- [Social Media Sizes](https://lab.covatom.com/ukuran-sosmed/): one photo into 14 post, story, cover and thumbnail sizes (crop with focus point, blurred or colour fill), ZIP
+- [Colour Palette from Photo](https://lab.covatom.com/palet-warna/): k-means in OKLab, lock colours, export CSS, Tailwind, JSON, ASE and a palette card
+- [Mesh Gradient & Patterns](https://lab.covatom.com/mesh-gradient/): soft mesh gradients and seamless SVG patterns as PNG, SVG or CSS
+- [Before & After](https://lab.covatom.com/sebelum-sesudah/): slider video (MP4/GIF) or side-by-side image
+- [Photo Proofing](https://lab.covatom.com/proofing/): numbered, watermarked contact sheet PDF for clients plus a pick list
+- [Auto Captions for Video](https://lab.covatom.com/caption-video/): speech transcribed in the browser, word-by-word styled captions burned into MP4, SRT
+- [Video to 9:16](https://lab.covatom.com/video-vertikal/): landscape to 9:16, 1:1 or 4:5 with blur, colour or crop fill and Reels/TikTok/Shorts safe zones
+- [Remove Silences](https://lab.covatom.com/hapus-jeda/): cuts silent gaps from talking videos and audio, adjustable threshold, timeline
+- [Carousel Maker](https://lab.covatom.com/carousel-maker/): text into 1:1 or 4:5 slides with templates, PNG ZIP or PDF
+- [Profile Picture Maker](https://lab.covatom.com/foto-profil/): background removed, new colour/gradient/pattern background, ring and shadow, 1024 px PNG
+- [Quote Card](https://lab.covatom.com/kartu-kutipan/): quotes as story, feed or square cards in four type styles
+- [YouTube Thumbnail Maker](https://lab.covatom.com/thumbnail-youtube/): layered 1280 × 720 editor with cut-out subject, outlined text, arrows and emoji, JPG under 2 MB
+- [Bio Link](https://lab.covatom.com/bio-link/): link-in-bio page that lives inside its own link, no sign-up; HTML file and QR
+- [Engagement Rate & Rate Card](https://lab.covatom.com/engagement-rate/): ER by followers or reach, size-group benchmark, sponsorship rate estimate
+- [Content Calendar](https://lab.covatom.com/kalender-konten/): monthly post plan with drag and drop, statuses, Excel/PDF export, encrypted sync
+- [Caption & Hashtags](https://lab.covatom.com/caption/): character limits for every platform at once, blank lines that survive Instagram, saved hashtag sets
+- [Fancy Text](https://lab.covatom.com/tulisan-keren/): 20 Unicode letter styles for bios, one tap to copy
+- [Giveaway Winner Picker](https://lab.covatom.com/pemilih-pemenang-giveaway/): paste comments, set rules, draw winners and backups with a hashed draw record
 - [Bulk Photo Watermark](https://lab.covatom.com/watermark-foto/): logo or text on many product photos at once (position or repeating pattern, size, opacity), processed in a Web Worker, metadata dropped, downloaded as ZIP
 - [Barcode Generator](https://lab.covatom.com/barcode/): EAN-13, EAN-8, UPC-A, Code 128 and Code 39 with automatic check digit, PNG/SVG download and a print-ready A4 label sheet (pdf-lib), in-house encoders
 - [Receipt & Invoice](https://lab.covatom.com/kwitansi/): PDF receipt or invoice with items, discount and tax, amount in words from Terbilang, last entry kept on the device (pdf-lib)

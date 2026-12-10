@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **207 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **224 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -199,6 +199,24 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Kalkulator Harga Jual & HPP | [`/harga-jual/`](https://lab.covatom.com/id/harga-jual/) | HPP per unit dari satu kali produksi, lalu harga jual dari margin atau markup yang diinginkan setelah potongan admin, biaya layanan, diskon, dan pajak yang diisi sendiri (tarif tidak ditanam). Laba per unit, titik impas, isian terakhir tersimpan di perangkat. |
 | Label Pengiriman | [`/label-pengiriman/`](https://lab.covatom.com/id/label-pengiriman/) | Pengirim diisi sekali, penerima ditempel dari Excel/CSV; label banyak per lembar A4, satu per halaman A6, atau stiker resi 100 × 150 mm, unduh PDF (pdf-lib). |
 | Twibbon | [`/twibbon/`](https://lab.covatom.com/id/twibbon/) | Foto di belakang bingkai twibbon: PNG transparan dari panitia (lubangnya dicari otomatis) atau template 17 Agustus, Ramadan, Hari Guru, wisuda, MPLS yang teksnya bisa diubah; geser, cubit untuk zoom, putar, unduh PNG/JPG ukuran asli bingkai atau bagikan. Tiap template punya halaman sendiri, mis. [`/twibbon-ramadan/`](https://lab.covatom.com/id/twibbon-ramadan/). |
+| Ukuran Sosmed | [`/ukuran-sosmed/`](https://lab.covatom.com/id/ukuran-sosmed/) | Satu foto jadi 14 ukuran post, story, sampul, dan thumbnail (crop dengan titik fokus, latar blur atau warna), ZIP. |
+| Palet Warna dari Foto | [`/palet-warna/`](https://lab.covatom.com/id/palet-warna/) | k-means di OKLab, kunci warna, ekspor CSS, Tailwind, JSON, ASE, dan kartu palet. |
+| Mesh Gradient & Pola | [`/mesh-gradient/`](https://lab.covatom.com/id/mesh-gradient/) | Gradient mesh lembut dan pola SVG tanpa sambungan sebagai PNG, SVG, atau CSS. |
+| Sebelum–Sesudah | [`/sebelum-sesudah/`](https://lab.covatom.com/id/sebelum-sesudah/) | Video slider (MP4/GIF) atau gambar berdampingan. |
+| Proofing Foto | [`/proofing/`](https://lab.covatom.com/id/proofing/) | Lembar kontak PDF bernomor dan ber-watermark untuk klien, plus daftar pilihan. |
+| Caption Otomatis ke Video | [`/caption-video/`](https://lab.covatom.com/id/caption-video/) | Suara ditranskrip di browser, caption kata per kata dibakar ke MP4, juga SRT. |
+| Video ke 9:16 | [`/video-vertikal/`](https://lab.covatom.com/id/video-vertikal/) | Landscape jadi 9:16, 1:1, atau 4:5 dengan latar blur, warna, atau crop, plus safe zone Reels/TikTok/Shorts. |
+| Hapus Jeda Diam | [`/hapus-jeda/`](https://lab.covatom.com/id/hapus-jeda/) | Buang jeda diam dari video dan audio bicara, ambang bisa diatur, timeline. |
+| Carousel Maker | [`/carousel-maker/`](https://lab.covatom.com/id/carousel-maker/) | Teks jadi slide 1:1 atau 4:5 dengan templat, ZIP PNG atau PDF. |
+| Foto Profil Maker | [`/foto-profil/`](https://lab.covatom.com/id/foto-profil/) | Latar dihapus, latar baru warna/gradient/pola, cincin dan bayangan, PNG 1024 px. |
+| Kartu Kutipan | [`/kartu-kutipan/`](https://lab.covatom.com/id/kartu-kutipan/) | Kutipan jadi kartu story, feed, atau persegi dengan empat gaya tipografi. |
+| Thumbnail YouTube Maker | [`/thumbnail-youtube/`](https://lab.covatom.com/id/thumbnail-youtube/) | Editor berlapis 1280 × 720: subjek tanpa latar, teks ber-outline, panah, emoji, JPG di bawah 2 MB. |
+| Bio Link | [`/bio-link/`](https://lab.covatom.com/id/bio-link/) | Halaman link-in-bio yang tersimpan di link-nya sendiri, tanpa akun; file HTML dan QR. |
+| Engagement Rate & Rate Card | [`/engagement-rate/`](https://lab.covatom.com/id/engagement-rate/) | ER per pengikut atau jangkauan, pembanding per ukuran akun, perkiraan tarif endorse. |
+| Kalender Konten | [`/kalender-konten/`](https://lab.covatom.com/id/kalender-konten/) | Rencana posting bulanan dengan seret-lepas, status, ekspor Excel/PDF, sinkron terenkripsi. |
+| Caption & Hashtag | [`/caption/`](https://lab.covatom.com/id/caption/) | Batas karakter semua platform sekaligus, baris kosong yang bertahan di Instagram, set hashtag tersimpan. |
+| Tulisan Keren | [`/tulisan-keren/`](https://lab.covatom.com/id/tulisan-keren/) | 20 gaya huruf Unicode untuk bio, salin satu ketukan. |
+| Pemilih Pemenang Giveaway | [`/pemilih-pemenang-giveaway/`](https://lab.covatom.com/id/pemilih-pemenang-giveaway/) | Tempel komentar, atur aturan, undi pemenang dan cadangan dengan bukti ber-hash. |
 | Watermark Foto Massal | [`/watermark-foto/`](https://lab.covatom.com/id/watermark-foto/) | Logo atau teks toko di banyak foto produk sekaligus: posisi atau pola berulang, ukuran, opasitas; diproses di Web Worker, metadata dibuang, unduh ZIP. |
 | Generator Barcode | [`/barcode/`](https://lab.covatom.com/id/barcode/) | EAN-13, EAN-8, UPC-A, Code 128, Code 39 dengan digit cek otomatis, unduh PNG/SVG, dan lembar label A4 siap cetak (pdf-lib). |
 | Kwitansi & Invoice | [`/kwitansi/`](https://lab.covatom.com/id/kwitansi/) | Kwitansi atau invoice PDF dengan item, diskon, pajak, dan nominal terbilang otomatis; data terakhir tersimpan di perangkat (pdf-lib). |

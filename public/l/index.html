@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bio Link</title>
+<style>
+/* Bio Link viewer by toowl (lab.covatom.com/bio-link/). The page's data lives
+   after the # (never sent to a server) or in window.BIO in a saved copy. */
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);display:flex;justify-content:center;padding:40px 16px 32px}
+main{width:100%;max-width:440px;text-align:center}
+.av{width:104px;height:104px;border-radius:50%;object-fit:cover;margin:0 auto 14px;display:grid;place-items:center;background:var(--card);border:3px solid var(--ring);font-size:40px;font-weight:700}
+h1{font-size:22px;font-weight:700}
+.bio{margin:6px auto 0;max-width:360px;opacity:.8;white-space:pre-line;font-size:15px}
+.soc{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.soc a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--fg);background:var(--card);border:1px solid var(--line)}
+.soc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.links{display:grid;gap:12px;margin-top:22px}
+.links a{display:block;padding:15px 18px;border-radius:var(--r);background:var(--btn);color:var(--btnfg);border:1px solid var(--line);text-decoration:none;font-weight:600;transition:transform .15s}
+.links a:hover{transform:translateY(-2px)}
+footer{margin-top:36px;font-size:12px;opacity:.55}
+footer a{color:inherit}
+.err{opacity:.7;margin-top:30vh}
+.t-dark{--bg:#0b0b0c;--fg:#f4f4f5;--card:#18181b;--btn:#18181b;--btnfg:#f4f4f5;--line:#2e2e33;--ring:#c8f04a;--r:14px}
+.t-light{--bg:#f6f6f4;--fg:#18181b;--card:#fff;--btn:#fff;--btnfg:#18181b;--line:#dedede;--ring:#18181b;--r:14px}
+.t-lime{--bg:#0b0b0c;--fg:#f4f4f5;--card:#18181b;--btn:#c8f04a;--btnfg:#111;--line:transparent;--ring:#c8f04a;--r:999px}
+.t-sunset{--bg:linear-gradient(160deg,#ff7a59,#c2367a 55%,#4b1d6b);--fg:#fff;--card:rgba(255,255,255,.18);--btn:rgba(255,255,255,.92);--btnfg:#3b1240;--line:transparent;--ring:#fff;--r:16px}
+.t-ocean{--bg:linear-gradient(170deg,#0f2f4f,#0b6e8a 60%,#26b3a3);--fg:#fff;--card:rgba(255,255,255,.15);--btn:rgba(255,255,255,.12);--btnfg:#fff;--line:rgba(255,255,255,.45);--ring:#9ff3e6;--r:10px}
+.t-paper{--bg:#f3ead8;--fg:#3a2e22;--card:#fffaf0;--btn:#fffaf0;--btnfg:#3a2e22;--line:#3a2e22;--ring:#3a2e22;--r:4px}
+.t-paper .links a{box-shadow:3px 3px 0 #3a2e22}
+body{background:var(--bg) fixed}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function () {
+  var ICONS = {
+    instagram: '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/>',
+    tiktok: '<path d="M9 18a3 3 0 1 1 0-6"/><path d="M12 18V2c0 3 2 5 5 5"/><path d="M12 18a3 3 0 0 1-3 3"/>',
+    x: '<path d="M4 4l16 16M20 4L4 20"/>',
+    youtube: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/>',
+    facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+    linkedin: '<rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>',
+    whatsapp: '<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/>',
+    email: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/>',
+    web: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>'
+  }
+  var SOCIAL = {
+    instagram: function (v) { return 'https://instagram.com/' + v.replace(/^@/, '') },
+    tiktok: function (v) { return 'https://www.tiktok.com/@' + v.replace(/^@/, '') },
+    x: function (v) { return 'https://x.com/' + v.replace(/^@/, '') },
+    youtube: function (v) { return /^https?:/.test(v) ? v : 'https://youtube.com/@' + v.replace(/^@/, '') },
+    facebook: function (v) { return /^https?:/.test(v) ? v : 'https://facebook.com/' + v },
+    linkedin: function (v) { return /^https?:/.test(v) ? v : 'https://www.linkedin.com/in/' + v },
+    whatsapp: function (v) { var d = v.replace(/\D/g, '').replace(/^0/, '62'); return 'https://wa.me/' + d },
+    email: function (v) { return 'mailto:' + v },
+    web: function (v) { return /^https?:/.test(v) ? v : 'https://' + v }
+  }
+  function safe(u) {
+    u = String(u || '').trim()
+    if (!u) return null
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u
+    return /^(https?:|mailto:|tel:)/i.test(u) ? u : null
+  }
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag)
+    for (var k in attrs || {}) e.setAttribute(k, attrs[k])
+    if (text != null) e.textContent = text
+    return e
+  }
+  function b64(s) {
+    s = s.replace(/-/g, '+').replace(/_/g, '/')
+    while (s.length % 4) s += '='
+    var bin = atob(s), out = new Uint8Array(bin.length)
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i)
+    return out
+  }
+  function decode(hash) {
+    var bytes = b64(hash)
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))
+    return new Response(stream).text().then(JSON.parse)
+  }
+  function render(d) {
+    var app = document.getElementById('app')
+    app.textContent = ''
+    var theme = /^[a-z]+$/.test(d.theme || '') ? d.theme : 'dark'
+    document.body.className = 't-' + theme
+    document.title = d.name || 'Bio Link'
+    if (d.photo && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d.photo)) {
+      app.appendChild(el('img', { class: 'av', src: d.photo, alt: '' }))
+    } else if (d.name) {
+      app.appendChild(el('div', { class: 'av' }, Array.from(d.name.trim())[0] || ''))
+    }
+    app.appendChild(el('h1', {}, d.name || ''))
+    if (d.bio) app.appendChild(el('p', { class: 'bio' }, d.bio))
+    var soc = el('div', { class: 'soc' })
+    ;(d.socials || []).forEach(function (s) {
+      var make = SOCIAL[s[0]]
+      var href = make && s[1] ? safe(make(String(s[1]).trim())) : null
+      if (!href) return
+      var a = el('a', { href: href, target: '_blank', rel: 'noopener', 'aria-label': s[0] })
+      a.innerHTML = '<svg viewBox="0 0 24 24">' + ICONS[s[0]] + '</svg>'
+      soc.appendChild(a)
+    })
+    if (soc.children.length) app.appendChild(soc)
+    var links = el('div', { class: 'links' })
+    ;(d.links || []).forEach(function (l) {
+      var href = safe(l[1])
+      if (href && l[0]) links.appendChild(el('a', { href: href, target: '_blank', rel: 'noopener' }, l[0]))
+    })
+    app.appendChild(links)
+    var f = el('footer')
+    var a = el('a', { href: 'https://lab.covatom.com/bio-link/', target: '_blank', rel: 'noopener' }, 'Bio Link · toowl')
+    f.appendChild(a)
+    app.appendChild(f)
+  }
+  function fail() {
+    document.body.className = 't-dark'
+    var app = document.getElementById('app')
+    app.textContent = ''
+    app.appendChild(el('p', { class: 'err' }, 'Link ini kosong atau rusak. · This link is empty or broken.'))
+  }
+  function load() {
+    if (window.BIO) return render(window.BIO)
+    var h = location.hash.slice(1)
+    if (!h) return fail()
+    decode(h).then(render, fail)
+  }
+  window.addEventListener('hashchange', load)
+  load()
+})()
+</script>
+</body>
+</html>

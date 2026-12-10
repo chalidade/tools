@@ -23,7 +23,7 @@ picture; the rules that matter when editing:
   clobber each other; values must be JSON. `SyncPanel` is the UI. `SYNC_URL`
   in `src/lib/sync/config.ts` is empty until the owner deploys the Worker
   (see `workers/sync/README.md`); then the panel offers sync. Users so far:
-  `papan-tugas` (planned: catatan-keuangan, utang-piutang, kas).
+  `papan-tugas`, `kalender-konten` (planned: catatan-keuangan, utang-piutang, kas).
 - **One tool = one folder** `src/tools/<slug>/` with a default-exported
   component, registered once in `src/tools/registry.ts` (lazy-loaded) with a
   `category` and search `keywords` (`src/tools/search.ts` matches word prefixes). When a
@@ -155,6 +155,14 @@ picture; the rules that matter when editing:
   Karplus–Strong `pluck()` live in `src/lib/music.ts`. Heavy analysis runs in a
   Web Worker (`bpm-key/worker.ts`); decoding stays on the main thread because
   workers have no `OfflineAudioContext`.
+- `bio-link` keeps the whole page in the address: JSON deflated (raw) and
+  base64url'd after the `#` of `/l/`, read by `public/l/index.html`, a static
+  viewer with no React (noindex; only http(s)/mailto/tel links, text via
+  `textContent`). Its saved HTML is that same file with `window.BIO` set.
+  Keep the viewer's themes and social list in step with `bio-link/bio.ts`.
+  Social video tools redraw frames through `src/lib/video-redraw.ts`; canvas
+  text wrapping/fitting is `src/lib/canvas-text.ts`; background cut-outs for
+  design tools come from `remove-background/cutout.ts`.
 - **Daily update log:** each working day adds a dated entry to `CHANGELOG.md`
   (newest first, Indonesian). Planned tools live in `ROADMAP.md`, grouped by
   day — take the next day's batch from there and move it into the changelog
