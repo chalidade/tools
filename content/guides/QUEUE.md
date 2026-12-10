@@ -32,18 +32,18 @@ tool per guide and the words people actually search with.
 
 The rest of the catalogue, most-searched kinds first (PDF, images, video, developer tools, music, everyday calculators). Before writing one, rewrite its line as the question people search for, as above.
 
-- [ ] split-pdf: Split PDF
-- [ ] watermark-pdf: Watermark PDF
-- [ ] organize-pdf: Organize PDF Pages
-- [ ] page-numbers: PDF Page Numbers
-- [ ] edit-pdf: Edit PDF
-- [ ] fill-pdf: Fill PDF Form
-- [ ] pdf-n-up: Save Paper: Pages per Sheet
-- [ ] pdf-to-pdfa: PDF to PDF/A
+- [x] split-pdf: How to split a PDF or extract pages, free and without uploading → split-pdf
+- [x] watermark-pdf: How to add a watermark to a PDF for free (text or logo) → watermark-pdf
+- [x] organize-pdf: How to rearrange, rotate or delete pages in a PDF → organize-pdf
+- [x] page-numbers: How to add page numbers to a PDF (and skip the cover) → page-numbers
+- [x] edit-pdf: How to type on a PDF and fill in a form that isn't fillable → edit-pdf
+- [x] fill-pdf: How to fill in a PDF form without Adobe Acrobat → fill-pdf
+- [x] pdf-n-up: How to print multiple PDF pages on one sheet (or as a booklet) → pdf-n-up
+- [x] pdf-to-pdfa: How to convert a PDF to PDF/A for free → pdf-to-pdfa
 - [ ] compress-office: Compress Word, PowerPoint & Excel
-- [ ] unlock-pdf: Unlock PDF
+- [x] unlock-pdf: How to remove a password from a PDF you can open → unlock-pdf
 - [ ] pdf-grayscale: Ink-Saver PDF
-- [ ] redact-pdf: Redact PDF
+- [x] redact-pdf: How to redact a PDF so the text is really gone → redact-pdf
 - [ ] ppt-to-pdf: PowerPoint to PDF
 - [ ] excel-to-pdf: Excel to PDF
 - [ ] markdown-to-pdf: Markdown, Text & HTML to PDF
@@ -212,9 +212,9 @@ The rest of the catalogue, most-searched kinds first (PDF, images, video, develo
 - [ ] kartu-kutipan: Quote Card Maker
 - [ ] kalender-konten: Content Calendar
 
-## Indonesia-specific tools (guide language to be decided)
+## Indonesia-specific tools (guides in Indonesian and English)
 
-These answer searches made mostly in Indonesian (tax, salary, prayer times, local forms). Ask the owner whether their guides should be in Indonesian before writing them.
+These answer searches made mostly in Indonesian (tax, salary, prayer times, local forms). The owner decided (2026-12-11) that each gets a guide in both languages: Indonesian under `/id/guides/`, English under `/guides/`. `scripts/guides.mjs` needs Indonesian support before the first one is written.
 
 - [ ] twibbon: Twibbon Maker
 - [ ] watermark-ktp: ID Document Watermark
