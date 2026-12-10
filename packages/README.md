@@ -1,7 +1,7 @@
 # Paket: tools yang bisa dipasang di situs lain
 
 Setiap folder di sini adalah satu tool yang dikemas sebagai paket npm, supaya
-orang lain bisa memasangnya di website mereka. Semua 141 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
+orang lain bisa memasangnya di website mereka. Semua 149 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
 
 | Paket | Elemen | Status |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ orang lain bisa memasangnya di website mereka. Semua 141 tool di bawah sudah pun
 | [`@chalidade/arw-to-jpg`](./arw-to-jpg) | `<raw-to-jpg>` | siap terbit (0.1.0) |
 | [`@chalidade/audio-recorder`](./audio-recorder) | `<audio-recorder>` | terbit (0.1.0) |
 | [`@chalidade/barcode`](./barcode) | `<barcode-generator>` | siap terbit (0.1.0) |
+| [`@chalidade/batch-rename`](./batch-rename) | `<batch-rename>` | siap terbit (0.1.0) |
 | [`@chalidade/bmi`](./bmi) | `<bmi-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/bpm-key`](./bpm-key) | `<bpm-key>` | siap terbit (0.1.0) |
 | [`@chalidade/brankas`](./brankas) | `<file-vault>` | siap terbit (0.1.0) |
@@ -38,7 +39,9 @@ orang lain bisa memasangnya di website mereka. Semua 141 tool di bawah sudah pun
 | [`@chalidade/denoise`](./denoise) | `<audio-denoise>` | kit saja |
 | [`@chalidade/doc-to-pdf`](./doc-to-pdf) | `<doc-to-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/drums`](./drums) | `<drum-machine>` | siap terbit (0.1.0) |
+| [`@chalidade/duplicate-photos`](./duplicate-photos) | `<duplicate-photo-finder>` | siap terbit (0.1.0) |
 | [`@chalidade/edit-pdf`](./edit-pdf) | `<edit-pdf>` | siap terbit (0.1.0) |
+| [`@chalidade/edit-video`](./edit-video) | `<video-editor>` | siap terbit (0.1.0) |
 | [`@chalidade/encode-decode`](./encode-decode) | `<encode-decode>` | siap terbit (0.1.0) |
 | [`@chalidade/encrypt-file`](./encrypt-file) | `<encrypt-file>` | siap terbit (0.1.0) |
 | [`@chalidade/epub-to-pdf`](./epub-to-pdf) | `<epub-to-pdf>` | siap terbit (0.1.0) |
@@ -84,6 +87,7 @@ orang lain bisa memasangnya di website mereka. Semua 141 tool di bawah sudah pun
 | [`@chalidade/ocr`](./ocr) | `<image-to-text>` | kit saja |
 | [`@chalidade/organize-pdf`](./organize-pdf) | `<organize-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/page-numbers`](./page-numbers) | `<page-numbers>` | siap terbit (0.1.0) |
+| [`@chalidade/papan-skor`](./papan-skor) | `<game-scoreboard>` | siap terbit (0.1.0) |
 | [`@chalidade/pas-foto`](./pas-foto) | `<pas-foto>` | siap terbit (0.1.0) |
 | [`@chalidade/password-generator`](./password-generator) | `<password-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/patungan`](./patungan) | `<bill-splitter>` | siap terbit (0.1.0) |
@@ -118,11 +122,14 @@ orang lain bisa memasangnya di website mereka. Semua 141 tool di bawah sudah pun
 | [`@chalidade/sql-formatter`](./sql-formatter) | `<sql-formatter>` | siap terbit (0.1.0) |
 | [`@chalidade/status-wa`](./status-wa) | `<whatsapp-status-splitter>` | siap terbit (0.1.0) |
 | [`@chalidade/strip-exif`](./strip-exif) | `<strip-exif>` | terbit (0.1.0) |
+| [`@chalidade/strip-metadata`](./strip-metadata) | `<strip-metadata>` | siap terbit (0.1.0) |
 | [`@chalidade/subtitle`](./subtitle) | `<subtitle-editor>` | kit saja |
 | [`@chalidade/surat`](./surat) | `<letter-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/tabungan`](./tabungan) | `<savings-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/tasbih`](./tasbih) | `<tasbih-counter>` | siap terbit (0.1.0) |
+| [`@chalidade/teleprompter`](./teleprompter) | `<web-teleprompter>` | siap terbit (0.1.0) |
 | [`@chalidade/terbilang`](./terbilang) | `<terbilang-converter>` | terbit (0.1.0) |
+| [`@chalidade/tes-mengetik`](./tes-mengetik) | `<typing-test>` | siap terbit (0.1.0) |
 | [`@chalidade/text-diff`](./text-diff) | `<text-diff>` | siap terbit (0.1.0) |
 | [`@chalidade/thr-lembur`](./thr-lembur) | `<thr-overtime-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/timestamp`](./timestamp) | `<unix-timestamp>` | siap terbit (0.1.0) |
@@ -131,6 +138,7 @@ orang lain bisa memasangnya di website mereka. Semua 141 tool di bawah sudah pun
 | [`@chalidade/trim-media`](./trim-media) | `<trim-media>` | siap terbit (0.1.0) |
 | [`@chalidade/twibbon`](./twibbon) | `<twibbon-maker>` | siap terbit (0.1.0) |
 | [`@chalidade/ubah-huruf`](./ubah-huruf) | `<text-case>` | siap terbit (0.1.0) |
+| [`@chalidade/ubah-nada`](./ubah-nada) | `<pitch-shifter>` | siap terbit (0.1.0) |
 | [`@chalidade/undian`](./undian) | `<name-draw>` | siap terbit (0.1.0) |
 | [`@chalidade/unit-converter`](./unit-converter) | `<unit-converter>` | siap terbit (0.1.0) |
 | [`@chalidade/unlock-pdf`](./unlock-pdf) | `<unlock-pdf>` | terbit (0.1.0) |

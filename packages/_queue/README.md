@@ -57,7 +57,7 @@ dengan ZIP yang dijual.
 - [x] **Batch 6** (2026-12-05): watermark-foto, watermark-ktp, sensor-foto, signature-png, kolase, grid-instagram, twibbon, status-wa
 - [x] **Batch 7** (2026-12-06): convert-video, compress-gif, add-music, foto-ke-video, scan, mockup, compress-office (text-to-speech dilewati, lihat di bawah)
 - [x] **Batch 8** (2026-12-07): epub-to-pdf, encrypt-file, brankas, cek-perangkat, arw-to-jpg, image-to-dng
-- [ ] **Batch 9, tool baru Hari 44–45b:** strip-metadata, edit-video, ubah-nada, tes-mengetik, batch-rename, duplicate-photos, papan-skor, teleprompter
+- [x] **Batch 9** (2026-12-08): strip-metadata, edit-video, ubah-nada, tes-mengetik, batch-rename, duplicate-photos, papan-skor, teleprompter
 - [ ] **Batch 10, pembaca dokumen:** pdf-reader, word-reader, excel-reader, ppt-reader (satu `Reader` bersama; mungkin satu paket untuk keempatnya)
 
 Tidak diantrekan:

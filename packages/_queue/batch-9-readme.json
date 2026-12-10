@@ -1,0 +1,71 @@
+{
+ "strip-metadata": {
+  "title": "Strip Metadata",
+  "intro": "A document metadata remover for any website: one `<script>` tag, one element. Drop a PDF, Word, Excel or PowerPoint file to see what it says about you (author, last editor, company, software, dates, custom properties, a thumbnail) and save a clean copy, with a warning when comments or tracked changes are still inside.",
+  "code": "import { kindOf, inspect, strip } from '@chalidade/strip-metadata'\n\nkindOf(file) // 'pdf' | 'docx' | 'xlsx' | 'pptx', or null for anything else\n\nconst before = await inspect(file)\nbefore.fields.map((f) => [f.label[1], f.value])\n// [['Author', 'Jane Doe'], ['Last modified by', 'Bob'], ['Title', 'Q3 plan'],\n//  ['Company', 'Acme'], ['Software', 'Microsoft Office Word'], ['Custom properties', '1']]\nbefore.notes // ['changes']: tracked changes are still in the text\n\nconst clean = await strip(file) // Blob, same format\n;(await inspect(new File([clean], file.name))).fields // []",
+  "notes": "\nFor Office files the `docProps` parts are emptied (core and app properties) and the custom properties and thumbnail are removed; the document's content is not touched, so comments and tracked changes stay (reported in `notes`). For PDFs the Info dictionary and the XMP metadata stream go. Each field's `label` is `[Indonesian, English]`. Password-protected PDFs are refused; PDFs with only print/copy restrictions are decrypted with qpdf first. Runs in the browser and in Node 20+.\n"
+ },
+ "edit-video": {
+  "title": "Video Editor",
+  "intro": "A simple video editor for any website: one `<script>` tag, one element. Put clips in order, trim each one, rotate, crop to 1:1, 9:16, 16:9, 4:3 or 4:5 and mute, then save one MP4. Good for a quick story, Reel or TikTok without installing an app.",
+  "code": "import { probeMedia, editVideo, outputSize, placeFrame, rotated } from '@chalidade/edit-video'\n\nconst clips = await Promise.all(files.map(async (file, i) => ({ id: String(i), file, info: await probeMedia(file) })))\nconst { blob, duration, width, height } = await editVideo(\n  clips,\n  { rotate: 0, aspect: '9:16', mute: false },\n  (p) => console.log(Math.round(p * 100) + '%'),\n  (cancel) => { /* keep cancel() for a Cancel button */ },\n)\n\n// The geometry helpers run anywhere:\noutputSize({ width: 1920, height: 1080 }, { rotate: 0, aspect: '9:16' }) // { width: 608, height: 1080 }\nrotated(1920, 1080, 90) // { w: 1080, h: 1920 }\nplaceFrame(1920, 1080, 1080, 1920, false) // { x: 0, y: 656.25, w: 1080, h: 607.5 } (letterboxed)",
+  "notes": "\nEncoding uses WebCodecs through Mediabunny, so it needs a browser that has it (`hasWebCodecs()`: Chrome, Edge, Safari 26+, recent Firefox). The output size follows the first clip, cropped to the aspect; the other clips are fitted into it. Audio is re-encoded to AAC; where the browser has no AAC encoder, Mediabunny's wasm encoder loads on demand.\n"
+ },
+ "ubah-nada": {
+  "title": "Change Song Key",
+  "intro": "A pitch shifter for any website: one `<script>` tag, one element. Drop a song, hear a short preview and save it up to 12 semitones higher or lower at the same speed, as MP3, M4A or WAV. The original key is detected and the new one shown, handy for singers and karaoke.",
+  "code": "import { probeMedia, shiftPitch, detectKey, shiftedKey, shiftAll, pitchRatio } from '@chalidade/ubah-nada'\n\nconst info = await probeMedia(file)\nconst key = await detectKey(file) // e.g. { tonic: 9, minor: true }, or null\nif (key) shiftedKey(key.tonic, key.minor, 2, { major: 'major', minor: 'minor' }) // 'B minor'\n\nconst mp3 = await shiftPitch(file, info, -2, 'mp3', (p) => console.log(p), (cancel) => {})\n\n// On raw samples (runs in Node too): a 440 Hz tone one octave up\npitchRatio(12) // 2\nconst [up] = shiftAll([sine440], 44100, 12) // measures 880 Hz, same length",
+  "notes": "\nThe shift is a WSOLA time-stretch followed by a resample, so the length stays the same. Saving decodes and encodes with Mediabunny (WebCodecs; MP3 and, where missing, AAC come from its wasm encoders). Key detection runs the chromagram analysis of `@chalidade/bpm-key` in an inline worker and returns null for clips shorter than 8 seconds or with no clear key.\n"
+ },
+ "tes-mengetik": {
+  "title": "Typing Test",
+  "intro": "A typing speed test for any website: one `<script>` tag, one element. Visitors type random common words for 15, 30 or 60 seconds in English or Indonesian and get words per minute, raw speed and accuracy, with their best score per length kept.",
+  "attributes": [
+   [
+    "persist",
+    "`false`: keep no score history",
+    "the history is kept (localStorage)"
+   ]
+  ],
+  "code": "import { pickWords, score, WORDS_EN, WORDS_ID } from '@chalidade/tes-mengetik'\n\nconst words = pickWords(WORDS_EN, 200) // 200 random words, no word twice in a row\nscore(['the', 'quick', 'brown'], 'the quick brn', 30)\n// { wpm: 5, raw: 5, accuracy: 92, correctChars: 12, typedChars: 13 }",
+  "notes": "\nSpeed is counted like most typing tests: correct characters (spaces included) divided by 5, per minute; a word only counts when typed exactly, and the word being typed counts for the letters that already match. The word list starts in the element's language. The history stays in the browser of the site that embeds the element; add `persist=\"false\"` for a shared computer or a kiosk.\n"
+ },
+ "batch-rename": {
+  "title": "Batch Rename Files",
+  "intro": "A batch file renamer for any website: one `<script>` tag, one element. Drop many files, build their new names from a pattern (running number, original name, file date, the photo's EXIF date), change the case, preview every name and save them all in one ZIP.",
+  "code": "import { renameAll, newName, parseExifDate } from '@chalidade/batch-rename'\n\nconst opts = { pattern: 'holiday-{n}', start: 1, step: 1, pad: 3, keepExt: true, caseMode: 'keep' }\nrenameAll([{ name: 'IMG_0001.JPG', modified: 0 }, { name: 'IMG_0002.jpg', modified: 0 }], opts)\n// ['holiday-001.jpg', 'holiday-002.jpg']\nrenameAll([{ name: 'a.txt', modified: 0 }, { name: 'b.txt', modified: 0 }], { ...opts, pattern: 'same' })\n// ['same.txt', 'same (2).txt']: nothing overwrites another\n\nconst taken = parseExifDate('2024:05:17 14:03:09')\nnewName({ name: 'x.HEIC', modified: 0, taken }, 0, { ...opts, pattern: '{photo}_{photo-time}' })\n// '2024-05-17_14-03-09.heic'",
+  "notes": "\nTokens: `{n}`, `{name}`, `{date}`, `{time}`, `{photo}` (EXIF date, falling back to the file date) and `{photo-time}`; anything else is kept as typed, minus the characters Windows, macOS and Android refuse. A browser cannot rename files on the visitor's disk, so the element saves a ZIP of renamed copies. The naming functions are pure and run anywhere.\n"
+ },
+ "duplicate-photos": {
+  "title": "Duplicate Photo Finder",
+  "intro": "A duplicate photo finder for any website: one `<script>` tag, one element. Drop a folder of photos to find exact copies and look-alikes (resized, re-saved, slightly edited), pick which one of each group to keep (the largest is suggested) and save the keepers as a ZIP.",
+  "code": "import { hashImage, hamming, groupSimilar } from '@chalidade/duplicate-photos'\n\nconst hashes = await Promise.all(files.map(async (f) => (await hashImage(f)).hash)) // '0208208104104002', …\nhamming('0208208104104002', '0608208104104002') // 1 bit apart: the same picture\ngroupSimilar(['0208208104104002', 'fdf7df7efbefbffd', '0608208104104002', null], 6)\n// [[0, 2]]: indexes that belong together; unreadable photos are null",
+  "notes": "\nEach photo is reduced to a 64-bit difference hash (9×8 grey, one bit per neighbour comparison), so the comparison ignores size, format and small edits. The element uses 0 bits for \"identical\", 6 for \"similar\" and 12 for \"loose\". `hashImage` needs `createImageBitmap` and `OffscreenCanvas` (browsers, also in a worker; the element hashes in an inline worker). `dhash`, `hamming` and `groupSimilar` are plain functions.\n"
+ },
+ "papan-skor": {
+  "title": "Scoreboard",
+  "intro": "A scoreboard for any website: one `<script>` tag, one element. Two to six teams with their own names and colours, tap or swipe to score, sets won, and a stopwatch or a countdown with a buzz at the end. Full screen turns a phone or a TV into a big board for futsal, badminton, quiz nights or class games.",
+  "attributes": [
+   [
+    "persist",
+    "`false`: start fresh on every visit",
+    "the board is kept (localStorage)"
+   ]
+  ],
+  "code": "import { freshBoard, addPoints, winSet, leaders, shownSeconds, clock } from '@chalidade/papan-skor'\n\nconst board = freshBoard() // teams 'Team A' and 'Team B', stopwatch, round 1\nlet teams = addPoints(board.teams, 0, 3) // scores [3, 0]; a score never drops below 0\nleaders(teams) // [0]\nteams = winSet(teams, 0) // Team A gets a set, scores back to 0\n\nclock(shownSeconds(600, 125.4)) // '07:54' left on a 10-minute countdown",
+  "notes": "\nThe clock is read from `performance.now()`, so a throttled background tab keeps the right time, and the screen is kept awake (Wake Lock) while the clock runs or the board is full screen. In full screen, tap a team's card for +1 and swipe down for −1. The board stays in the browser of the site that embeds the element; `persist=\"false\"` turns that off.\n"
+ },
+ "teleprompter": {
+  "title": "Teleprompter",
+  "intro": "A teleprompter for any website: one `<script>` tag, one element. Paste a script and it scrolls at a steady speed with a 3-2-1 countdown, adjustable speed, font size and margins, and a mirror mode for beam-splitter glass. Full screen on a phone or tablet, with keyboard control.",
+  "attributes": [
+   [
+    "persist",
+    "`false`: keep no script or settings",
+    "the script and settings are kept (localStorage)"
+   ]
+  ],
+  "code": "import { wordCount, advance, scrollMinutes, clampSpeed, restoreSettings } from '@chalidade/teleprompter'\n\nwordCount('  Good evening,\\n and welcome  ') // 4\nclampSpeed(400) // 300 (px per second, 5–300)\nadvance(100, 40, 0.016) // 100.64: the next scroll position after one 60 Hz frame\nadvance(100, 40, 5) // 104: a long pause counts as 0.1 s, so the text never jumps\nscrollMinutes(9600, 40) // 4\nrestoreSettings({ text: 'Hi', speed: 60 }) // { text: 'Hi', speed: 60, size: 48, margin: 12, mirror: false }",
+  "notes": "\nScrolling follows frame time, so the speed is the same on 60 and 120 Hz screens, and the screen is kept awake while it runs. Keys: Space starts and pauses, ↑/↓ change the speed, R rewinds; on someone else's page they only act while focus is inside the element, so the page keeps its own keys. The script stays in the browser of the site that embeds the element; `persist=\"false\"` turns that off.\n"
+ }
+}
