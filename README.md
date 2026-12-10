@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-205 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+207 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -195,6 +195,8 @@ Each reader opens the other three formats too.
 - [VAT & Small-Business Tax Calculator](https://lab.covatom.com/pajak-umkm/): add or split out VAT, 0.5% final tax by month with the Rp500 million allowance
 - [Report Card Average](https://lab.covatom.com/nilai-rapor/): weighted averages, final-exam score needed, per-semester report averages for SNBP
 - [Money Diary](https://lab.covatom.com/catatan-keuangan/): income and spending with budgets, receipt photo OCR, charts, Excel/PDF, data on your device
+- [Recipe Book](https://lab.covatom.com/buku-resep/): recipes with photos, automatic serving scaling, cook mode with timers, merged shopping list
+- [Habit Tracker & Quran Reading Plan](https://lab.covatom.com/kebiasaan/): habit ticks, streaks, heat calendar, khatam plan per day and per prayer
 - [IOU & Debt Tracker](https://lab.covatom.com/utang-piutang/): lent, repaid and due per person, polite WhatsApp reminders, proof photos
 - [Group Fund & Arisan](https://lab.covatom.com/kas/): dues ticked per period, cash in and out, WhatsApp-ready reports, fair arisan draw
 - [GPA Calculator](https://lab.covatom.com/ipk/): semester GPA and cumulative GPA from credits × letter grades (A/AB/B or A/A-/B+ scale), "what average do I need for GPA X" simulation, weighted report-card average, saved on the device

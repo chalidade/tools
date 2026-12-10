@@ -60,7 +60,7 @@ dengan ZIP yang dijual.
 - [x] **Batch 9** (2026-12-08): strip-metadata, edit-video, ubah-nada, tes-mengetik, batch-rename, duplicate-photos, papan-skor, teleprompter
 - [x] **Batch 10** (2026-12-10): pdf-reader, word-reader, excel-reader, ppt-reader (empat paket tipis di atas satu `Reader`: tiap elemen membuka keempat format, hanya urutan zona unggahnya yang beda; empat paket karena plugin WordPress dan registry memetakan satu paket ke satu slug)
 
-Antrean habis. Per 2026-12-10 masih ada 39 tool yang belum punya paket dan belum
+Antrean habis. Per 2026-12-10 masih ada 41 tool yang belum punya paket dan belum
 diantrekan, kebanyakan tool yang ditambahkan setelah antrean ini dibuat:
 imsakiyah, kalender, kalender-cetak, bunga-pinjaman, bbm-kendaraan,
 bahan-bangunan, dana-darurat, pajak-umkm, nilai-rapor, catatan-keuangan,
@@ -69,7 +69,7 @@ angklung, gamelan, kalimba, biola, latihan-vokal, not-angka, audio-visualizer,
 loop-station, soundboard, spektrum, tes-reaksi, tes-pendengaran (`webOnly`),
 kraepelin, latihan-psikotes, big-five, tes-membaca, gaya-belajar, dass-21 (`webOnly`),
 cetak-ktp, stiker-wa, edit-foto,
-teks-foto. Pemilik memutuskan mana yang dijadikan batch berikutnya.
+teks-foto, buku-resep, kebiasaan. Pemilik memutuskan mana yang dijadikan batch berikutnya.
 
 Tidak diantrekan:
 

@@ -796,7 +796,7 @@ secara berkala (hapus data browser = data hilang), dan ekspor Excel/PDF.
   sebagai isian yang bisa dikoreksi sebelum disimpan, foto nota tersimpan
   bersama transaksinya. Uji dengan kumpulan struk asli (minimarket, SPBU,
   restoran, struk pudar) dan catat akurasinya.
-- [ ] **Buku Resep** (`#/buku-resep`): resep dengan foto, bahan (jumlah +
+- [x] **Buku Resep** (`#/buku-resep`): resep dengan foto, bahan (jumlah +
   satuan, diparse dari teks tempelan), dan langkah. Skala porsi otomatis
   (pecahan dan satuan dirapikan), mode masak: layar tetap menyala (Wake
   Lock), satu langkah per layar, timer per langkah yang dideteksi dari teks
@@ -810,7 +810,7 @@ secara berkala (hapus data browser = data hilang), dan ekspor Excel/PDF.
   (centang yang sudah bayar), pemasukan/pengeluaran kas, saldo, laporan bulan
   siap dibagikan ke grup WA (teks rapi dan gambar/PDF). Mode arisan: kocok
   pemenang dari yang belum dapat (pakai ulang `undian`), riwayat putaran.
-- [ ] **Pelacak Kebiasaan & Target Khatam** (`#/kebiasaan`): kebiasaan
+- [x] **Pelacak Kebiasaan & Target Khatam** (`#/kebiasaan`): kebiasaan
   harian/mingguan dengan centang, streak, dan kalender panas; pengingat lewat
   notifikasi bila diizinkan. Rencana khatam Al-Qur'an: dari halaman/juz
   sekarang dan tanggal target → halaman per hari atau per salat, catat
