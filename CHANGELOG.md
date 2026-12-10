@@ -3,6 +3,11 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-11 — Panduan: 10 panduan lagi (total 23) dan antrean untuk semua tool
+
+- Panduan baru: PDF ke Word (`/guides/pdf-to-word/`), Hapus Objek (`/guides/remove-object/`), BPM & Key (`/guides/find-bpm-and-key-of-a-song/`), Proteksi PDF (`/guides/password-protect-pdf/`), JPG ke DNG (`/guides/jpg-to-dng/`), Tuner Gitar (`/guides/tune-guitar-online/`), QR Code (`/guides/free-qr-code-that-never-expires/`), Kompres Gambar (`/guides/compress-image/`), JPG ke PDF (`/guides/jpg-to-pdf/`), Word ke PDF (`/guides/word-to-pdf/`). Screenshot asli dari build lokal dengan file contoh buatan sendiri.
+- `content/guides/QUEUE.md` sekarang memuat semua 224 tool: 23 sudah ada panduannya, 175 menyusul berurutan, 26 tool khas Indonesia dipisah karena bahasa panduannya belum diputuskan.
+
 ## 2026-12-11 — Panduan: 10 panduan baru
 
 Panduan bahasa Inggris di `/guides/` sekarang **13**, masing-masing dengan screenshot asli dari tool dan file contoh buatan sendiri.
