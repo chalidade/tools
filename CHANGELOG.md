@@ -3,6 +3,44 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-12 — Tool dasar: acak, papan klip, roda putar, Romawi & ukuran, waterpass & desibel
+
+Tiga tool baru, dua tab baru di tool lama, dan delapan halaman varian; total sekarang **237 tools**.
+
+- **Angka & Pilihan Acak** (`/acak/`): angka dalam rentang bebas, banyak sekaligus, tanpa pengulangan (rentang padat dikocok utuh, rentang lebar ditarik sampai unik), pilih atau acak urutan dari daftar, ya/tidak, koin, dan 1–10 dadu. Semua lewat `randomInt` dari `undian/draw.ts` (`crypto.getRandomValues` tanpa bias modulo). Varian `lempar-koin` dan `dadu-online`.
+- **Papan Klip** (`/papan-klip/`): teks yang sering diketik, salin sekali ketuk, grup, cari, sematkan, urut menurut seberapa sering dipakai. Isian `{{nama}}` ditanya saat menyalin; `{{tanggal}}`, `{{jam}}`, `{{hari}}` terisi otomatis. Teks yang terlihat seperti kata sandi, PIN, token, atau nomor kartu (cek Luhn) diberi peringatan dan diarahkan ke Brankas. Satu record per teks di `collection('papan-klip')`, jadi ikut sinkron; backup file.
+- **Roda Putar & Bagi Kelompok** di `/undian/` (tab baru, varian `roda-putar` dan `bagi-kelompok`): pemenang diundi dulu, lalu roda SVG berputar ke irisan itu (titik henti di dalam irisan juga acak); keluarkan pemenang otomatis, layar penuh, riwayat. Bagi kelompok menurut jumlah kelompok atau orang per kelompok, selisih anggota paling banyak satu. Paket `@chalidade/undian` tetap hanya undian.
+- **Angka Romawi & Ukuran Sepatu/Baju** di `/unit-converter/` (tab baru, varian `angka-romawi`, `ukuran-sepatu`, `ukuran-baju`): Romawi ⇄ angka 1–3999, penulisan tidak baku seperti IIII dibaca tapi ditandai dengan bentuk bakunya, tanggal dalam Romawi. Sepatu pria/wanita/anak EU/US/UK/cm atau dari panjang kaki; baju XS–3XL dari lingkar dada dan pinggang dengan padanan EU/US/UK. Catatan bahwa tiap merek berbeda. Paket `@chalidade/unit-converter` tetap hanya satuan.
+- **Waterpass & Meter Desibel** (`/waterpass/`, varian `meter-desibel`): gelembung dari `deviceorientation` (beta/gamma) untuk permukaan rebah, mode sisi dari gravitasi `devicemotion` yang dilipat ke ±45° sehingga tidak bergantung tanda sumbu iOS/Android; sudut, persen kemiringan, kunci angka, kalibrasi tersimpan, izin iOS. Meter desibel dari mikrofon mentah dengan filter pembobotan A (IEC 61672: biquad dan `IIRFilterNode` orde satu, dinormalkan 0 dB di 1 kHz), pembobotan waktu Fast pada energi, min/maks/Leq, grafik 60 detik, geser kalibrasi, dan tabel pembanding; ditulis jelas sebagai perkiraan.
+
+## 2026-12-12 — Tool dasar: volume booster, kamera, kaca pembesar, pemutar
+
+Empat tool baru dan dua halaman varian; total sekarang **234 tools**.
+
+- **Volume Booster & Equalizer** (`/volume-booster/`): pratinjau langsung lewat rantai Web Audio (gain, bass shelf, EQ 10 band dengan preset, limiter), ukur loudness BS.1770 (K-weighting, gating) dan tombol target −14/−16/−23 LUFS. Simpan: dirender dengan `OfflineAudioContext`, lalu sampel diganti di hook `process` `convertMedia`; audio ke MP3/AAC/WAV, video disalin ke MP4 dengan suara AAC.
+- **Kamera & Cermin** (`/kamera/`, varian `cermin` dan `tes-webcam`): foto dan video, pilih kamera dan resolusi, cermin, grid, timer, burst, filter, galeri dengan unduh atau kirim ke Edit Foto/Potong Media (`deliverIncoming`). `src/lib/camera.ts` baru (buka kamera, daftar kamera, pesan galat).
+- **Kaca Pembesar** (`/kaca-pembesar/`): zoom optik dari kemampuan track dulu, sisanya digital; bekukan gambar, lampu, mode kontras tinggi, simpan JPG.
+- **Pemutar Musik & Video** (`/pemutar/`): playlist dari file atau folder, subtitle SRT (diubah ke VTT lewat parser `subtitle`) dan VTT, acak/ulang, kecepatan tanpa mengubah nada, ulang A–B, picture-in-picture, Media Session, pintasan keyboard.
+
+## 2026-12-12 — Tool dasar: to-do, penghitung, penggaris, senter
+
+Tiga tool baru dan satu halaman varian; total sekarang **230 tools**.
+
+- **To-Do List & Pengingat** (`/todo/`): tambah cepat dengan bahasa sehari-hari (`besok 09:00 #kerja !!`), tenggat, pengingat (bunyi dan notifikasi selama halaman terbuka), berulang harian/mingguan/bulanan, subtugas, daftar, tag, salin/WhatsApp. Satu record per tugas di `collection('todo')`, ikut sinkron; backup file.
+- **Penghitung** (`/penghitung/`, varian `tasbih`): beberapa penghitung bernama, langkah, batas, warna, layar penuh ketuk di mana saja, batalkan, riwayat. Paket `@chalidade/tasbih` tetap tasbih.
+- **Penggaris & Busur** (`/penggaris/`): penggaris cm/inci yang dikalibrasi dengan kartu ATM (85,6 mm), busur derajat dengan dua lengan yang bisa digeser, bisa di atas kamera.
+- **Senter & Lampu Layar** (`/senter/`): lampu kamera lewat `applyConstraints({ torch })` (modul `src/lib/torch.ts` baru, dipakai juga oleh SOS), lampu layar dengan suhu warna dan kecerahan, lampu baca, strobo dengan peringatan.
+
+## 2026-12-12 — Tool dasar: kalender, jam & alarm, stopwatch, pomodoro
+
+Tiga tool baru, tampilan bulan di Kalender, dan satu halaman varian; total sekarang **227 tools**.
+
+- **Kalender** (`/kalender/`): tampilan bulan jadi bawaan, dengan tanggal Hijriah, pasaran, libur dan cuti bersama, nomor minggu, Senin/Minggu di awal, lompat ke tanggal, acara sendiri (sekali atau tiap tahun) di `collection('kalender')` yang ikut sinkron, impor/ekspor `.ics`, cetak bulan ini. Daftar libur dan long weekend tetap ada di tab lain.
+- **Jam, Alarm & Jam Dunia** (`/jam/`): jam digital/analog, detik, 12/24 jam, mode malam redup, layar penuh; alarm dengan hari berulang, bunyi pilihan, tunda 5 menit; jam dunia dari semua zona waktu `Intl`.
+- **Stopwatch & Timer** (`/stopwatch/`, varian `timer`): lap dengan tercepat dan terlambat, beberapa timer sekaligus dengan preset, semuanya dihitung dari `Date.now()` agar tetap tepat di tab latar.
+- **Timer Pomodoro** (`/pomodoro/`): fokus/istirahat pendek/panjang yang bisa diatur, mulai otomatis, bunyi dan notifikasi, Wake Lock, grafik fokus 7 hari.
+- `src/lib/alarm.ts` baru: nada (Web Audio), dering sampai dihentikan dengan getar, notifikasi, Wake Lock, `useNow`, format durasi.
+
 ## 2026-12-11 — Sosmed: bio link, engagement rate, kalender konten, giveaway, caption
 
 Lima tool baru dan satu halaman varian; total sekarang **224 tools**.
