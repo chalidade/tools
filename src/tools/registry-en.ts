@@ -140,9 +140,9 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
   },
   kalender: {
     title: 'Calendar & Indonesian Public Holidays',
-    description: 'A full-year calendar with Indonesia’s public holidays and joint leave days from the official decree, every long weekend, and the bridge days worth taking off. Ready to print or save as PDF.',
+    description: 'An interactive month calendar with Indonesia’s public holidays and joint leave days, Hijri dates, Javanese pasaran, week numbers and your own events (.ics import/export). Also a full-year view, every long weekend and the bridge days worth taking off. Ready to print.',
     formats: 'Year → Calendar & holidays',
-    keywords: ['calendar', 'calendar 2027', 'indonesia public holidays', 'bank holidays indonesia', 'long weekend', 'printable calendar'],
+    keywords: ['calendar', 'calendar 2027', 'indonesia public holidays', 'bank holidays indonesia', 'long weekend', 'printable calendar', 'online calendar', 'hijri calendar', 'events', 'ics'],
   },
   'arah-kiblat': {
     title: 'Qibla Direction',
@@ -1623,6 +1623,27 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'How do I change the page later?', a: 'Keep the edit link shown in the tool. Opening it loads the page back into the editor.' },
     ],
   },
+  'jam': {
+    title: 'Clock, Alarm & World Clock',
+    description: 'A full-screen digital or analog clock with the date, a dim night mode and the screen kept on. Set one-off or repeating alarms with a 5-minute snooze, and keep clocks for cities around the world with their time difference.',
+    formats: 'Clock · Alarm · World cities',
+    keywords: ['clock', 'online alarm', 'alarm clock', 'digital clock', 'analog clock', 'world clock', 'full screen clock', 'desk clock', 'time zones'],
+    faq: [
+      { q: 'Will the alarm ring if I close the tab?', a: 'No. Browser alarms only work while the page is open. Keep the tab open and the phone charging, or use your phone\'s own alarm for anything important.' },
+    ],
+  },
+  'stopwatch': {
+    title: 'Stopwatch & Timer',
+    description: 'A stopwatch with laps (fastest and slowest marked) and big full-screen digits, plus several named countdown timers at once with +1 minute and a sound when done. Time is read from the clock, so it stays exact in a background tab or after a reload.',
+    formats: 'Stopwatch · Timer',
+    keywords: ['stopwatch', 'timer', 'countdown', 'online stopwatch', 'online timer', 'lap timer', 'kitchen timer', '5 minute timer'],
+  },
+  'pomodoro': {
+    title: 'Pomodoro Timer',
+    description: 'Focus for 25 minutes, break for 5, a long break every 4 sessions (all adjustable), auto-start, a sound and notification at every switch, the screen kept on, and a chart of focus sessions over the last 7 days.',
+    formats: 'Focus · Break',
+    keywords: ['pomodoro', 'pomodoro timer', 'focus timer', 'study timer', 'productivity', '25 minutes'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
@@ -1658,6 +1679,7 @@ Object.assign(TOOLS_EN, {
   'video-ke-reels': { title: 'Video to Reels', formats: 'Video → MP4 9:16', description: 'Turn a landscape video into the 9:16 Reels format without cropping: blurred or colored fill, or crop with a focus point. Reels safe zone in the preview. No upload.', faq: [{ q: 'What size is a Reels video?', a: '1080 × 1920 pixels (9:16). This tool makes exactly that, with the Reels safe zone in the preview.' }, NO_UPLOAD_EN] },
   'video-ke-tiktok': { title: 'Video to TikTok', formats: 'Video → MP4 9:16', description: 'Turn a landscape or square video into the 9:16 TikTok format: blurred or colored fill, or crop with a focus point. TikTok safe zone in the preview. No upload.', faq: [{ q: 'What size is a TikTok video?', a: '1080 × 1920 pixels (9:16). Keep important text outside the red safe-zone areas in the preview.' }, NO_UPLOAD_EN] },
   'pemilih-pemenang-giveaway': { title: 'Giveaway Winner Picker', formats: 'Comments → Winners', description: 'Paste Instagram or TikTok comments, set the rules (one entry per account, must tag friends, keyword, exclude accounts), then draw winners and backups with an animation. Download a hashed draw record for transparency.', keywords: ['giveaway', 'comment picker', 'random comment picker', 'instagram giveaway', 'tiktok giveaway', 'pick a winner'], faq: [{ q: 'How do I get the Instagram comments?', a: 'Copy the comments from the app or website (or export them with another tool) and paste them here. This tool never signs in to your account or fetches anything from Instagram.' }, { q: 'Is the draw fair?', a: 'Yes. Winners are picked with the browser\'s cryptographic random numbers, and the draw record lists the entrants with their SHA-256 hash.' }] },
+  timer: { title: 'Online Timer', formats: 'Countdown', description: 'An online countdown timer: pick 1, 3, 5, 10, 15 or 30 minutes or type your own, run several named timers at once, with a sound and notification when done.', keywords: ['timer', 'online timer', 'countdown', '5 minute timer', '10 minute timer', 'kitchen timer'], faq: [{ q: 'Does the timer keep going if I switch tabs?', a: 'Yes. Time is read from the clock, so it stays exact. The sound may be held back if the phone sleeps for long, so keep the page open.' }] },
   'jwt-decoder': { title: 'JWT Decoder', formats: 'JWT → Header & payload', description: 'Read a JWT: its header and payload shown as tidy JSON. The token is not sent anywhere, so production tokens are safe to paste.', faq: [{ q: 'Is it safe to paste a real token here?', a: 'Yes. The token is read in your own browser and is not sent to any server.' }] },
   'cm-ke-inci': { title: 'CM to Inches', formats: 'cm ⇄ in', description: 'Convert centimetres to inches and back (1 inch = 2.54 cm), for screens, TVs, clothing and pipes.', faq: [{ q: 'How many cm in an inch?', a: '1 inch = 2.54 cm. A 6.5-inch screen is 16.51 cm; a 32-inch TV is 81.28 cm (measured diagonally).' }] },
   'kg-ke-pon': { title: 'KG to Pounds (lbs)', formats: 'kg ⇄ lb', description: 'Convert kilograms to pounds and back (1 kg = 2.2046 lb), for body weight, luggage and gym plates.', faq: [{ q: 'How many lbs in a kg?', a: '1 kg = 2.2046 lbs, and 1 lb = 0.4536 kg.' }] },

@@ -5,6 +5,9 @@ import { CITY_PAGES, IMSAKIYAH_PAGES, cityName } from './jadwal-sholat/city-page
 import { bridgeText, holidayListText, longWeekendText, YEARS as HOLIDAY_YEARS } from './kalender/holidays'
 import {
   FileOutput,
+  TimerReset,
+  Hourglass,
+  AlarmClock,
   TrendingUp,
   Sparkles,
   Link2,
@@ -727,9 +730,9 @@ const ALL_TOOLS: Tool[] = [
   {
     slug: 'kalender',
     category: 'productivity',
-    keywords: ['kalender', 'kalender 2027', 'libur nasional', 'tanggal merah', 'cuti bersama', 'long weekend', 'hari kejepit', 'harpitnas', 'kalender cetak', 'kalender pdf', 'calendar', 'public holidays'],
+    keywords: ['kalender', 'kalender 2027', 'libur nasional', 'tanggal merah', 'cuti bersama', 'long weekend', 'hari kejepit', 'harpitnas', 'kalender cetak', 'kalender pdf', 'calendar', 'public holidays', 'kalender online', 'kalender hijriah', 'pasaran', 'agenda', 'ics'],
     title: 'Kalender & Libur Nasional',
-    description: 'Kalender setahun dengan libur nasional dan cuti bersama dari SKB 3 Menteri, daftar long weekend, dan hari kejepit yang layak diambil cuti. Siap dicetak atau disimpan PDF.',
+    description: 'Kalender interaktif per bulan dengan libur nasional dan cuti bersama (SKB 3 Menteri), tanggal Hijriah, pasaran Jawa, nomor minggu, dan acaramu sendiri (impor/ekspor .ics). Juga tampilan setahun, daftar long weekend, dan hari kejepit. Siap dicetak.',
     icon: CalendarRange,
     formats: 'Tahun → Kalender & libur',
     badge: 'Baru',
@@ -3395,6 +3398,42 @@ const ALL_TOOLS: Tool[] = [
       { q: 'Bagaimana cara mengubah halaman nanti?', a: 'Simpan link edit yang ditampilkan. Membukanya memuat kembali isi halaman ke editor.' },
     ],
   },
+  {
+    slug: 'jam',
+    category: 'productivity',
+    keywords: ['jam', 'jam online', 'alarm', 'alarm online', 'jam digital', 'jam analog', 'jam dunia', 'world clock', 'clock', 'jam layar penuh', 'jam meja', 'wib wita wit', 'zona waktu'],
+    title: 'Jam, Alarm & Jam Dunia',
+    description: 'Jam layar penuh digital atau analog dengan tanggal, mode malam redup, dan layar tetap menyala. Pasang alarm sekali atau berulang per hari dengan tunda 5 menit, plus jam kota-kota dunia dengan selisih waktunya.',
+    icon: AlarmClock,
+    formats: 'Jam · Alarm · Kota dunia',
+    badge: 'Baru',
+    component: lazy(() => import('./jam/Jam')),
+    faq: [
+      { q: 'Apakah alarm tetap bunyi kalau tab ditutup?', a: 'Tidak. Alarm di browser hanya jalan selama halaman terbuka. Biarkan tab terbuka dan HP tersambung daya, atau pakai alarm bawaan HP untuk hal penting.' },
+    ],
+  },
+  {
+    slug: 'stopwatch',
+    category: 'productivity',
+    keywords: ['stopwatch', 'timer', 'hitung mundur', 'countdown', 'stopwatch online', 'timer online', 'lap', 'pengatur waktu', 'timer masak', 'timer 5 menit'],
+    title: 'Stopwatch & Timer',
+    description: 'Stopwatch dengan lap (tercepat dan terlambat ditandai) dan angka besar layar penuh, plus beberapa timer hitung mundur sekaligus dengan nama, +1 menit, dan bunyi saat habis. Waktu dihitung dari jam, jadi tetap tepat walau tab di latar atau halaman dimuat ulang.',
+    icon: TimerReset,
+    formats: 'Stopwatch · Timer',
+    badge: 'Baru',
+    component: lazy(() => import('./stopwatch/Stopwatch')),
+  },
+  {
+    slug: 'pomodoro',
+    category: 'productivity',
+    keywords: ['pomodoro', 'timer pomodoro', 'fokus', 'belajar', 'produktif', 'focus timer', 'study timer', '25 menit', 'teknik pomodoro'],
+    title: 'Timer Pomodoro',
+    description: 'Fokus 25 menit, istirahat 5, istirahat panjang tiap 4 sesi (semua bisa diatur), lanjut otomatis, bunyi dan notifikasi saat sesi berganti, layar tetap menyala, dan grafik sesi fokus 7 hari terakhir.',
+    icon: Hourglass,
+    formats: 'Fokus · Istirahat',
+    badge: 'Baru',
+    component: lazy(() => import('./pomodoro/Pomodoro')),
+  },
 ]
 
 // Landing pages for the events people make twibbons for. Same tool, opened
@@ -3675,6 +3714,7 @@ VARIANTS.push(
   landing('video-vertikal', 'video-ke-reels', 'Video ke Reels', 'Video → MP4 9:16', 'Ubah video landscape jadi format Reels 9:16 tanpa terpotong: latar blur atau warna, atau potong dengan titik fokus. Pratinjau safe zone Reels. Tanpa upload.', ['video ke reels', 'format reels', 'ukuran reels', 'landscape ke reels', 'reels instagram'], [{ q: 'Berapa ukuran video Reels?', a: '1080 × 1920 piksel (9:16). Tool ini menghasilkan ukuran itu, dengan safe zone Reels di pratinjau.' }, NO_UPLOAD]),
   landing('video-vertikal', 'video-ke-tiktok', 'Video ke TikTok', 'Video → MP4 9:16', 'Ubah video landscape atau persegi jadi format TikTok 9:16: latar blur atau warna, atau potong dengan titik fokus. Pratinjau safe zone TikTok. Tanpa upload.', ['video ke tiktok', 'format tiktok', 'ukuran video tiktok', 'landscape ke tiktok'], [{ q: 'Berapa ukuran video TikTok?', a: '1080 × 1920 piksel (9:16). Teks penting sebaiknya di luar area merah safe zone di pratinjau.' }, NO_UPLOAD]),
   landing('undian', 'pemilih-pemenang-giveaway', 'Pemilih Pemenang Giveaway', 'Komentar → Pemenang', 'Tempel komentar Instagram atau TikTok, atur aturan (satu entri per akun, wajib tag teman, kata kunci, kecualikan akun), lalu acak pemenang dan cadangan dengan animasi. Unduh bukti undian ber-hash agar transparan.', ['giveaway', 'pemilih pemenang', 'undian komentar', 'random comment picker', 'giveaway instagram', 'giveaway tiktok', 'pilih pemenang', 'kuis'], [{ q: 'Bagaimana cara mengambil komentar Instagram?', a: 'Salin komentar dari aplikasi atau situs (atau ekspor dari alat lain) lalu tempel di sini. Alat ini tidak masuk ke akunmu dan tidak mengambil data dari Instagram.' }, { q: 'Apakah undiannya adil?', a: 'Ya. Pemenang dipilih dengan angka acak kriptografis dari peramban, dan bukti undian mencatat daftar peserta beserta hash SHA-256-nya.' }]),
+  landing('stopwatch', 'timer', 'Timer Online', 'Hitung mundur', 'Timer hitung mundur online: pilih 1, 3, 5, 10, 15, 30 menit atau ketik sendiri, jalankan beberapa timer sekaligus dengan nama, bunyi dan notifikasi saat habis.', ['timer', 'timer online', 'hitung mundur', 'countdown', 'timer 5 menit', 'timer 10 menit', 'timer masak'], [{ q: 'Apakah timer tetap jalan kalau pindah tab?', a: 'Ya. Waktu dihitung dari jam, jadi tetap tepat. Bunyi bisa tertahan bila HP tidur lama, jadi biarkan halaman terbuka.' }]),
   landing('encode-decode', 'jwt-decoder', 'JWT Decoder', 'JWT → Header & payload', 'Baca isi token JWT: header dan payload ditampilkan rapi sebagai JSON. Token tidak dikirim ke mana pun, jadi aman untuk token produksi.', ['jwt decoder', 'jwt decode', 'decode jwt', 'json web token', 'baca token', 'jwt.io'], [{ q: 'Amankah menempel token asli di sini?', a: 'Ya. Token dibaca di browsermu sendiri dan tidak dikirim ke server mana pun.' }]),
   landing('unit-converter', 'cm-ke-inci', 'CM ke Inci', 'cm ⇄ inci', 'Ubah sentimeter ke inci dan sebaliknya (1 inci = 2,54 cm), untuk ukuran layar, TV, pakaian, dan pipa.', ['cm ke inci', 'cm to inch', 'inci ke cm', 'inch to cm', 'konversi inci', '1 inci berapa cm'], [{ q: '1 inci berapa cm?', a: '1 inci = 2,54 cm. Jadi layar 6,5 inci = 16,51 cm dan TV 32 inci = 81,28 cm (diukur diagonal).' }]),
   landing('unit-converter', 'kg-ke-pon', 'KG ke Pon (lbs)', 'kg ⇄ lb', 'Ubah kilogram ke pon (lbs) dan sebaliknya (1 kg = 2,2046 lb), untuk berat badan, bagasi, dan alat gym.', ['kg ke lbs', 'kg ke pon', 'kg to lbs', 'lbs ke kg', 'pound ke kg', '1 kg berapa lbs'], [{ q: '1 kg berapa lbs?', a: '1 kg = 2,2046 lbs, dan 1 lb = 0,4536 kg.' }]),
