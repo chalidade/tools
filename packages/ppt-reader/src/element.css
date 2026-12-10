@@ -1,0 +1,7 @@
+/* Styles for <ppt-reader>'s Shadow DOM: the shared base plus this tool's classes. */
+@import "../../_shared/base.css";
+@source "../../../src/tools/reader";
+@source "../../../src/tools/doc-to-pdf";
+@source "../../../src/tools/excel-to-pdf";
+@source "../../../src/tools/ppt-to-pdf";
+@import "../../../src/tools/reader/pdf-view.css";

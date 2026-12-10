@@ -9,6 +9,7 @@ import { startAnalytics } from './lib/analytics'
 import { isNativeApp, listenForOpenedFiles } from './lib/native'
 import { syncPremium } from './lib/premium'
 import { takeMigration } from './lib/migrate'
+import { installDownloadProgress } from './lib/warm'
 
 // A first visit forwarded from toowl.my.id may carry that site's saved data.
 takeMigration()
@@ -33,6 +34,8 @@ if ('serviceWorker' in navigator && import.meta.env.PROD && !embed && !isNativeA
 }
 
 startAnalytics(embed)
+// Big engine downloads (AI models) report how far along they are.
+if (!isNativeApp()) installDownloadProgress()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

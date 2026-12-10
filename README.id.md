@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **202 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **224 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -199,6 +199,24 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Kalkulator Harga Jual & HPP | [`/harga-jual/`](https://lab.covatom.com/id/harga-jual/) | HPP per unit dari satu kali produksi, lalu harga jual dari margin atau markup yang diinginkan setelah potongan admin, biaya layanan, diskon, dan pajak yang diisi sendiri (tarif tidak ditanam). Laba per unit, titik impas, isian terakhir tersimpan di perangkat. |
 | Label Pengiriman | [`/label-pengiriman/`](https://lab.covatom.com/id/label-pengiriman/) | Pengirim diisi sekali, penerima ditempel dari Excel/CSV; label banyak per lembar A4, satu per halaman A6, atau stiker resi 100 × 150 mm, unduh PDF (pdf-lib). |
 | Twibbon | [`/twibbon/`](https://lab.covatom.com/id/twibbon/) | Foto di belakang bingkai twibbon: PNG transparan dari panitia (lubangnya dicari otomatis) atau template 17 Agustus, Ramadan, Hari Guru, wisuda, MPLS yang teksnya bisa diubah; geser, cubit untuk zoom, putar, unduh PNG/JPG ukuran asli bingkai atau bagikan. Tiap template punya halaman sendiri, mis. [`/twibbon-ramadan/`](https://lab.covatom.com/id/twibbon-ramadan/). |
+| Ukuran Sosmed | [`/ukuran-sosmed/`](https://lab.covatom.com/id/ukuran-sosmed/) | Satu foto jadi 14 ukuran post, story, sampul, dan thumbnail (crop dengan titik fokus, latar blur atau warna), ZIP. |
+| Palet Warna dari Foto | [`/palet-warna/`](https://lab.covatom.com/id/palet-warna/) | k-means di OKLab, kunci warna, ekspor CSS, Tailwind, JSON, ASE, dan kartu palet. |
+| Mesh Gradient & Pola | [`/mesh-gradient/`](https://lab.covatom.com/id/mesh-gradient/) | Gradient mesh lembut dan pola SVG tanpa sambungan sebagai PNG, SVG, atau CSS. |
+| Sebelum–Sesudah | [`/sebelum-sesudah/`](https://lab.covatom.com/id/sebelum-sesudah/) | Video slider (MP4/GIF) atau gambar berdampingan. |
+| Proofing Foto | [`/proofing/`](https://lab.covatom.com/id/proofing/) | Lembar kontak PDF bernomor dan ber-watermark untuk klien, plus daftar pilihan. |
+| Caption Otomatis ke Video | [`/caption-video/`](https://lab.covatom.com/id/caption-video/) | Suara ditranskrip di browser, caption kata per kata dibakar ke MP4, juga SRT. |
+| Video ke 9:16 | [`/video-vertikal/`](https://lab.covatom.com/id/video-vertikal/) | Landscape jadi 9:16, 1:1, atau 4:5 dengan latar blur, warna, atau crop, plus safe zone Reels/TikTok/Shorts. |
+| Hapus Jeda Diam | [`/hapus-jeda/`](https://lab.covatom.com/id/hapus-jeda/) | Buang jeda diam dari video dan audio bicara, ambang bisa diatur, timeline. |
+| Carousel Maker | [`/carousel-maker/`](https://lab.covatom.com/id/carousel-maker/) | Teks jadi slide 1:1 atau 4:5 dengan templat, ZIP PNG atau PDF. |
+| Foto Profil Maker | [`/foto-profil/`](https://lab.covatom.com/id/foto-profil/) | Latar dihapus, latar baru warna/gradient/pola, cincin dan bayangan, PNG 1024 px. |
+| Kartu Kutipan | [`/kartu-kutipan/`](https://lab.covatom.com/id/kartu-kutipan/) | Kutipan jadi kartu story, feed, atau persegi dengan empat gaya tipografi. |
+| Thumbnail YouTube Maker | [`/thumbnail-youtube/`](https://lab.covatom.com/id/thumbnail-youtube/) | Editor berlapis 1280 × 720: subjek tanpa latar, teks ber-outline, panah, emoji, JPG di bawah 2 MB. |
+| Bio Link | [`/bio-link/`](https://lab.covatom.com/id/bio-link/) | Halaman link-in-bio yang tersimpan di link-nya sendiri, tanpa akun; file HTML dan QR. |
+| Engagement Rate & Rate Card | [`/engagement-rate/`](https://lab.covatom.com/id/engagement-rate/) | ER per pengikut atau jangkauan, pembanding per ukuran akun, perkiraan tarif endorse. |
+| Kalender Konten | [`/kalender-konten/`](https://lab.covatom.com/id/kalender-konten/) | Rencana posting bulanan dengan seret-lepas, status, ekspor Excel/PDF, sinkron terenkripsi. |
+| Caption & Hashtag | [`/caption/`](https://lab.covatom.com/id/caption/) | Batas karakter semua platform sekaligus, baris kosong yang bertahan di Instagram, set hashtag tersimpan. |
+| Tulisan Keren | [`/tulisan-keren/`](https://lab.covatom.com/id/tulisan-keren/) | 20 gaya huruf Unicode untuk bio, salin satu ketukan. |
+| Pemilih Pemenang Giveaway | [`/pemilih-pemenang-giveaway/`](https://lab.covatom.com/id/pemilih-pemenang-giveaway/) | Tempel komentar, atur aturan, undi pemenang dan cadangan dengan bukti ber-hash. |
 | Watermark Foto Massal | [`/watermark-foto/`](https://lab.covatom.com/id/watermark-foto/) | Logo atau teks toko di banyak foto produk sekaligus: posisi atau pola berulang, ukuran, opasitas; diproses di Web Worker, metadata dibuang, unduh ZIP. |
 | Generator Barcode | [`/barcode/`](https://lab.covatom.com/id/barcode/) | EAN-13, EAN-8, UPC-A, Code 128, Code 39 dengan digit cek otomatis, unduh PNG/SVG, dan lembar label A4 siap cetak (pdf-lib). |
 | Kwitansi & Invoice | [`/kwitansi/`](https://lab.covatom.com/id/kwitansi/) | Kwitansi atau invoice PDF dengan item, diskon, pajak, dan nominal terbilang otomatis; data terakhir tersimpan di perangkat (pdf-lib). |
@@ -211,6 +229,8 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Nilai Rapor & Rata-rata | [`/nilai-rapor/`](https://lab.covatom.com/id/nilai-rapor/) | Rata-rata berbobot, nilai UAS minimal untuk KKM, rata-rata rapor per semester untuk SNBP. |
 | Catatan Keuangan | [`/catatan-keuangan/`](https://lab.covatom.com/id/catatan-keuangan/) | Pemasukan, pengeluaran, budget, foto nota dibaca otomatis (OCR), grafik, ekspor Excel/PDF; data di perangkat. |
 | Catatan Utang Piutang | [`/utang-piutang/`](https://lab.covatom.com/id/utang-piutang/) | Dipinjam, dicicil, sisa, jatuh tempo per orang, tagih sopan lewat WhatsApp, foto bukti. |
+| Buku Resep | [`/buku-resep/`](https://lab.covatom.com/id/buku-resep/) | Resep dengan foto, skala porsi otomatis, mode masak dengan timer, daftar belanja gabungan. |
+| Pelacak Kebiasaan & Target Khatam | [`/kebiasaan/`](https://lab.covatom.com/id/kebiasaan/) | Centang kebiasaan, streak, kalender panas, rencana khatam per hari dan per salat. |
 | Kas RT, Kas Kelas & Arisan | [`/kas/`](https://lab.covatom.com/id/kas/) | Centang iuran per periode, kas masuk/keluar, laporan siap kirim ke grup WA, kocok arisan. |
 | Hitung IPK | [`/ipk/`](https://lab.covatom.com/id/ipk/) | IPS per semester dan IPK dari SKS × nilai huruf (skala A/AB/B atau A/A-/B+), simulasi butuh rata-rata berapa untuk target IPK, rata-rata nilai rapor berbobot; tersimpan di perangkat. |
 | Kalkulator Tabungan & Investasi | [`/tabungan/`](https://lab.covatom.com/id/tabungan/) | Bunga majemuk deposito (frekuensi bunga, pajak bunga 20% opsional), nabung rutin per bulan, dan target dana; grafik SVG dan tabel per tahun. |
@@ -227,6 +247,9 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Tes Buta Warna | [`/tes-buta-warna/`](https://lab.covatom.com/id/tes-buta-warna/) | Pelat titik-titik merah-hijau dan biru-kuning yang dibuat acak di perangkat, dengan hasil perkiraan. Skrining kasar, bukan tes resmi. |
 | Tes Waktu Reaksi & Daya Ingat | [`/tes-reaksi/`](https://lab.covatom.com/id/tes-reaksi/) | Waktu reaksi (rata-rata 5 ketukan dari `performance.now()`), ingatan angka, urutan kotak, dan pola visual; rekor di perangkat, hasil bisa dibagikan sebagai gambar. |
 | Tes Pendengaran & Cek Headset | [`/tes-pendengaran/`](https://lab.covatom.com/id/tes-pendengaran/) | Nada murni 125 Hz–16 kHz per telinga, naik dari sangat pelan sampai batas aman (Web Audio), grafik sederhana, dan cek kiri/kanan headset. Bukan audiometri. |
+| Tes Kecepatan Membaca | [`/tes-membaca/`](https://lab.covatom.com/id/tes-membaca/) | Bacaan Indonesia/Inggris buatan sendiri di tiga tingkat, hitung kata per menit, lalu soal pemahaman untuk kecepatan efektif (WPM × % benar). |
+| Tes Gaya Belajar | [`/gaya-belajar/`](https://lab.covatom.com/id/gaya-belajar/) | Kuesioner 15 soal buatan sendiri (bukan VARK): persen visual, auditori, kinestetik dengan tips belajar, plus catatan bahwa gaya belajar bukan ukuran kemampuan. |
+| Tes Stres, Cemas & Depresi (DASS-21) | [`/dass-21/`](https://lab.covatom.com/id/dass-21/) | DASS-21 (Lovibond & Lovibond; bebas dipakai nonkomersial/klinis): skor depresi, kecemasan, stres dari normal sampai sangat berat dan kontak bantuan. Skrining, bukan diagnosis; tidak ada yang disimpan. |
 | Tes Mengetik | [`/tes-mengetik/`](https://lab.covatom.com/id/tes-mengetik/) | Tes 15/30/60 detik dengan kata umum Indonesia atau Inggris; kata per menit, akurasi, kesalahan disorot, riwayat dan rekor di perangkat. Waktu dibaca dari jam, bukan interval. |
 | Ganti Nama Banyak File | [`/batch-rename/`](https://lab.covatom.com/id/batch-rename/) | Pola nama dengan nomor urut, nama asli, tanggal file, atau tanggal foto dari EXIF; pratinjau nama baru, hasil berupa ZIP salinan. |
 | Papan Skor | [`/papan-skor/`](https://lab.covatom.com/id/papan-skor/) | Dua sampai enam tim dengan nama dan warna, ketuk tambah, geser kurang, set/babak, stopwatch atau hitung mundur, layar penuh dengan Wake Lock, tersimpan di perangkat. |

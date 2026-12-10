@@ -267,6 +267,36 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'Is an online hearing test accurate?', a: 'Only as a rough guide: the device volume and headset are not calibrated, so the numbers are relative. For hearing complaints see an ENT doctor or audiologist.' },
     ],
   },
+  'tes-membaca': {
+    title: 'Reading Speed Test',
+    description: 'Read an Indonesian or English passage at three levels, get your words per minute, then answer comprehension questions for an effective speed. Passages and results stay on your device.',
+    formats: 'Passage → Words/min',
+    keywords: ['reading speed', 'speed reading', 'words per minute', 'wpm', 'reading test', 'reading comprehension', 'how fast do i read'],
+    faq: [
+      { q: 'What is a normal reading speed?', a: 'Adults read non-fiction at about 200–250 words per minute with good understanding. Much higher numbers usually mean the text was skimmed, which is why this tool reports effective speed: words per minute times the share of correct answers.' },
+      { q: 'Are the passages taken from the internet?', a: 'No. Every passage and question was written for this tool and is inside the page; nothing is sent or downloaded during the test.' },
+    ],
+  },
+  'gaya-belajar': {
+    title: 'Learning Style Quiz',
+    description: 'A 15-question quiz for your visual, auditory or kinesthetic leaning, with study tips. Not a measure of ability, and your answers are never sent anywhere.',
+    formats: 'Quiz → Style percentages',
+    keywords: ['learning style', 'learning styles quiz', 'visual auditory kinesthetic', 'study tips', 'how do i learn best', 'study method'],
+    faq: [
+      { q: 'Is the learning style idea scientifically proven?', a: 'People do have preferences, but evidence that teaching to a style improves results is limited. Use the result as ideas for trying new ways of studying, not as a permanent label.' },
+      { q: 'Is this the VARK test?', a: 'No. VARK is copyrighted; this quiz was written from scratch with three options per question.' },
+    ],
+  },
+  'dass-21': {
+    title: 'Stress, Anxiety & Depression Test (DASS-21)',
+    description: 'DASS-21 screening: 21 statements, with depression, anxiety and stress scores from normal to extremely severe. Not a diagnosis; nothing is stored and help lines are shown.',
+    formats: 'Questionnaire → DASS scores',
+    keywords: ['dass 21', 'dass-21', 'depression test', 'anxiety test', 'stress test', 'mental health screening', 'depression anxiety stress scales', 'mental health check'],
+    faq: [
+      { q: 'Can the DASS-21 diagnose depression?', a: 'No. It is only a screening tool showing how severe symptoms were over the past week. A diagnosis can only come from a psychologist, psychiatrist or doctor.' },
+      { q: 'Are my answers saved?', a: 'No. They are scored on your device and disappear when you close the page.' },
+    ],
+  },
   'bmi': {
     title: 'BMI & Ideal Weight',
     description: 'Work out your BMI with Asia-Pacific, Indonesian MoH or WHO categories, a healthy weight range, and daily calorie needs.',
@@ -470,6 +500,18 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     description: 'Track who owes what: lent, repaid, left and due date per person. Totals of what you owe and are owed, polite WhatsApp reminders, and a payment history with proof photos.',
     formats: 'Loans → Balance & reminders',
     keywords: ['debt tracker', 'iou', 'money owed', 'loan tracker', 'remind to pay back', 'lend money to friend'],
+  },
+  'buku-resep': {
+    title: 'Recipe Book',
+    description: 'Save recipes with photos, paste the ingredients and scale the servings automatically. Cook mode with one step per screen, timers read from the step text and the screen kept awake. Merge several recipes into one shopping list and share by WhatsApp, image or PDF.',
+    formats: 'Recipe → Servings & shopping',
+    keywords: ['recipe book', 'recipe box', 'recipe scaler', 'scale a recipe', 'change servings', 'cooking timer', 'cook mode', 'grocery list', 'shopping list from recipes', 'family recipes'],
+  },
+  kebiasaan: {
+    title: 'Habit Tracker & Quran Reading Plan',
+    description: 'Tick daily or weekly habits and see streaks and a heat calendar. A Quran reading plan: from a target date to pages per day and per prayer, log your reading and see the estimated finish. Ramadan presets for 1, 2 or 3 readings.',
+    formats: 'Habits → Streaks & plan',
+    keywords: ['habit tracker', 'streak tracker', 'daily habits', 'quran reading plan', 'khatam planner', 'ramadan quran plan', 'pages per day quran', 'finish quran in ramadan'],
   },
   kas: {
     title: 'Group Fund & Arisan',
