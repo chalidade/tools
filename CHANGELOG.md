@@ -40,6 +40,11 @@ Tiga tool baru, tampilan bulan di Kalender, dan satu halaman varian; total sekar
 - **Stopwatch & Timer** (`/stopwatch/`, varian `timer`): lap dengan tercepat dan terlambat, beberapa timer sekaligus dengan preset, semuanya dihitung dari `Date.now()` agar tetap tepat di tab latar.
 - **Timer Pomodoro** (`/pomodoro/`): fokus/istirahat pendek/panjang yang bisa diatur, mulai otomatis, bunyi dan notifikasi, Wake Lock, grafik fokus 7 hari.
 - `src/lib/alarm.ts` baru: nada (Web Audio), dering sampai dihentikan dengan getar, notifikasi, Wake Lock, `useNow`, format durasi.
+## 2026-12-11 — Panduan: 10 panduan PDF (total 33)
+
+- Panduan baru: Pisah PDF (`/guides/split-pdf/`), Watermark PDF (`/guides/watermark-pdf/`), Atur Halaman PDF (`/guides/organize-pdf/`), Nomor Halaman PDF (`/guides/page-numbers/`), Edit PDF (`/guides/edit-pdf/`), Isi Formulir PDF (`/guides/fill-pdf/`), Hemat Kertas (`/guides/pdf-n-up/`), PDF ke PDF/A (`/guides/pdf-to-pdfa/`), Buka Kunci PDF (`/guides/unlock-pdf/`), Sensor PDF (`/guides/redact-pdf/`). Screenshot asli dari build lokal dengan file contoh buatan sendiri; hasil tiap tool dicek (isi file keluaran dibaca ulang).
+- `QUEUE.md`: tool khas Indonesia akan dapat panduan dua bahasa (keputusan pemilik).
+
 ## 2026-12-11 — Panduan: 10 panduan lagi (total 23) dan antrean untuk semua tool
 
 - Panduan baru: PDF ke Word (`/guides/pdf-to-word/`), Hapus Objek (`/guides/remove-object/`), BPM & Key (`/guides/find-bpm-and-key-of-a-song/`), Proteksi PDF (`/guides/password-protect-pdf/`), JPG ke DNG (`/guides/jpg-to-dng/`), Tuner Gitar (`/guides/tune-guitar-online/`), QR Code (`/guides/free-qr-code-that-never-expires/`), Kompres Gambar (`/guides/compress-image/`), JPG ke PDF (`/guides/jpg-to-pdf/`), Word ke PDF (`/guides/word-to-pdf/`). Screenshot asli dari build lokal dengan file contoh buatan sendiri.
