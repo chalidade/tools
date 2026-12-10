@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **205 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **207 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -211,6 +211,8 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Nilai Rapor & Rata-rata | [`/nilai-rapor/`](https://lab.covatom.com/id/nilai-rapor/) | Rata-rata berbobot, nilai UAS minimal untuk KKM, rata-rata rapor per semester untuk SNBP. |
 | Catatan Keuangan | [`/catatan-keuangan/`](https://lab.covatom.com/id/catatan-keuangan/) | Pemasukan, pengeluaran, budget, foto nota dibaca otomatis (OCR), grafik, ekspor Excel/PDF; data di perangkat. |
 | Catatan Utang Piutang | [`/utang-piutang/`](https://lab.covatom.com/id/utang-piutang/) | Dipinjam, dicicil, sisa, jatuh tempo per orang, tagih sopan lewat WhatsApp, foto bukti. |
+| Buku Resep | [`/buku-resep/`](https://lab.covatom.com/id/buku-resep/) | Resep dengan foto, skala porsi otomatis, mode masak dengan timer, daftar belanja gabungan. |
+| Pelacak Kebiasaan & Target Khatam | [`/kebiasaan/`](https://lab.covatom.com/id/kebiasaan/) | Centang kebiasaan, streak, kalender panas, rencana khatam per hari dan per salat. |
 | Kas RT, Kas Kelas & Arisan | [`/kas/`](https://lab.covatom.com/id/kas/) | Centang iuran per periode, kas masuk/keluar, laporan siap kirim ke grup WA, kocok arisan. |
 | Hitung IPK | [`/ipk/`](https://lab.covatom.com/id/ipk/) | IPS per semester dan IPK dari SKS × nilai huruf (skala A/AB/B atau A/A-/B+), simulasi butuh rata-rata berapa untuk target IPK, rata-rata nilai rapor berbobot; tersimpan di perangkat. |
 | Kalkulator Tabungan & Investasi | [`/tabungan/`](https://lab.covatom.com/id/tabungan/) | Bunga majemuk deposito (frekuensi bunga, pajak bunga 20% opsional), nabung rutin per bulan, dan target dana; grafik SVG dan tabel per tahun. |

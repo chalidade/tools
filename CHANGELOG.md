@@ -3,6 +3,13 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-10 — Catatan harian: resep dan kebiasaan
+
+Dua tool baru; total sekarang **207 tools**.
+
+- **Buku Resep** (`/buku-resep/`): resep dengan foto; bahan ditempel satu per baris dan dibaca jadi jumlah + satuan (pecahan `1/2`, `1½`, `1 1/2`, desimal koma, rentang `2-3`, satuan menempel seperti `250gr`). Ubah porsi dan semua jumlah dihitung ulang (pecahan dirapikan ke ½ ¼ ⅓, g↔kg dan ml↔l menyesuaikan). Mode masak: satu langkah per layar, layar tetap menyala (Wake Lock), timer dideteksi dari teks langkah ("rebus 10 menit", "20-25 minutes") dengan bunyi dan getar. Daftar belanja dari beberapa resep sekaligus, bahan sama dijumlahkan, bisa dikirim ke WhatsApp. Resep dibagikan sebagai teks, gambar (canvas) atau PDF. Data di IndexedDB, dengan cadangan satu file.
+- **Pelacak Kebiasaan & Target Khatam** (`/kebiasaan/`): kebiasaan harian atau mingguan (N kali per minggu) dengan centang, streak, streak terpanjang, persentase 30 hari dan kalender panas 20 minggu; hari lain bisa dicentang belakangan. Pengingat lewat notifikasi bila diizinkan, hanya selama halaman terbuka (situs tidak punya server). Rencana khatam: dari tanggal target dan halaman sekarang jadi halaman per hari dan per salat (604 halaman Mushaf standar), catat bacaan, sisa, dan perkiraan khatam dari rata-rata 7 hari terakhir. Preset Ramadan 1/2/3 kali khatam memakai tanggal Ramadan dari kalender Hijriah.
+
 ## 2026-12-09 — Tes lainnya: membaca, gaya belajar, DASS-21
 
 Tiga tool baru; total sekarang **205 tools**.
