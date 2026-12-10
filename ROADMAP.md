@@ -1051,19 +1051,19 @@ ID/EN di satu file data per game, tanpa nama atau aset dari game tertentu.
 
 ## Hari 45t — 2026-12-20 · Sosmed: gambar
 
-- [ ] **Carousel Maker** (`#/carousel-maker`): tulis judul dan poin (satu
+- [x] **Carousel Maker** (`#/carousel-maker`): tulis judul dan poin (satu
   blok per slide, atau tempel teks lalu dipecah otomatis) → slide 1:1/4:5
   dengan templat buatan sendiri, nomor slide, penanda geser, foto profil dan
   nama akun, warna merek; unduh PNG per slide (ZIP) atau PDF untuk LinkedIn.
-- [ ] **Foto Profil Maker** (`#/foto-profil`): hapus latar (mesin
+- [x] **Foto Profil Maker** (`#/foto-profil`): hapus latar (mesin
   `remove-background`), latar warna/gradient/pola, cincin warna atau gradient
   di sekeliling, bayangan, zoom dan posisi wajah, pratinjau bulat di beberapa
   ukuran, unduh PNG persegi.
-- [ ] **Kartu Kutipan** (`#/kartu-kutipan`): teks → gambar story/feed dengan
+- [x] **Kartu Kutipan** (`#/kartu-kutipan`): teks → gambar story/feed dengan
   templat tipografi, latar warna, gradient, atau foto sendiri, nama penulis
   dan akun. Hanya gaya milik sendiri: jangan meniru tampilan postingan
   platform (tweet/chat palsu).
-- [ ] **Thumbnail YouTube Maker** (`#/thumbnail-youtube`): 1280×720, foto
+- [x] **Thumbnail YouTube Maker** (`#/thumbnail-youtube`): 1280×720, foto
   (dengan hapus latar dan garis tepi), teks tebal ber-outline, panah,
   lingkaran, emoji; cek keterbacaan di ukuran kecil dan area yang tertutup
   durasi; unduh JPG di bawah 2 MB.

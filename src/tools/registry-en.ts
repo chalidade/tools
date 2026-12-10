@@ -1507,6 +1507,36 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Video / audio → MP4 / M4A',
     keywords: ['remove silence', 'silence remover', 'jump cut', 'cut pauses', 'podcast editing', 'auto cut video'],
   },
+  'carousel-maker': {
+    title: 'Carousel Maker',
+    description: 'Write a title and points (one block per slide) or paste long text to split automatically, and get 1:1 or 4:5 slides with templates, slide numbers, a swipe hint, profile photo, handle and brand color. Download PNGs (ZIP) or a PDF for LinkedIn.',
+    formats: 'Text → PNG (ZIP) / PDF',
+    keywords: ['carousel maker', 'instagram carousel', 'linkedin carousel', 'carousel template', 'slides from text'],
+    faq: [
+      { q: 'How do I post a carousel on LinkedIn?', a: 'Download the PDF, then add a document to your LinkedIn post and upload it. Each slide becomes a swipeable page.' },
+    ],
+  },
+  'foto-profil': {
+    title: 'Profile Picture Maker',
+    description: 'Your photo\'s background is removed on your device and replaced with a color, gradient or pattern, plus a solid or gradient ring, shadow and a draggable face position. Round previews at several sizes; download a square PNG.',
+    formats: 'Photo → PNG 1024 × 1024',
+    keywords: ['profile picture maker', 'pfp maker', 'avatar maker', 'linkedin profile photo', 'background for profile picture'],
+  },
+  'kartu-kutipan': {
+    title: 'Quote Card Maker',
+    description: 'Turn text into a story, feed or 1:1 image with our own typographic templates (classic, bold, mono, band), a color, gradient or your own photo as background, plus author and handle.',
+    formats: 'Text → PNG',
+    keywords: ['quote maker', 'quote card', 'quote image', 'instagram quote', 'story quote'],
+  },
+  'thumbnail-youtube': {
+    title: 'YouTube Thumbnail Maker',
+    description: 'A 1280 × 720 thumbnail: background photo, subject photo with its background removed and a white outline, bold outlined text, arrows, circles and emoji you can drag. Check readability at small sizes and the duration badge area; download a JPG under 2 MB.',
+    formats: '→ JPG 1280 × 720 (< 2 MB)',
+    keywords: ['youtube thumbnail maker', 'thumbnail maker', 'thumbnail size', '1280x720'],
+    faq: [
+      { q: 'What size is a YouTube thumbnail?', a: '1280 × 720 pixels (16:9), at most 2 MB. This tool saves a JPG at that size and lowers the quality a little if needed to stay under 2 MB.' },
+    ],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.

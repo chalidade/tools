@@ -3,6 +3,15 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-11 — Sosmed: carousel, foto profil, kartu kutipan, thumbnail
+
+Empat tool baru; total sekarang **214 tools**.
+
+- **Carousel Maker** (`/carousel-maker/`): teks jadi slide 1:1 atau 4:5, dipecah per blok (baris kosong = slide baru, baris pertama judul, `-` untuk poin) atau otomatis per kalimat (±200 karakter per slide). Empat templat buatan sendiri (Minimal, Bold, Gelap, Kartu), warna merek, foto profil, nama dan @akun, nomor slide, penanda geser; teks dikecilkan otomatis sampai muat (`src/lib/canvas-text.ts`, baru: bungkus baris dan cari ukuran huruf). Unduh PNG per slide (ZIP) atau PDF untuk LinkedIn.
+- **Foto Profil Maker** (`/foto-profil/`): latar dihapus dengan mesin U²-Net-P milik Hapus Background (`remove-background/cutout.ts`, baru, dipakai bersama Thumbnail), latar warna/gradient/pola (tile SVG dari Mesh Gradient), cincin polos atau gradient, bayangan, zoom dan geser posisi wajah langsung di pratinjau, pratinjau bulat 40/96/180 px, PNG 1024 × 1024.
+- **Kartu Kutipan** (`/kartu-kutipan/`): story 9:16, feed 4:5, atau 1:1 dengan empat gaya tipografi sendiri (Klasik, Bold, Mono, Pita), latar warna, gradient, atau foto sendiri yang bisa digelapkan, nama penulis dan akun. Tidak ada gaya yang meniru tampilan postingan platform.
+- **Thumbnail YouTube Maker** (`/thumbnail-youtube/`): kanvas 1280 × 720 berlapis: latar foto/gradient/warna, foto subjek dengan latar dihapus dan garis tepi putih, teks tebal ber-outline, panah, lingkaran, emoji; ketuk untuk memilih, geser untuk memindah, atur ukuran, putaran, warna, urutan. Pratinjau 246 dan 168 px dengan lencana durasi untuk cek keterbacaan; JPG diturunkan kualitasnya bertahap sampai di bawah 2 MB.
+
 ## 2026-12-11 — Sosmed: caption otomatis, video 9:16, hapus jeda
 
 Tiga tool baru; total sekarang **210 tools**.
