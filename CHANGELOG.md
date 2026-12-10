@@ -3,6 +3,12 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-11 — Panduan: 10 panduan baru
+
+Panduan bahasa Inggris di `/guides/` sekarang **13**, masing-masing dengan screenshot asli dari tool dan file contoh buatan sendiri.
+
+- ARW ke JPG (`/guides/arw-to-jpg/`), Hapus Background (`/guides/remove-background/`), Transkrip (`/guides/transcribe-audio-to-text/`), DWG ke PDF (`/guides/dwg-to-pdf/`), Upscale (`/guides/upscale-image/`), Hapus EXIF & GPS (`/guides/remove-exif-gps-from-photos/`), Hapus Noise (`/guides/remove-background-noise/`), Gabung PDF (`/guides/merge-pdf/`), Kompres Video (`/guides/compress-video/`), Tanda Tangan PDF (`/guides/sign-pdf/`). Antrean di `content/guides/QUEUE.md` ikut dicentang; sitemap otomatis dari `scripts/guides.mjs`.
+
 ## 2026-12-11 — Sosmed: bio link, engagement rate, kalender konten, giveaway, caption
 
 Lima tool baru dan satu halaman varian; total sekarang **224 tools**.
