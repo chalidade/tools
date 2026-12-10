@@ -3,6 +3,16 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-11 — Foto & desain: ukuran sosmed, palet, gradient, before/after, proofing
+
+Lima tool baru; total sekarang **207 tools**.
+
+- **Satu Gambar ke Semua Ukuran Sosmed** (`/ukuran-sosmed/`): satu gambar jadi 14 ukuran (feed IG 1:1 dan 4:5, story/reels, TikTok, status WA, thumbnail dan banner YouTube, sampul dan postingan Facebook, banner dan postingan LinkedIn, header dan gambar X, foto profil bulat). Tiap ukuran bisa dipotong dengan titik fokus yang digeser langsung di pratinjau plus zoom, atau diberi latar blur/warna tanpa memotong; centang yang perlu, unduh satu per satu atau ZIP. Daftar ukuran dan tanggal ceknya di `sizes.ts`; `render.ts` (crop/blur/warna) dipakai ulang oleh tool video berikutnya. Blur dibuat dengan perkecil-perbesar, bukan `ctx.filter`, supaya sama di Safari.
+- **Palet Warna dari Foto** (`/palet-warna/`): 5–8 warna dominan lewat k-means di OKLab (k-means++, di Web Worker, foto diperkecil ke 256 px dulu), dengan persentase, HEX/RGB/OKLCH yang bisa disalin, urutkan (terbanyak, terang→gelap, rona), kunci warna lalu acak sisanya. Ekspor CSS variables, Tailwind, JSON, ASE (Adobe Swatch Exchange, ditulis sendiri), dan kartu palet PNG 1080×1350. Tautan ke Color Picker dan Cek Kontras.
+- **Mesh Gradient & Pola** (`/mesh-gradient/`): 2–8 titik warna yang bisa digeser, dicampur dengan inverse-distance weighting di OKLab, ketegasan batas dan grain; atau 7 pola SVG (titik, garis miring, kotak, catur, gelombang, zigzag, segitiga). Tombol acak memilih warna yang serasi, ukuran wallpaper HP/desktop/story/1:1/bebas, ekspor PNG, SVG (pola), dan CSS (mesh sebagai pendekatan radial-gradient).
+- **Slider Sebelum/Sesudah** (`/sebelum-sesudah/`): dua foto (dipotong ke bentuk foto "sebelum") jadi video MP4 (Mediabunny, 1–4 sapuan) atau GIF loop (gifenc, 540 px, 15 fps) dengan garis geser kiri-kanan atau atas-bawah, kecepatan dan label Before/After yang bisa diubah, plus gambar berdampingan.
+- **Galeri Proofing untuk Klien** (`/proofing/`): banyak foto (urut nama file) jadi contact sheet PDF (pdf-lib, A4/F4/Letter, 2–6 kolom) dengan kop studio, logo, nomor dan/atau nama file, dan watermark berulang dari `watermark-foto`; foto diperkecil ke 600–1500 px. Juga ZIP foto proof bernomor plus `daftar-pilihan.txt`/`.csv` untuk dicentang klien.
+
 ## 2026-12-09 — Panduan: kompres PDF tanpa upload
 
 - Panduan baru: [How to Compress a PDF Without Uploading It](https://lab.covatom.com/guides/compress-pdf/), dengan screenshot asli Compress PDF (mode tingkat dan target ukuran).

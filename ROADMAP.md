@@ -1005,26 +1005,26 @@ ID/EN di satu file data per game, tanpa nama atau aset dari game tertentu.
 
 ## Hari 45r — 2026-12-18 · Fotografer & desainer
 
-- [ ] **Satu Gambar ke Semua Ukuran Sosmed** (`#/ukuran-sosmed`): satu
+- [x] **Satu Gambar ke Semua Ukuran Sosmed** (`#/ukuran-sosmed`): satu
   gambar → IG feed 1:1 dan 4:5, story/reels 9:16, TikTok, thumbnail YouTube,
   sampul Facebook, banner LinkedIn dan X, foto profil; tiap ukuran bisa
   digeser titik fokusnya (crop) atau diberi latar blur/warna (tanpa crop),
   centang yang diperlukan, unduh ZIP. Daftar ukuran dan tanggal ceknya di
   satu file data.
-- [ ] **Palet Warna dari Foto** (`#/palet-warna`): 5–8 warna dominan
+- [x] **Palet Warna dari Foto** (`#/palet-warna`): 5–8 warna dominan
   (kuantisasi median cut/k-means sendiri, di worker untuk foto besar), nama
   HEX/RGB/OKLCH, urutkan dan kunci warna, ekspor CSS variables, Tailwind,
   ASE, JSON, dan gambar kartu palet untuk dibagikan. Tautkan ke Color Picker
   dan Cek Kontras.
-- [ ] **Mesh Gradient & Pola** (`#/mesh-gradient`): mesh gradient dengan
+- [x] **Mesh Gradient & Pola** (`#/mesh-gradient`): mesh gradient dengan
   titik warna yang bisa digeser, noise/grain, dan pola titik, garis, kotak,
   gelombang, geometris; acak dengan satu tombol, ukuran wallpaper HP/desktop
   atau bebas, ekspor PNG, SVG (untuk pola), dan CSS bila memungkinkan.
-- [ ] **Slider Sebelum/Sesudah** (`#/sebelum-sesudah`): dua foto (ukuran
+- [x] **Slider Sebelum/Sesudah** (`#/sebelum-sesudah`): dua foto (ukuran
   disamakan) → video MP4 atau GIF dengan garis geser otomatis (kiri-kanan
   atau atas-bawah, kecepatan dan label "Before/After" bisa diatur), juga
   gambar berdampingan. Encode lewat `src/lib/media.ts`; GIF lewat gifenc.
-- [ ] **Galeri Proofing untuk Klien** (`#/proofing`): banyak foto →
+- [x] **Galeri Proofing untuk Klien** (`#/proofing`): banyak foto →
   contact sheet PDF (kolom dan ukuran kertas bisa diatur) dengan nomor atau
   nama file di bawah tiap foto, watermark (pakai ulang `watermark-foto`),
   kop studio dan logo, resolusi diturunkan supaya tidak bisa dicetak besar.

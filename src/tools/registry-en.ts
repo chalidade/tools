@@ -1442,6 +1442,46 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'Where do the questions come from?', a: 'The 50-item IPIP Big-Five Factor Markers (Goldberg, 1992) from ipip.ori.org, which are in the public domain.' },
     ],
   },
+  'ukuran-sosmed': {
+    title: 'One Image to Every Social Media Size',
+    description: 'Turn one image into Instagram feed 1:1 and 4:5, Stories/Reels, TikTok, YouTube thumbnail, Facebook cover, LinkedIn and X banners and a profile photo. Drag the focus or use a blurred fill, then download a ZIP.',
+    formats: 'Image → 14 sizes (ZIP)',
+    keywords: ['social media image sizes', 'instagram size', 'resize for instagram', 'story size', 'youtube thumbnail size', 'linkedin banner', 'twitter header'],
+    faq: [
+      { q: 'What size is an Instagram feed post?', a: '1080 × 1080 for square and 1080 × 1350 for 4:5 portrait. Stories and Reels are 1080 × 1920.' },
+      { q: 'How do I avoid cropping my photo?', a: 'Choose "Blur fill" or "Color fill": the whole photo sits in the middle and the rest is filled.' },
+    ],
+  },
+  'palet-warna': {
+    title: 'Color Palette from Photo',
+    description: 'The 5–8 dominant colors of a photo in HEX, RGB and OKLCH. Lock the ones you like, reshuffle the rest, then export CSS, Tailwind, ASE, JSON or a PNG palette card.',
+    formats: 'Photo → Palette (CSS / ASE / PNG)',
+    keywords: ['color palette from image', 'palette generator', 'dominant colors', 'extract colors', 'ase', 'tailwind colors'],
+    faq: [
+      { q: 'Can I use it in Photoshop or Procreate?', a: 'Yes. Download the ASE (Adobe Swatch Exchange) file and import it as swatches.' },
+    ],
+  },
+  'mesh-gradient': {
+    title: 'Mesh Gradient & Pattern Maker',
+    description: 'A mesh gradient with draggable color points and grain, or dot, stripe, grid, wave and geometric patterns. One-tap randomize, phone/desktop wallpaper sizes, export PNG, SVG and CSS.',
+    formats: '→ PNG / SVG / CSS',
+    keywords: ['mesh gradient generator', 'gradient wallpaper', 'pattern generator', 'svg pattern', 'css background'],
+  },
+  'sebelum-sesudah': {
+    title: 'Before/After Slider Video',
+    description: 'Two photos become an MP4 or GIF with an automatic sliding divider, left–right or top–bottom, Before/After labels and adjustable speed. Also a side-by-side image.',
+    formats: '2 photos → MP4 / GIF / JPG',
+    keywords: ['before after video', 'before after slider', 'comparison gif', 'before and after maker'],
+  },
+  'proofing': {
+    title: 'Client Proofing Gallery',
+    description: 'Turn a photo set into a numbered contact sheet PDF with your studio header, logo and watermark, at a low resolution so it can\'t be printed large. Also a ZIP of proofs with a pick list for the client.',
+    formats: 'Photos → PDF / ZIP',
+    keywords: ['contact sheet', 'photo proofing', 'client proof', 'proof sheet', 'photographer'],
+    faq: [
+      { q: 'How does the client pick photos?', a: 'Send the contact sheet PDF or the ZIP. The ZIP has daftar-pilihan.txt and .csv: the client ticks the numbers they want and sends it back.' },
+    ],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
