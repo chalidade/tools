@@ -3,6 +3,10 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-11 — Panduan: 10 panduan lagi, pembaca dokumen, gambar & video (total 53)
+
+- Panduan baru: PDF ke DWG (`/guides/pdf-to-dwg/`), PDF ke Markdown (`/guides/pdf-to-markdown/`), Pembaca PDF (`/guides/pdf-reader/`), Pembaca Word (`/guides/word-reader/`), Pembaca Excel (`/guides/excel-reader/`), Pembaca PowerPoint (`/guides/ppt-reader/`), Konversi Video (`/guides/convert-video/`), Crop & Resize Gambar (`/guides/crop-resize-image/`), Konversi Format Gambar (`/guides/convert-image/`), Kompres GIF (`/guides/compress-gif/`). Hasil dicek: skala DXF diukur dengan ezdxf (dinding 9000 mm pada 1:100), MOV→MP4 disalin tanpa encode ulang (ffprobe), HEIC→JPG ukuran piksel sama, GIF 7,8 MB → 634 KB dengan durasi tetap.
+
 ## 2026-12-11 — Panduan: 10 panduan konverter PDF (total 43)
 
 - Panduan baru: PDF ke Gambar (`/guides/pdf-to-jpg/`), Ekstrak Gambar dari PDF (`/guides/extract-images-from-pdf/`), PDF ke Excel (`/guides/pdf-to-excel/`), PDF ke PowerPoint (`/guides/pdf-to-powerpoint/`), PowerPoint ke PDF (`/guides/powerpoint-to-pdf/`), Excel ke PDF (`/guides/excel-to-pdf/`), PDF Hemat Tinta (`/guides/pdf-grayscale/`), Kompres Word/PowerPoint/Excel (`/guides/compress-word-powerpoint-excel/`), Markdown ke PDF (`/guides/markdown-to-pdf/`), EPUB & ODT ke PDF (`/guides/epub-to-pdf/`). Hasil tiap tool dicek (dibuka ulang di LibreOffice/pdftotext, total angka dicocokkan).
