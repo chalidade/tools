@@ -122,9 +122,9 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
   },
   'unit-converter': {
     title: 'Unit Converter',
-    description: 'Convert length, weight (ons, quintal), area (hectare, are, tumbak), volume, temperature, speed and data sizes.',
+    description: 'Convert length, weight (ons, quintal), area (hectare, are, tumbak), volume, temperature, speed and data sizes. Also Roman numerals and shoe & clothing sizes (EU, US, UK, cm).',
     formats: 'Number → Other unit',
-    keywords: ['unit converter', 'length', 'weight', 'area', 'hectare', 'volume', 'temperature', 'celsius', 'fahrenheit', 'speed', 'knot', 'data', 'megabyte'],
+    keywords: ['unit converter', 'length', 'weight', 'area', 'hectare', 'volume', 'temperature', 'celsius', 'fahrenheit', 'speed', 'knot', 'data', 'megabyte', 'roman numerals', 'shoe size', 'clothing size'],
   },
   'jadwal-sholat': {
     title: 'Prayer Times',
@@ -430,7 +430,7 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     keywords: ['savings', 'compound interest', 'deposit', 'investment', 'target', 'monthly', 'interest tax', 'goal', 'emergency fund'],
   },
   patungan: { title: 'Bill Split', description: 'Split a group bill per item or equally, with tax and service shared proportionally, exact rounding and a summary ready for WhatsApp.', formats: 'Bill → Share per person', keywords: ['split bill', 'split', 'dutch', 'restaurant', 'tax', 'service', 'friends', 'group'] },
-  undian: { title: 'Random Draw & Arisan', description: 'Draw names with secure randomness; arisan mode never repeats a winner until everyone has had a turn, with history kept on the device.', formats: 'Names → Winner', keywords: ['random picker', 'raffle', 'lottery', 'arisan', 'giveaway', 'winner', 'name picker', 'draw'] },
+  undian: { title: 'Random Draw & Arisan', description: 'Draw names with secure randomness; arisan mode never repeats a winner until everyone has had a turn, with history kept on the device. Also a spin wheel and a random team maker.', formats: 'Names → Winner', keywords: ['random picker', 'raffle', 'lottery', 'arisan', 'giveaway', 'winner', 'name picker', 'draw', 'spin wheel', 'wheel of names', 'team generator', 'random groups'] },
   'bunga-pinjaman': {
     title: 'True Loan Interest Calculator',
     description: 'Turn a flat rate and upfront fees into the real yearly rate (APR) for lending apps, motorbike credit and credit cards. Repayment table, compare two offers, and a warning above OJK’s daily cap.',
@@ -1692,6 +1692,36 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'MP3, M4A, MP4, WebM…',
     keywords: ['music player', 'video player', 'media player', 'playlist', 'play mp3', 'play mp4', 'srt subtitles', 'a-b loop', 'picture in picture'],
   },
+  'acak': {
+    title: 'Random Number & Picker',
+    description: 'Random numbers with any range and count (optionally without repeats), pick from or shuffle a list, yes/no, coin flip and dice. Uses the browser\'s cryptographic randomness.',
+    formats: 'Range/list → Random result',
+    keywords: ['random number', 'random number generator', 'rng', 'random picker', 'yes or no', 'coin flip', 'dice roller', 'shuffle list'],
+    faq: [
+      { q: 'Are the results truly random?', a: 'Yes. Every result uses the browser\'s crypto.getRandomValues without modulo bias, the same source used for generating passwords.' },
+      { q: 'Can I get numbers with no duplicates?', a: 'Yes. Tick No repeats, for example 10 different numbers from 1 to 50.' },
+    ],
+  },
+  'papan-klip': {
+    title: 'Clipboard Snippets',
+    description: 'Save text you type often (bank details, addresses, chat replies, templates) and copy it with one tap. Groups, search, pinning and {{name}} blanks you fill in when copying. Can sync between devices.',
+    formats: 'Text → One-tap copy',
+    keywords: ['clipboard manager', 'snippets', 'text expander', 'quick replies', 'canned responses', 'message templates', 'copy paste'],
+    faq: [
+      { q: 'Is it safe to keep passwords here?', a: 'No. Snippets are for ordinary text. Keep passwords, PINs and card numbers in the encrypted Document Vault.' },
+      { q: 'How do {{name}} blanks work?', a: 'Write, for example, Hi {{name}}. When you copy it you\'re asked for the name first. {{date}}, {{time}} and {{day}} fill themselves.' },
+    ],
+  },
+  'waterpass': {
+    title: 'Spirit Level & Decibel Meter',
+    description: 'A spirit level from your phone\'s sensors: a bubble for flat surfaces, edge mode for shelves and frames, angle and percent grade, calibration. Plus a decibel meter from the microphone with dB(A), min/max/average and a graph.',
+    formats: 'Phone sensors → Angle · Mic → dB',
+    keywords: ['spirit level', 'bubble level', 'level app', 'angle', 'tilt', 'decibel meter', 'sound level meter', 'noise meter', 'db meter'],
+    faq: [
+      { q: 'How accurate is a phone level?', a: 'Once calibrated on a level surface, usually within 0.5°. A thick case or a raised camera bump can tilt the phone, so calibrate first.' },
+      { q: 'Is the decibel meter accurate?', a: 'It\'s an estimate. Phone microphones differ, so 5–10 dB off is normal. If you have a real meter, match it with the calibration slider.' },
+    ],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
@@ -1731,6 +1761,14 @@ Object.assign(TOOLS_EN, {
   penghitung: { title: 'Tally Counter', formats: 'Tap → Count', description: 'Several named counters at once for people, stock or scores: tap for +1, adjustable step and limit, vibration, full-screen tap-anywhere, undo and history.', keywords: ['counter', 'tally counter', 'click counter', 'people counter', 'hand counter'], faq: [{ q: 'Are the counts kept if I close the page?', a: 'Yes, they stay on this device until you reset them.' }] },
   cermin: { title: 'Online Mirror', formats: 'Camera → Mirror', description: 'Your screen as a mirror from the front camera, flipped like a real one. Pick the camera, a filter, and take a photo if you like. Nothing is recorded or sent.', keywords: ['mirror', 'online mirror', 'webcam mirror'], faq: [{ q: 'Is the picture recorded?', a: 'No. The camera image is only shown on screen; a photo is kept only when you press Take photo and then Save.' }] },
   'tes-webcam': { title: 'Webcam & Microphone Test', formats: 'Camera → Info', description: 'Check that your webcam and microphone work: live picture, camera name, resolution, frame rate and a microphone level meter. Handy before an online meeting or interview.', keywords: ['webcam test', 'test webcam', 'camera test', 'mic test', 'microphone test'], faq: [{ q: "Why doesn't my webcam show up?", a: 'Usually camera permission was denied or another app (Zoom, Meet) is using it. Close that app, allow the camera from the lock icon by the address, and try again.' }] },
+  'roda-putar': { title: 'Spin the Wheel', formats: 'Names → Wheel → Winner', description: 'A random spin wheel for classes, quizzes or turns: enter names, spin, the winner is picked fairly and the wheel stops there. Auto-remove winners, full screen and history.', keywords: ['spin wheel', 'wheel of names', 'spin the wheel', 'random wheel', 'name wheel', 'prize wheel'], faq: [{ q: 'Is the wheel fair?', a: "Yes. The winner is chosen first with the browser's cryptographic randomness, then the wheel spins to that name. The animation doesn't affect the result." }] },
+  'bagi-kelompok': { title: 'Random Team Generator', formats: 'Names → Groups', description: 'Split a list of names into random, balanced groups, by number of groups or people per group. Shuffle again, then copy the result.', keywords: ['team generator', 'random groups', 'group maker', 'split into teams', 'random team picker'], faq: [{ q: "What if the names don't divide evenly?", a: 'The rest are spread out, so group sizes differ by at most one person.' }] },
+  'angka-romawi': { title: 'Roman Numeral Converter', formats: 'Number ⇄ Roman', description: 'Convert numbers to Roman numerals and back (1–3999), catch non-standard spellings like IIII, and write a date in Roman numerals for invitations or tattoos.', keywords: ['roman numerals', 'roman numeral converter', 'roman numerals date', 'number to roman', 'roman to number'], faq: [{ q: 'Why only up to 3999?', a: 'Without overlines, the largest standard numeral is MMMCMXCIX (3999). 4000 and up use rarely seen overlines.' }] },
+  'ukuran-sepatu': { title: 'Shoe Size Converter', formats: 'EU ⇄ US ⇄ UK ⇄ cm', description: "Convert men's, women's and kids' shoe sizes between EU, US, UK and foot length (cm). Enter your foot length to find the right size.", keywords: ['shoe size converter', 'shoe size chart', 'eu to us shoe size', 'uk shoe size', 'foot length size'], faq: [{ q: 'How do I measure my foot?', a: 'Stand on paper, mark the back of the heel and the tip of the longest toe, and measure between them. Measure in the afternoon, when feet are slightly larger.' }] },
+  'ukuran-baju': { title: 'Clothing Size Converter', formats: 'S–XXL ⇄ EU/US/UK', description: "Find your clothing size (XS–3XL) from chest and waist, with EU, US and UK equivalents for men and women.", keywords: ['clothing size chart', 'size converter', 'chest size', 'shirt size', 'dress size conversion'], faq: [{ q: 'Why is an M different between two shops?', a: 'Every brand has its own chart. This is a general reference, so always check the size chart on the product page.' }] },
+  'lempar-koin': { title: 'Flip a Coin', formats: 'Tap → Heads/Tails', description: 'Flip a coin online to decide something fairly: heads or tails, with a history of flips.', keywords: ['coin flip', 'flip a coin', 'heads or tails', 'coin toss'] },
+  'dadu-online': { title: 'Dice Roller', formats: '1–10 dice → Total', description: 'Roll 1 to 10 dice at once with their total, for board games.', keywords: ['dice roller', 'roll dice', 'virtual dice', 'online dice'] },
+  'meter-desibel': { title: 'Decibel Meter (dB)', formats: 'Microphone → dB(A)', description: "Measure noise with your phone or laptop microphone: dB(A), min, max, average (Leq), a 60-second graph, and everyday sound levels to compare.", keywords: ['decibel meter', 'sound level meter', 'noise meter', 'db meter', 'measure noise'], faq: [{ q: 'How many decibels are dangerous?', a: 'Hours above 85 dB(A) can damage hearing. Above 100 dB, the safe limit is only minutes.' }] },
   'jwt-decoder': { title: 'JWT Decoder', formats: 'JWT → Header & payload', description: 'Read a JWT: its header and payload shown as tidy JSON. The token is not sent anywhere, so production tokens are safe to paste.', faq: [{ q: 'Is it safe to paste a real token here?', a: 'Yes. The token is read in your own browser and is not sent to any server.' }] },
   'cm-ke-inci': { title: 'CM to Inches', formats: 'cm ⇄ in', description: 'Convert centimetres to inches and back (1 inch = 2.54 cm), for screens, TVs, clothing and pipes.', faq: [{ q: 'How many cm in an inch?', a: '1 inch = 2.54 cm. A 6.5-inch screen is 16.51 cm; a 32-inch TV is 81.28 cm (measured diagonally).' }] },
   'kg-ke-pon': { title: 'KG to Pounds (lbs)', formats: 'kg ⇄ lb', description: 'Convert kilograms to pounds and back (1 kg = 2.2046 lb), for body weight, luggage and gym plates.', faq: [{ q: 'How many lbs in a kg?', a: '1 kg = 2.2046 lbs, and 1 lb = 0.4536 kg.' }] },
