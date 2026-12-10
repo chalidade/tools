@@ -5,6 +5,8 @@ import { CITY_PAGES, IMSAKIYAH_PAGES, cityName } from './jadwal-sholat/city-page
 import { bridgeText, holidayListText, longWeekendText, YEARS as HOLIDAY_YEARS } from './kalender/holidays'
 import {
   FileOutput,
+  ListTodo,
+  Flashlight,
   TimerReset,
   Hourglass,
   AlarmClock,
@@ -795,7 +797,7 @@ const ALL_TOOLS: Tool[] = [
     icon: CircleDot,
     formats: 'Ketuk → Hitungan',
     badge: 'Baru',
-    component: lazy(() => import('./tasbih/Tasbih')),
+    component: lazy(() => import('./tasbih/Page')),
     package: { name: '@chalidade/tasbih', element: 'tasbih-counter', dir: 'tasbih', published: false },
   },
   {
@@ -3434,6 +3436,42 @@ const ALL_TOOLS: Tool[] = [
     badge: 'Baru',
     component: lazy(() => import('./pomodoro/Pomodoro')),
   },
+  {
+    slug: 'todo',
+    category: 'productivity',
+    keywords: ['to do list', 'todo', 'daftar tugas', 'checklist', 'pengingat', 'reminder', 'catatan tugas', 'task', 'tugas harian', 'planner'],
+    title: 'To-Do List & Pengingat',
+    description: 'Daftar tugas dengan tenggat, pengingat berbunyi, prioritas, daftar dan tag, subtugas, dan tugas berulang. Ketik cepat seperti "Bayar listrik besok 09:00 #rumah !!". Tampilan hari ini, 7 hari, semua; salin atau kirim ke WhatsApp; sinkron antar perangkat terenkripsi bila mau.',
+    icon: ListTodo,
+    formats: 'Tugas · Pengingat',
+    badge: 'Baru',
+    component: lazy(() => import('./todo/Todo')),
+  },
+  {
+    slug: 'penggaris',
+    category: 'productivity',
+    keywords: ['penggaris', 'penggaris online', 'ruler', 'mistar', 'ukur cm', 'busur derajat', 'protractor', 'ukur sudut', 'kalibrasi layar', 'inch', 'inci'],
+    title: 'Penggaris Layar & Busur',
+    description: 'Penggaris cm atau inci di layar yang dikalibrasi sekali dengan kartu ATM/KTP (85,6 mm) supaya ukurannya tepat, plus busur derajat dengan dua lengan yang bisa digeser, juga di atas gambar kamera.',
+    icon: Ruler,
+    formats: 'cm · inci · derajat',
+    badge: 'Baru',
+    component: lazy(() => import('./penggaris/Penggaris')),
+    faq: [
+      { q: 'Apakah penggaris layar akurat?', a: 'Setelah dikalibrasi dengan kartu ATM atau KTP, selisihnya biasanya di bawah 1 mm. Tanpa kalibrasi ukurannya bisa meleset karena kerapatan piksel tiap layar berbeda.' },
+    ],
+  },
+  {
+    slug: 'senter',
+    category: 'productivity',
+    keywords: ['senter', 'flashlight', 'lampu', 'senter hp', 'lampu layar', 'ring light', 'selfie light', 'strobo', 'strobe', 'lampu baca', 'torch'],
+    title: 'Senter & Lampu Layar',
+    description: 'Nyalakan senter HP dari browser (Chrome Android), atau jadikan layar lampu: suhu warna dan kecerahan untuk ring light selfie dan video call, lampu baca redup, dan strobo dengan peringatan fotosensitif. Layar tetap menyala.',
+    icon: Flashlight,
+    formats: 'Senter · Layar · Strobo',
+    badge: 'Baru',
+    component: lazy(() => import('./senter/Senter')),
+  },
 ]
 
 // Landing pages for the events people make twibbons for. Same tool, opened
@@ -3715,6 +3753,7 @@ VARIANTS.push(
   landing('video-vertikal', 'video-ke-tiktok', 'Video ke TikTok', 'Video → MP4 9:16', 'Ubah video landscape atau persegi jadi format TikTok 9:16: latar blur atau warna, atau potong dengan titik fokus. Pratinjau safe zone TikTok. Tanpa upload.', ['video ke tiktok', 'format tiktok', 'ukuran video tiktok', 'landscape ke tiktok'], [{ q: 'Berapa ukuran video TikTok?', a: '1080 × 1920 piksel (9:16). Teks penting sebaiknya di luar area merah safe zone di pratinjau.' }, NO_UPLOAD]),
   landing('undian', 'pemilih-pemenang-giveaway', 'Pemilih Pemenang Giveaway', 'Komentar → Pemenang', 'Tempel komentar Instagram atau TikTok, atur aturan (satu entri per akun, wajib tag teman, kata kunci, kecualikan akun), lalu acak pemenang dan cadangan dengan animasi. Unduh bukti undian ber-hash agar transparan.', ['giveaway', 'pemilih pemenang', 'undian komentar', 'random comment picker', 'giveaway instagram', 'giveaway tiktok', 'pilih pemenang', 'kuis'], [{ q: 'Bagaimana cara mengambil komentar Instagram?', a: 'Salin komentar dari aplikasi atau situs (atau ekspor dari alat lain) lalu tempel di sini. Alat ini tidak masuk ke akunmu dan tidak mengambil data dari Instagram.' }, { q: 'Apakah undiannya adil?', a: 'Ya. Pemenang dipilih dengan angka acak kriptografis dari peramban, dan bukti undian mencatat daftar peserta beserta hash SHA-256-nya.' }]),
   landing('stopwatch', 'timer', 'Timer Online', 'Hitung mundur', 'Timer hitung mundur online: pilih 1, 3, 5, 10, 15, 30 menit atau ketik sendiri, jalankan beberapa timer sekaligus dengan nama, bunyi dan notifikasi saat habis.', ['timer', 'timer online', 'hitung mundur', 'countdown', 'timer 5 menit', 'timer 10 menit', 'timer masak'], [{ q: 'Apakah timer tetap jalan kalau pindah tab?', a: 'Ya. Waktu dihitung dari jam, jadi tetap tepat. Bunyi bisa tertahan bila HP tidur lama, jadi biarkan halaman terbuka.' }]),
+  landing('tasbih', 'penghitung', 'Penghitung (Counter)', 'Ketuk → Hitungan', 'Beberapa penghitung bernama sekaligus untuk hitung orang, stok, atau skor: ketuk untuk +1, langkah dan batas bisa diatur, getar, layar penuh ketuk di mana saja, batalkan, dan riwayat.', ['penghitung', 'counter', 'tally counter', 'hitung orang', 'klik counter', 'hitung pengunjung', 'hand counter'], [{ q: 'Apakah hitungan tersimpan kalau halaman ditutup?', a: 'Ya, tersimpan di perangkat ini sampai kamu nol-kan.' }]),
   landing('encode-decode', 'jwt-decoder', 'JWT Decoder', 'JWT → Header & payload', 'Baca isi token JWT: header dan payload ditampilkan rapi sebagai JSON. Token tidak dikirim ke mana pun, jadi aman untuk token produksi.', ['jwt decoder', 'jwt decode', 'decode jwt', 'json web token', 'baca token', 'jwt.io'], [{ q: 'Amankah menempel token asli di sini?', a: 'Ya. Token dibaca di browsermu sendiri dan tidak dikirim ke server mana pun.' }]),
   landing('unit-converter', 'cm-ke-inci', 'CM ke Inci', 'cm ⇄ inci', 'Ubah sentimeter ke inci dan sebaliknya (1 inci = 2,54 cm), untuk ukuran layar, TV, pakaian, dan pipa.', ['cm ke inci', 'cm to inch', 'inci ke cm', 'inch to cm', 'konversi inci', '1 inci berapa cm'], [{ q: '1 inci berapa cm?', a: '1 inci = 2,54 cm. Jadi layar 6,5 inci = 16,51 cm dan TV 32 inci = 81,28 cm (diukur diagonal).' }]),
   landing('unit-converter', 'kg-ke-pon', 'KG ke Pon (lbs)', 'kg ⇄ lb', 'Ubah kilogram ke pon (lbs) dan sebaliknya (1 kg = 2,2046 lb), untuk berat badan, bagasi, dan alat gym.', ['kg ke lbs', 'kg ke pon', 'kg to lbs', 'lbs ke kg', 'pound ke kg', '1 kg berapa lbs'], [{ q: '1 kg berapa lbs?', a: '1 kg = 2,2046 lbs, dan 1 lb = 0,4536 kg.' }]),

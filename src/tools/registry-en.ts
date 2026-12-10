@@ -1644,6 +1644,27 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Focus · Break',
     keywords: ['pomodoro', 'pomodoro timer', 'focus timer', 'study timer', 'productivity', '25 minutes'],
   },
+  'todo': {
+    title: 'To-Do List & Reminders',
+    description: 'Tasks with due dates, ringing reminders, priorities, lists and tags, subtasks and repeating tasks. Quick-add like "Pay the bill tomorrow 09:00 #home !!". Today, 7-day and all views; copy or send to WhatsApp; end-to-end encrypted sync between devices if you like.',
+    formats: 'Tasks · Reminders',
+    keywords: ['to do list', 'todo', 'task list', 'checklist', 'reminders', 'planner', 'daily tasks'],
+  },
+  'penggaris': {
+    title: 'Screen Ruler & Protractor',
+    description: 'A cm or inch ruler on your screen, calibrated once with a bank card (85.6 mm) so lengths are true, plus a protractor with two draggable arms, also over the camera image.',
+    formats: 'cm · inch · degrees',
+    keywords: ['ruler', 'online ruler', 'screen ruler', 'protractor', 'measure angle', 'calibrate', 'inch', 'cm'],
+    faq: [
+      { q: 'Is a screen ruler accurate?', a: 'Once calibrated with a bank or ID card it is usually within 1 mm. Without calibration it can be off, because every screen has a different pixel density.' },
+    ],
+  },
+  'senter': {
+    title: 'Flashlight & Screen Light',
+    description: 'Turn on the phone\'s flashlight from the browser (Chrome on Android), or make the screen a lamp: colour temperature and brightness for a selfie or video-call ring light, a dim reading light, and a strobe with a photosensitivity warning. The screen stays on.',
+    formats: 'Torch · Screen · Strobe',
+    keywords: ['flashlight', 'torch', 'screen light', 'ring light', 'selfie light', 'strobe', 'reading light'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
@@ -1680,6 +1701,7 @@ Object.assign(TOOLS_EN, {
   'video-ke-tiktok': { title: 'Video to TikTok', formats: 'Video → MP4 9:16', description: 'Turn a landscape or square video into the 9:16 TikTok format: blurred or colored fill, or crop with a focus point. TikTok safe zone in the preview. No upload.', faq: [{ q: 'What size is a TikTok video?', a: '1080 × 1920 pixels (9:16). Keep important text outside the red safe-zone areas in the preview.' }, NO_UPLOAD_EN] },
   'pemilih-pemenang-giveaway': { title: 'Giveaway Winner Picker', formats: 'Comments → Winners', description: 'Paste Instagram or TikTok comments, set the rules (one entry per account, must tag friends, keyword, exclude accounts), then draw winners and backups with an animation. Download a hashed draw record for transparency.', keywords: ['giveaway', 'comment picker', 'random comment picker', 'instagram giveaway', 'tiktok giveaway', 'pick a winner'], faq: [{ q: 'How do I get the Instagram comments?', a: 'Copy the comments from the app or website (or export them with another tool) and paste them here. This tool never signs in to your account or fetches anything from Instagram.' }, { q: 'Is the draw fair?', a: 'Yes. Winners are picked with the browser\'s cryptographic random numbers, and the draw record lists the entrants with their SHA-256 hash.' }] },
   timer: { title: 'Online Timer', formats: 'Countdown', description: 'An online countdown timer: pick 1, 3, 5, 10, 15 or 30 minutes or type your own, run several named timers at once, with a sound and notification when done.', keywords: ['timer', 'online timer', 'countdown', '5 minute timer', '10 minute timer', 'kitchen timer'], faq: [{ q: 'Does the timer keep going if I switch tabs?', a: 'Yes. Time is read from the clock, so it stays exact. The sound may be held back if the phone sleeps for long, so keep the page open.' }] },
+  penghitung: { title: 'Tally Counter', formats: 'Tap → Count', description: 'Several named counters at once for people, stock or scores: tap for +1, adjustable step and limit, vibration, full-screen tap-anywhere, undo and history.', keywords: ['counter', 'tally counter', 'click counter', 'people counter', 'hand counter'], faq: [{ q: 'Are the counts kept if I close the page?', a: 'Yes, they stay on this device until you reset them.' }] },
   'jwt-decoder': { title: 'JWT Decoder', formats: 'JWT → Header & payload', description: 'Read a JWT: its header and payload shown as tidy JSON. The token is not sent anywhere, so production tokens are safe to paste.', faq: [{ q: 'Is it safe to paste a real token here?', a: 'Yes. The token is read in your own browser and is not sent to any server.' }] },
   'cm-ke-inci': { title: 'CM to Inches', formats: 'cm ⇄ in', description: 'Convert centimetres to inches and back (1 inch = 2.54 cm), for screens, TVs, clothing and pipes.', faq: [{ q: 'How many cm in an inch?', a: '1 inch = 2.54 cm. A 6.5-inch screen is 16.51 cm; a 32-inch TV is 81.28 cm (measured diagonally).' }] },
   'kg-ke-pon': { title: 'KG to Pounds (lbs)', formats: 'kg ⇄ lb', description: 'Convert kilograms to pounds and back (1 kg = 2.2046 lb), for body weight, luggage and gym plates.', faq: [{ q: 'How many lbs in a kg?', a: '1 kg = 2.2046 lbs, and 1 lb = 0.4536 kg.' }] },
