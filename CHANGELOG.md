@@ -3,6 +3,17 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-11 — Sosmed: bio link, engagement rate, kalender konten, giveaway, caption
+
+Lima tool baru dan satu halaman varian; total sekarang **219 tools**.
+
+- **Bio Link** (`/bio-link/`): nama, foto (diperkecil jadi JPEG 160 px), bio, tautan yang bisa diurutkan, sembilan ikon sosial, enam tema. Isi halaman dikompres (deflate-raw, base64url) ke bagian `#` alamat `/l/`, penampil ringan statis (`public/l/index.html`, noindex, tanpa React) yang hanya membuka tautan http(s)/mailto/tel. Unduh satu file HTML berisi data untuk di-host sendiri, QR bila link cukup pendek (tanpa foto), dan link edit yang memuat halaman kembali ke editor.
+- **Engagement Rate & Rate Card** (`/engagement-rate/`): ER per pengikut dan per jangkauan, kategori nano–mega dengan ER wajar tiap kelompok, perkiraan tarif endorse per format (feed, reels, story, TikTok) sebagai rentang rupiah atau dolar, rumus dan tanggal cek ditulis di layar.
+- **Kalender Konten** (`/kalender-konten/`): rencana posting per bulan, seret kartu antar tanggal, platform, status (ide, produksi, terjadwal, tayang), caption dan hashtag. Disimpan sebagai satu record per rencana di `collection('kalender-konten')`, jadi ikut sinkron antar perangkat; ekspor Excel/PDF dan backup file.
+- **Pemilih Pemenang Giveaway** (`/pemilih-pemenang-giveaway/`, varian `undian`): tempel komentar, aturan satu akun satu kesempatan, minimal tag teman, kata kunci, akun dikecualikan; pemenang dan cadangan diundi dengan `crypto.getRandomValues` beranimasi, bukti TXT berisi waktu, aturan, peserta, dan hash SHA-256 daftar peserta.
+- **Caption & Hashtag** (`/caption/`): hitung karakter (grafem) terhadap batas IG, TikTok, X, Threads, LinkedIn, YouTube, Facebook dan titik potong "lainnya" (data di `limits.ts`), baris kosong diisi U+2800 agar bertahan di IG, set hashtag tersimpan di perangkat.
+- **Tulisan Keren** (`/tulisan-keren/`): 20 gaya huruf Unicode, salin satu ketukan, catatan soal pembaca layar.
+
 ## 2026-12-11 — Sosmed: carousel, foto profil, kartu kutipan, thumbnail
 
 Empat tool baru; total sekarang **214 tools**.

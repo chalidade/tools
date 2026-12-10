@@ -1070,25 +1070,25 @@ ID/EN di satu file data per game, tanpa nama atau aset dari game tertentu.
 
 ## Hari 45u — 2026-12-21 · Sosmed: alat kreator
 
-- [ ] **Halaman Bio Link** (`#/bio-link`): nama, foto, bio, daftar tautan,
+- [x] **Halaman Bio Link** (`#/bio-link`): nama, foto, bio, daftar tautan,
   ikon sosial, tema → halaman yang datanya ada di bagian `#` alamatnya
   (dikompres), jadi bisa dibagikan tanpa server; penampilnya halaman ringan
   di `/l/`. Karena alamatnya panjang, sediakan juga unduh satu file HTML untuk
   di-host sendiri dan QR. Foto diperkecil agar muat.
-- [ ] **Engagement Rate & Rate Card** (`#/engagement-rate`): followers,
+- [x] **Engagement Rate & Rate Card** (`#/engagement-rate`): followers,
   like, komentar, share, simpan, tayangan (diisi sendiri) → ER per metode
   (per followers / per jangkauan), kategori nano–mega, dan perkiraan tarif
   endorse sebagai rentang dengan rumus yang dijelaskan. Tulis jelas bahwa
   tarif hanya patokan kasar.
-- [ ] **Kalender Konten** (`#/kalender-konten`): rencana posting mingguan/
+- [x] **Kalender Konten** (`#/kalender-konten`): rencana posting mingguan/
   bulanan per platform, status (ide, produksi, terjadwal, tayang), caption
   dan hashtag, seret antar tanggal; tersimpan di perangkat, ekspor Excel/PDF
   dan backup file.
-- [ ] **Pemilih Pemenang Giveaway** (halaman varian dari `#/undian`): tempel
+- [x] **Pemilih Pemenang Giveaway** (halaman varian dari `#/undian`): tempel
   daftar komentar/username, saring duplikat dan syarat (kata kunci, jumlah
   mention), undi beberapa pemenang plus cadangan dengan animasi yang bisa
   direkam, dan bukti (daftar peserta + waktu + hash) untuk transparansi.
-- [ ] **Penghitung Karakter & Perapi Caption** (`#/caption`): hitung
+- [x] **Penghitung Karakter & Perapi Caption** (`#/caption`): hitung
   karakter dengan batas per platform (X, IG, TikTok, YouTube, LinkedIn,
   Threads; di satu file data), baris kosong yang bertahan di IG, set hashtag
   tersimpan di perangkat, dan tautan ke Tulisan Keren.
@@ -1374,7 +1374,7 @@ bermain anak.
 
 ## Hari 51 — 2026-12-07 · Utilitas
 
-- [ ] **Tulisan Keren** (`#/tulisan-keren`): ubah teks ke huruf Unicode
+- [x] **Tulisan Keren** (`#/tulisan-keren`): ubah teks ke huruf Unicode
   bergaya (tebal, miring, script, double-struck, bulat, dan lainnya) untuk bio
   IG/TikTok, salin dengan satu ketukan. Beri tahu bahwa pembaca layar dan
   pencarian tidak membacanya sebagai huruf biasa.
