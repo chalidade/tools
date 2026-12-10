@@ -12,6 +12,7 @@ import { isPlayApp } from '@/lib/platform'
 import { pageUrl, routeQuery } from '@/lib/route'
 import { applyAccent, checkLicense, licenseEnabled, parseAccent, productsFor } from '@/lib/license'
 import { rememberTool } from '@/lib/recent'
+import { showingTool, warmTool } from '@/lib/warm'
 import { cn } from '@/lib/utils'
 import { absoluteUrl, applyHead, toolMeta } from '@/lib/seo'
 import { shareTool } from '@/lib/share'
@@ -167,6 +168,13 @@ export function ToolView({ tool, embed = false }: { tool: Tool; embed?: boolean 
   useEffect(() => {
     if (!embed) rememberTool(tool.slug)
   }, [embed, tool.slug])
+  // While the page is read, fetch the light part of the engine (not on someone else's
+  // site, and not in the apps, which carry every file already).
+  useEffect(() => {
+    const engine = tool.variantOf ?? tool.slug
+    showingTool(engine)
+    if (!embed && !isNativeApp()) void warmTool(engine)
+  }, [embed, tool.slug, tool.variantOf])
 
   const loading = (
     <div className="flex items-center gap-2 text-sm text-muted-foreground">
