@@ -98,7 +98,7 @@ export default function DuplicatePhotos() {
   async function save() {
     setSaving(true)
     try {
-      downloadBlob(await createZip(toKeep.map((p) => p.file), 'store'), 'foto-disimpan.zip')
+      downloadBlob(await createZip(toKeep.map((p) => p.file), 'store'), t('foto-disimpan.zip', 'kept-photos.zip'))
     } catch {
       setError(t('Gagal membuat ZIP.', 'Could not build the ZIP.'))
     } finally {

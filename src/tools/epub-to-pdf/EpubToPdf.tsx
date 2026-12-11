@@ -16,7 +16,7 @@ export default function EpubToPdf() {
   const t = useT()
   const odtPage = useRoute().slug === 'odt-to-pdf'
   const [book, setBook] = useState<Book | null>(null)
-  const [name, setName] = useState('buku')
+  const [name, setName] = useState(() => t('buku', 'book'))
   const [page, setPage] = useState<PageKind>('a4')
   const [font, setFont] = useState<FontKind>('serif')
   const [reading, setReading] = useState('')
@@ -32,7 +32,7 @@ export default function EpubToPdf() {
     try {
       const odt = /\.odt$/i.test(file.name) || file.type === 'application/vnd.oasis.opendocument.text'
       setBook(odt ? await readOdt(file) : await readEpub(file, (d, n) => setReading(t(`Membaca bab ${d}/${n}…`, `Reading chapter ${d}/${n}…`))))
-      setName(file.name.replace(/\.(epub|odt)$/i, '') || 'buku')
+      setName(file.name.replace(/\.(epub|odt)$/i, '') || t('buku', 'book'))
     } catch {
       setError(
         t(

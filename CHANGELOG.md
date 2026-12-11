@@ -3,6 +3,13 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-12 — Perbaikan kecil: nama file, teks, durasi rekaman layar
+
+- Nama file hasil di halaman Inggris kini berbahasa Inggris (`-images.zip`, `-grayscale.pdf`, `-black-white.pdf`, `-redacted.pdf`, `-music.mp4`, `kept-photos.zip`, `book.pdf`).
+- Ubah Nada: nama file `lagu_-2.mp3`, bukan `lagu--2.mp3`.
+- Rekam Layar: unduhan .webm di-remux (tanpa encode ulang) sehingga durasinya tersimpan dan bisa digeser di pemutar lain.
+- Hasil kompres yang malah lebih besar tidak lagi ditampilkan dengan warna lime; ukuran di Kompres Office memakai satu desimal seperti kartu hasil; "1 page" dan "frames" dalam bahasa Inggris.
+
 ## 2026-12-11 — Panduan: 10 panduan PDF (total 33)
 
 - Panduan baru: Pisah PDF (`/guides/split-pdf/`), Watermark PDF (`/guides/watermark-pdf/`), Atur Halaman PDF (`/guides/organize-pdf/`), Nomor Halaman PDF (`/guides/page-numbers/`), Edit PDF (`/guides/edit-pdf/`), Isi Formulir PDF (`/guides/fill-pdf/`), Hemat Kertas (`/guides/pdf-n-up/`), PDF ke PDF/A (`/guides/pdf-to-pdfa/`), Buka Kunci PDF (`/guides/unlock-pdf/`), Sensor PDF (`/guides/redact-pdf/`). Screenshot asli dari build lokal dengan file contoh buatan sendiri; hasil tiap tool dicek (isi file keluaran dibaca ulang).

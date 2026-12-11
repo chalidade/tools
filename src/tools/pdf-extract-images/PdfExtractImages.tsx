@@ -57,7 +57,7 @@ export default function PdfExtractImages() {
       const zip = new JSZip()
       images.forEach((im, i) => zip.file(imageFileName(base, im, i), im.blob, { binary: true }))
       // Images are already compressed: store them.
-      downloadBlob(await zip.generateAsync({ type: 'blob', compression: 'STORE' }), `${base}-gambar.zip`)
+      downloadBlob(await zip.generateAsync({ type: 'blob', compression: 'STORE' }), `${base}-${t('gambar', 'images')}.zip`)
     } catch {
       setError(t('Gagal membuat ZIP.', 'Could not build the ZIP.'))
     } finally {
