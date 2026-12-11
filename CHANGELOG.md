@@ -3,6 +3,10 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-11 — Panduan: 10 panduan video & audio (total 63)
+
+- Panduan baru: Potong Video & Audio (`/guides/trim-media/`), Subtitle SRT ⇄ VTT (`/guides/subtitle/`), GIF ⇄ MP4 (`/guides/gif-mp4/`), Ambil Frame Video (`/guides/extract-frames/`), Ubah Kecepatan (`/guides/change-speed/`), Ubah Nada Lagu (`/guides/ubah-nada/`), Cari Foto Duplikat (`/guides/duplicate-photos/`), Tambah Musik ke Video (`/guides/add-music/`), Gabung Audio (`/guides/merge-audio/`), Rekam Layar (`/guides/screen-recorder/`). Hasil dicek dengan ffprobe: potongan MP4 tanpa encode ulang, nada −2 semitone jadi G minor dengan tempo tetap (BPM & Key Finder), stream video tidak berubah saat ditambah musik, rekaman layar MP4 H.264/AAC dengan durasi yang benar.
+
 ## 2026-12-11 — Panduan: 10 panduan lagi, pembaca dokumen, gambar & video (total 53)
 
 - Panduan baru: PDF ke DWG (`/guides/pdf-to-dwg/`), PDF ke Markdown (`/guides/pdf-to-markdown/`), Pembaca PDF (`/guides/pdf-reader/`), Pembaca Word (`/guides/word-reader/`), Pembaca Excel (`/guides/excel-reader/`), Pembaca PowerPoint (`/guides/ppt-reader/`), Konversi Video (`/guides/convert-video/`), Crop & Resize Gambar (`/guides/crop-resize-image/`), Konversi Format Gambar (`/guides/convert-image/`), Kompres GIF (`/guides/compress-gif/`). Hasil dicek: skala DXF diukur dengan ezdxf (dinding 9000 mm pada 1:100), MOV→MP4 disalin tanpa encode ulang (ffprobe), HEIC→JPG ukuran piksel sama, GIF 7,8 MB → 634 KB dengan durasi tetap.

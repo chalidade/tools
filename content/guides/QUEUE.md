@@ -62,16 +62,16 @@ The rest of the catalogue, most-searched kinds first (PDF, images, video, develo
 - [x] crop-resize-image: How to crop and resize a photo to an exact size in pixels → crop-resize-image
 - [x] convert-image: How to convert HEIC to JPG (and WebP, PNG, SVG) on any device → convert-image
 - [x] compress-gif: How to compress a GIF (make an animated GIF smaller) → compress-gif
-- [ ] trim-media: Trim Video & Audio
-- [ ] subtitle: Subtitle SRT ⇄ VTT
-- [ ] gif-mp4: GIF ⇄ MP4
-- [ ] extract-frames: Extract Video Frames
-- [ ] change-speed: Change Speed
-- [ ] ubah-nada: Song Key Changer
-- [ ] duplicate-photos: Find Duplicate Photos
-- [ ] add-music: Add Music to Video
-- [ ] merge-audio: Merge Audio
-- [ ] screen-recorder: Screen Recorder
+- [x] trim-media: How to trim a video or song without losing quality → trim-media
+- [x] subtitle: How to fix out-of-sync subtitles and convert SRT to VTT → subtitle
+- [x] gif-mp4: How to convert a GIF to MP4 (and a video clip to a GIF) → gif-mp4
+- [x] extract-frames: How to get a still image from a video in full resolution → extract-frames
+- [x] change-speed: How to speed up or slow down audio and video without chipmunk voices → change-speed
+- [x] ubah-nada: How to change the key of a song without changing the tempo → ubah-nada
+- [x] duplicate-photos: How to find duplicate and similar photos → duplicate-photos
+- [x] add-music: How to add background music to a video → add-music
+- [x] merge-audio: How to merge MP3 files into one → merge-audio
+- [x] screen-recorder: How to record your screen on a PC or Mac without installing anything → screen-recorder
 - [ ] audio-recorder: Voice Recorder
 - [ ] text-to-speech: Text to Speech
 - [ ] compress-audio: Compress Audio
