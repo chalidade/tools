@@ -5,7 +5,7 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 ## 2026-12-11 — Panduan: 10 panduan video & audio (total 63)
 
-- Panduan baru: Potong Video & Audio (`/guides/trim-media/`), Subtitle SRT ⇄ VTT (`/guides/subtitle/`), GIF ⇄ MP4 (`/guides/gif-mp4/`), Ambil Frame Video (`/guides/extract-frames/`), Ubah Kecepatan (`/guides/change-speed/`), Ubah Nada Lagu (`/guides/ubah-nada/`), Cari Foto Duplikat (`/guides/duplicate-photos/`), Tambah Musik ke Video (`/guides/add-music/`), Gabung Audio (`/guides/merge-audio/`), Rekam Layar (`/guides/screen-recorder/`). Hasil dicek dengan ffprobe: potongan MP4 tanpa encode ulang, nada −2 semitone jadi G minor dengan tempo tetap (BPM & Key Finder), stream video tidak berubah saat ditambah musik, rekaman layar MP4 H.264/AAC dengan durasi yang benar.
+- Panduan baru: Potong Video & Audio (`/guides/trim-media/`), Subtitle SRT ⇄ VTT (`/guides/subtitle/`), GIF ⇄ MP4 (`/guides/gif-mp4/`), Ambil Frame Video (`/guides/extract-frames/`), Ubah Kecepatan (`/guides/change-speed/`), Ubah Nada Lagu (`/guides/ubah-nada/`), Cari Foto Duplikat (`/guides/duplicate-photos/`), Tambah Musik ke Video (`/guides/add-music/`), Gabung Audio (`/guides/merge-audio/`), Rekam Layar (`/guides/screen-recorder/`). Hasil dicek dengan ffprobe: potongan MP4 tanpa encode ulang, nada −2 semitone jadi G minor dengan tempo tetap (BPM & Key Finder), stream video tidak berubah saat ditambah musik, rekaman layar WebM dan MP4 dengan durasi yang benar.
 
 ## 2026-12-11 — Panduan: 10 panduan lagi, pembaca dokumen, gambar & video (total 53)
 

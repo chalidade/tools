@@ -39,12 +39,11 @@ Below: a recording from start to finish, what each audio option does, and why th
 
 Chrome, Edge and Firefox record screen video as **WebM** (VP9 or VP8 video, Opus audio). Safari records **MP4** straight away, so it has no convert button.
 
-**WebM** is the recording exactly as it was made, with no extra processing. It's small and plays in Chrome, Firefox, VLC and YouTube uploads. It has two weak points:
+**WebM** is the recording exactly as it was made, with no extra processing. It's small and plays in Chrome, Firefox, VLC and YouTube uploads. Its weak point is that many apps don't open it: WhatsApp, iPhone Photos, PowerPoint, and some editing apps and LMS uploads.
 
-- Many apps don't open it: WhatsApp, iPhone Photos, PowerPoint, and some editing apps and LMS uploads.
-- Browser recordings are written while recording, so the WebM file doesn't store its total length. In our test, `ffprobe` reported the duration of a downloaded WebM as "N/A". Some players then show no length, or a seek bar that doesn't work until the video has played through once.
+Browsers write a recording while it's being made, so their WebM has no total length in it, and some players then show no length or can't seek. **Download .webm** fixes that by rewriting the file's header with its duration, copying the video and sound as they are, with nothing re-encoded. In our test the downloaded 6-second WebM reported 5.95 s in `ffprobe`.
 
-**Convert to MP4** re-encodes the recording to H.264 video and AAC audio (falling back to another codec only if the browser has no H.264 encoder), the format almost every player, phone and app accepts. The converted file has a proper duration and seeks normally. In our test, a 6-second 1920×1080 recording became a 6.04 s H.264/AAC MP4 of 590 KB, from 471 KB as WebM. Conversion takes a while for long recordings, since every frame is encoded again; there's a percentage on the button and a **Cancel** button.
+**Convert to MP4** re-encodes the recording to H.264 video and AAC audio (falling back to another codec only if the browser has no H.264 encoder), the format almost every player, phone and app accepts. In our test, a 6-second 1920×1080 recording became a 6.04 s H.264/AAC MP4 of 590 KB, from 471 KB as WebM. Conversion takes a while for long recordings, since every frame is encoded again; there's a percentage on the button and a **Cancel** button.
 
 A simple rule: **share MP4, archive WebM** if you want the untouched original.
 
@@ -84,8 +83,8 @@ No. Recording happens with your browser's built-in screen capture and video enco
 **Can I record a Zoom or Google Meet call?**
 Technically yes: share the meeting tab (Meet) or the entire screen (Zoom app), with tab or system audio and your microphone on. Ask the other participants first; recording people without consent is illegal in many places.
 
-**Why does my WebM have no length in the player?**
-Browser recordings don't write the total duration into the WebM file. Use **Convert to MP4**, which writes a proper duration and plays everywhere.
+**Why does an old WebM recording have no length in the player?**
+Browsers don't write the total duration into a WebM while recording. Download it again with **Download .webm**, which adds the duration, or use **Convert to MP4**.
 
 **Does it work in Safari?**
 Yes, Safari on a Mac records to MP4 directly. The floating camera uses picture-in-picture, which Safari supports.
