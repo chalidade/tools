@@ -3,6 +3,13 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-11 — Ucapan & hitung mundur: hitung mundur acara, kartu ucapan
+
+Dua tool baru; total sekarang **226 tools**.
+
+- **Hitung Mundur Acara** (`/hitung-mundur/`): hari, jam, menit, dan detik menuju acara. Tambah acara sendiri (nama, tanggal, jam) atau pilih yang siap pakai: Tahun Baru, Awal Ramadan, Idulfitri, Iduladha (kalender Umm al-Qura dari tool Hijriah, bisa beda sehari dengan Kemenag), Natal, 17 Agustus. Acara tersimpan di perangkat, tampilan layar penuh (`Stage`), bagikan lewat link (data acara ada di alamat `?n=…&at=…`, tanpa server) atau unduh gambar PNG. Acara yang sudah lewat dihitung mundur sejak kejadian.
+- **Kartu Ucapan & Undangan** (`/kartu-ucapan/`): kartu ulang tahun, nikah, Lebaran, Natal, tahun baru, dan undangan acara dengan bentuk dan huruf digambar sendiri (tanpa aset berhak cipta). Isi nama, pesan, tanggal, jam, tempat, peta (teks/link), dan foto sendiri (bulat); ukuran story 9:16 atau feed 4:5, warna bisa diubah. Unduh PNG atau PDF, plus salin teks siap tempel ke WhatsApp.
+
 ## 2026-12-11 — Panduan: 10 panduan PDF (total 33)
 
 - Panduan baru: Pisah PDF (`/guides/split-pdf/`), Watermark PDF (`/guides/watermark-pdf/`), Atur Halaman PDF (`/guides/organize-pdf/`), Nomor Halaman PDF (`/guides/page-numbers/`), Edit PDF (`/guides/edit-pdf/`), Isi Formulir PDF (`/guides/fill-pdf/`), Hemat Kertas (`/guides/pdf-n-up/`), PDF ke PDF/A (`/guides/pdf-to-pdfa/`), Buka Kunci PDF (`/guides/unlock-pdf/`), Sensor PDF (`/guides/redact-pdf/`). Screenshot asli dari build lokal dengan file contoh buatan sendiri; hasil tiap tool dicek (isi file keluaran dibaca ulang).
