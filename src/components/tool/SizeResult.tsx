@@ -25,7 +25,7 @@ export function SizeResult({ before, after, children }: { before: number; after:
           <p className="text-xs text-muted-foreground">{t('Sesudah', 'After')}</p>
           <p className="mt-1 text-2xl font-semibold tracking-tight">{formatSize(after)}</p>
         </div>
-        <p className="text-gradient text-4xl font-semibold tracking-tight sm:text-right">
+        <p className={`${saved > 0.005 ? 'text-gradient' : 'text-muted-foreground'} text-4xl font-semibold tracking-tight sm:text-right`}>
           {saved > 0.005 ? `−${Math.round(saved * 100)}%` : saved < -0.005 ? `+${Math.round(-saved * 100)}%` : '±0%'}
         </p>
       </div>

@@ -3,6 +3,12 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-12 — Perbaikan kecil: nama file, teks, durasi rekaman layar
+
+- Nama file hasil di halaman Inggris kini berbahasa Inggris (`-images.zip`, `-grayscale.pdf`, `-black-white.pdf`, `-redacted.pdf`, `-music.mp4`, `kept-photos.zip`, `book.pdf`).
+- Ubah Nada: nama file `lagu_-2.mp3`, bukan `lagu--2.mp3`.
+- Rekam Layar: unduhan .webm di-remux (tanpa encode ulang) sehingga durasinya tersimpan dan bisa digeser di pemutar lain.
+- Hasil kompres yang malah lebih besar tidak lagi ditampilkan dengan warna lime; ukuran di Kompres Office memakai satu desimal seperti kartu hasil; "1 page" dan "frames" dalam bahasa Inggris.
 ## 2026-12-12 — Panduan: 10 panduan audio, dokumen & foto sosmed (total 73)
 
 - Panduan baru: Perekam Suara (`/guides/voice-recorder/`), Teks ke Suara (`/guides/text-to-speech/`), Kompres Audio (`/guides/compress-audio/`), Scan Dokumen (`/guides/document-scanner/`), OCR Foto ke Teks (`/guides/photo-to-text-ocr/`), Potong Video untuk Status WA (`/guides/split-video-whatsapp-status/`), Kolase Foto (`/guides/photo-collage/`), Foto ke Video (`/guides/photos-to-video/`), Grid & Carousel Instagram (`/guides/split-photo-instagram-grid/`), Watermark Foto Massal (`/guides/bulk-watermark-photos/`). Hasil dicek: WAV 30,3 MB → MP3 1,4 MB (ffprobe), video 1:15 → 3 bagian 25 detik 9,2 MB H.264 720×1280, PDF scan terbaca, hasil watermark tanpa EXIF.
