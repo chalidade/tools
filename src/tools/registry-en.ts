@@ -122,9 +122,9 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
   },
   'unit-converter': {
     title: 'Unit Converter',
-    description: 'Convert length, weight (ons, quintal), area (hectare, are, tumbak), volume, temperature, speed and data sizes.',
+    description: 'Convert length, weight (ons, quintal), area (hectare, are, tumbak), volume, temperature, speed and data sizes. Also Roman numerals and shoe & clothing sizes (EU, US, UK, cm).',
     formats: 'Number → Other unit',
-    keywords: ['unit converter', 'length', 'weight', 'area', 'hectare', 'volume', 'temperature', 'celsius', 'fahrenheit', 'speed', 'knot', 'data', 'megabyte'],
+    keywords: ['unit converter', 'length', 'weight', 'area', 'hectare', 'volume', 'temperature', 'celsius', 'fahrenheit', 'speed', 'knot', 'data', 'megabyte', 'roman numerals', 'shoe size', 'clothing size'],
   },
   'jadwal-sholat': {
     title: 'Prayer Times',
@@ -140,9 +140,9 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
   },
   kalender: {
     title: 'Calendar & Indonesian Public Holidays',
-    description: 'A full-year calendar with Indonesia’s public holidays and joint leave days from the official decree, every long weekend, and the bridge days worth taking off. Ready to print or save as PDF.',
+    description: 'An interactive month calendar with Indonesia’s public holidays and joint leave days, Hijri dates, Javanese pasaran, week numbers and your own events (.ics import/export). Also a full-year view, every long weekend and the bridge days worth taking off. Ready to print.',
     formats: 'Year → Calendar & holidays',
-    keywords: ['calendar', 'calendar 2027', 'indonesia public holidays', 'bank holidays indonesia', 'long weekend', 'printable calendar'],
+    keywords: ['calendar', 'calendar 2027', 'indonesia public holidays', 'bank holidays indonesia', 'long weekend', 'printable calendar', 'online calendar', 'hijri calendar', 'events', 'ics'],
   },
   'arah-kiblat': {
     title: 'Qibla Direction',
@@ -430,7 +430,7 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     keywords: ['savings', 'compound interest', 'deposit', 'investment', 'target', 'monthly', 'interest tax', 'goal', 'emergency fund'],
   },
   patungan: { title: 'Bill Split', description: 'Split a group bill per item or equally, with tax and service shared proportionally, exact rounding and a summary ready for WhatsApp.', formats: 'Bill → Share per person', keywords: ['split bill', 'split', 'dutch', 'restaurant', 'tax', 'service', 'friends', 'group'] },
-  undian: { title: 'Random Draw & Arisan', description: 'Draw names with secure randomness; arisan mode never repeats a winner until everyone has had a turn, with history kept on the device.', formats: 'Names → Winner', keywords: ['random picker', 'raffle', 'lottery', 'arisan', 'giveaway', 'winner', 'name picker', 'draw'] },
+  undian: { title: 'Random Draw & Arisan', description: 'Draw names with secure randomness; arisan mode never repeats a winner until everyone has had a turn, with history kept on the device. Also a spin wheel and a random team maker.', formats: 'Names → Winner', keywords: ['random picker', 'raffle', 'lottery', 'arisan', 'giveaway', 'winner', 'name picker', 'draw', 'spin wheel', 'wheel of names', 'team generator', 'random groups'] },
   'bunga-pinjaman': {
     title: 'True Loan Interest Calculator',
     description: 'Turn a flat rate and upfront fees into the real yearly rate (APR) for lending apps, motorbike credit and credit cards. Repayment table, compare two offers, and a warning above OJK’s daily cap.',
@@ -1623,6 +1623,105 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'How do I change the page later?', a: 'Keep the edit link shown in the tool. Opening it loads the page back into the editor.' },
     ],
   },
+  'jam': {
+    title: 'Clock, Alarm & World Clock',
+    description: 'A full-screen digital or analog clock with the date, a dim night mode and the screen kept on. Set one-off or repeating alarms with a 5-minute snooze, and keep clocks for cities around the world with their time difference.',
+    formats: 'Clock · Alarm · World cities',
+    keywords: ['clock', 'online alarm', 'alarm clock', 'digital clock', 'analog clock', 'world clock', 'full screen clock', 'desk clock', 'time zones'],
+    faq: [
+      { q: 'Will the alarm ring if I close the tab?', a: 'No. Browser alarms only work while the page is open. Keep the tab open and the phone charging, or use your phone\'s own alarm for anything important.' },
+    ],
+  },
+  'stopwatch': {
+    title: 'Stopwatch & Timer',
+    description: 'A stopwatch with laps (fastest and slowest marked) and big full-screen digits, plus several named countdown timers at once with +1 minute and a sound when done. Time is read from the clock, so it stays exact in a background tab or after a reload.',
+    formats: 'Stopwatch · Timer',
+    keywords: ['stopwatch', 'timer', 'countdown', 'online stopwatch', 'online timer', 'lap timer', 'kitchen timer', '5 minute timer'],
+  },
+  'pomodoro': {
+    title: 'Pomodoro Timer',
+    description: 'Focus for 25 minutes, break for 5, a long break every 4 sessions (all adjustable), auto-start, a sound and notification at every switch, the screen kept on, and a chart of focus sessions over the last 7 days.',
+    formats: 'Focus · Break',
+    keywords: ['pomodoro', 'pomodoro timer', 'focus timer', 'study timer', 'productivity', '25 minutes'],
+  },
+  'todo': {
+    title: 'To-Do List & Reminders',
+    description: 'Tasks with due dates, ringing reminders, priorities, lists and tags, subtasks and repeating tasks. Quick-add like "Pay the bill tomorrow 09:00 #home !!". Today, 7-day and all views; copy or send to WhatsApp; end-to-end encrypted sync between devices if you like.',
+    formats: 'Tasks · Reminders',
+    keywords: ['to do list', 'todo', 'task list', 'checklist', 'reminders', 'planner', 'daily tasks'],
+  },
+  'penggaris': {
+    title: 'Screen Ruler & Protractor',
+    description: 'A cm or inch ruler on your screen, calibrated once with a bank card (85.6 mm) so lengths are true, plus a protractor with two draggable arms, also over the camera image.',
+    formats: 'cm · inch · degrees',
+    keywords: ['ruler', 'online ruler', 'screen ruler', 'protractor', 'measure angle', 'calibrate', 'inch', 'cm'],
+    faq: [
+      { q: 'Is a screen ruler accurate?', a: 'Once calibrated with a bank or ID card it is usually within 1 mm. Without calibration it can be off, because every screen has a different pixel density.' },
+    ],
+  },
+  'senter': {
+    title: 'Flashlight & Screen Light',
+    description: 'Turn on the phone\'s flashlight from the browser (Chrome on Android), or make the screen a lamp: colour temperature and brightness for a selfie or video-call ring light, a dim reading light, and a strobe with a photosensitivity warning. The screen stays on.',
+    formats: 'Torch · Screen · Strobe',
+    keywords: ['flashlight', 'torch', 'screen light', 'ring light', 'selfie light', 'strobe', 'reading light'],
+  },
+  'volume-booster': {
+    title: 'Volume Booster & Equalizer',
+    description: 'Make a song, recording or video louder or quieter with a limiter so it never distorts, match loudness to −14/−16 LUFS, boost the bass and shape a 10-band equalizer with live preview. Videos keep their picture; only the sound is processed.',
+    formats: 'Audio/Video → MP3, M4A, WAV, MP4',
+    keywords: ['volume booster', 'make audio louder', 'increase volume', 'equalizer', 'bass boost', 'normalize', 'lufs', 'loudness', 'quiet audio'],
+    faq: [
+      { q: 'Can this raise my phone\'s volume?', a: 'No. A browser can\'t change the device volume. This tool raises the sound inside the file, so the result is louder wherever it is played.' },
+    ],
+  },
+  'kamera': {
+    title: 'Camera & Webcam Recorder',
+    description: 'Take photos and record video from your webcam or phone camera: pick the camera and resolution, mirror mode, 3/10-second timer, grid, burst shots and light filters. Save straight away, or open in the Photo Editor or the trimmer.',
+    formats: 'Camera → JPG, MP4/WebM',
+    keywords: ['camera', 'online camera', 'webcam', 'webcam photo', 'record webcam', 'selfie', 'photo timer', 'burst', 'camera filters'],
+  },
+  'kaca-pembesar': {
+    title: 'Magnifier',
+    description: 'The back camera as a magnifying glass: camera zoom where available, then digital zoom, the flashlight, freeze the picture to read at ease, high contrast, inverted or yellow-on-black for low vision, and save a photo.',
+    formats: 'Camera → Zoom',
+    keywords: ['magnifier', 'magnifying glass', 'zoom camera', 'read small print', 'low vision', 'loupe'],
+  },
+  'pemutar': {
+    title: 'Music & Video Player',
+    description: 'Play files or a whole folder of songs and videos from your device: playlist, shuffle and repeat, speed without changing pitch, A–B loop, SRT/VTT subtitles, picture-in-picture and lock-screen controls.',
+    formats: 'MP3, M4A, MP4, WebM…',
+    keywords: ['music player', 'video player', 'media player', 'playlist', 'play mp3', 'play mp4', 'srt subtitles', 'a-b loop', 'picture in picture'],
+  },
+  'acak': {
+    title: 'Random Number & Picker',
+    description: 'Random numbers with any range and count (optionally without repeats), pick from or shuffle a list, yes/no, coin flip and dice. Uses the browser\'s cryptographic randomness.',
+    formats: 'Range/list → Random result',
+    keywords: ['random number', 'random number generator', 'rng', 'random picker', 'yes or no', 'coin flip', 'dice roller', 'shuffle list'],
+    faq: [
+      { q: 'Are the results truly random?', a: 'Yes. Every result uses the browser\'s crypto.getRandomValues without modulo bias, the same source used for generating passwords.' },
+      { q: 'Can I get numbers with no duplicates?', a: 'Yes. Tick No repeats, for example 10 different numbers from 1 to 50.' },
+    ],
+  },
+  'papan-klip': {
+    title: 'Clipboard Snippets',
+    description: 'Save text you type often (bank details, addresses, chat replies, templates) and copy it with one tap. Groups, search, pinning and {{name}} blanks you fill in when copying. Can sync between devices.',
+    formats: 'Text → One-tap copy',
+    keywords: ['clipboard manager', 'snippets', 'text expander', 'quick replies', 'canned responses', 'message templates', 'copy paste'],
+    faq: [
+      { q: 'Is it safe to keep passwords here?', a: 'No. Snippets are for ordinary text. Keep passwords, PINs and card numbers in the encrypted Document Vault.' },
+      { q: 'How do {{name}} blanks work?', a: 'Write, for example, Hi {{name}}. When you copy it you\'re asked for the name first. {{date}}, {{time}} and {{day}} fill themselves.' },
+    ],
+  },
+  'waterpass': {
+    title: 'Spirit Level & Decibel Meter',
+    description: 'A spirit level from your phone\'s sensors: a bubble for flat surfaces, edge mode for shelves and frames, angle and percent grade, calibration. Plus a decibel meter from the microphone with dB(A), min/max/average and a graph.',
+    formats: 'Phone sensors → Angle · Mic → dB',
+    keywords: ['spirit level', 'bubble level', 'level app', 'angle', 'tilt', 'decibel meter', 'sound level meter', 'noise meter', 'db meter'],
+    faq: [
+      { q: 'How accurate is a phone level?', a: 'Once calibrated on a level surface, usually within 0.5°. A thick case or a raised camera bump can tilt the phone, so calibrate first.' },
+      { q: 'Is the decibel meter accurate?', a: 'It\'s an estimate. Phone microphones differ, so 5–10 dB off is normal. If you have a real meter, match it with the calibration slider.' },
+    ],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
@@ -1658,6 +1757,18 @@ Object.assign(TOOLS_EN, {
   'video-ke-reels': { title: 'Video to Reels', formats: 'Video → MP4 9:16', description: 'Turn a landscape video into the 9:16 Reels format without cropping: blurred or colored fill, or crop with a focus point. Reels safe zone in the preview. No upload.', faq: [{ q: 'What size is a Reels video?', a: '1080 × 1920 pixels (9:16). This tool makes exactly that, with the Reels safe zone in the preview.' }, NO_UPLOAD_EN] },
   'video-ke-tiktok': { title: 'Video to TikTok', formats: 'Video → MP4 9:16', description: 'Turn a landscape or square video into the 9:16 TikTok format: blurred or colored fill, or crop with a focus point. TikTok safe zone in the preview. No upload.', faq: [{ q: 'What size is a TikTok video?', a: '1080 × 1920 pixels (9:16). Keep important text outside the red safe-zone areas in the preview.' }, NO_UPLOAD_EN] },
   'pemilih-pemenang-giveaway': { title: 'Giveaway Winner Picker', formats: 'Comments → Winners', description: 'Paste Instagram or TikTok comments, set the rules (one entry per account, must tag friends, keyword, exclude accounts), then draw winners and backups with an animation. Download a hashed draw record for transparency.', keywords: ['giveaway', 'comment picker', 'random comment picker', 'instagram giveaway', 'tiktok giveaway', 'pick a winner'], faq: [{ q: 'How do I get the Instagram comments?', a: 'Copy the comments from the app or website (or export them with another tool) and paste them here. This tool never signs in to your account or fetches anything from Instagram.' }, { q: 'Is the draw fair?', a: 'Yes. Winners are picked with the browser\'s cryptographic random numbers, and the draw record lists the entrants with their SHA-256 hash.' }] },
+  timer: { title: 'Online Timer', formats: 'Countdown', description: 'An online countdown timer: pick 1, 3, 5, 10, 15 or 30 minutes or type your own, run several named timers at once, with a sound and notification when done.', keywords: ['timer', 'online timer', 'countdown', '5 minute timer', '10 minute timer', 'kitchen timer'], faq: [{ q: 'Does the timer keep going if I switch tabs?', a: 'Yes. Time is read from the clock, so it stays exact. The sound may be held back if the phone sleeps for long, so keep the page open.' }] },
+  penghitung: { title: 'Tally Counter', formats: 'Tap → Count', description: 'Several named counters at once for people, stock or scores: tap for +1, adjustable step and limit, vibration, full-screen tap-anywhere, undo and history.', keywords: ['counter', 'tally counter', 'click counter', 'people counter', 'hand counter'], faq: [{ q: 'Are the counts kept if I close the page?', a: 'Yes, they stay on this device until you reset them.' }] },
+  cermin: { title: 'Online Mirror', formats: 'Camera → Mirror', description: 'Your screen as a mirror from the front camera, flipped like a real one. Pick the camera, a filter, and take a photo if you like. Nothing is recorded or sent.', keywords: ['mirror', 'online mirror', 'webcam mirror'], faq: [{ q: 'Is the picture recorded?', a: 'No. The camera image is only shown on screen; a photo is kept only when you press Take photo and then Save.' }] },
+  'tes-webcam': { title: 'Webcam & Microphone Test', formats: 'Camera → Info', description: 'Check that your webcam and microphone work: live picture, camera name, resolution, frame rate and a microphone level meter. Handy before an online meeting or interview.', keywords: ['webcam test', 'test webcam', 'camera test', 'mic test', 'microphone test'], faq: [{ q: "Why doesn't my webcam show up?", a: 'Usually camera permission was denied or another app (Zoom, Meet) is using it. Close that app, allow the camera from the lock icon by the address, and try again.' }] },
+  'roda-putar': { title: 'Spin the Wheel', formats: 'Names → Wheel → Winner', description: 'A random spin wheel for classes, quizzes or turns: enter names, spin, the winner is picked fairly and the wheel stops there. Auto-remove winners, full screen and history.', keywords: ['spin wheel', 'wheel of names', 'spin the wheel', 'random wheel', 'name wheel', 'prize wheel'], faq: [{ q: 'Is the wheel fair?', a: "Yes. The winner is chosen first with the browser's cryptographic randomness, then the wheel spins to that name. The animation doesn't affect the result." }] },
+  'bagi-kelompok': { title: 'Random Team Generator', formats: 'Names → Groups', description: 'Split a list of names into random, balanced groups, by number of groups or people per group. Shuffle again, then copy the result.', keywords: ['team generator', 'random groups', 'group maker', 'split into teams', 'random team picker'], faq: [{ q: "What if the names don't divide evenly?", a: 'The rest are spread out, so group sizes differ by at most one person.' }] },
+  'angka-romawi': { title: 'Roman Numeral Converter', formats: 'Number ⇄ Roman', description: 'Convert numbers to Roman numerals and back (1–3999), catch non-standard spellings like IIII, and write a date in Roman numerals for invitations or tattoos.', keywords: ['roman numerals', 'roman numeral converter', 'roman numerals date', 'number to roman', 'roman to number'], faq: [{ q: 'Why only up to 3999?', a: 'Without overlines, the largest standard numeral is MMMCMXCIX (3999). 4000 and up use rarely seen overlines.' }] },
+  'ukuran-sepatu': { title: 'Shoe Size Converter', formats: 'EU ⇄ US ⇄ UK ⇄ cm', description: "Convert men's, women's and kids' shoe sizes between EU, US, UK and foot length (cm). Enter your foot length to find the right size.", keywords: ['shoe size converter', 'shoe size chart', 'eu to us shoe size', 'uk shoe size', 'foot length size'], faq: [{ q: 'How do I measure my foot?', a: 'Stand on paper, mark the back of the heel and the tip of the longest toe, and measure between them. Measure in the afternoon, when feet are slightly larger.' }] },
+  'ukuran-baju': { title: 'Clothing Size Converter', formats: 'S–XXL ⇄ EU/US/UK', description: "Find your clothing size (XS–3XL) from chest and waist, with EU, US and UK equivalents for men and women.", keywords: ['clothing size chart', 'size converter', 'chest size', 'shirt size', 'dress size conversion'], faq: [{ q: 'Why is an M different between two shops?', a: 'Every brand has its own chart. This is a general reference, so always check the size chart on the product page.' }] },
+  'lempar-koin': { title: 'Flip a Coin', formats: 'Tap → Heads/Tails', description: 'Flip a coin online to decide something fairly: heads or tails, with a history of flips.', keywords: ['coin flip', 'flip a coin', 'heads or tails', 'coin toss'] },
+  'dadu-online': { title: 'Dice Roller', formats: '1–10 dice → Total', description: 'Roll 1 to 10 dice at once with their total, for board games.', keywords: ['dice roller', 'roll dice', 'virtual dice', 'online dice'] },
+  'meter-desibel': { title: 'Decibel Meter (dB)', formats: 'Microphone → dB(A)', description: "Measure noise with your phone or laptop microphone: dB(A), min, max, average (Leq), a 60-second graph, and everyday sound levels to compare.", keywords: ['decibel meter', 'sound level meter', 'noise meter', 'db meter', 'measure noise'], faq: [{ q: 'How many decibels are dangerous?', a: 'Hours above 85 dB(A) can damage hearing. Above 100 dB, the safe limit is only minutes.' }] },
   'jwt-decoder': { title: 'JWT Decoder', formats: 'JWT → Header & payload', description: 'Read a JWT: its header and payload shown as tidy JSON. The token is not sent anywhere, so production tokens are safe to paste.', faq: [{ q: 'Is it safe to paste a real token here?', a: 'Yes. The token is read in your own browser and is not sent to any server.' }] },
   'cm-ke-inci': { title: 'CM to Inches', formats: 'cm ⇄ in', description: 'Convert centimetres to inches and back (1 inch = 2.54 cm), for screens, TVs, clothing and pipes.', faq: [{ q: 'How many cm in an inch?', a: '1 inch = 2.54 cm. A 6.5-inch screen is 16.51 cm; a 32-inch TV is 81.28 cm (measured diagonally).' }] },
   'kg-ke-pon': { title: 'KG to Pounds (lbs)', formats: 'kg ⇄ lb', description: 'Convert kilograms to pounds and back (1 kg = 2.2046 lb), for body weight, luggage and gym plates.', faq: [{ q: 'How many lbs in a kg?', a: '1 kg = 2.2046 lbs, and 1 lb = 0.4536 kg.' }] },

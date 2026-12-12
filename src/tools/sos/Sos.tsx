@@ -2,12 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Flashlight, Siren, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useT } from '@/lib/i18n'
+import { openTorch, type Torch } from '@/lib/torch'
 import { sosSteps } from './morse'
 
 type Mode = 'off' | 'sos' | 'light'
 const UNIT_MS = 250
-
-type TorchTrack = MediaStreamTrack
 
 export default function Sos() {
   const t = useT()
@@ -16,22 +15,17 @@ export default function Sos() {
   const [siren, setSiren] = useState(true)
   const [torchOk, setTorchOk] = useState<boolean | null>(null)
   const [note, setNote] = useState('')
-  const track = useRef<TorchTrack | null>(null)
+  const track = useRef<Torch | null>(null)
   const audio = useRef<{ ctx: AudioContext; osc: OscillatorNode; gain: GainNode; timer: number } | null>(null)
   const wake = useRef<WakeLockSentinel | null>(null)
 
   const setTorch = useCallback((on: boolean) => {
-    const tr = track.current
-    if (!tr) return
-    tr.applyConstraints({ advanced: [{ torch: on } as MediaTrackConstraintSet] }).catch(() => {})
+    void track.current?.set(on)
   }, [])
 
   const stopAll = useCallback(() => {
-    if (track.current) {
-      setTorch(false)
-      track.current.stop()
-      track.current = null
-    }
+    track.current?.stop()
+    track.current = null
     const a = audio.current
     if (a) {
       clearInterval(a.timer)
@@ -81,19 +75,8 @@ export default function Sos() {
     } catch {
       /* not allowed; the screen may dim */
     }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
-      const tr = stream.getVideoTracks()[0] as TorchTrack
-      if ((tr.getCapabilities?.() as { torch?: boolean } | undefined)?.torch) {
-        track.current = tr
-        setTorchOk(true)
-      } else {
-        tr.stop()
-        setTorchOk(false)
-      }
-    } catch {
-      setTorchOk(false)
-    }
+    track.current = await openTorch()
+    setTorchOk(!!track.current)
     if (next === 'sos' && siren) {
       const ctx = new AudioContext()
       const osc = ctx.createOscillator()
