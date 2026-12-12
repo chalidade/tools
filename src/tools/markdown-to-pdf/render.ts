@@ -3,6 +3,8 @@
 // printDocx prints it for a text PDF. Remote images are dropped — the file
 // never makes the browser fetch anything. HTML files go through renderHtml.
 
+import { textListMarkers } from '@/lib/list-markers'
+
 export type PageKind = 'a4' | 'letter'
 export type FontKind = 'sans' | 'serif'
 
@@ -50,6 +52,21 @@ function addHook(DOMPurify: typeof import('dompurify').default) {
   })
 }
 
+/**
+ * Inputs are not allowed on the page, so GFM task boxes become ☑/☐ text, and
+ * their item gets no bullet (`data-no-marker`, read by textListMarkers).
+ * DOMParser documents are inert: nothing here runs or loads.
+ */
+function taskBoxes(html: string) {
+  if (!/<input[\s>]/i.test(html)) return html
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  for (const box of doc.querySelectorAll<HTMLInputElement>('input[type=checkbox]')) {
+    box.closest('li')?.setAttribute('data-no-marker', '')
+    box.replaceWith(doc.createTextNode(`${box.hasAttribute('checked') ? '☑' : '☐'}\u00a0`))
+  }
+  return doc.body.innerHTML
+}
+
 const FORBID_TAGS = ['style', 'link', 'form', 'input', 'button', 'iframe', 'object', 'embed', 'video', 'audio', 'source', 'svg', 'math']
 
 export async function renderMarkdown(source: string, breaks: boolean): Promise<string> {
@@ -57,7 +74,7 @@ export async function renderMarkdown(source: string, breaks: boolean): Promise<s
   const raw = marked.parse(source, { gfm: true, breaks, async: false })
   addHook(DOMPurify)
   try {
-    return DOMPurify.sanitize(raw, { FORBID_TAGS, FORBID_ATTR: ['style'] })
+    return textListMarkers(DOMPurify.sanitize(taskBoxes(raw), { FORBID_TAGS, FORBID_ATTR: ['style'] }), 'md-marker')
   } finally {
     DOMPurify.removeHook('afterSanitizeAttributes')
   }
@@ -72,7 +89,7 @@ export async function renderHtml(source: string): Promise<string> {
   const body = new DOMParser().parseFromString(source, 'text/html').body.innerHTML
   addHook(DOMPurify)
   try {
-    return DOMPurify.sanitize(body, { FORBID_TAGS })
+    return textListMarkers(DOMPurify.sanitize(taskBoxes(body), { FORBID_TAGS }), 'md-marker')
   } finally {
     DOMPurify.removeHook('afterSanitizeAttributes')
   }
@@ -109,5 +126,6 @@ section.docx.md-page{box-sizing:border-box;background:#fff;color:#111;font-size:
 .md-page hr{border:0;border-top:1px solid #bbb;margin:1.2em 0}
 .md-page img{max-width:100%;height:auto}
 .md-page del{opacity:.7}
-.md-page input[type=checkbox]{margin-right:.4em}
+.md-page li{list-style:none}
+.md-page .md-marker{display:inline-block;min-width:1.6em;margin-left:-1.6em;padding-right:.35em;box-sizing:border-box;text-align:right;white-space:nowrap}
 `
