@@ -40,38 +40,38 @@ The rest of the catalogue, most-searched kinds first (PDF, images, video, develo
 - [x] fill-pdf: How to fill in a PDF form without Adobe Acrobat → fill-pdf
 - [x] pdf-n-up: How to print multiple PDF pages on one sheet (or as a booklet) → pdf-n-up
 - [x] pdf-to-pdfa: How to convert a PDF to PDF/A for free → pdf-to-pdfa
-- [ ] compress-office: Compress Word, PowerPoint & Excel
+- [x] compress-office: How to reduce the file size of a Word, PowerPoint or Excel file → compress-word-powerpoint-excel
 - [x] unlock-pdf: How to remove a password from a PDF you can open → unlock-pdf
-- [ ] pdf-grayscale: Ink-Saver PDF
+- [x] pdf-grayscale: How to convert a PDF to grayscale or black and white to save ink → pdf-grayscale
 - [x] redact-pdf: How to redact a PDF so the text is really gone → redact-pdf
-- [ ] ppt-to-pdf: PowerPoint to PDF
-- [ ] excel-to-pdf: Excel to PDF
-- [ ] markdown-to-pdf: Markdown, Text & HTML to PDF
-- [ ] epub-to-pdf: EPUB & ODT to PDF
-- [ ] pdf-to-excel: PDF to Excel
-- [ ] pdf-to-ppt: PDF to PowerPoint
-- [ ] pdf-to-image: PDF to Images
-- [ ] pdf-to-dwg: PDF to DWG
-- [ ] pdf-to-markdown: PDF to Markdown
-- [ ] pdf-extract-images: Extract Images from PDF
-- [ ] pdf-reader: PDF Reader
-- [ ] word-reader: Word Reader
-- [ ] excel-reader: Excel Reader
-- [ ] ppt-reader: PowerPoint Reader
-- [ ] convert-video: Convert Video Format
-- [ ] crop-resize-image: Crop & Resize Image
-- [ ] convert-image: Convert Image Format
-- [ ] compress-gif: Compress GIF
-- [ ] trim-media: Trim Video & Audio
-- [ ] subtitle: Subtitle SRT ⇄ VTT
-- [ ] gif-mp4: GIF ⇄ MP4
-- [ ] extract-frames: Extract Video Frames
-- [ ] change-speed: Change Speed
-- [ ] ubah-nada: Song Key Changer
-- [ ] duplicate-photos: Find Duplicate Photos
-- [ ] add-music: Add Music to Video
-- [ ] merge-audio: Merge Audio
-- [ ] screen-recorder: Screen Recorder
+- [x] ppt-to-pdf: How to convert PowerPoint to PDF without PowerPoint → powerpoint-to-pdf
+- [x] excel-to-pdf: How to convert Excel to PDF so it fits the page → excel-to-pdf
+- [x] markdown-to-pdf: How to convert Markdown to PDF (or Word) in your browser → markdown-to-pdf
+- [x] epub-to-pdf: How to convert EPUB (or ODT) to PDF for free → epub-to-pdf
+- [x] pdf-to-excel: How to convert a PDF table to Excel without retyping it → pdf-to-excel
+- [x] pdf-to-ppt: How to convert a PDF to PowerPoint with editable text → pdf-to-powerpoint
+- [x] pdf-to-image: How to convert PDF to JPG or PNG without uploading it → pdf-to-jpg
+- [x] pdf-to-dwg: How to convert a PDF to DWG (AutoCAD) at the right scale → pdf-to-dwg
+- [x] pdf-to-markdown: How to convert a PDF to Markdown for notes, docs or AI → pdf-to-markdown
+- [x] pdf-extract-images: How to extract images from a PDF in original quality → extract-images-from-pdf
+- [x] pdf-reader: How to open a PDF without Adobe Reader (even with a password) → pdf-reader
+- [x] word-reader: How to open a DOCX file without Microsoft Word → word-reader
+- [x] excel-reader: How to open an XLSX or CSV file without Excel → excel-reader
+- [x] ppt-reader: How to open and present a PowerPoint without PowerPoint → ppt-reader
+- [x] convert-video: How to convert MOV to MP4 (and WebM, MKV) without losing quality → convert-video
+- [x] crop-resize-image: How to crop and resize a photo to an exact size in pixels → crop-resize-image
+- [x] convert-image: How to convert HEIC to JPG (and WebP, PNG, SVG) on any device → convert-image
+- [x] compress-gif: How to compress a GIF (make an animated GIF smaller) → compress-gif
+- [x] trim-media: How to trim a video or song without losing quality → trim-media
+- [x] subtitle: How to fix out-of-sync subtitles and convert SRT to VTT → subtitle
+- [x] gif-mp4: How to convert a GIF to MP4 (and a video clip to a GIF) → gif-mp4
+- [x] extract-frames: How to get a still image from a video in full resolution → extract-frames
+- [x] change-speed: How to speed up or slow down audio and video without chipmunk voices → change-speed
+- [x] ubah-nada: How to change the key of a song without changing the tempo → ubah-nada
+- [x] duplicate-photos: How to find duplicate and similar photos → duplicate-photos
+- [x] add-music: How to add background music to a video → add-music
+- [x] merge-audio: How to merge MP3 files into one → merge-audio
+- [x] screen-recorder: How to record your screen on a PC or Mac without installing anything → screen-recorder
 - [ ] audio-recorder: Voice Recorder
 - [ ] text-to-speech: Text to Speech
 - [ ] compress-audio: Compress Audio
