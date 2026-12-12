@@ -72,16 +72,16 @@ The rest of the catalogue, most-searched kinds first (PDF, images, video, develo
 - [x] add-music: How to add background music to a video → add-music
 - [x] merge-audio: How to merge MP3 files into one → merge-audio
 - [x] screen-recorder: How to record your screen on a PC or Mac without installing anything → screen-recorder
-- [ ] audio-recorder: Voice Recorder
-- [ ] text-to-speech: Text to Speech
-- [ ] compress-audio: Compress Audio
-- [ ] scan: Document Scanner
-- [ ] ocr: OCR — Photo to Text
-- [ ] status-wa: Split Video for WhatsApp Status
-- [ ] kolase: Photo Collage
-- [ ] foto-ke-video: Photos to Video
-- [ ] grid-instagram: Split Photo for Grid & Carousel
-- [ ] watermark-foto: Bulk Photo Watermark
+- [x] audio-recorder: How to record your voice online without an app → voice-recorder
+- [x] text-to-speech: How to turn text into speech and download it as MP3 → text-to-speech
+- [x] compress-audio: How to compress an audio file without losing quality → compress-audio
+- [x] scan: How to scan a document to PDF with your phone → document-scanner
+- [x] ocr: How to copy text from a photo or screenshot → photo-to-text-ocr
+- [x] status-wa: How to post a long video on WhatsApp Status → split-video-whatsapp-status
+- [x] kolase: How to make a photo collage for Instagram → photo-collage
+- [x] foto-ke-video: How to make a video from photos with music → photos-to-video
+- [x] grid-instagram: How to split a photo into an Instagram grid or carousel → split-photo-instagram-grid
+- [x] watermark-foto: How to watermark many photos at once → bulk-watermark-photos
 - [ ] sensor-foto: Censor Photo
 - [ ] signature-png: Signature to PNG
 - [ ] stiker-wa: WhatsApp Sticker Maker
