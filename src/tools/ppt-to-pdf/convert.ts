@@ -3,6 +3,8 @@
 // @jvmr/pptx-to-html, then snapshotted into a PDF. Nothing is uploaded.
 // Heavy libraries are dynamic imports so they load only when used.
 
+import { textListMarkers } from '@/lib/list-markers'
+
 const PX_TO_PT = 0.75
 
 export interface Deck {
@@ -11,42 +13,6 @@ export interface Deck {
   /** Slide size in CSS pixels (from the presentation's own slide size). */
   width: number
   height: number
-}
-
-const BULLETS = ['•', '◦', '▪']
-
-/**
- * The slides use `list-style-position: inside` bullets, which html2canvas does
- * not paint — so the PDF lost every bullet. Write each marker into the text
- * itself (and switch the native one off), so the thumbnail, the image PDF
- * and the print all show the same bullets.
- */
-function textListMarkers(html: string) {
-  if (!/<li[\s>]/i.test(html)) return html
-  const doc = new DOMParser().parseFromString(html, 'text/html')
-  for (const li of doc.querySelectorAll('li')) {
-    const list = li.parentElement
-    if (!list) continue
-    const declared = list.style.listStyleType || li.style.listStyleType
-    if (declared === 'none') continue
-
-    let marker: string
-    if (list.tagName === 'OL' || /decimal|alpha|roman/.test(declared)) {
-      const index = Array.from(list.children).indexOf(li) + (Number(list.getAttribute('start')) || 1)
-      marker = /alpha/.test(declared) ? `${String.fromCharCode(96 + index)}.` : `${index}.`
-    } else {
-      // Nested lists step through • ◦ ▪ like the browser default.
-      let depth = 0
-      for (let p = list.parentElement?.closest('ul'); p; p = p.parentElement?.closest('ul')) depth++
-      marker = declared === 'circle' ? '◦' : declared === 'square' ? '▪' : BULLETS[depth % BULLETS.length]
-    }
-
-    li.style.listStyleType = 'none'
-    const span = doc.createElement('span')
-    span.textContent = `${marker}\u00a0`
-    li.insertBefore(span, li.firstChild)
-  }
-  return doc.body.innerHTML
 }
 
 /**
