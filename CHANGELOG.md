@@ -3,6 +3,18 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-12 — Hiburan & Permainan: kategori baru dan tujuh game kumpul
+
+Kategori baru **Hiburan & Permainan** (`fun`); Panggilan Palsu dan Hitung Weton pindah ke sana. Tujuh tool baru; total sekarang **233 tools**.
+
+- **Jujur atau Tantangan** (`/truth-or-dare/`): kartu pertanyaan dan tantangan untuk keluarga, teman, pasangan, dan kantor (semuanya sopan), giliran pemain dengan nama, lewati, dan kartu buatan sendiri yang tersimpan di perangkat.
+- **Tebak Kata di Dahi** (`/tebak-kata/`): HP di dahi, miringkan ke bawah = benar, ke atas = lewati (sensor orientasi; iPhone minta izin; ada tombol sebagai cadangan), timer 60/90 detik, bunyi dan getar, lima kategori kata Indonesia plus daftar kata sendiri, rekap per ronde, layar penuh dan Wake Lock.
+- **Pembagi Peran Werewolf / Mafia** (`/bagi-peran/`): atur jumlah pemain dan peran, HP diedarkan dan tiap orang membuka perannya lalu menutupnya, panduan narator per malam, timer diskusi siang, dan pembacaan opsional lewat suara perangkat.
+- **Dadu, Koin & Siapa yang Bayar?** (`/dadu/`): 1–6 dadu d4–d20, lempar koin, batu-gunting-kertas lawan HP, jari di layar (yang terpilih ditandai) dan roda nama. Acak dari `crypto.getRandomValues` tanpa bias.
+- **Kuis Buatan Sendiri** (`/kuis/`): soal pilihan ganda, benar-salah, atau isian; impor CSV atau Excel, bagikan sebagai file JSON; tampil di layar besar (`Stage`) dengan timer, skor per tim yang diberikan pembawa acara, dan papan peringkat.
+- **Kartu Bingo & Pemanggil** (`/bingo/`): kartu bingo angka 1–75 atau kata sendiri, dua kartu per halaman A4 dalam PDF (jsPDF, dimuat saat dipakai), plus pemanggil angka tanpa pengulangan.
+- **Sudoku, TTS & Cari Kata** (`/teka-teki/`): sudoku berjawaban tunggal (mudah/sedang/sulit), teka-teki silang dari daftar kata + petunjuk, dan cari kata; PDF berisi soal dan halaman solusi. Semua dibangkitkan di browser.
+
 ## 2026-12-11 — Ucapan & hitung mundur: hitung mundur acara, kartu ucapan
 
 Dua tool baru; total sekarang **226 tools**.

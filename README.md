@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-226 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+233 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -145,6 +145,15 @@ Each reader opens the other three formats too.
 - [Loop Station](https://lab.covatom.com/loop-station/): 4 tracks cut from a continuously timestamped mic capture so every take is exactly one pass, latency-compensated; free or bar length with count-in and metronome, overdub, undo, mute, volume, mixdown
 - [Soundboard](https://lab.covatom.com/soundboard/): buttons from recordings or files plus synthesised built-ins (correct, wrong, applause, drumroll, bell, rimshot), once/hold/loop modes, keyboard keys, full screen, saved in IndexedDB
 - [Spectrum Analyzer & Tone Generator](https://lab.covatom.com/spektrum/): live log-frequency spectrum with peak hold and a spectrogram from the mic or a file, dominant pitch; tone/sweep generator, white/pink noise, left/right and polarity tests
+
+**Fun & Games**
+- [Truth or Dare](https://lab.covatom.com/truth-or-dare/): question and dare cards for family, friends, couples and the office; player turns, skip, own cards saved on the device
+- [Word Guess (Heads Up)](https://lab.covatom.com/tebak-kata/): phone on the forehead, tilt down for correct and up to skip (motion sensor, iOS asks permission), 60/90 s timer, categories and own list, full screen with Wake Lock
+- [Werewolf / Mafia Role Dealer](https://lab.covatom.com/bagi-peran/): secret roles on one passed-around phone, narrator guide per night with optional device voice, discussion timer
+- [Dice, Coin & Who Pays?](https://lab.covatom.com/dadu/): d4–d20 dice, coin flip, rock-paper-scissors against the phone, fingers-on-screen and name wheel; unbiased `crypto.getRandomValues`
+- [Make Your Own Quiz](https://lab.covatom.com/kuis/): multiple choice, true/false or short answer (CSV/Excel import, share as a JSON file), big-screen timer, team scores, leaderboard
+- [Bingo Cards & Caller](https://lab.covatom.com/bingo/): 75-ball or own-word bingo cards as a print-ready PDF, plus a non-repeating caller
+- [Sudoku, Crossword & Word Search](https://lab.covatom.com/teka-teki/): sudoku with a unique solution (3 levels), crossword from words and clues, word search; PDF with solutions
 
 **Developer & Design**
 - [QR Code Generator](https://lab.covatom.com/qr-generator/): links, Wi-Fi, WhatsApp, vCard and more, with logo and styles; every code is scanned back to confirm it reads
