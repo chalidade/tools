@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-224 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+226 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -172,6 +172,7 @@ Each reader opens the other three formats too.
 - [Date Calculator](https://lab.covatom.com/date-calculator/): exact age, days between dates, working days with bundled Indonesian public holidays, add/subtract time
 - [Prayer Times](https://lab.covatom.com/jadwal-sholat/): daily and monthly times from a bundled city list or GPS, computed from the sun's position (Kemenag angles: Fajr 20°, Isha 18°, Asr 1×, 2-minute margin), printable; no API
 - [Qibla Direction](https://lab.covatom.com/arah-kiblat/): great-circle bearing to the Kaaba plus a live phone compass via `DeviceOrientationEvent` (iOS permission, calibration warning)
+- [Event Countdown](https://lab.covatom.com/hitung-mundur/): days to seconds until a wedding, birthday, Eid, Ramadan or New Year; several events kept on the device, full screen, share by link or image
 - [Hijri ⇄ Gregorian Converter](https://lab.covatom.com/hijriah/): through the browser's `islamic-umalqura` Intl calendar, plus a year of Islamic holidays; notes that official Kemenag dates may differ by a day
 - [Zakat Calculator](https://lab.covatom.com/zakat/): income, wealth, gold/silver and fitrah zakat; nisab from a gold price you enter (nothing fetched), formulas shown
 - [Used Phone/Laptop Check](https://lab.covatom.com/cek-perangkat/): tick through screen (dead pixels), touch, speaker, mic, camera, vibration, sensor and keyboard tests, then copy a summary
@@ -195,6 +196,7 @@ Each reader opens the other three formats too.
 - [Carousel Maker](https://lab.covatom.com/carousel-maker/): text into 1:1 or 4:5 slides with templates, PNG ZIP or PDF
 - [Profile Picture Maker](https://lab.covatom.com/foto-profil/): background removed, new colour/gradient/pattern background, ring and shadow, 1024 px PNG
 - [Quote Card](https://lab.covatom.com/kartu-kutipan/): quotes as story, feed or square cards in four type styles
+- [Greeting Card & Invitation Maker](https://lab.covatom.com/kartu-ucapan/): birthday, wedding, Eid, Christmas, New Year and event cards with name, date, place, map and your own photo; PNG (story/feed), PDF and chat-ready text
 - [YouTube Thumbnail Maker](https://lab.covatom.com/thumbnail-youtube/): layered 1280 × 720 editor with cut-out subject, outlined text, arrows and emoji, JPG under 2 MB
 - [Bio Link](https://lab.covatom.com/bio-link/): link-in-bio page that lives inside its own link, no sign-up; HTML file and QR
 - [Engagement Rate & Rate Card](https://lab.covatom.com/engagement-rate/): ER by followers or reach, size-group benchmark, sponsorship rate estimate
