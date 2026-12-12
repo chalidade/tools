@@ -3,6 +3,11 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-12 — Panduan: 10 panduan audio, dokumen & foto sosmed (total 73)
+
+- Panduan baru: Perekam Suara (`/guides/voice-recorder/`), Teks ke Suara (`/guides/text-to-speech/`), Kompres Audio (`/guides/compress-audio/`), Scan Dokumen (`/guides/document-scanner/`), OCR Foto ke Teks (`/guides/photo-to-text-ocr/`), Potong Video untuk Status WA (`/guides/split-video-whatsapp-status/`), Kolase Foto (`/guides/photo-collage/`), Foto ke Video (`/guides/photos-to-video/`), Grid & Carousel Instagram (`/guides/split-photo-instagram-grid/`), Watermark Foto Massal (`/guides/bulk-watermark-photos/`). Hasil dicek: WAV 30,3 MB → MP3 1,4 MB (ffprobe), video 1:15 → 3 bagian 25 detik 9,2 MB H.264 720×1280, PDF scan terbaca, hasil watermark tanpa EXIF.
+- Watermark Foto Massal: teks bawaan di halaman bahasa Inggris sekarang "© My Shop" (sebelumnya selalu "© Toko Saya").
+
 ## 2026-12-11 — Panduan: 10 panduan video & audio (total 63)
 
 - Panduan baru: Potong Video & Audio (`/guides/trim-media/`), Subtitle SRT ⇄ VTT (`/guides/subtitle/`), GIF ⇄ MP4 (`/guides/gif-mp4/`), Ambil Frame Video (`/guides/extract-frames/`), Ubah Kecepatan (`/guides/change-speed/`), Ubah Nada Lagu (`/guides/ubah-nada/`), Cari Foto Duplikat (`/guides/duplicate-photos/`), Tambah Musik ke Video (`/guides/add-music/`), Gabung Audio (`/guides/merge-audio/`), Rekam Layar (`/guides/screen-recorder/`). Hasil dicek dengan ffprobe: potongan MP4 tanpa encode ulang, nada −2 semitone jadi G minor dengan tempo tetap (BPM & Key Finder), stream video tidak berubah saat ditambah musik, rekaman layar WebM dan MP4 dengan durasi yang benar.
