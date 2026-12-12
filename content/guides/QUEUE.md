@@ -51,17 +51,17 @@ The rest of the catalogue, most-searched kinds first (PDF, images, video, develo
 - [x] pdf-to-excel: How to convert a PDF table to Excel without retyping it → pdf-to-excel
 - [x] pdf-to-ppt: How to convert a PDF to PowerPoint with editable text → pdf-to-powerpoint
 - [x] pdf-to-image: How to convert PDF to JPG or PNG without uploading it → pdf-to-jpg
-- [ ] pdf-to-dwg: PDF to DWG
-- [ ] pdf-to-markdown: PDF to Markdown
+- [x] pdf-to-dwg: How to convert a PDF to DWG (AutoCAD) at the right scale → pdf-to-dwg
+- [x] pdf-to-markdown: How to convert a PDF to Markdown for notes, docs or AI → pdf-to-markdown
 - [x] pdf-extract-images: How to extract images from a PDF in original quality → extract-images-from-pdf
-- [ ] pdf-reader: PDF Reader
-- [ ] word-reader: Word Reader
-- [ ] excel-reader: Excel Reader
-- [ ] ppt-reader: PowerPoint Reader
-- [ ] convert-video: Convert Video Format
-- [ ] crop-resize-image: Crop & Resize Image
-- [ ] convert-image: Convert Image Format
-- [ ] compress-gif: Compress GIF
+- [x] pdf-reader: How to open a PDF without Adobe Reader (even with a password) → pdf-reader
+- [x] word-reader: How to open a DOCX file without Microsoft Word → word-reader
+- [x] excel-reader: How to open an XLSX or CSV file without Excel → excel-reader
+- [x] ppt-reader: How to open and present a PowerPoint without PowerPoint → ppt-reader
+- [x] convert-video: How to convert MOV to MP4 (and WebM, MKV) without losing quality → convert-video
+- [x] crop-resize-image: How to crop and resize a photo to an exact size in pixels → crop-resize-image
+- [x] convert-image: How to convert HEIC to JPG (and WebP, PNG, SVG) on any device → convert-image
+- [x] compress-gif: How to compress a GIF (make an animated GIF smaller) → compress-gif
 - [ ] trim-media: Trim Video & Audio
 - [ ] subtitle: Subtitle SRT ⇄ VTT
 - [ ] gif-mp4: GIF ⇄ MP4
