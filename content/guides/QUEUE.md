@@ -40,20 +40,20 @@ The rest of the catalogue, most-searched kinds first (PDF, images, video, develo
 - [x] fill-pdf: How to fill in a PDF form without Adobe Acrobat → fill-pdf
 - [x] pdf-n-up: How to print multiple PDF pages on one sheet (or as a booklet) → pdf-n-up
 - [x] pdf-to-pdfa: How to convert a PDF to PDF/A for free → pdf-to-pdfa
-- [ ] compress-office: Compress Word, PowerPoint & Excel
+- [x] compress-office: How to reduce the file size of a Word, PowerPoint or Excel file → compress-word-powerpoint-excel
 - [x] unlock-pdf: How to remove a password from a PDF you can open → unlock-pdf
-- [ ] pdf-grayscale: Ink-Saver PDF
+- [x] pdf-grayscale: How to convert a PDF to grayscale or black and white to save ink → pdf-grayscale
 - [x] redact-pdf: How to redact a PDF so the text is really gone → redact-pdf
-- [ ] ppt-to-pdf: PowerPoint to PDF
-- [ ] excel-to-pdf: Excel to PDF
-- [ ] markdown-to-pdf: Markdown, Text & HTML to PDF
-- [ ] epub-to-pdf: EPUB & ODT to PDF
-- [ ] pdf-to-excel: PDF to Excel
-- [ ] pdf-to-ppt: PDF to PowerPoint
-- [ ] pdf-to-image: PDF to Images
+- [x] ppt-to-pdf: How to convert PowerPoint to PDF without PowerPoint → powerpoint-to-pdf
+- [x] excel-to-pdf: How to convert Excel to PDF so it fits the page → excel-to-pdf
+- [x] markdown-to-pdf: How to convert Markdown to PDF (or Word) in your browser → markdown-to-pdf
+- [x] epub-to-pdf: How to convert EPUB (or ODT) to PDF for free → epub-to-pdf
+- [x] pdf-to-excel: How to convert a PDF table to Excel without retyping it → pdf-to-excel
+- [x] pdf-to-ppt: How to convert a PDF to PowerPoint with editable text → pdf-to-powerpoint
+- [x] pdf-to-image: How to convert PDF to JPG or PNG without uploading it → pdf-to-jpg
 - [ ] pdf-to-dwg: PDF to DWG
 - [ ] pdf-to-markdown: PDF to Markdown
-- [ ] pdf-extract-images: Extract Images from PDF
+- [x] pdf-extract-images: How to extract images from a PDF in original quality → extract-images-from-pdf
 - [ ] pdf-reader: PDF Reader
 - [ ] word-reader: Word Reader
 - [ ] excel-reader: Excel Reader
