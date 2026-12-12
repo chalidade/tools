@@ -17,7 +17,7 @@ const GROUPS: { id: string; name: [string, string]; categories: CategoryId[] }[]
   { id: 'pdf', name: ['PDF', 'PDF'], categories: ['reader', 'to-pdf', 'from-pdf', 'pdf'] },
   { id: 'media', name: ['Foto', 'Photo'], categories: ['media'] },
   { id: 'music', name: ['Musik', 'Music'], categories: ['music'] },
-  { id: 'more', name: ['Lainnya', 'More'], categories: ['productivity', 'dev', 'emergency'] },
+  { id: 'more', name: ['Lainnya', 'More'], categories: ['fun', 'productivity', 'dev', 'emergency'] },
 ]
 const PER_TAB = 8
 

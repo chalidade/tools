@@ -818,12 +818,12 @@ secara berkala (hapus data browser = data hilang), dan ekspor Excel/PDF.
 
 ## Hari 45j — 2026-12-10 · Ucapan & hitung mundur
 
-- [ ] **Hitung Mundur Acara** (`#/hitung-mundur`): acara dengan tanggal dan
+- [x] **Hitung Mundur Acara** (`#/hitung-mundur`): acara dengan tanggal dan
   jam (nikah, ulang tahun, lebaran/Ramadan dari kalender `hijriah`, tahun
   baru), tampilan hari-jam-menit-detik layar penuh, beberapa acara tersimpan
   di perangkat, bagikan sebagai gambar atau link (data acara di parameter
   URL, tanpa server).
-- [ ] **Kartu Ucapan & Undangan Digital** (`#/kartu-ucapan`): templat buatan
+- [x] **Kartu Ucapan & Undangan Digital** (`#/kartu-ucapan`): templat buatan
   sendiri untuk ulang tahun, nikah, lebaran, Natal, tahun baru, dan
   undangan acara (nama, tanggal, tempat, peta sebagai teks/link, foto
   sendiri). Unduh gambar ukuran story/feed atau PDF, plus teks siap tempel ke
@@ -908,30 +908,30 @@ Palsu, Weton, dan yang serupa; cek dulu dampaknya ke URL kategori dan
 umum dengan konten (kartu, kata, peran) yang kita tulis sendiri dalam
 ID/EN di satu file data per game, tanpa nama atau aset dari game tertentu.
 
-- [ ] **Jujur atau Tantangan** (`#/truth-or-dare`): kartu pertanyaan dan
+- [x] **Jujur atau Tantangan** (`#/truth-or-dare`): kartu pertanyaan dan
   tantangan per level (keluarga, teman, pasangan, kantor; semuanya sopan
   secara bawaan), giliran pemain dengan nama, lewati, dan kartu buatan
   sendiri tersimpan di perangkat.
-- [ ] **Tebak Kata di Dahi** (`#/tebak-kata`): HP di dahi, miringkan ke bawah
+- [x] **Tebak Kata di Dahi** (`#/tebak-kata`): HP di dahi, miringkan ke bawah
   = benar, ke atas = lewati (sensor orientasi; di iPhone minta izin), timer
   60/90 detik, bunyi dan getar, kategori kata Indonesia (makanan, daerah,
   hewan, profesi, film/lagu lokal yang umum) plus daftar kata sendiri,
   rekap skor per ronde. Layar penuh lanskap lewat `Stage`, Wake Lock.
-- [ ] **Pembagi Peran Werewolf / Mafia** (`#/bagi-peran`): jumlah pemain dan
+- [x] **Pembagi Peran Werewolf / Mafia** (`#/bagi-peran`): jumlah pemain dan
   peran (serigala, warga, peramal, dokter, dan peran tambahan), HP diedarkan
   dan tiap orang membuka perannya diam-diam lalu menutupnya, panduan narator
   per malam/siang dengan timer diskusi, dan suara narator opsional lewat
   Teks ke Suara.
-- [ ] **Dadu, Koin & "Siapa yang Bayar?"** (`#/dadu`): 1–6 dadu (d4–d20),
+- [x] **Dadu, Koin & "Siapa yang Bayar?"** (`#/dadu`): 1–6 dadu (d4–d20),
   lempar koin, batu-gunting-kertas lawan HP, dan roda/jari "siapa yang bayar"
   (semua jari di layar, satu terpilih). Acak dari `crypto.getRandomValues`.
   Roda berbagi komponen dengan Roda Putar di `#/undian`.
-- [ ] **Kuis Buatan Sendiri** (`#/kuis`): tulis soal pilihan ganda/benar-
+- [x] **Kuis Buatan Sendiri** (`#/kuis`): tulis soal pilihan ganda/benar-
   salah/isian (atau impor dari Excel/CSV), tampil di layar besar dengan timer,
   skor per tim, papan peringkat, dan suara; mode presentasi dengan `Stage`.
   Bagikan kuis sebagai file. Tanpa server, jadi semua peserta menjawab
   lewat tim/pembawa acara, bukan HP masing-masing.
-- [ ] **Bingo & Teka-Teki** (`#/bingo`, `#/teka-teki`): kartu bingo (angka
+- [x] **Bingo & Teka-Teki** (`#/bingo`, `#/teka-teki`): kartu bingo (angka
   1–75 atau kata/gambar sendiri) sebanyak yang diminta, siap cetak, plus
   pemanggil bingo; sudoku (tingkat kesulitan, dengan solusi), teka-teki
   silang dari daftar kata + petunjuk sendiri, dan cari kata. Semua dibangkitkan

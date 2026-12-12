@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **224 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **233 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -210,6 +210,15 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Carousel Maker | [`/carousel-maker/`](https://lab.covatom.com/id/carousel-maker/) | Teks jadi slide 1:1 atau 4:5 dengan templat, ZIP PNG atau PDF. |
 | Foto Profil Maker | [`/foto-profil/`](https://lab.covatom.com/id/foto-profil/) | Latar dihapus, latar baru warna/gradient/pola, cincin dan bayangan, PNG 1024 px. |
 | Kartu Kutipan | [`/kartu-kutipan/`](https://lab.covatom.com/id/kartu-kutipan/) | Kutipan jadi kartu story, feed, atau persegi dengan empat gaya tipografi. |
+| Kartu Ucapan & Undangan | [`/kartu-ucapan/`](https://lab.covatom.com/id/kartu-ucapan/) | Kartu ulang tahun, nikah, Lebaran, Natal, tahun baru, atau undangan dengan nama, tanggal, tempat, peta, dan foto sendiri; PNG, PDF, teks WA. |
+| Hitung Mundur Acara | [`/hitung-mundur/`](https://lab.covatom.com/id/hitung-mundur/) | Hari sampai detik menuju nikahan, ulang tahun, Lebaran, Ramadan, atau tahun baru; layar penuh, bagikan lewat link atau gambar. |
+| Jujur atau Tantangan | [`/truth-or-dare/`](https://lab.covatom.com/id/truth-or-dare/) | Kartu pertanyaan dan tantangan per tingkat (keluarga, teman, pasangan, kantor), giliran pemain, lewati, dan kartu buatan sendiri. |
+| Tebak Kata di Dahi | [`/tebak-kata/`](https://lab.covatom.com/id/tebak-kata/) | HP di dahi, miringkan ke bawah = benar, ke atas = lewati; timer 60/90 detik, kategori kata Indonesia, daftar kata sendiri, layar penuh. |
+| Pembagi Peran Werewolf / Mafia | [`/bagi-peran/`](https://lab.covatom.com/id/bagi-peran/) | Peran rahasia lewat satu HP yang diedarkan, panduan narator per malam (suara opsional), timer diskusi. |
+| Dadu, Koin & Siapa yang Bayar? | [`/dadu/`](https://lab.covatom.com/id/dadu/) | Dadu d4–d20, koin, batu-gunting-kertas lawan HP, jari di layar dan roda nama; acak `crypto.getRandomValues` tanpa bias. |
+| Kuis Buatan Sendiri | [`/kuis/`](https://lab.covatom.com/id/kuis/) | Soal pilihan ganda, benar-salah, isian (impor CSV/Excel, bagikan sebagai file), timer layar besar, skor tim, papan peringkat. |
+| Kartu Bingo & Pemanggil | [`/bingo/`](https://lab.covatom.com/id/bingo/) | Kartu bingo angka 1–75 atau kata sendiri dalam PDF siap cetak, plus pemanggil angka tanpa pengulangan. |
+| Sudoku, TTS & Cari Kata | [`/teka-teki/`](https://lab.covatom.com/id/teka-teki/) | Sudoku berjawaban tunggal (3 tingkat), teka-teki silang dari kata dan petunjuk, cari kata; PDF dengan solusi. |
 | Thumbnail YouTube Maker | [`/thumbnail-youtube/`](https://lab.covatom.com/id/thumbnail-youtube/) | Editor berlapis 1280 × 720: subjek tanpa latar, teks ber-outline, panah, emoji, JPG di bawah 2 MB. |
 | Bio Link | [`/bio-link/`](https://lab.covatom.com/id/bio-link/) | Halaman link-in-bio yang tersimpan di link-nya sendiri, tanpa akun; file HTML dan QR. |
 | Engagement Rate & Rate Card | [`/engagement-rate/`](https://lab.covatom.com/id/engagement-rate/) | ER per pengikut atau jangkauan, pembanding per ukuran akun, perkiraan tarif endorse. |

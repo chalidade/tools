@@ -11,6 +11,8 @@ import {
   CalendarCheck,
   Youtube,
   Quote,
+  Hourglass,
+  PartyPopper,
   GalleryHorizontal,
   RectangleVertical,
   SquareSplitHorizontal,
@@ -180,6 +182,9 @@ import {
   LifeBuoy,
   ReceiptText,
   BookOpenCheck,
+  MessageCircleQuestion,
+  Swords,
+  CircleHelp,
 } from 'lucide-react'
 import { isPlayApp } from '@/lib/platform'
 
@@ -232,7 +237,7 @@ export interface ToolPackage {
   published: boolean
 }
 
-export type CategoryId = 'reader' | 'to-pdf' | 'from-pdf' | 'pdf' | 'media' | 'music' | 'dev' | 'productivity' | 'emergency'
+export type CategoryId = 'reader' | 'to-pdf' | 'from-pdf' | 'pdf' | 'media' | 'music' | 'fun' | 'dev' | 'productivity' | 'emergency'
 
 /** Home page groups, in display order. */
 export const CATEGORIES: { id: CategoryId; title: string; description: string }[] = [
@@ -257,7 +262,8 @@ export const CATEGORIES: { id: CategoryId; title: string; description: string }[
     id: 'music',
     title: 'Musik',
     description: 'Main alat musik (termasuk angklung dan gamelan), DJ, karaoke, latihan vokal, stem gitar, dan ketahui BPM serta kunci lagu.',
-  },
+  },  { id: 'fun', title: 'Hiburan & Permainan', description: 'Game beramai-ramai di satu HP: jujur atau tantangan, tebak kata, werewolf, kuis, bingo, dadu, dan lainnya.' },
+
   {
     id: 'dev',
     title: 'Developer & Desain',
@@ -1086,7 +1092,7 @@ const ALL_TOOLS: Tool[] = [
   },
   {
     slug: 'weton',
-    category: 'productivity',
+    category: 'fun',
     keywords: ['weton', 'hari pasaran', 'pasaran', 'legi', 'pahing', 'pon', 'wage', 'kliwon', 'neptu', 'wuku', 'kalender jawa', 'tanggal jawa', 'primbon', 'javanese calendar', 'market day', 'birth day'],
     title: 'Hitung Weton',
     description: 'Tanggal → hari pasaran Jawa, neptu, wuku, dan tanggal Jawa; atau cari tanggal dengan weton tertentu. Hitungan kalender saja, tanpa ramalan.',
@@ -1131,6 +1137,83 @@ const ALL_TOOLS: Tool[] = [
     badge: 'Baru',
     component: lazy(() => import('./patungan/Patungan')),
     package: { name: '@chalidade/patungan', element: 'bill-splitter', dir: 'patungan', published: false },
+  },
+  {
+    slug: 'truth-or-dare',
+    category: 'fun',
+    keywords: ['jujur atau tantangan', 'truth or dare', 'tod', 'game kumpul', 'permainan', 'party game', 'pertanyaan', 'tantangan', 'dare', 'kartu'],
+    title: 'Jujur atau Tantangan',
+    description: 'Kartu pertanyaan dan tantangan untuk keluarga, teman, pasangan, dan kantor — giliran pemain, lewati, dan kartu buatan sendiri.',
+    icon: MessageCircleQuestion,
+    formats: 'Kartu → Giliran main',
+    badge: 'Baru',
+    component: lazy(() => import('./truth-or-dare/TruthOrDare')),
+  },
+  {
+    slug: 'tebak-kata',
+    category: 'fun',
+    keywords: ['tebak kata', 'tebak kata di dahi', 'charades', 'heads up', 'game', 'permainan', 'kuis kata', 'miringkan hp', 'party game'],
+    title: 'Tebak Kata di Dahi',
+    description: 'HP di dahi, teman memberi petunjuk: miringkan ke bawah kalau benar, ke atas untuk lewati. Timer, kategori Indonesia, dan daftar kata sendiri.',
+    icon: Smartphone,
+    formats: 'Kategori → Ronde tebak',
+    badge: 'Baru',
+    component: lazy(() => import('./tebak-kata/TebakKata')),
+  },
+  {
+    slug: 'bagi-peran',
+    category: 'fun',
+    keywords: ['werewolf', 'mafia', 'bagi peran', 'pembagi peran', 'serigala', 'game peran', 'narator', 'party game', 'role dealer', 'among us'],
+    title: 'Pembagi Peran Werewolf / Mafia',
+    description: 'Bagikan peran rahasia lewat satu HP yang diedarkan, lalu ikuti panduan narator per malam dengan timer diskusi dan suara opsional.',
+    icon: Swords,
+    formats: 'Pemain → Peran rahasia',
+    badge: 'Baru',
+    component: lazy(() => import('./bagi-peran/BagiPeran')),
+  },
+  {
+    slug: 'dadu',
+    category: 'fun',
+    keywords: ['dadu', 'lempar koin', 'koin', 'batu gunting kertas', 'siapa yang bayar', 'roda putar', 'dice', 'coin flip', 'rock paper scissors', 'd20', 'who pays', 'finger picker'],
+    title: 'Dadu, Koin & Siapa yang Bayar?',
+    description: 'Dadu 1–6 buah (d4–d20), lempar koin, batu-gunting-kertas lawan HP, jari di layar dan roda nama untuk memilih siapa yang bayar.',
+    icon: Dices,
+    formats: 'Acak → Hasil',
+    badge: 'Baru',
+    component: lazy(() => import('./dadu/Dadu')),
+  },
+  {
+    slug: 'kuis',
+    category: 'fun',
+    keywords: ['kuis', 'quiz', 'cerdas cermat', 'trivia', 'soal pilihan ganda', 'kuis tim', 'papan peringkat', 'leaderboard', 'quiz maker', 'lomba'],
+    title: 'Kuis Buatan Sendiri',
+    description: 'Tulis soal pilihan ganda, benar-salah, atau isian (atau impor CSV/Excel), tampilkan di layar besar dengan timer, skor per tim, dan papan peringkat.',
+    icon: CircleHelp,
+    formats: 'Soal → Kuis tim',
+    badge: 'Baru',
+    component: lazy(() => import('./kuis/Kuis')),
+  },
+  {
+    slug: 'bingo',
+    category: 'fun',
+    keywords: ['bingo', 'kartu bingo', 'bingo card', 'pemanggil bingo', 'bingo caller', 'arisan', 'game kumpul', 'cetak', 'print'],
+    title: 'Kartu Bingo & Pemanggil',
+    description: 'Buat kartu bingo angka 1–75 atau kata sendiri sebanyak yang diminta dalam PDF siap cetak, plus pemanggil angka acak tanpa pengulangan.',
+    icon: Grid3x3,
+    formats: 'Daftar → PDF kartu bingo',
+    badge: 'Baru',
+    component: lazy(() => import('./bingo/Bingo')),
+  },
+  {
+    slug: 'teka-teki',
+    category: 'fun',
+    keywords: ['teka teki', 'sudoku', 'teka teki silang', 'tts', 'cari kata', 'word search', 'crossword', 'puzzle', 'buat sudoku', 'worksheet'],
+    title: 'Sudoku, TTS & Cari Kata',
+    description: 'Buat sudoku (tiga tingkat), teka-teki silang dari daftar kata dan petunjuk, serta cari kata — lengkap dengan solusi, unduh PDF.',
+    icon: Puzzle,
+    formats: 'Daftar kata → PDF teka-teki',
+    badge: 'Baru',
+    component: lazy(() => import('./teka-teki/TekaTeki')),
   },
   {
     slug: 'undian',
@@ -2863,7 +2946,7 @@ const ALL_TOOLS: Tool[] = [
   },
   {
     slug: 'panggilan-palsu',
-    category: 'emergency',
+    category: 'fun',
     keywords: ['panggilan palsu', 'telepon palsu', 'telepon masuk', 'fake call', 'dering', 'kabur', 'alasan pergi', 'keluar situasi', 'prank', 'incoming call', 'ringtone', 'excuse'],
     title: 'Panggilan Palsu',
     description: 'Layar telepon masuk tiruan dengan nama penelepon, nada dering, dan getar — langsung atau dengan timer, layar penuh.',
@@ -3311,6 +3394,28 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Teks → PNG',
     badge: 'Baru',
     component: lazy(() => import('./kartu-kutipan/KartuKutipan')),
+  },
+  {
+    slug: 'hitung-mundur',
+    category: 'productivity',
+    keywords: ['hitung mundur', 'countdown', 'hitung mundur acara', 'hari menuju', 'berapa hari lagi', 'days until', 'timer acara', 'nikah', 'ulang tahun', 'lebaran', 'ramadan', 'tahun baru', 'layar penuh', 'event countdown'],
+    title: 'Hitung Mundur Acara',
+    description: 'Berapa hari, jam, menit, dan detik lagi menuju nikahan, ulang tahun, Lebaran, Ramadan, atau tahun baru. Simpan beberapa acara di perangkat, tampilkan layar penuh, bagikan lewat link atau gambar.',
+    icon: Hourglass,
+    formats: 'Tanggal → Hitung mundur',
+    badge: 'Baru',
+    component: lazy(() => import('./hitung-mundur/HitungMundur')),
+  },
+  {
+    slug: 'kartu-ucapan',
+    category: 'media',
+    keywords: ['kartu ucapan', 'undangan digital', 'undangan', 'ucapan ulang tahun', 'ucapan lebaran', 'ucapan natal', 'ucapan tahun baru', 'undangan nikah', 'greeting card', 'invitation maker', 'e-card', 'kartu lebaran', 'kartu undangan'],
+    title: 'Kartu Ucapan & Undangan',
+    description: 'Buat kartu ulang tahun, nikah, Lebaran, Natal, tahun baru, atau undangan acara: nama, tanggal, tempat, peta, dan foto sendiri. Unduh PNG story atau feed, PDF, plus teks siap tempel ke WhatsApp.',
+    icon: PartyPopper,
+    formats: 'Teks → PNG / PDF',
+    badge: 'Baru',
+    component: lazy(() => import('./kartu-ucapan/KartuUcapan')),
   },
   {
     slug: 'thumbnail-youtube',
