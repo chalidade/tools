@@ -10,6 +10,18 @@ Dua tool baru; total sekarang **226 tools**.
 - **Hitung Mundur Acara** (`/hitung-mundur/`): hari, jam, menit, dan detik menuju acara. Tambah acara sendiri (nama, tanggal, jam) atau pilih yang siap pakai: Tahun Baru, Awal Ramadan, Idulfitri, Iduladha (kalender Umm al-Qura dari tool Hijriah, bisa beda sehari dengan Kemenag), Natal, 17 Agustus. Acara tersimpan di perangkat, tampilan layar penuh (`Stage`), bagikan lewat link (data acara ada di alamat `?n=…&at=…`, tanpa server) atau unduh gambar PNG. Acara yang sudah lewat dihitung mundur sejak kejadian.
 - **Kartu Ucapan & Undangan** (`/kartu-ucapan/`): kartu ulang tahun, nikah, Lebaran, Natal, tahun baru, dan undangan acara dengan bentuk dan huruf digambar sendiri (tanpa aset berhak cipta). Isi nama, pesan, tanggal, jam, tempat, peta (teks/link), dan foto sendiri (bulat); ukuran story 9:16 atau feed 4:5, warna bisa diubah. Unduh PNG atau PDF, plus salin teks siap tempel ke WhatsApp.
 
+## 2026-12-11 — Panduan: 10 panduan video & audio (total 63)
+
+- Panduan baru: Potong Video & Audio (`/guides/trim-media/`), Subtitle SRT ⇄ VTT (`/guides/subtitle/`), GIF ⇄ MP4 (`/guides/gif-mp4/`), Ambil Frame Video (`/guides/extract-frames/`), Ubah Kecepatan (`/guides/change-speed/`), Ubah Nada Lagu (`/guides/ubah-nada/`), Cari Foto Duplikat (`/guides/duplicate-photos/`), Tambah Musik ke Video (`/guides/add-music/`), Gabung Audio (`/guides/merge-audio/`), Rekam Layar (`/guides/screen-recorder/`). Hasil dicek dengan ffprobe: potongan MP4 tanpa encode ulang, nada −2 semitone jadi G minor dengan tempo tetap (BPM & Key Finder), stream video tidak berubah saat ditambah musik, rekaman layar WebM dan MP4 dengan durasi yang benar.
+
+## 2026-12-11 — Panduan: 10 panduan lagi, pembaca dokumen, gambar & video (total 53)
+
+- Panduan baru: PDF ke DWG (`/guides/pdf-to-dwg/`), PDF ke Markdown (`/guides/pdf-to-markdown/`), Pembaca PDF (`/guides/pdf-reader/`), Pembaca Word (`/guides/word-reader/`), Pembaca Excel (`/guides/excel-reader/`), Pembaca PowerPoint (`/guides/ppt-reader/`), Konversi Video (`/guides/convert-video/`), Crop & Resize Gambar (`/guides/crop-resize-image/`), Konversi Format Gambar (`/guides/convert-image/`), Kompres GIF (`/guides/compress-gif/`). Hasil dicek: skala DXF diukur dengan ezdxf (dinding 9000 mm pada 1:100), MOV→MP4 disalin tanpa encode ulang (ffprobe), HEIC→JPG ukuran piksel sama, GIF 7,8 MB → 634 KB dengan durasi tetap.
+
+## 2026-12-11 — Panduan: 10 panduan konverter PDF (total 43)
+
+- Panduan baru: PDF ke Gambar (`/guides/pdf-to-jpg/`), Ekstrak Gambar dari PDF (`/guides/extract-images-from-pdf/`), PDF ke Excel (`/guides/pdf-to-excel/`), PDF ke PowerPoint (`/guides/pdf-to-powerpoint/`), PowerPoint ke PDF (`/guides/powerpoint-to-pdf/`), Excel ke PDF (`/guides/excel-to-pdf/`), PDF Hemat Tinta (`/guides/pdf-grayscale/`), Kompres Word/PowerPoint/Excel (`/guides/compress-word-powerpoint-excel/`), Markdown ke PDF (`/guides/markdown-to-pdf/`), EPUB & ODT ke PDF (`/guides/epub-to-pdf/`). Hasil tiap tool dicek (dibuka ulang di LibreOffice/pdftotext, total angka dicocokkan).
+
 ## 2026-12-11 — Panduan: 10 panduan PDF (total 33)
 
 - Panduan baru: Pisah PDF (`/guides/split-pdf/`), Watermark PDF (`/guides/watermark-pdf/`), Atur Halaman PDF (`/guides/organize-pdf/`), Nomor Halaman PDF (`/guides/page-numbers/`), Edit PDF (`/guides/edit-pdf/`), Isi Formulir PDF (`/guides/fill-pdf/`), Hemat Kertas (`/guides/pdf-n-up/`), PDF ke PDF/A (`/guides/pdf-to-pdfa/`), Buka Kunci PDF (`/guides/unlock-pdf/`), Sensor PDF (`/guides/redact-pdf/`). Screenshot asli dari build lokal dengan file contoh buatan sendiri; hasil tiap tool dicek (isi file keluaran dibaca ulang).
