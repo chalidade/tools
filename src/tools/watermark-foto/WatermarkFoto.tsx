@@ -32,7 +32,7 @@ export default function WatermarkFoto() {
   const [items, setItems] = useState<Item[]>([])
   const [current, setCurrent] = useState(0)
   const [kind, setKind] = useState<'text' | 'logo'>('text')
-  const [text, setText] = useState('© Toko Saya')
+  const [text, setText] = useState(() => tr('© Toko Saya', '© My Shop'))
   const [logoFile, setLogoFile] = useState<File | null>(null)
   const [logoId, setLogoId] = useState(0)
   const [color, setColor] = useState<'white' | 'black'>('white')
