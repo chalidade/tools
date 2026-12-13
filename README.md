@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-246 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+250 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -154,6 +154,10 @@ Each reader opens the other three formats too.
 - [Make Your Own Quiz](https://lab.covatom.com/kuis/): multiple choice, true/false or short answer (CSV/Excel import, share as a JSON file), big-screen timer, team scores, leaderboard
 - [Bingo Cards & Caller](https://lab.covatom.com/bingo/): 75-ball or own-word bingo cards as a print-ready PDF, plus a non-repeating caller
 - [Sudoku, Crossword & Word Search](https://lab.covatom.com/teka-teki/): sudoku with a unique solution (3 levels), crossword from words and clues, word search; PDF with solutions
+- [Photobooth](https://lab.covatom.com/photobooth/): front/back camera with countdown and screen flash, 1/3/4 shots into a strip or 2×2 grid with coloured frame, event text, date, drawn stickers and the photo editor's looks; PNG or 4R/2R print PDF, full-screen kiosk mode that resets by itself
+- [Voice Changer](https://lab.covatom.com/pengubah-suara/): record or open audio/video; robot (ring modulation), chipmunk/giant (pitch shift that keeps the length, built on Change Speed's time-stretch), echo, radio/phone, cave (Schroeder reverb) and reversed; WAV/MP3/M4A or replace a video's sound
+- [Board Games](https://lab.covatom.com/permainan-papan/): chess with every rule (castling, en passant, promotion, mate/stalemate/draws; move generator checked with perft), draughts with compulsory and multi-captures, animated congklak, snakes and ladders with your own board, tic-tac-toe; two players or a computer opponent
+- [Memory Cards](https://lab.covatom.com/kartu-memori/): match pairs from 4×3 to 6×6 with built-in icons or your own photos, one or two players, moves and time, best scores on this device
 
 **Developer & Design**
 - [QR Code Generator](https://lab.covatom.com/qr-generator/): links, Wi-Fi, WhatsApp, vCard and more, with logo and styles; every code is scanned back to confirm it reads

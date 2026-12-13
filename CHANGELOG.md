@@ -3,6 +3,15 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-13 — Hiburan: kamera, suara & papan
+
+Empat tool baru di kategori Hiburan & Permainan; total sekarang **250 tools**.
+
+- **Photobooth** (`/photobooth/`): kamera depan/belakang dengan hitung mundur dan kilat layar, 1, 3 atau 4 jepretan disusun jadi strip atau kotak 2×2 dengan bingkai berwarna, teks acara, tanggal, stiker gambar sendiri dan filter dari Edit Foto & Preset. Unduh PNG atau PDF cetak 4R/2R (strip sempit dicetak dua kali berdampingan); tanpa kamera bisa dari foto galeri. Mode kios layar penuh kembali ke awal sendiri 15 detik setelah hasil tampil.
+- **Pengubah Suara** (`/pengubah-suara/`): rekam atau buka audio/video lalu jadikan robot, chipmunk, raksasa, gema, radio/telepon, gua atau terbalik; dengarkan langsung, simpan WAV/MP3/M4A atau ganti suara video (MP4, gambar disalin). Chipmunk dan raksasa menggeser nada tanpa mengubah durasi (time-stretch + resample dari Ubah Kecepatan); gema dan gua memakai ekor suara. Dicek di Node: nada 440 Hz jadi 770 Hz dan 299 Hz, durasi tetap.
+- **Permainan Tradisional & Papan** (`/permainan-papan/`): catur beraturan lengkap (rokade, en passant, promosi, skakmat, pat, remis 50 langkah dan bidak kurang; pembangkit langkah dicocokkan dengan angka perft standar sampai kedalaman 4), dam (wajib makan, makan berantai, raja terbang), congklak beranimasi, ular tangga dengan papan yang bisa diatur atau diacak, dan tic-tac-toe; dua pemain di satu perangkat atau lawan komputer. Papan dan bidak digambar sendiri.
+- **Kartu Memori** (`/kartu-memori/`): cocokkan pasangan 4×3 sampai 6×6 dengan 36 ikon bawaan atau foto sendiri (dipangkas persegi di perangkat), satu atau dua pemain, hitung langkah dan waktu, rekor per ukuran tersimpan di perangkat.
+
 ## 2026-12-12 — Hiburan & Permainan: kategori baru dan tujuh game kumpul
 
 Kategori baru **Hiburan & Permainan** (`fun`); Panggilan Palsu dan Hitung Weton pindah ke sana. Tujuh tool baru; total sekarang **246 tools**.
@@ -397,13 +406,11 @@ Satu tool baru; total sekarang **148 tools**.
 
 - **Penghapus Vokal AI** (`/vocal-remover/`): pisahkan vokal dari musik dengan model AI SCNet (Tong dkk., ICASSP 2024; kode dan bobot MIT) yang berjalan di browser lewat ONNX Runtime Web (WebGPU bila ada, WebAssembly bila tidak) di Web Worker. Pilih **Vokal + Instrumental** (minus one karaoke dan acapella; instrumental = lagu dikurangi vokal, jadi tidak ada bagian musik yang hilang) atau **4 stem** (vokal, drum, bass, lainnya), kualitas Cepat (tiap sampel didengar di 2 segmen) atau Teliti (4), pratinjau tiap stem, unduh MP3/WAV. Model 24 MB dibundel (bobot float16, dihitung float32), diunduh sekali lalu tersimpan; `build-model.py` mengekspornya dari checkpoint aslinya. STFT/iSTFT ditulis sendiri (`stft.ts`) dan seluruh pipeline dicek terhadap PyTorch (55–72 dB SNR per stem). HP dibatasi 2 menit sekali proses (1 menit untuk 4 stem), laptop 10/6 menit; lagu yang lebih panjang dipilih bagiannya dengan slider. Menggantikan rencana "Penghapus Vokal" kiri − kanan di ROADMAP, yang hasilnya bergantung pada mixing lagu.
 
-
 ## 2026-11-28 — Hapus objek dari foto
 
 Satu tool baru; total sekarang **147 tools**.
 
 - **Hapus Objek dari Foto** (`/remove-object/`): warnai orang lewat, benda, kabel, tulisan, atau coretan dengan kuas, tekan *Hapus yang ditandai*, dan AI mengisinya dengan latar di sekitarnya. Modelnya MI-GAN (MIT, Picsart AI Research), diekspor ke ONNX (26 MB, `build-model.py`) dan dijalankan ONNX Runtime Web di WebGPU atau WebAssembly; diunduh hanya saat tool dipakai, foto tidak pernah diunggah. Tiap area yang diwarnai diisi di jendela konteks 512 px-nya sendiri (area ± 1,8× ukurannya, jendela yang bertumpuk digabung), lalu dibaurkan kembali dengan tepi lembut, sehingga bagian foto lainnya tetap resolusi penuh (sampai 4096 px). Kuas tandai/hapus tanda dengan ukuran yang bisa diatur, urungkan/ulangi (Ctrl/⌘+Z, Ctrl+Y) untuk coretan maupun hasil, tahan tombol untuk membandingkan dengan foto asli, unduh JPG/PNG. Ditulis jelas bahwa tool ini untuk foto sendiri, bukan untuk menghapus watermark karya orang lain.
-
 
 ## 2026-11-28 — Teks ke suara
 

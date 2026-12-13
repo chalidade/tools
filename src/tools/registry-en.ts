@@ -400,6 +400,30 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'List → Bingo card PDF',
     keywords: ['bingo', 'bingo cards', 'bingo caller', 'print', 'game'],
   },
+  photobooth: {
+    title: 'Photobooth',
+    description: 'Camera with countdown and screen flash: 1, 3 or 4 shots become a strip or grid with a coloured frame, event text, date, stickers and a filter. Download, or a print PDF for 4R/2R, with a full-screen kiosk mode.',
+    formats: 'Camera → Photo strip',
+    keywords: ['photobooth', 'photo booth', 'photo strip', 'selfie', 'frame', 'stickers', 'wedding', 'event', 'kiosk', 'print 4r'],
+  },
+  'pengubah-suara': {
+    title: 'Voice Changer',
+    description: 'Record or open audio/video and turn it into a robot, chipmunk, giant, echo, radio/phone, cave or reversed voice. Listen instantly, save WAV/MP3 or replace a video’s sound.',
+    formats: 'Voice → Effect → WAV/MP3',
+    keywords: ['voice changer', 'robot voice', 'chipmunk', 'echo', 'reverse audio', 'sound effects', 'prank'],
+  },
+  'permainan-papan': {
+    title: 'Board Games: Chess, Draughts, Congklak',
+    description: 'Chess (full rules), draughts, congklak, custom snakes and ladders and tic-tac-toe. Two players on one device or against the computer.',
+    formats: 'Board → Play',
+    keywords: ['chess', 'draughts', 'checkers', 'congklak', 'mancala', 'snakes and ladders', 'tic tac toe', 'board game', 'play the computer'],
+  },
+  'kartu-memori': {
+    title: 'Memory Cards',
+    description: 'Match pairs on grids from 4×3 to 6×6 with built-in icons or your own photos, one or two players, move and time counters, best scores kept on this device.',
+    formats: 'Cards → Pairs',
+    keywords: ['memory game', 'match pairs', 'concentration', 'kids game', 'own photos'],
+  },
   'teka-teki': {
     title: 'Sudoku, Crossword & Word Search',
     description: 'Generate sudoku (three levels), a crossword from your words and clues, and a word search — with solutions, as a PDF.',
