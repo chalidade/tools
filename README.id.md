@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **233 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **237 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -219,6 +219,10 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Kuis Buatan Sendiri | [`/kuis/`](https://lab.covatom.com/id/kuis/) | Soal pilihan ganda, benar-salah, isian (impor CSV/Excel, bagikan sebagai file), timer layar besar, skor tim, papan peringkat. |
 | Kartu Bingo & Pemanggil | [`/bingo/`](https://lab.covatom.com/id/bingo/) | Kartu bingo angka 1–75 atau kata sendiri dalam PDF siap cetak, plus pemanggil angka tanpa pengulangan. |
 | Sudoku, TTS & Cari Kata | [`/teka-teki/`](https://lab.covatom.com/id/teka-teki/) | Sudoku berjawaban tunggal (3 tingkat), teka-teki silang dari kata dan petunjuk, cari kata; PDF dengan solusi. |
+| Photobooth | [`/photobooth/`](https://lab.covatom.com/id/photobooth/) | Kamera depan/belakang dengan hitung mundur dan kilat layar, 1/3/4 jepretan jadi strip atau kotak 2×2 dengan bingkai, teks acara, tanggal, stiker dan filter; PNG atau PDF cetak 4R/2R, mode kios layar penuh. |
+| Pengubah Suara | [`/pengubah-suara/`](https://lab.covatom.com/id/pengubah-suara/) | Rekam atau buka audio/video; robot, chipmunk, raksasa, gema, radio/telepon, gua, terbalik; simpan WAV/MP3/M4A atau ganti suara video. |
+| Permainan Papan | [`/permainan-papan/`](https://lab.covatom.com/id/permainan-papan/) | Catur beraturan lengkap, dam, congklak beranimasi, ular tangga buatan sendiri dan tic-tac-toe; dua pemain atau lawan komputer. |
+| Kartu Memori | [`/kartu-memori/`](https://lab.covatom.com/id/kartu-memori/) | Cocokkan pasangan 4×3 sampai 6×6 dengan ikon bawaan atau fotomu, satu atau dua pemain, langkah, waktu dan rekor. |
 | Thumbnail YouTube Maker | [`/thumbnail-youtube/`](https://lab.covatom.com/id/thumbnail-youtube/) | Editor berlapis 1280 × 720: subjek tanpa latar, teks ber-outline, panah, emoji, JPG di bawah 2 MB. |
 | Bio Link | [`/bio-link/`](https://lab.covatom.com/id/bio-link/) | Halaman link-in-bio yang tersimpan di link-nya sendiri, tanpa akun; file HTML dan QR. |
 | Engagement Rate & Rate Card | [`/engagement-rate/`](https://lab.covatom.com/id/engagement-rate/) | ER per pengikut atau jangkauan, pembanding per ukuran akun, perkiraan tarif endorse. |

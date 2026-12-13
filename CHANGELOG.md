@@ -3,6 +3,15 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-13 — Hiburan: kamera, suara & papan
+
+Empat tool baru di kategori Hiburan & Permainan; total sekarang **237 tools**.
+
+- **Photobooth** (`/photobooth/`): kamera depan/belakang dengan hitung mundur dan kilat layar, 1, 3 atau 4 jepretan disusun jadi strip atau kotak 2×2 dengan bingkai berwarna, teks acara, tanggal, stiker gambar sendiri dan filter dari Edit Foto & Preset. Unduh PNG atau PDF cetak 4R/2R (strip sempit dicetak dua kali berdampingan); tanpa kamera bisa dari foto galeri. Mode kios layar penuh kembali ke awal sendiri 15 detik setelah hasil tampil.
+- **Pengubah Suara** (`/pengubah-suara/`): rekam atau buka audio/video lalu jadikan robot, chipmunk, raksasa, gema, radio/telepon, gua atau terbalik; dengarkan langsung, simpan WAV/MP3/M4A atau ganti suara video (MP4, gambar disalin). Chipmunk dan raksasa menggeser nada tanpa mengubah durasi (time-stretch + resample dari Ubah Kecepatan); gema dan gua memakai ekor suara. Dicek di Node: nada 440 Hz jadi 770 Hz dan 299 Hz, durasi tetap.
+- **Permainan Tradisional & Papan** (`/permainan-papan/`): catur beraturan lengkap (rokade, en passant, promosi, skakmat, pat, remis 50 langkah dan bidak kurang; pembangkit langkah dicocokkan dengan angka perft standar sampai kedalaman 4), dam (wajib makan, makan berantai, raja terbang), congklak beranimasi, ular tangga dengan papan yang bisa diatur atau diacak, dan tic-tac-toe; dua pemain di satu perangkat atau lawan komputer. Papan dan bidak digambar sendiri.
+- **Kartu Memori** (`/kartu-memori/`): cocokkan pasangan 4×3 sampai 6×6 dengan 36 ikon bawaan atau foto sendiri (dipangkas persegi di perangkat), satu atau dua pemain, hitung langkah dan waktu, rekor per ukuran tersimpan di perangkat.
+
 ## 2026-12-12 — Hiburan & Permainan: kategori baru dan tujuh game kumpul
 
 Kategori baru **Hiburan & Permainan** (`fun`); Panggilan Palsu dan Hitung Weton pindah ke sana. Tujuh tool baru; total sekarang **233 tools**.

@@ -939,21 +939,21 @@ ID/EN di satu file data per game, tanpa nama atau aset dari game tertentu.
 
 ## Hari 45o — 2026-12-15 · Hiburan: kamera, suara & papan
 
-- [ ] **Photobooth** (`#/photobooth`): kamera depan/belakang, hitung mundur
+- [x] **Photobooth** (`#/photobooth`): kamera depan/belakang, hitung mundur
   dengan kilat layar, 1/3/4 jepretan disusun jadi strip atau grid dengan
   bingkai, warna, teks acara, tanggal, dan stiker buatan sendiri; filter dari
   Edit Foto & Preset; unduh atau cetak 4R/2R, mode kios layar penuh untuk
   acara (kembali otomatis ke awal).
-- [ ] **Pengubah Suara** (`#/pengubah-suara`): rekam atau buka audio/video →
+- [x] **Pengubah Suara** (`#/pengubah-suara`): rekam atau buka audio/video →
   robot, chipmunk, raksasa, gema, radio/telepon, gua, terbalik; pratinjau
   langsung, simpan MP3/WAV atau ganti audio video. Pakai ulang `TimeStretch`/
   `Resample` dari Ubah Kecepatan dan node Web Audio.
-- [ ] **Permainan Tradisional & Papan** (`#/permainan-papan`): congklak
+- [x] **Permainan Tradisional & Papan** (`#/permainan-papan`): congklak
   (aturan umum Indonesia, animasi biji), ular tangga (papan buatan sendiri),
   catur (aturan lengkap: rokade, en passant, promosi, skak mat/remis), dam,
   dan tic-tac-toe; dua pemain di satu perangkat, lawan komputer sederhana
   bila mudah. Gambar papan dan bidak sendiri.
-- [ ] **Kartu Memori** (`#/kartu-memori`): cocokkan pasangan, ukuran 4×3
+- [x] **Kartu Memori** (`#/kartu-memori`): cocokkan pasangan, ukuran 4×3
   sampai 6×6, gambar ikon bawaan atau foto sendiri, satu atau dua pemain,
   waktu dan jumlah langkah, rekor di perangkat.
 
