@@ -818,12 +818,12 @@ secara berkala (hapus data browser = data hilang), dan ekspor Excel/PDF.
 
 ## Hari 45j — 2026-12-10 · Ucapan & hitung mundur
 
-- [ ] **Hitung Mundur Acara** (`#/hitung-mundur`): acara dengan tanggal dan
+- [x] **Hitung Mundur Acara** (`#/hitung-mundur`): acara dengan tanggal dan
   jam (nikah, ulang tahun, lebaran/Ramadan dari kalender `hijriah`, tahun
   baru), tampilan hari-jam-menit-detik layar penuh, beberapa acara tersimpan
   di perangkat, bagikan sebagai gambar atau link (data acara di parameter
   URL, tanpa server).
-- [ ] **Kartu Ucapan & Undangan Digital** (`#/kartu-ucapan`): templat buatan
+- [x] **Kartu Ucapan & Undangan Digital** (`#/kartu-ucapan`): templat buatan
   sendiri untuk ulang tahun, nikah, lebaran, Natal, tahun baru, dan
   undangan acara (nama, tanggal, tempat, peta sebagai teks/link, foto
   sendiri). Unduh gambar ukuran story/feed atau PDF, plus teks siap tempel ke

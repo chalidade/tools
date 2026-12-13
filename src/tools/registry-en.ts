@@ -1570,6 +1570,18 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Text → PNG',
     keywords: ['quote maker', 'quote card', 'quote image', 'instagram quote', 'story quote'],
   },
+  'hitung-mundur': {
+    title: 'Event Countdown',
+    description: 'Days, hours, minutes and seconds until a wedding, birthday, Eid, Ramadan or New Year. Keep several events on your device, show them full screen, share by link or image.',
+    formats: 'Date → Countdown',
+    keywords: ['countdown', 'event countdown', 'days until', 'how many days left', 'wedding countdown', 'birthday countdown', 'eid countdown', 'ramadan countdown'],
+  },
+  'kartu-ucapan': {
+    title: 'Greeting Card & Invitation Maker',
+    description: 'Make a birthday, wedding, Eid, Christmas, New Year or event invitation card with name, date, place, map and your own photo. Download a story or feed PNG, a PDF, and chat-ready text.',
+    formats: 'Text → PNG / PDF',
+    keywords: ['greeting card maker', 'invitation maker', 'digital invitation', 'birthday card', 'wedding invitation', 'eid card', 'christmas card', 'e-card'],
+  },
   'thumbnail-youtube': {
     title: 'YouTube Thumbnail Maker',
     description: 'A 1280 × 720 thumbnail: background photo, subject photo with its background removed and a white outline, bold outlined text, arrows, circles and emoji you can drag. Check readability at small sizes and the duration badge area; download a JPG under 2 MB.',
