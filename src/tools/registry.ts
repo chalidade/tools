@@ -4,6 +4,7 @@ import { CATEGORIES_EN, TOOLS_EN } from './registry-en'
 import { CITY_PAGES, IMSAKIYAH_PAGES, cityName } from './jadwal-sholat/city-pages'
 import { bridgeText, holidayListText, longWeekendText, YEARS as HOLIDAY_YEARS } from './kalender/holidays'
 import {
+  Hourglass,
   FileOutput,
   Crosshair,
   ZoomIn,
