@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-237 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+250 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -146,6 +146,19 @@ Each reader opens the other three formats too.
 - [Soundboard](https://lab.covatom.com/soundboard/): buttons from recordings or files plus synthesised built-ins (correct, wrong, applause, drumroll, bell, rimshot), once/hold/loop modes, keyboard keys, full screen, saved in IndexedDB
 - [Spectrum Analyzer & Tone Generator](https://lab.covatom.com/spektrum/): live log-frequency spectrum with peak hold and a spectrogram from the mic or a file, dominant pitch; tone/sweep generator, white/pink noise, left/right and polarity tests
 
+**Fun & Games**
+- [Truth or Dare](https://lab.covatom.com/truth-or-dare/): question and dare cards for family, friends, couples and the office; player turns, skip, own cards saved on the device
+- [Word Guess (Heads Up)](https://lab.covatom.com/tebak-kata/): phone on the forehead, tilt down for correct and up to skip (motion sensor, iOS asks permission), 60/90 s timer, categories and own list, full screen with Wake Lock
+- [Werewolf / Mafia Role Dealer](https://lab.covatom.com/bagi-peran/): secret roles on one passed-around phone, narrator guide per night with optional device voice, discussion timer
+- [Dice, Coin & Who Pays?](https://lab.covatom.com/dadu/): d4–d20 dice, coin flip, rock-paper-scissors against the phone, fingers-on-screen and name wheel; unbiased `crypto.getRandomValues`
+- [Make Your Own Quiz](https://lab.covatom.com/kuis/): multiple choice, true/false or short answer (CSV/Excel import, share as a JSON file), big-screen timer, team scores, leaderboard
+- [Bingo Cards & Caller](https://lab.covatom.com/bingo/): 75-ball or own-word bingo cards as a print-ready PDF, plus a non-repeating caller
+- [Sudoku, Crossword & Word Search](https://lab.covatom.com/teka-teki/): sudoku with a unique solution (3 levels), crossword from words and clues, word search; PDF with solutions
+- [Photobooth](https://lab.covatom.com/photobooth/): front/back camera with countdown and screen flash, 1/3/4 shots into a strip or 2×2 grid with coloured frame, event text, date, drawn stickers and the photo editor's looks; PNG or 4R/2R print PDF, full-screen kiosk mode that resets by itself
+- [Voice Changer](https://lab.covatom.com/pengubah-suara/): record or open audio/video; robot (ring modulation), chipmunk/giant (pitch shift that keeps the length, built on Change Speed's time-stretch), echo, radio/phone, cave (Schroeder reverb) and reversed; WAV/MP3/M4A or replace a video's sound
+- [Board Games](https://lab.covatom.com/permainan-papan/): chess with every rule (castling, en passant, promotion, mate/stalemate/draws; move generator checked with perft), draughts with compulsory and multi-captures, animated congklak, snakes and ladders with your own board, tic-tac-toe; two players or a computer opponent
+- [Memory Cards](https://lab.covatom.com/kartu-memori/): match pairs from 4×3 to 6×6 with built-in icons or your own photos, one or two players, moves and time, best scores on this device
+
 **Developer & Design**
 - [QR Code Generator](https://lab.covatom.com/qr-generator/): links, Wi-Fi, WhatsApp, vCard and more, with logo and styles; every code is scanned back to confirm it reads
 - [QR & Barcode Reader](https://lab.covatom.com/qr-reader/): from an image, a pasted screenshot or the camera (QR, Data Matrix, Aztec, PDF417, EAN/UPC, Code 128…)
@@ -172,6 +185,7 @@ Each reader opens the other three formats too.
 - [Date Calculator](https://lab.covatom.com/date-calculator/): exact age, days between dates, working days with bundled Indonesian public holidays, add/subtract time
 - [Prayer Times](https://lab.covatom.com/jadwal-sholat/): daily and monthly times from a bundled city list or GPS, computed from the sun's position (Kemenag angles: Fajr 20°, Isha 18°, Asr 1×, 2-minute margin), printable; no API
 - [Qibla Direction](https://lab.covatom.com/arah-kiblat/): great-circle bearing to the Kaaba plus a live phone compass via `DeviceOrientationEvent` (iOS permission, calibration warning)
+- [Event Countdown](https://lab.covatom.com/hitung-mundur/): days to seconds until a wedding, birthday, Eid, Ramadan or New Year; several events kept on the device, full screen, share by link or image
 - [Hijri ⇄ Gregorian Converter](https://lab.covatom.com/hijriah/): through the browser's `islamic-umalqura` Intl calendar, plus a year of Islamic holidays; notes that official Kemenag dates may differ by a day
 - [Zakat Calculator](https://lab.covatom.com/zakat/): income, wealth, gold/silver and fitrah zakat; nisab from a gold price you enter (nothing fetched), formulas shown
 - [Used Phone/Laptop Check](https://lab.covatom.com/cek-perangkat/): tick through screen (dead pixels), touch, speaker, mic, camera, vibration, sensor and keyboard tests, then copy a summary
@@ -195,6 +209,7 @@ Each reader opens the other three formats too.
 - [Carousel Maker](https://lab.covatom.com/carousel-maker/): text into 1:1 or 4:5 slides with templates, PNG ZIP or PDF
 - [Profile Picture Maker](https://lab.covatom.com/foto-profil/): background removed, new colour/gradient/pattern background, ring and shadow, 1024 px PNG
 - [Quote Card](https://lab.covatom.com/kartu-kutipan/): quotes as story, feed or square cards in four type styles
+- [Greeting Card & Invitation Maker](https://lab.covatom.com/kartu-ucapan/): birthday, wedding, Eid, Christmas, New Year and event cards with name, date, place, map and your own photo; PNG (story/feed), PDF and chat-ready text
 - [YouTube Thumbnail Maker](https://lab.covatom.com/thumbnail-youtube/): layered 1280 × 720 editor with cut-out subject, outlined text, arrows and emoji, JPG under 2 MB
 - [Bio Link](https://lab.covatom.com/bio-link/): link-in-bio page that lives inside its own link, no sign-up; HTML file and QR
 - [Engagement Rate & Rate Card](https://lab.covatom.com/engagement-rate/): ER by followers or reach, size-group benchmark, sponsorship rate estimate

@@ -8,6 +8,34 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 - Paket baru (belum terbit di npm): Cek Bunga Pinjaman (`<loan-interest-checker>`), BBM & Pajak Kendaraan (`<vehicle-cost-calculator>`), Bahan Bangunan (`<building-materials-calculator>`), Dana Darurat & Pensiun (`<emergency-fund-planner>`), Pajak UMKM & PPN (`<small-business-tax-calculator>`), Nilai Rapor (`<report-grade-calculator>`), Kalender Libur (`<holiday-calendar>`), Kalender Cetak (`<printable-calendar>`). Total 161 paket; plugin Pro ter-build dengan 153 tool. API headless dicoba di Node (PDF kalender dibaca ulang dengan pypdf), elemen dicek di halaman uji berbahasa Inggris.
 - Mode bahasa Inggris: tanggal harga BBM tidak lagi "Desember", satuan bahan bangunan jadi "boxes/bags", dan nama bagian awal Nilai Rapor jadi "Daily/assignments, Mid-term, Final exam".
 
+## 2026-12-13 — Hiburan: kamera, suara & papan
+
+Empat tool baru di kategori Hiburan & Permainan; total sekarang **250 tools**.
+
+- **Photobooth** (`/photobooth/`): kamera depan/belakang dengan hitung mundur dan kilat layar, 1, 3 atau 4 jepretan disusun jadi strip atau kotak 2×2 dengan bingkai berwarna, teks acara, tanggal, stiker gambar sendiri dan filter dari Edit Foto & Preset. Unduh PNG atau PDF cetak 4R/2R (strip sempit dicetak dua kali berdampingan); tanpa kamera bisa dari foto galeri. Mode kios layar penuh kembali ke awal sendiri 15 detik setelah hasil tampil.
+- **Pengubah Suara** (`/pengubah-suara/`): rekam atau buka audio/video lalu jadikan robot, chipmunk, raksasa, gema, radio/telepon, gua atau terbalik; dengarkan langsung, simpan WAV/MP3/M4A atau ganti suara video (MP4, gambar disalin). Chipmunk dan raksasa menggeser nada tanpa mengubah durasi (time-stretch + resample dari Ubah Kecepatan); gema dan gua memakai ekor suara. Dicek di Node: nada 440 Hz jadi 770 Hz dan 299 Hz, durasi tetap.
+- **Permainan Tradisional & Papan** (`/permainan-papan/`): catur beraturan lengkap (rokade, en passant, promosi, skakmat, pat, remis 50 langkah dan bidak kurang; pembangkit langkah dicocokkan dengan angka perft standar sampai kedalaman 4), dam (wajib makan, makan berantai, raja terbang), congklak beranimasi, ular tangga dengan papan yang bisa diatur atau diacak, dan tic-tac-toe; dua pemain di satu perangkat atau lawan komputer. Papan dan bidak digambar sendiri.
+- **Kartu Memori** (`/kartu-memori/`): cocokkan pasangan 4×3 sampai 6×6 dengan 36 ikon bawaan atau foto sendiri (dipangkas persegi di perangkat), satu atau dua pemain, hitung langkah dan waktu, rekor per ukuran tersimpan di perangkat.
+
+## 2026-12-12 — Hiburan & Permainan: kategori baru dan tujuh game kumpul
+
+Kategori baru **Hiburan & Permainan** (`fun`); Panggilan Palsu dan Hitung Weton pindah ke sana. Tujuh tool baru; total sekarang **246 tools**.
+
+- **Jujur atau Tantangan** (`/truth-or-dare/`): kartu pertanyaan dan tantangan untuk keluarga, teman, pasangan, dan kantor (semuanya sopan), giliran pemain dengan nama, lewati, dan kartu buatan sendiri yang tersimpan di perangkat.
+- **Tebak Kata di Dahi** (`/tebak-kata/`): HP di dahi, miringkan ke bawah = benar, ke atas = lewati (sensor orientasi; iPhone minta izin; ada tombol sebagai cadangan), timer 60/90 detik, bunyi dan getar, lima kategori kata Indonesia plus daftar kata sendiri, rekap per ronde, layar penuh dan Wake Lock.
+- **Pembagi Peran Werewolf / Mafia** (`/bagi-peran/`): atur jumlah pemain dan peran, HP diedarkan dan tiap orang membuka perannya lalu menutupnya, panduan narator per malam, timer diskusi siang, dan pembacaan opsional lewat suara perangkat.
+- **Dadu, Koin & Siapa yang Bayar?** (`/dadu/`): 1–6 dadu d4–d20, lempar koin, batu-gunting-kertas lawan HP, jari di layar (yang terpilih ditandai) dan roda nama. Acak dari `crypto.getRandomValues` tanpa bias.
+- **Kuis Buatan Sendiri** (`/kuis/`): soal pilihan ganda, benar-salah, atau isian; impor CSV atau Excel, bagikan sebagai file JSON; tampil di layar besar (`Stage`) dengan timer, skor per tim yang diberikan pembawa acara, dan papan peringkat.
+- **Kartu Bingo & Pemanggil** (`/bingo/`): kartu bingo angka 1–75 atau kata sendiri, dua kartu per halaman A4 dalam PDF (jsPDF, dimuat saat dipakai), plus pemanggil angka tanpa pengulangan.
+- **Sudoku, TTS & Cari Kata** (`/teka-teki/`): sudoku berjawaban tunggal (mudah/sedang/sulit), teka-teki silang dari daftar kata + petunjuk, dan cari kata; PDF berisi soal dan halaman solusi. Semua dibangkitkan di browser.
+
+## 2026-12-11 — Ucapan & hitung mundur: hitung mundur acara, kartu ucapan
+
+Dua tool baru; total sekarang **239 tools**.
+
+- **Hitung Mundur Acara** (`/hitung-mundur/`): hari, jam, menit, dan detik menuju acara. Tambah acara sendiri (nama, tanggal, jam) atau pilih yang siap pakai: Tahun Baru, Awal Ramadan, Idulfitri, Iduladha (kalender Umm al-Qura dari tool Hijriah, bisa beda sehari dengan Kemenag), Natal, 17 Agustus. Acara tersimpan di perangkat, tampilan layar penuh (`Stage`), bagikan lewat link (data acara ada di alamat `?n=…&at=…`, tanpa server) atau unduh gambar PNG. Acara yang sudah lewat dihitung mundur sejak kejadian.
+- **Kartu Ucapan & Undangan** (`/kartu-ucapan/`): kartu ulang tahun, nikah, Lebaran, Natal, tahun baru, dan undangan acara dengan bentuk dan huruf digambar sendiri (tanpa aset berhak cipta). Isi nama, pesan, tanggal, jam, tempat, peta (teks/link), dan foto sendiri (bulat); ukuran story 9:16 atau feed 4:5, warna bisa diubah. Unduh PNG atau PDF, plus salin teks siap tempel ke WhatsApp.
+
 ## 2026-12-12 — Perbaikan kecil: nama file, teks, durasi rekaman layar
 
 - Nama file hasil di halaman Inggris kini berbahasa Inggris (`-images.zip`, `-grayscale.pdf`, `-black-white.pdf`, `-redacted.pdf`, `-music.mp4`, `kept-photos.zip`, `book.pdf`).
@@ -56,6 +84,13 @@ Tiga tool baru, tampilan bulan di Kalender, dan satu halaman varian; total sekar
 
 - Panduan baru: Perekam Suara (`/guides/voice-recorder/`), Teks ke Suara (`/guides/text-to-speech/`), Kompres Audio (`/guides/compress-audio/`), Scan Dokumen (`/guides/document-scanner/`), OCR Foto ke Teks (`/guides/photo-to-text-ocr/`), Potong Video untuk Status WA (`/guides/split-video-whatsapp-status/`), Kolase Foto (`/guides/photo-collage/`), Foto ke Video (`/guides/photos-to-video/`), Grid & Carousel Instagram (`/guides/split-photo-instagram-grid/`), Watermark Foto Massal (`/guides/bulk-watermark-photos/`). Hasil dicek: WAV 30,3 MB → MP3 1,4 MB (ffprobe), video 1:15 → 3 bagian 25 detik 9,2 MB H.264 720×1280, PDF scan terbaca, hasil watermark tanpa EXIF.
 - Watermark Foto Massal: teks bawaan di halaman bahasa Inggris sekarang "© My Shop" (sebelumnya selalu "© Toko Saya").
+
+## 2026-12-11 — Ucapan & hitung mundur: hitung mundur acara, kartu ucapan
+
+Dua tool baru; total sekarang **226 tools**.
+
+- **Hitung Mundur Acara** (`/hitung-mundur/`): hari, jam, menit, dan detik menuju acara. Tambah acara sendiri (nama, tanggal, jam) atau pilih yang siap pakai: Tahun Baru, Awal Ramadan, Idulfitri, Iduladha (kalender Umm al-Qura dari tool Hijriah, bisa beda sehari dengan Kemenag), Natal, 17 Agustus. Acara tersimpan di perangkat, tampilan layar penuh (`Stage`), bagikan lewat link (data acara ada di alamat `?n=…&at=…`, tanpa server) atau unduh gambar PNG. Acara yang sudah lewat dihitung mundur sejak kejadian.
+- **Kartu Ucapan & Undangan** (`/kartu-ucapan/`): kartu ulang tahun, nikah, Lebaran, Natal, tahun baru, dan undangan acara dengan bentuk dan huruf digambar sendiri (tanpa aset berhak cipta). Isi nama, pesan, tanggal, jam, tempat, peta (teks/link), dan foto sendiri (bulat); ukuran story 9:16 atau feed 4:5, warna bisa diubah. Unduh PNG atau PDF, plus salin teks siap tempel ke WhatsApp.
 
 ## 2026-12-11 — Panduan: 10 panduan video & audio (total 63)
 
@@ -377,13 +412,11 @@ Satu tool baru; total sekarang **148 tools**.
 
 - **Penghapus Vokal AI** (`/vocal-remover/`): pisahkan vokal dari musik dengan model AI SCNet (Tong dkk., ICASSP 2024; kode dan bobot MIT) yang berjalan di browser lewat ONNX Runtime Web (WebGPU bila ada, WebAssembly bila tidak) di Web Worker. Pilih **Vokal + Instrumental** (minus one karaoke dan acapella; instrumental = lagu dikurangi vokal, jadi tidak ada bagian musik yang hilang) atau **4 stem** (vokal, drum, bass, lainnya), kualitas Cepat (tiap sampel didengar di 2 segmen) atau Teliti (4), pratinjau tiap stem, unduh MP3/WAV. Model 24 MB dibundel (bobot float16, dihitung float32), diunduh sekali lalu tersimpan; `build-model.py` mengekspornya dari checkpoint aslinya. STFT/iSTFT ditulis sendiri (`stft.ts`) dan seluruh pipeline dicek terhadap PyTorch (55–72 dB SNR per stem). HP dibatasi 2 menit sekali proses (1 menit untuk 4 stem), laptop 10/6 menit; lagu yang lebih panjang dipilih bagiannya dengan slider. Menggantikan rencana "Penghapus Vokal" kiri − kanan di ROADMAP, yang hasilnya bergantung pada mixing lagu.
 
-
 ## 2026-11-28 — Hapus objek dari foto
 
 Satu tool baru; total sekarang **147 tools**.
 
 - **Hapus Objek dari Foto** (`/remove-object/`): warnai orang lewat, benda, kabel, tulisan, atau coretan dengan kuas, tekan *Hapus yang ditandai*, dan AI mengisinya dengan latar di sekitarnya. Modelnya MI-GAN (MIT, Picsart AI Research), diekspor ke ONNX (26 MB, `build-model.py`) dan dijalankan ONNX Runtime Web di WebGPU atau WebAssembly; diunduh hanya saat tool dipakai, foto tidak pernah diunggah. Tiap area yang diwarnai diisi di jendela konteks 512 px-nya sendiri (area ± 1,8× ukurannya, jendela yang bertumpuk digabung), lalu dibaurkan kembali dengan tepi lembut, sehingga bagian foto lainnya tetap resolusi penuh (sampai 4096 px). Kuas tandai/hapus tanda dengan ukuran yang bisa diatur, urungkan/ulangi (Ctrl/⌘+Z, Ctrl+Y) untuk coretan maupun hasil, tahan tombol untuk membandingkan dengan foto asli, unduh JPG/PNG. Ditulis jelas bahwa tool ini untuk foto sendiri, bukan untuk menghapus watermark karya orang lain.
-
 
 ## 2026-11-28 — Teks ke suara
 
