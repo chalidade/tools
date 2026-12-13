@@ -124,7 +124,7 @@ export default function AddMusic() {
 
   const busy = job !== null
   const hasSound = !!video.info.audio
-  const name = `${video.file.name.replace(/\.[^.]+$/, '')}-musik.mp4`
+  const name = `${video.file.name.replace(/\.[^.]+$/, '')}-${t('musik', 'music')}.mp4`
   const percent = (v: number) => `${Math.round(v * 100)}%`
 
   return (

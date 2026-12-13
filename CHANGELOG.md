@@ -3,6 +3,12 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-12 — Perbaikan kecil: nama file, teks, durasi rekaman layar
+
+- Nama file hasil di halaman Inggris kini berbahasa Inggris (`-images.zip`, `-grayscale.pdf`, `-black-white.pdf`, `-redacted.pdf`, `-music.mp4`, `kept-photos.zip`, `book.pdf`).
+- Ubah Nada: nama file `lagu_-2.mp3`, bukan `lagu--2.mp3`.
+- Rekam Layar: unduhan .webm di-remux (tanpa encode ulang) sehingga durasinya tersimpan dan bisa digeser di pemutar lain.
+- Hasil kompres yang malah lebih besar tidak lagi ditampilkan dengan warna lime; ukuran di Kompres Office memakai satu desimal seperti kartu hasil; "1 page" dan "frames" dalam bahasa Inggris.
 ## 2026-12-12 — Tool dasar: acak, papan klip, roda putar, Romawi & ukuran, waterpass & desibel
 
 Tiga tool baru, dua tab baru di tool lama, dan delapan halaman varian; total sekarang **237 tools**.

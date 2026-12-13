@@ -127,7 +127,7 @@ export default function CompressGif() {
         <SizeResult before={file.size} after={result.blob.size}>
           <p className="text-xs text-muted-foreground">
             {result.width}×{result.height} · {result.frames}
-            {result.frames !== result.sourceFrames ? ` ${t('dari', 'of')} ${result.sourceFrames}` : ''} frame · {opts.colors} {t('warna', 'colours')}
+            {result.frames !== result.sourceFrames ? ` ${t('dari', 'of')} ${result.sourceFrames}` : ''} {t('frame', 'frames')} · {opts.colors} {t('warna', 'colours')}
             {result.blob.size >= file.size ? ' — ' + t('belum lebih kecil; coba lebar lebih kecil atau warna lebih sedikit.', 'not smaller yet; try a smaller width or fewer colours.') : ''}
           </p>
           {result.blob.size < file.size && (
