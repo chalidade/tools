@@ -124,7 +124,7 @@ export default function PdfGrayscale() {
 
           {phase.kind === 'done' && (
             <SizeResult before={file.size} after={phase.blob.size}>
-              <Button onClick={() => downloadBlob(phase.blob, withExtension(file.name, mode === 'bw' ? '-hitam-putih.pdf' : '-abu-abu.pdf'))}>
+              <Button onClick={() => downloadBlob(phase.blob, withExtension(file.name, mode === 'bw' ? t('-hitam-putih.pdf', '-black-white.pdf') : t('-abu-abu.pdf', '-grayscale.pdf')))}>
                 <Download />
                 {t('Unduh PDF', 'Download PDF')}
               </Button>
