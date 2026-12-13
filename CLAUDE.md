@@ -23,7 +23,7 @@ picture; the rules that matter when editing:
   clobber each other; values must be JSON. `SyncPanel` is the UI. `SYNC_URL`
   in `src/lib/sync/config.ts` is empty until the owner deploys the Worker
   (see `workers/sync/README.md`); then the panel offers sync. Users so far:
-  `papan-tugas`, `kalender-konten` (planned: catatan-keuangan, utang-piutang, kas).
+  `papan-tugas`, `kalender-konten`, `kalender`, `todo`, `papan-klip` (planned: catatan-keuangan, utang-piutang, kas).
 - **One tool = one folder** `src/tools/<slug>/` with a default-exported
   component, registered once in `src/tools/registry.ts` (lazy-loaded) with a
   `category` and search `keywords` (`src/tools/search.ts` matches word prefixes). When a
@@ -201,6 +201,16 @@ picture; the rules that matter when editing:
   kartu-medis, hpl) are left out of `TOOLS` inside the app (`isPlayApp()` in
   `src/lib/platform.ts`: TWA referrer, kept in sessionStorage), because Play
   requires an organization account for medical features.
+- **Everyday tools:** clocks, alarms, timers and reminders (`jam`,
+  `stopwatch`, `pomodoro`, `todo`) share `src/lib/alarm.ts` (tones, ringing
+  until stopped, notifications, Wake Lock, `useNow`); they count from
+  `Date.now()`, never from interval ticks, and say that the page must stay
+  open. Camera tools (`kamera`, `kaca-pembesar`) open streams through
+  `src/lib/camera.ts`; torch control (`senter`, `sos`) is `src/lib/torch.ts`.
+  Random picks reuse `randomInt` from `undian/draw.ts`. `undian`,
+  `unit-converter` and `tasbih` are registered through a `Page.tsx` that adds
+  site-only tabs/landings (wheel & groups, Roman & sizes, multi-counter) while
+  their packages keep importing the original component.
 - **Full screen:** `src/components/tool/Stage.tsx` (`useStage`, `Stage`,
   `StageButton`) — Fullscreen API plus a landscape orientation lock, falling
   back to a fixed overlay where element full screen does not exist (iPhone).
