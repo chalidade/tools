@@ -244,3 +244,22 @@ export async function toMp4(
     onStart,
   })
 }
+
+/**
+ * MediaRecorder writes WebM as it goes, so the file has no duration and other
+ * players show no length or can't seek. Remuxing it (packets copied, nothing
+ * re-encoded) writes the duration and cues. Falls back to the original.
+ */
+export async function webmWithDuration(recording: Blob) {
+  if (videoExtension(recording.type) !== 'webm') return recording
+  try {
+    return await convertMedia({
+      file: new File([recording], 'rekaman.webm', { type: recording.type }),
+      mimeType: recording.type.split(';')[0] || 'video/webm',
+      format: (mb) => new mb.WebMOutputFormat(),
+      onProgress: () => {},
+    })
+  } catch {
+    return recording
+  }
+}

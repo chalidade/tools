@@ -14,7 +14,7 @@ Empat tool baru di kategori Hiburan & Permainan; total sekarang **250 tools**.
 
 ## 2026-12-12 — Hiburan & Permainan: kategori baru dan tujuh game kumpul
 
-Kategori baru **Hiburan & Permainan** (`fun`); Panggilan Palsu dan Hitung Weton pindah ke sana. Tujuh tool baru; total sekarang **233 tools**.
+Kategori baru **Hiburan & Permainan** (`fun`); Panggilan Palsu dan Hitung Weton pindah ke sana. Tujuh tool baru; total sekarang **246 tools**.
 
 - **Jujur atau Tantangan** (`/truth-or-dare/`): kartu pertanyaan dan tantangan untuk keluarga, teman, pasangan, dan kantor (semuanya sopan), giliran pemain dengan nama, lewati, dan kartu buatan sendiri yang tersimpan di perangkat.
 - **Tebak Kata di Dahi** (`/tebak-kata/`): HP di dahi, miringkan ke bawah = benar, ke atas = lewati (sensor orientasi; iPhone minta izin; ada tombol sebagai cadangan), timer 60/90 detik, bunyi dan getar, lima kategori kata Indonesia plus daftar kata sendiri, rekap per ronde, layar penuh dan Wake Lock.
@@ -24,7 +24,19 @@ Kategori baru **Hiburan & Permainan** (`fun`); Panggilan Palsu dan Hitung Weton 
 - **Kartu Bingo & Pemanggil** (`/bingo/`): kartu bingo angka 1–75 atau kata sendiri, dua kartu per halaman A4 dalam PDF (jsPDF, dimuat saat dipakai), plus pemanggil angka tanpa pengulangan.
 - **Sudoku, TTS & Cari Kata** (`/teka-teki/`): sudoku berjawaban tunggal (mudah/sedang/sulit), teka-teki silang dari daftar kata + petunjuk, dan cari kata; PDF berisi soal dan halaman solusi. Semua dibangkitkan di browser.
 
+## 2026-12-11 — Ucapan & hitung mundur: hitung mundur acara, kartu ucapan
 
+Dua tool baru; total sekarang **239 tools**.
+
+- **Hitung Mundur Acara** (`/hitung-mundur/`): hari, jam, menit, dan detik menuju acara. Tambah acara sendiri (nama, tanggal, jam) atau pilih yang siap pakai: Tahun Baru, Awal Ramadan, Idulfitri, Iduladha (kalender Umm al-Qura dari tool Hijriah, bisa beda sehari dengan Kemenag), Natal, 17 Agustus. Acara tersimpan di perangkat, tampilan layar penuh (`Stage`), bagikan lewat link (data acara ada di alamat `?n=…&at=…`, tanpa server) atau unduh gambar PNG. Acara yang sudah lewat dihitung mundur sejak kejadian.
+- **Kartu Ucapan & Undangan** (`/kartu-ucapan/`): kartu ulang tahun, nikah, Lebaran, Natal, tahun baru, dan undangan acara dengan bentuk dan huruf digambar sendiri (tanpa aset berhak cipta). Isi nama, pesan, tanggal, jam, tempat, peta (teks/link), dan foto sendiri (bulat); ukuran story 9:16 atau feed 4:5, warna bisa diubah. Unduh PNG atau PDF, plus salin teks siap tempel ke WhatsApp.
+
+## 2026-12-12 — Perbaikan kecil: nama file, teks, durasi rekaman layar
+
+- Nama file hasil di halaman Inggris kini berbahasa Inggris (`-images.zip`, `-grayscale.pdf`, `-black-white.pdf`, `-redacted.pdf`, `-music.mp4`, `kept-photos.zip`, `book.pdf`).
+- Ubah Nada: nama file `lagu_-2.mp3`, bukan `lagu--2.mp3`.
+- Rekam Layar: unduhan .webm di-remux (tanpa encode ulang) sehingga durasinya tersimpan dan bisa digeser di pemutar lain.
+- Hasil kompres yang malah lebih besar tidak lagi ditampilkan dengan warna lime; ukuran di Kompres Office memakai satu desimal seperti kartu hasil; "1 page" dan "frames" dalam bahasa Inggris.
 ## 2026-12-12 — Tool dasar: acak, papan klip, roda putar, Romawi & ukuran, waterpass & desibel
 
 Tiga tool baru, dua tab baru di tool lama, dan delapan halaman varian; total sekarang **237 tools**.
@@ -394,13 +406,11 @@ Satu tool baru; total sekarang **148 tools**.
 
 - **Penghapus Vokal AI** (`/vocal-remover/`): pisahkan vokal dari musik dengan model AI SCNet (Tong dkk., ICASSP 2024; kode dan bobot MIT) yang berjalan di browser lewat ONNX Runtime Web (WebGPU bila ada, WebAssembly bila tidak) di Web Worker. Pilih **Vokal + Instrumental** (minus one karaoke dan acapella; instrumental = lagu dikurangi vokal, jadi tidak ada bagian musik yang hilang) atau **4 stem** (vokal, drum, bass, lainnya), kualitas Cepat (tiap sampel didengar di 2 segmen) atau Teliti (4), pratinjau tiap stem, unduh MP3/WAV. Model 24 MB dibundel (bobot float16, dihitung float32), diunduh sekali lalu tersimpan; `build-model.py` mengekspornya dari checkpoint aslinya. STFT/iSTFT ditulis sendiri (`stft.ts`) dan seluruh pipeline dicek terhadap PyTorch (55–72 dB SNR per stem). HP dibatasi 2 menit sekali proses (1 menit untuk 4 stem), laptop 10/6 menit; lagu yang lebih panjang dipilih bagiannya dengan slider. Menggantikan rencana "Penghapus Vokal" kiri − kanan di ROADMAP, yang hasilnya bergantung pada mixing lagu.
 
-
 ## 2026-11-28 — Hapus objek dari foto
 
 Satu tool baru; total sekarang **147 tools**.
 
 - **Hapus Objek dari Foto** (`/remove-object/`): warnai orang lewat, benda, kabel, tulisan, atau coretan dengan kuas, tekan *Hapus yang ditandai*, dan AI mengisinya dengan latar di sekitarnya. Modelnya MI-GAN (MIT, Picsart AI Research), diekspor ke ONNX (26 MB, `build-model.py`) dan dijalankan ONNX Runtime Web di WebGPU atau WebAssembly; diunduh hanya saat tool dipakai, foto tidak pernah diunggah. Tiap area yang diwarnai diisi di jendela konteks 512 px-nya sendiri (area ± 1,8× ukurannya, jendela yang bertumpuk digabung), lalu dibaurkan kembali dengan tepi lembut, sehingga bagian foto lainnya tetap resolusi penuh (sampai 4096 px). Kuas tandai/hapus tanda dengan ukuran yang bisa diatur, urungkan/ulangi (Ctrl/⌘+Z, Ctrl+Y) untuk coretan maupun hasil, tahan tombol untuk membandingkan dengan foto asli, unduh JPG/PNG. Ditulis jelas bahwa tool ini untuk foto sendiri, bukan untuk menghapus watermark karya orang lain.
-
 
 ## 2026-11-28 — Teks ke suara
 

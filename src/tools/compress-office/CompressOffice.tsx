@@ -15,7 +15,7 @@ const LEVEL_OPTIONS: { value: Level; label: readonly [string, string]; hint: rea
   { value: 'strong', label: ['Kuat', 'Strong'], hint: ['Paling kecil, untuk dikirim lewat email/WA (maks 1100 px).', 'Smallest, for email/WhatsApp (1100 px max).'] },
 ]
 
-const formatSize = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(2)} MB`)
+const formatSize = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`)
 
 export default function CompressOffice() {
   const t = useT()
