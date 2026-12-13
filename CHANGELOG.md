@@ -8,6 +8,13 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 - Paket baru (belum terbit di npm): Cek Bunga Pinjaman (`<loan-interest-checker>`), BBM & Pajak Kendaraan (`<vehicle-cost-calculator>`), Bahan Bangunan (`<building-materials-calculator>`), Dana Darurat & Pensiun (`<emergency-fund-planner>`), Pajak UMKM & PPN (`<small-business-tax-calculator>`), Nilai Rapor (`<report-grade-calculator>`), Kalender Libur (`<holiday-calendar>`), Kalender Cetak (`<printable-calendar>`). Total 161 paket; plugin Pro ter-build dengan 153 tool. API headless dicoba di Node (PDF kalender dibaca ulang dengan pypdf), elemen dicek di halaman uji berbahasa Inggris.
 - Mode bahasa Inggris: tanggal harga BBM tidak lagi "Desember", satuan bahan bangunan jadi "boxes/bags", dan nama bagian awal Nilai Rapor jadi "Daily/assignments, Mid-term, Final exam".
 
+## 2026-12-12 — Perbaikan kecil: nama file, teks, durasi rekaman layar
+
+- Nama file hasil di halaman Inggris kini berbahasa Inggris (`-images.zip`, `-grayscale.pdf`, `-black-white.pdf`, `-redacted.pdf`, `-music.mp4`, `kept-photos.zip`, `book.pdf`).
+- Ubah Nada: nama file `lagu_-2.mp3`, bukan `lagu--2.mp3`.
+- Rekam Layar: unduhan .webm di-remux (tanpa encode ulang) sehingga durasinya tersimpan dan bisa digeser di pemutar lain.
+- Hasil kompres yang malah lebih besar tidak lagi ditampilkan dengan warna lime; ukuran di Kompres Office memakai satu desimal seperti kartu hasil; "1 page" dan "frames" dalam bahasa Inggris.
+
 ## 2026-12-12 — Tool dasar: acak, papan klip, roda putar, Romawi & ukuran, waterpass & desibel
 
 Tiga tool baru, dua tab baru di tool lama, dan delapan halaman varian; total sekarang **237 tools**.

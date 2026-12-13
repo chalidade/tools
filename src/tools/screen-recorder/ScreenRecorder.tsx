@@ -17,6 +17,7 @@ import {
   saveScreenRecording,
   toMp4,
   videoExtension,
+  webmWithDuration,
   type Capture,
   type CaptureWarning,
   type RecordingResult,
@@ -549,7 +550,7 @@ function RecordingCard({
           {recording.width ? ` · ${recording.width}×${recording.height}` : ''} · {ext.toUpperCase()}
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <Button size="sm" variant="outline" onClick={() => downloadBlob(recording.blob, `${file}.${ext}`)}>
+          <Button size="sm" variant="outline" onClick={async () => downloadBlob(await webmWithDuration(recording.blob), `${file}.${ext}`)}>
             <Download className="size-4" /> {t('Unduh', 'Download')} .{ext}
           </Button>
           {hasWebCodecs() && ext !== 'mp4' && (

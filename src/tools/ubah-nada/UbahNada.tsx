@@ -134,7 +134,7 @@ export default function UbahNada() {
     const busy = job !== null
     const ext = AUDIO_OUTPUTS[out].ext
     const words = { major: t('mayor', 'major'), minor: 'minor' }
-    const name = `${file.name.replace(/\.[^.]+$/, '')}-${semitones > 0 ? '+' : ''}${semitones}.${ext}`
+    const name = `${file.name.replace(/\.[^.]+$/, '')}_${semitones > 0 ? '+' : ''}${semitones}.${ext}`
     const stale = !preview || preview.semitones !== semitones
 
     return (
