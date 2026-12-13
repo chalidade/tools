@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-224 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+237 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -167,7 +167,7 @@ Each reader opens the other three formats too.
 - [Document Vault](https://lab.covatom.com/brankas/): keep ID, KK, BPJS and policy photos/PDFs in this browser (IndexedDB), encrypted per file with AES-256-GCM (PBKDF2-SHA-256 600k iterations, fresh IV each), auto-locks when the tab is hidden, encrypted backup/restore as one file; forgotten passwords cannot be recovered
 - [Password Generator](https://lab.covatom.com/password-generator/): random passwords and Indonesian/English passphrases from `crypto.getRandomValues`, plus a strength check with estimated guessing time
 - [Word Counter](https://lab.covatom.com/word-counter/): words, characters, sentences, paragraphs, reading/speaking time and per-platform character limits
-- [Unit Converter](https://lab.covatom.com/unit-converter/): length, weight (ons, quintal), area (hectare, are, tumbak), volume, temperature, speed and data
+- [Unit Converter](https://lab.covatom.com/unit-converter/): length, weight (ons, quintal), area (hectare, are, tumbak), volume, temperature, speed and data, plus Roman numerals (1–3999, non-standard forms flagged, dates) and shoe/clothing sizes (EU, US, UK, foot length, chest/waist)
 - [Printable Calendar](https://lab.covatom.com/kalender-cetak/): full-year or monthly vector PDF (A4/A3, portrait/landscape), national holidays and joint leave from the SKB (2027 included), optional Hijri days and Javanese pasaran, your own logo in the header
 - [Date Calculator](https://lab.covatom.com/date-calculator/): exact age, days between dates, working days with bundled Indonesian public holidays, add/subtract time
 - [Prayer Times](https://lab.covatom.com/jadwal-sholat/): daily and monthly times from a bundled city list or GPS, computed from the sun's position (Kemenag angles: Fajr 20°, Isha 18°, Asr 1×, 2-minute margin), printable; no API
@@ -222,7 +222,21 @@ Each reader opens the other three formats too.
 - [NIK Checker](https://lab.covatom.com/cek-nik/): reads the 16-digit NIK layout (province, regency, district from a bundled 2025 region table, birth date, sex = day + 40 for women); format only, nothing stored or sent
 - [Savings & Investment Calculator](https://lab.covatom.com/tabungan/): compound interest on a deposit (compounding frequency, optional 20% interest tax), regular monthly saving, monthly amount for a target, SVG growth chart and year table
 - [Bill Split](https://lab.covatom.com/patungan/): split a group bill per item or equally, tax and service shared proportionally, exact rounding (largest remainder), summary for WhatsApp
-- [Random Draw & Arisan](https://lab.covatom.com/undian/): unbiased `crypto.getRandomValues` name draw with a short animation, arisan mode that excludes earlier winners until everyone has had a turn, history in localStorage
+- [Random Draw & Arisan](https://lab.covatom.com/undian/): unbiased `crypto.getRandomValues` name draw with a short animation, arisan mode that excludes earlier winners until everyone has had a turn, history in localStorage; a spin wheel (winner drawn first, then the wheel animates to it) and a balanced random team maker
+- [Calendar & Holidays](https://lab.covatom.com/kalender/): month view with Hijri dates, pasaran, week numbers and your own events (yearly repeats, .ics import/export, synced), plus the holiday list and long weekends
+- [Clock & Alarm](https://lab.covatom.com/jam/): digital/analog clock, full-screen night mode, alarms with repeat days and snooze, world clock
+- [Stopwatch & Timer](https://lab.covatom.com/stopwatch/): laps with best/worst, several countdown timers at once, wall-clock based so a background tab stays accurate
+- [Pomodoro](https://lab.covatom.com/pomodoro/): focus/break cycles, auto start, sounds, 7-day focus chart
+- [To-Do List](https://lab.covatom.com/todo/): quick add ("tomorrow 09:00 #work !!"), due dates, reminders, repeats, subtasks, lists, encrypted sync
+- [Ruler & Protractor](https://lab.covatom.com/penggaris/): on-screen ruler calibrated with a bank card, protractor with draggable arms over the camera
+- [Flashlight](https://lab.covatom.com/senter/): camera torch where the browser allows it, screen light with colour temperature, strobe
+- [Volume Booster](https://lab.covatom.com/volume-booster/): louder audio/video with a limiter, bass, 10-band EQ and LUFS targets (−14/−16/−23), saved as MP3/AAC/WAV or MP4
+- [Camera & Mirror](https://lab.covatom.com/kamera/): photo and video with timer, burst, grid, filters; mirror and webcam test pages; send shots to the editors
+- [Magnifier](https://lab.covatom.com/kaca-pembesar/): camera zoom (optical first, then digital), freeze frame, torch, high-contrast looks
+- [Music & Video Player](https://lab.covatom.com/pemutar/): playlist from files or a folder, subtitles (SRT/VTT), speed, A–B loop, picture-in-picture
+- [Random Number & Picker](https://lab.covatom.com/acak/): numbers with or without repeats, pick or shuffle a list, yes/no, coin and dice
+- [Clipboard Snippets](https://lab.covatom.com/papan-klip/): saved text with one-tap copy, groups, search, `{{placeholders}}` asked on copy, encrypted sync
+- [Spirit Level & Decibel Meter](https://lab.covatom.com/waterpass/): bubble and edge level from the motion sensors with calibration; dB(A) meter from the microphone (A-weighting filter, Leq, min/max)
 - [Islamic Inheritance Calculator](https://lab.covatom.com/kalkulator-waris/): faraid shares for every heir, who is excluded, 'aul and radd, rupiah per person
 - [Take-Home Pay Calculator](https://lab.covatom.com/gaji-bersih/): gross to net salary with PPh 21 (Article 17 brackets, PTKP), BPJS health, JHT and pension; rates in one source file
 - [Electricity Token Calculator](https://lab.covatom.com/token-listrik/): PLN prepaid amount to estimated kWh by tariff class after PPJ, admin fee and VAT, with days left from daily use; tariffs in one source file
