@@ -1,7 +1,7 @@
 # Paket: tools yang bisa dipasang di situs lain
 
 Setiap folder di sini adalah satu tool yang dikemas sebagai paket npm, supaya
-orang lain bisa memasangnya di website mereka. Semua 153 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
+orang lain bisa memasangnya di website mereka. Semua 161 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
 
 | Paket | Elemen | Status |
 | --- | --- | --- |
@@ -9,11 +9,14 @@ orang lain bisa memasangnya di website mereka. Semua 153 tool di bawah sudah pun
 | [`@chalidade/arah-kiblat`](./arah-kiblat) | `<qibla-direction>` | siap terbit (0.1.0) |
 | [`@chalidade/arw-to-jpg`](./arw-to-jpg) | `<raw-to-jpg>` | siap terbit (0.1.0) |
 | [`@chalidade/audio-recorder`](./audio-recorder) | `<audio-recorder>` | terbit (0.1.0) |
+| [`@chalidade/bahan-bangunan`](./bahan-bangunan) | `<building-materials-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/barcode`](./barcode) | `<barcode-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/batch-rename`](./batch-rename) | `<batch-rename>` | siap terbit (0.1.0) |
+| [`@chalidade/bbm-kendaraan`](./bbm-kendaraan) | `<vehicle-cost-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/bmi`](./bmi) | `<bmi-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/bpm-key`](./bpm-key) | `<bpm-key>` | siap terbit (0.1.0) |
 | [`@chalidade/brankas`](./brankas) | `<file-vault>` | siap terbit (0.1.0) |
+| [`@chalidade/bunga-pinjaman`](./bunga-pinjaman) | `<loan-interest-checker>` | siap terbit (0.1.0) |
 | [`@chalidade/calculator`](./calculator) | `<basic-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/cek-nik`](./cek-nik) | `<nik-checker>` | siap terbit (0.1.0) |
 | [`@chalidade/cek-perangkat`](./cek-perangkat) | `<device-test>` | siap terbit (0.1.0) |
@@ -35,6 +38,7 @@ orang lain bisa memasangnya di website mereka. Semua 153 tool di bawah sudah pun
 | [`@chalidade/crop-resize-image`](./crop-resize-image) | `<crop-resize-image>` | siap terbit (0.1.0) |
 | [`@chalidade/csv-json`](./csv-json) | `<csv-json>` | siap terbit (0.1.0) |
 | [`@chalidade/cv`](./cv) | `<cv-builder>` | siap terbit (0.1.0) |
+| [`@chalidade/dana-darurat`](./dana-darurat) | `<emergency-fund-planner>` | siap terbit (0.1.0) |
 | [`@chalidade/date-calculator`](./date-calculator) | `<date-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/denoise`](./denoise) | `<audio-denoise>` | kit saja |
 | [`@chalidade/doc-to-pdf`](./doc-to-pdf) | `<doc-to-pdf>` | siap terbit (0.1.0) |
@@ -68,6 +72,8 @@ orang lain bisa memasangnya di website mereka. Semua 153 tool di bawah sudah pun
 | [`@chalidade/json-beautify`](./json-beautify) | `<json-beautify>` | siap terbit (0.1.0) |
 | [`@chalidade/json-minify`](./json-minify) | `<json-minify>` | siap terbit (0.1.0) |
 | [`@chalidade/json-xml`](./json-xml) | `<json-xml>` | siap terbit (0.1.0) |
+| [`@chalidade/kalender`](./kalender) | `<holiday-calendar>` | siap terbit (0.1.0) |
+| [`@chalidade/kalender-cetak`](./kalender-cetak) | `<printable-calendar>` | siap terbit (0.1.0) |
 | [`@chalidade/kalkulator-waris`](./kalkulator-waris) | `<inheritance-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/kolase`](./kolase) | `<photo-collage>` | siap terbit (0.1.0) |
 | [`@chalidade/kontras-warna`](./kontras-warna) | `<contrast-checker>` | siap terbit (0.1.0) |
@@ -84,10 +90,12 @@ orang lain bisa memasangnya di website mereka. Semua 153 tool di bawah sudah pun
 | [`@chalidade/metronome`](./metronome) | `<web-metronome>` | terbit (0.1.0) |
 | [`@chalidade/minify`](./minify) | `<code-minifier>` | siap terbit (0.1.0) |
 | [`@chalidade/mockup`](./mockup) | `<screenshot-mockup>` | siap terbit (0.1.0) |
+| [`@chalidade/nilai-rapor`](./nilai-rapor) | `<report-grade-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/notes`](./notes) | `<markdown-notes>` | siap terbit (0.1.0) |
 | [`@chalidade/ocr`](./ocr) | `<image-to-text>` | kit saja |
 | [`@chalidade/organize-pdf`](./organize-pdf) | `<organize-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/page-numbers`](./page-numbers) | `<page-numbers>` | siap terbit (0.1.0) |
+| [`@chalidade/pajak-umkm`](./pajak-umkm) | `<small-business-tax-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/papan-skor`](./papan-skor) | `<game-scoreboard>` | siap terbit (0.1.0) |
 | [`@chalidade/pas-foto`](./pas-foto) | `<pas-foto>` | siap terbit (0.1.0) |
 | [`@chalidade/password-generator`](./password-generator) | `<password-generator>` | siap terbit (0.1.0) |

@@ -96,8 +96,8 @@ export default function BahanBangunan() {
             <Lines
               rows={[
                 [t('Keramik', 'Tiles'), `${tl.tiles} ${t('keping', 'pcs')}`],
-                [t('Dus', 'Boxes'), `${tl.boxes} dus`],
-                [t('Semen', 'Cement'), `${tl.cementBags} sak`],
+                [t('Dus', 'Boxes'), `${tl.boxes} ${t('dus', 'boxes')}`],
+                [t('Semen', 'Cement'), `${tl.cementBags} ${t('sak', 'bags')}`],
                 [t('Pasir', 'Sand'), m3(tl.sandM3)],
               ]}
             />
@@ -141,12 +141,12 @@ export default function BahanBangunan() {
                 kind === 'bata'
                   ? [
                       [t('Bata merah', 'Bricks'), `${wl.blocks.toLocaleString('id-ID')} ${t('buah', 'pcs')}`],
-                      [t('Semen', 'Cement'), `${wl.cementBags} sak`],
+                      [t('Semen', 'Cement'), `${wl.cementBags} ${t('sak', 'bags')}`],
                       [t('Pasir', 'Sand'), m3(wl.sandM3)],
                     ]
                   : [
                       [t('Hebel 60×20', 'AAC 60×20'), `${wl.blocks} ${t('buah', 'pcs')}`],
-                      [t('Mortar perekat', 'Thin-bed mortar'), `${wl.mortarBags} sak 40 kg`],
+                      [t('Mortar perekat', 'Thin-bed mortar'), `${wl.mortarBags} ${t('sak 40 kg', 'bags of 40 kg')}`],
                     ]
               }
             />
@@ -173,7 +173,7 @@ export default function BahanBangunan() {
             <Lines
               rows={[
                 [t('Luas', 'Area'), `${fmt(pl.area)} m²`],
-                [t('Semen', 'Cement'), `${pl.cementBags} sak`],
+                [t('Semen', 'Cement'), `${pl.cementBags} ${t('sak', 'bags')}`],
                 [t('Pasir', 'Sand'), m3(pl.sandM3)],
               ]}
             />
