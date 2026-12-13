@@ -176,7 +176,7 @@ export default function WatermarkPdf() {
                   )
                 : t(
                     `${status.pages} halaman — watermark dipasang di semua halaman.`,
-                    `${status.pages} pages — the watermark goes on every page.`,
+                    `${status.pages} ${status.pages === 1 ? 'page' : 'pages'} — the watermark goes on every page.`,
                   )}
             </p>
           </div>

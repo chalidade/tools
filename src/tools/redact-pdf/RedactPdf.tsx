@@ -152,7 +152,7 @@ export default function RedactPdf() {
           {phase.kind === 'done' ? (
             <div className="flex flex-col gap-3 rounded-2xl border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm">{t(`${phase.pages} halaman diredaksi.`, `${phase.pages} page(s) redacted.`)}</p>
-              <Button onClick={() => downloadBlob(phase.blob, withExtension(file.name, '-redaksi.pdf'))}>
+              <Button onClick={() => downloadBlob(phase.blob, withExtension(file.name, t('-redaksi.pdf', '-redacted.pdf')))}>
                 <Download />
                 {t('Unduh PDF', 'Download PDF')}
               </Button>

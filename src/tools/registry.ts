@@ -12,7 +12,6 @@ import {
   ListTodo,
   Flashlight,
   TimerReset,
-  Hourglass,
   AlarmClock,
   TrendingUp,
   Sparkles,
