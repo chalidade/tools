@@ -1,0 +1,47 @@
+{
+  "name": "@chalidade/bahan-bangunan",
+  "version": "0.1.0",
+  "description": "Building materials estimator: tiles and tile adhesive, wall paint, red brick or AAC block walls with mortar, and plaster per room, with a waste reserve: a drop-in <building-materials-calculator> element plus a headless API.",
+  "keywords": [
+    "web component",
+    "custom element"
+  ],
+  "license": "AGPL-3.0-only",
+  "author": "Chalid Ade Rahman",
+  "homepage": "https://lab.covatom.com/bahan-bangunan/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chalidade/tools.git",
+    "directory": "packages/bahan-bangunan"
+  },
+  "bugs": "https://github.com/chalidade/tools/issues",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "jsdelivr": "./dist/element.js",
+  "unpkg": "./dist/element.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "import": "./dist/element.js"
+    }
+  },
+  "sideEffects": [
+    "./dist/element.js"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scripts": {
+    "build": "tsc --noEmit -p . && vite build && cp types/*.d.ts dist/",
+    "prepublishOnly": "npm run build"
+  }
+}

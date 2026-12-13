@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
 import { Segmented } from '@/components/tool/Segmented'
 import { Field, Note, Stat, Stats, Warn, fmt, inputCls, num } from '@/components/tool/Form'
-import { useT } from '@/lib/i18n'
+import { tr, useT } from '@/lib/i18n'
 import { mean, needed, parseScores, weighted, type Part } from './grades'
 
 const KEY = 'nilai-rapor:v1'
@@ -19,15 +19,16 @@ interface Saved {
   subjects: { name: string; scores: string[] }[]
 }
 
-const DEFAULT: Saved = {
+// Built when first loaded (not at module load), so the starting names follow the language.
+const defaults = (): Saved => ({
   parts: [
-    { name: 'Tugas/harian', weight: '40', scores: '' },
-    { name: 'UTS', weight: '30', scores: '' },
-    { name: 'UAS', weight: '30', scores: '' },
+    { name: tr('Tugas/harian', 'Daily/assignments'), weight: '40', scores: '' },
+    { name: tr('UTS', 'Mid-term'), weight: '30', scores: '' },
+    { name: tr('UAS', 'Final exam'), weight: '30', scores: '' },
   ],
   kkm: '75',
-  subjects: ['Pendidikan Agama', 'PPKn', 'Bahasa Indonesia', 'Matematika', 'Bahasa Inggris'].map((name) => ({ name, scores: Array(6).fill('') })),
-}
+  subjects: (tr('Pendidikan Agama|PPKn|Bahasa Indonesia|Matematika|Bahasa Inggris', 'Religion|Civics|Indonesian|Mathematics|English').split('|')).map((name) => ({ name, scores: Array(6).fill('') })),
+})
 
 function load(): Saved {
   try {
@@ -36,7 +37,7 @@ function load(): Saved {
   } catch {
     // ignore
   }
-  return DEFAULT
+  return defaults()
 }
 
 export default function NilaiRapor() {

@@ -3,6 +3,11 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-13 — Paket: 8 tool lagi untuk plugin WordPress Pro (batch 11)
+
+- Paket baru (belum terbit di npm): Cek Bunga Pinjaman (`<loan-interest-checker>`), BBM & Pajak Kendaraan (`<vehicle-cost-calculator>`), Bahan Bangunan (`<building-materials-calculator>`), Dana Darurat & Pensiun (`<emergency-fund-planner>`), Pajak UMKM & PPN (`<small-business-tax-calculator>`), Nilai Rapor (`<report-grade-calculator>`), Kalender Libur (`<holiday-calendar>`), Kalender Cetak (`<printable-calendar>`). Total 161 paket; plugin Pro ter-build dengan 153 tool. API headless dicoba di Node (PDF kalender dibaca ulang dengan pypdf), elemen dicek di halaman uji berbahasa Inggris.
+- Mode bahasa Inggris: tanggal harga BBM tidak lagi "Desember", satuan bahan bangunan jadi "boxes/bags", dan nama bagian awal Nilai Rapor jadi "Daily/assignments, Mid-term, Final exam".
+
 ## 2026-12-12 — Panduan: 10 panduan audio, dokumen & foto sosmed (total 73)
 
 - Panduan baru: Perekam Suara (`/guides/voice-recorder/`), Teks ke Suara (`/guides/text-to-speech/`), Kompres Audio (`/guides/compress-audio/`), Scan Dokumen (`/guides/document-scanner/`), OCR Foto ke Teks (`/guides/photo-to-text-ocr/`), Potong Video untuk Status WA (`/guides/split-video-whatsapp-status/`), Kolase Foto (`/guides/photo-collage/`), Foto ke Video (`/guides/photos-to-video/`), Grid & Carousel Instagram (`/guides/split-photo-instagram-grid/`), Watermark Foto Massal (`/guides/bulk-watermark-photos/`). Hasil dicek: WAV 30,3 MB → MP3 1,4 MB (ffprobe), video 1:15 → 3 bagian 25 detik 9,2 MB H.264 720×1280, PDF scan terbaca, hasil watermark tanpa EXIF.

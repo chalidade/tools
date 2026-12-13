@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Segmented } from '@/components/tool/Segmented'
 import { Field, Note, Stat, Stats, fmt, inputCls, num, rp } from '@/components/tool/Form'
-import { useT } from '@/lib/i18n'
+import { locale, useT } from '@/lib/i18n'
 import { tripCost, vehicleTax } from './calc'
 import { FUELS, FUEL_AS_OF, PRESETS, STNK_NEW, TAX_AS_OF, TNKB_NEW, type VehicleKind } from './rates'
 
-const date = (iso: string) => new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
+const date = (iso: string) => new Date(iso).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' })
 
 export default function BbmKendaraan() {
   const t = useT()

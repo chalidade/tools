@@ -734,6 +734,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Tahun → Kalender & libur',
     badge: 'Baru',
     component: lazy(() => import('./kalender/Kalender')),
+    package: { name: '@chalidade/kalender', element: 'holiday-calendar', dir: 'kalender', published: false },
   },
   {
     slug: 'arah-kiblat',
@@ -897,6 +898,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Tawaran pinjaman → Bunga efektif',
     badge: 'Baru',
     component: lazy(() => import('./bunga-pinjaman/BungaPinjaman')),
+    package: { name: '@chalidade/bunga-pinjaman', element: 'loan-interest-checker', dir: 'bunga-pinjaman', published: false },
     faq: [
       { q: 'Berapa bunga asli dari bunga flat 2% per bulan?', a: 'Pinjaman 12 bulan dengan bunga flat 2% per bulan setara bunga efektif sekitar 3,5% per bulan, atau sekitar 42% per tahun (APR) dan 51% per tahun bila dihitung majemuk, karena bunga flat tetap dihitung dari pokok awal walau sisa utang terus berkurang.' },
       { q: 'Berapa batas bunga pinjol dari OJK tahun 2026?', a: 'Menurut SEOJK 19/2023, sejak 1 Januari 2026 manfaat ekonomi (bunga ditambah semua biaya) pinjaman daring paling tinggi 0,1% per hari untuk pinjaman konsumtif dan 0,067% per hari untuk pinjaman produktif.' },
@@ -913,6 +915,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Jarak / NJKB → Biaya',
     badge: 'Baru',
     component: lazy(() => import('./bbm-kendaraan/BbmKendaraan')),
+    package: { name: '@chalidade/bbm-kendaraan', element: 'vehicle-cost-calculator', dir: 'bbm-kendaraan', published: false },
     faq: [
       { q: 'Bagaimana cara menghitung biaya bensin perjalanan?', a: 'Bagi jarak dengan konsumsi kendaraan (km per liter) untuk mendapat liter bensin, lalu kalikan harga per liter. Contoh: 300 km dengan mobil 12 km/L butuh 25 liter; dengan Pertalite Rp10.000 biayanya Rp250.000.' },
       { q: 'Berapa harga Pertalite dan Pertamax sekarang?', a: 'Per 1 Desember 2026 di Jabodetabek: Pertalite Rp10.000, Pertamax Rp15.950, Pertamax Turbo Rp19.600, Biosolar Rp6.800, Dexlite Rp23.700, dan Pertamina Dex Rp25.200 per liter. Harga bisa diubah di halaman ini.' },
@@ -929,6 +932,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Ukuran ruangan → Daftar belanja',
     badge: 'Baru',
     component: lazy(() => import('./bahan-bangunan/BahanBangunan')),
+    package: { name: '@chalidade/bahan-bangunan', element: 'building-materials-calculator', dir: 'bahan-bangunan', published: false },
     faq: [
       { q: 'Berapa bata merah untuk 1 m² dinding?', a: 'Dinding setengah bata dengan campuran 1 semen : 4 pasir butuh sekitar 70 bata merah, 11,5 kg semen, dan 0,043 m³ pasir per m² (Analisis Harga Satuan Pekerjaan PUPR). Tambahkan cadangan 5–10% untuk bata pecah.' },
       { q: 'Berapa liter cat untuk satu kamar?', a: 'Hitung luas dinding (keliling × tinggi, dikurangi pintu dan jendela), kalikan jumlah lapis, lalu bagi daya sebar cat (sekitar 10 m² per liter). Kamar 4 × 3 m setinggi 3 m dengan dua lapis butuh sekitar 8 liter.' },
@@ -945,6 +949,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Pengeluaran → Target & setoran',
     badge: 'Baru',
     component: lazy(() => import('./dana-darurat/DanaDarurat')),
+    package: { name: '@chalidade/dana-darurat', element: 'emergency-fund-planner', dir: 'dana-darurat', published: false },
     faq: [
       { q: 'Berapa idealnya dana darurat?', a: 'Patokan umum perencana keuangan: lajang 3–6 kali pengeluaran bulanan, menikah 6–9 kali, dan menikah dengan anak 9–12 kali. Pekerja lepas sebaiknya mengambil batas atas.' },
       { q: 'Bagaimana menghitung dana pensiun?', a: 'Naikkan pengeluaran bulanan sekarang dengan inflasi sampai usia pensiun, lalu hitung dana yang cukup untuk membiayainya sampai usia tertentu sambil tetap berbunga. Setoran bulanan dicari dengan rumus bunga majemuk dari imbal hasil investasimu.' },
@@ -960,6 +965,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Harga / omzet → PPN & PPh',
     badge: 'Baru',
     component: lazy(() => import('./pajak-umkm/PajakUmkm')),
+    package: { name: '@chalidade/pajak-umkm', element: 'small-business-tax-calculator', dir: 'pajak-umkm', published: false },
     faq: [
       { q: 'PPN sekarang 11% atau 12%?', a: 'Tarifnya 12% sejak 1 Januari 2025, tetapi untuk barang dan jasa umum dasar pengenaannya 11/12 dari harga (PMK 131/2024), sehingga PPN yang dibayar tetap 11% dari harga. Tarif penuh 12% hanya untuk barang mewah.' },
       { q: 'Bagaimana menghitung pajak UMKM 0,5%?', a: 'PPh final 0,5% dihitung dari omzet bruto tiap bulan. Untuk orang pribadi, omzet Rp500 juta pertama setiap tahun tidak kena pajak, jadi pajak baru dibayar dari omzet di atasnya. Berlaku selama omzet setahun tidak lebih dari Rp4,8 miliar.' },
@@ -976,6 +982,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Nilai → Rata-rata & target',
     badge: 'Baru',
     component: lazy(() => import('./nilai-rapor/NilaiRapor')),
+    package: { name: '@chalidade/nilai-rapor', element: 'report-grade-calculator', dir: 'nilai-rapor', published: false },
     faq: [
       { q: 'Bagaimana menghitung nilai akhir dengan bobot?', a: 'Kalikan rata-rata tiap komponen dengan bobotnya, jumlahkan, lalu bagi total bobot. Contoh: tugas 80 (40%), UTS 70 (30%), UAS 85 (30%) = 32 + 21 + 25,5 = 78,5.' },
       { q: 'Berapa nilai UAS minimal agar lulus KKM?', a: 'Nilai UAS minimal = (KKM × total bobot − jumlah nilai × bobot komponen lain) ÷ bobot UAS. Isi nilai tugas dan UTS di halaman ini dan nilai UAS minimalnya langsung tampil.' },
@@ -1386,6 +1393,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Tahun → PDF',
     badge: 'Baru',
     component: lazy(() => import('./kalender-cetak/KalenderCetak')),
+    package: { name: '@chalidade/kalender-cetak', element: 'printable-calendar', dir: 'kalender-cetak', published: false },
     faq: [
       { q: 'Dari mana data libur nasionalnya?', a: 'Dari SKB 3 Menteri (Menag, Menaker, MenPANRB). Cocokkan dengan teks SKB resmi sebelum mencetak.' },
     ],
