@@ -5,7 +5,7 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 ## 2026-12-12 — Hiburan & Permainan: kategori baru dan tujuh game kumpul
 
-Kategori baru **Hiburan & Permainan** (`fun`); Panggilan Palsu dan Hitung Weton pindah ke sana. Tujuh tool baru; total sekarang **244 tools**.
+Kategori baru **Hiburan & Permainan** (`fun`); Panggilan Palsu dan Hitung Weton pindah ke sana. Tujuh tool baru; total sekarang **246 tools**.
 
 - **Jujur atau Tantangan** (`/truth-or-dare/`): kartu pertanyaan dan tantangan untuk keluarga, teman, pasangan, dan kantor (semuanya sopan), giliran pemain dengan nama, lewati, dan kartu buatan sendiri yang tersimpan di perangkat.
 - **Tebak Kata di Dahi** (`/tebak-kata/`): HP di dahi, miringkan ke bawah = benar, ke atas = lewati (sensor orientasi; iPhone minta izin; ada tombol sebagai cadangan), timer 60/90 detik, bunyi dan getar, lima kategori kata Indonesia plus daftar kata sendiri, rekap per ronde, layar penuh dan Wake Lock.

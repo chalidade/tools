@@ -20,7 +20,6 @@ import {
   CalendarCheck,
   Youtube,
   Quote,
-  Hourglass,
   PartyPopper,
   GalleryHorizontal,
   RectangleVertical,
