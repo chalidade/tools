@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useMemo, useRef, useState } from 'react'
 import { Printer } from 'lucide-react'
 import { useRoute } from '@/lib/route'
 import { useLang, useT } from '@/lib/i18n'
@@ -7,7 +7,9 @@ import { printElement } from '@/lib/print'
 import { Segmented } from '@/components/tool/Segmented'
 import { bridgeDays, daysOff, holidayName, longDate, longWeekends, YEARS } from './holidays'
 
-type View = 'year' | 'list' | 'long'
+type View = 'month' | 'year' | 'list' | 'long'
+
+const MonthView = lazy(() => import('./MonthView').then((m) => ({ default: m.MonthView })))
 
 const MONTHS = [
   ['Januari', 'January'], ['Februari', 'February'], ['Maret', 'March'], ['April', 'April'], ['Mei', 'May'], ['Juni', 'June'],
@@ -33,7 +35,7 @@ export default function Kalender() {
   // From December on, people look for next year's calendar.
   const defaultYear = YEARS.includes(thisYear + 1) && new Date().getMonth() === 11 ? thisYear + 1 : YEARS.includes(thisYear) ? thisYear : YEARS[YEARS.length - 1]
   const [year, setYear] = useState(preset.year && YEARS.includes(preset.year) ? preset.year : defaultYear)
-  const [view, setView] = useState<View>(preset.view ?? 'year')
+  const [view, setView] = useState<View>(preset.view ?? 'month')
   const [withCuti, setWithCuti] = useState(true)
   const sheet = useRef<HTMLDivElement>(null)
 
@@ -62,17 +64,20 @@ export default function Kalender() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end gap-4">
-        <Segmented label={t('Tahun', 'Year')} value={year} onChange={setYear} options={YEARS.map((y) => ({ value: y, label: String(y) }))} />
         <Segmented
           label={t('Tampilan', 'View')}
           value={view}
           onChange={setView}
           options={[
-            { value: 'year', label: t('Kalender', 'Calendar') },
+            { value: 'month', label: t('Bulan', 'Month') },
+            { value: 'year', label: t('Setahun', 'Year') },
             { value: 'list', label: t('Daftar libur', 'Holiday list') },
             { value: 'long', label: t('Long weekend', 'Long weekends') },
           ]}
         />
+        {view !== 'month' && (
+          <>
+          <Segmented label={t('Tahun', 'Year')} value={year} onChange={setYear} options={YEARS.map((y) => ({ value: y, label: String(y) }))} />
         <label className="flex items-center gap-2 pb-2 text-sm">
           <input type="checkbox" checked={withCuti} onChange={(e) => setWithCuti(e.target.checked)} className="size-4 accent-primary" />
           {t('Hitung cuti bersama', 'Count joint leave days')}
@@ -85,9 +90,16 @@ export default function Kalender() {
           <Printer className="size-4" />
           {t('Cetak / simpan PDF', 'Print / save as PDF')}
         </button>
+          </>
+        )}
       </div>
 
-      <div ref={sheet} className="space-y-4">
+      {view === 'month' && (
+        <Suspense fallback={null}>
+          <MonthView />
+        </Suspense>
+      )}
+      <div ref={sheet} className={cn('space-y-4', view === 'month' && 'hidden')}>
         <div>
           <h2 className="text-lg font-semibold">
             {view === 'year' ? t(`Kalender ${year}`, `${year} Calendar`) : view === 'list' ? t(`Libur Nasional & Cuti Bersama ${year}`, `Indonesian Public Holidays ${year}`) : t(`Long Weekend ${year}`, `Long Weekends ${year}`)}
