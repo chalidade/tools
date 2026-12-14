@@ -959,26 +959,26 @@ ID/EN di satu file data per game, tanpa nama atau aset dari game tertentu.
 
 ## Hari 45p — 2026-12-16 · Developer: jaringan & kode
 
-- [ ] **JWT Decoder** (halaman varian `jwt-decoder` dari `encode-decode`,
+- [x] **JWT Decoder** (halaman varian `jwt-decoder` dari `encode-decode`,
   yang sudah bisa membaca JWT): tambahkan status kedaluwarsa (`exp`, `nbf`,
   `iat` dalam waktu lokal dan "x menit lagi"), sorot klaim umum, dan verifikasi
   tanda tangan HS256/RS256/ES256 dengan secret/kunci publik (Web Crypto).
-- [ ] **Basis Bilangan & Subnet IP** (`#/basis-bilangan`, `#/subnet`):
+- [x] **Basis Bilangan & Subnet IP** (`#/basis-bilangan`, `#/subnet`):
   bin/oct/dec/hex (dan basis 2–36, BigInt, bilangan negatif two's complement
   8–64 bit); kalkulator IPv4 CIDR (netmask, wildcard, network, broadcast,
   range host, jumlah host, bagi subnet) dan IPv6 dasar.
-- [ ] **JSON ke Tipe Kode** (`#/json-to-types`): JSON → TypeScript
+- [x] **JSON ke Tipe Kode** (`#/json-to-types`): JSON → TypeScript
   interface/type, Zod, Go struct (tag json), Python dataclass/Pydantic,
   Kotlin data class, C#; nama tipe dari kunci, gabung tipe array, opsi
   opsional/nullable.
-- [ ] **cURL ⇄ Kode & Parser URL** (`#/curl`, `#/url-parser`): perintah
+- [x] **cURL ⇄ Kode & Parser URL** (`#/curl`, `#/url-parser`): perintah
   cURL → fetch, axios, Python requests, Go, PHP (parser argumen sendiri), dan
   sebaliknya; URL dipecah jadi protokol/host/path/query (tabel query bisa
   diedit, encode/decode) lalu disusun ulang.
-- [ ] **Bcrypt** di `#/hash`: buat hash bcrypt (cost 4–14) dan cek password
+- [x] **Bcrypt** di `#/hash`: buat hash bcrypt (cost 4–14) dan cek password
   terhadap hash, pakai `bcryptjs` (MIT) di worker. Kekuatan password sudah
   ada di Generator Password.
-- [ ] **chmod & HTTP Status** (`#/chmod`, `#/http-status`): kalkulator izin
+- [x] **chmod & HTTP Status** (`#/chmod`, `#/http-status`): kalkulator izin
   Unix (centang ⇄ 755 ⇄ rwxr-xr-x, plus setuid/setgid/sticky dan perintah
   siap salin); referensi kode status HTTP ID/EN dengan penjelasan, contoh
   kasus, dan pencarian.

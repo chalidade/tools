@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-250 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+257 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -166,7 +166,10 @@ Each reader opens the other three formats too.
 - [Favicon Generator](https://lab.covatom.com/favicon-generator/): `.ico`, iOS/Android icons, web manifest and the `<head>` snippet
 - [Image ⇄ Base64](https://lab.covatom.com/image-to-base64/), [Color Picker](https://lab.covatom.com/color-picker/) (HEX/RGB/HSL/OKLCH, WCAG contrast, 50–950 shades)
 - [CSV ⇄ JSON](https://lab.covatom.com/csv-json/) (comma, semicolon or tab detected), [YAML ⇄ JSON](https://lab.covatom.com/yaml-json/) (errors with line and column, multi-document), [SQL Formatter](https://lab.covatom.com/sql-formatter/) (MySQL, PostgreSQL, SQLite, SQL Server, BigQuery)
-- [Hash Generator](https://lab.covatom.com/hash/): MD5 and SHA-1/256/384/512 of text or multi-GB files, hashed in 4 MB slices in a worker, with a checksum check
+- [Number Base Converter](https://lab.covatom.com/basis-bilangan/) (BigInt, bases 2–36, two's complement), [IP Subnet Calculator](https://lab.covatom.com/subnet/) (IPv4 CIDR/netmask, subnet splitting, basic IPv6), [HTTP Status Codes](https://lab.covatom.com/http-status/), [chmod Calculator](https://lab.covatom.com/chmod/) (checkboxes ⇄ 755 ⇄ rwxr-xr-x, setuid/setgid/sticky)
+- [JSON to Code Types](https://lab.covatom.com/json-to-types/): TypeScript, Zod, Go, Python (dataclass/Pydantic), Kotlin and C# from a JSON sample, with optional and nullable keys
+- [cURL to Code](https://lab.covatom.com/curl/) (fetch, axios, Python, Go, PHP and back) and [URL Parser](https://lab.covatom.com/url-parser/) (editable query table)
+- [Hash Generator](https://lab.covatom.com/hash/): MD5 and SHA-1/256/384/512 of text or multi-GB files, hashed in 4 MB slices in a worker, with a checksum check; plus bcrypt (`bcryptjs`, in a worker) to hash and check passwords
 - [Regex Tester](https://lab.covatom.com/regex/): live highlights, capture groups, replace, examples; matching runs in a worker with a time limit so a runaway pattern can't freeze the tab
 - [Minify HTML/CSS/JS](https://lab.covatom.com/minify/): Terser, CSSO and an in-house HTML minifier, sizes before/after/gzipped, plus beautify
 - [Unix Timestamp](https://lab.covatom.com/timestamp/), [Cron Explainer](https://lab.covatom.com/cron/) (in-house parser, sentences in both languages, next runs, builder)
