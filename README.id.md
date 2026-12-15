@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **257 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **261 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -173,6 +173,10 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | JSON ke Tipe Kode | [`/json-to-types/`](https://lab.covatom.com/id/json-to-types/) | Contoh JSON jadi interface TypeScript, skema Zod, struct Go (tag json), dataclass/Pydantic, data class Kotlin dan class C#; tipe array digabung, kunci opsional dan nullable. |
 | cURL ke Kode | [`/curl/`](https://lab.covatom.com/id/curl/) | Parser argumen cURL sendiri (kutip, `\` lanjutan, -H -d -F -u --json…) → fetch, axios, Python requests, Go, PHP, dan susun balik jadi cURL. Perintah tidak dijalankan. |
 | Parser URL | [`/url-parser/`](https://lab.covatom.com/id/url-parser/) | Pecah URL jadi protokol/pengguna/host/port/path/query/fragmen; tabel query bisa diedit (encode otomatis) lalu URL disusun ulang. |
+| Generator CSS | [`/css-generator/`](https://lab.covatom.com/id/css-generator/) | Gradient linear/radial/conic, box-shadow berlapis, border-radius dan blob, glassmorphism, palet warna (harmoni, shade/tint, kontras); salin CSS atau Tailwind. |
+| Optimasi SVG | [`/optimize-svg/`](https://lab.covatom.com/id/optimize-svg/) | SVGO (MIT) di browser, preset aman/agresif, pratinjau sebelum/sesudah, banyak file (ZIP), salin data URI atau komponen JSX. |
+| Meta Tag & Pratinjau Link | [`/meta-tag/`](https://lab.covatom.com/id/meta-tag/) | Pratinjau Google, WhatsApp, X, Facebook, LinkedIn, Telegram, cek panjang teks, tag HTML (OG, Twitter card, canonical); pembuat robots.txt dan sitemap.xml. |
+| Playground HTML/CSS/JS | [`/playground/`](https://lab.covatom.com/id/playground/) | Tiga editor CodeMirror 6 (dimuat dinamis), pratinjau di iframe `sandbox`, console, proyek tersimpan di perangkat, unduh ZIP atau satu HTML. |
 | Kalkulator chmod | [`/chmod/`](https://lab.covatom.com/id/chmod/) | Centang izin ⇄ 755 ⇄ rwxr-xr-x, setuid/setgid/sticky, preset umum dan perintah chmod siap salin. |
 | Kode Status HTTP | [`/http-status/`](https://lab.covatom.com/id/http-status/) | Referensi 1xx–5xx dua bahasa dengan penjelasan, kapan muncul dan cara menanganinya; cari dengan angka atau kata. |
 | Generator Hash | [`/hash/`](https://lab.covatom.com/id/hash/) | MD5, SHA-1, SHA-256, SHA-384, SHA-512 untuk teks (langsung saat mengetik) atau file. File dibaca per 4 MB di Web Worker (`hash-wasm`, MIT), jadi file berukuran GB tidak dimuat utuh. Tempel checksum untuk dicocokkan otomatis dengan kelima hash. Juga bcrypt (`bcryptjs`, di worker): buat hash password dan cek kecocokannya. |

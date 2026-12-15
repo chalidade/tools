@@ -3,6 +3,16 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-15 — Developer: web & desain
+
+Empat tool baru di kategori Developer & Design; total sekarang **261 tools**.
+
+- **Generator CSS** (`/css-generator/`): gradient linear/radial/conic dengan banyak titik warna, box-shadow berlapis, border-radius (termasuk bentuk blob acak), glassmorphism dan palet warna (harmoni, shade/tint, rasio kontras terhadap putih/hitam); pratinjau langsung, salin CSS atau Tailwind.
+- **Optimasi SVG** (`/optimize-svg/`): SVGO 4 (MIT) dimuat dinamis, preset aman (id dan ukuran tetap) atau agresif, presisi angka, pratinjau sebelum/sesudah dengan `SizeResult`, banyak file sekaligus (unduh ZIP), salin sebagai data URI CSS atau komponen JSX.
+- **Meta Tag & Pratinjau Link** (`/meta-tag/`): pratinjau Google, WhatsApp, X, Facebook, LinkedIn dan Telegram (digambar sendiri, tanpa aset merek), peringatan panjang judul/deskripsi/URL/gambar, salin tag HTML (title, description, OG, Twitter card, canonical); plus pembuat robots.txt dan sitemap.xml dari daftar URL.
+- **Playground HTML/CSS/JS** (`/playground/`): tiga editor CodeMirror 6 (MIT, dimuat dinamis), pratinjau di iframe `sandbox` tanpa `allow-same-origin`, console tertangkap lewat postMessage, proyek tersimpan di IndexedDB perangkat, unduh ZIP atau satu file HTML. Tanpa library dari CDN.
+- Dependensi baru: `svgo` dan paket `@codemirror/*` (semua MIT), keduanya hanya lewat `import()` di dalam tool.
+
 ## 2026-12-14 — Developer: jaringan & kode
 
 Tujuh tool baru di kategori Developer & Design plus dua tambahan di tool lama; total sekarang **257 tools**.
