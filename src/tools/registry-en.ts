@@ -1421,6 +1421,30 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'HTTP code → meaning',
     keywords: ['http status codes', 'http error codes', '404 not found', '502 bad gateway', 'rest api status'],
   },
+  'css-generator': {
+    title: 'CSS Generator',
+    description: 'Build gradients (linear, radial, conic), layered box-shadows, border-radius and blobs, glass (glassmorphism) effects and color palettes with a live preview, then copy CSS or Tailwind.',
+    formats: 'Settings → CSS / Tailwind',
+    keywords: ['css gradient generator', 'box shadow generator', 'blob shape', 'glassmorphism generator', 'color harmony', 'tailwind arbitrary value'],
+  },
+  'optimize-svg': {
+    title: 'SVG Optimizer',
+    description: 'Shrink SVG files with SVGO right in the browser: safe or aggressive preset, before/after preview, many files at once, copy as a data URI or a JSX component.',
+    formats: 'SVG → smaller SVG',
+    keywords: ['svgo', 'svg minifier', 'compress svg', 'svg to jsx', 'svg data uri'],
+  },
+  'meta-tag': {
+    title: 'Meta Tag & Link Preview',
+    description: 'Fill in a title, description, image and URL, preview it on Google, WhatsApp, X, Facebook, LinkedIn and Telegram, check text lengths and copy the HTML tags. Also builds robots.txt and sitemap.xml.',
+    formats: 'Title + image → HTML tags',
+    keywords: ['open graph generator', 'twitter card', 'seo meta tags', 'social share preview', 'robots.txt generator', 'sitemap generator'],
+  },
+  'playground': {
+    title: 'HTML/CSS/JS Playground',
+    description: 'Write HTML, CSS and JavaScript in three editors with a live preview in an isolated iframe and a console, keep several projects on your device, download a ZIP or a single HTML file.',
+    formats: 'HTML + CSS + JS → preview',
+    keywords: ['codepen alternative', 'online html editor', 'jsfiddle', 'live html preview', 'javascript sandbox'],
+  },
   hash: {
     title: 'Hash Generator',
     description: 'Get MD5, SHA-1, SHA-256, SHA-384 and SHA-512 of text or a file of any size, and compare with a pasted checksum. Also bcrypt: hash a password and check it against a hash.',

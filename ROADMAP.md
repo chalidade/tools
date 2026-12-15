@@ -985,19 +985,19 @@ ID/EN di satu file data per game, tanpa nama atau aset dari game tertentu.
 
 ## Hari 45q — 2026-12-17 · Developer: web & desain
 
-- [ ] **Generator CSS** (`#/css-generator`): gradient (linear/radial/
+- [x] **Generator CSS** (`#/css-generator`): gradient (linear/radial/
   conic, banyak titik warna), box-shadow berlapis, border-radius (termasuk
   bentuk blob), glassmorphism, dan palet warna (harmoni, shade/tint, cek
   kontras dengan `kontras-warna`), pratinjau langsung, salin CSS/Tailwind.
-- [ ] **Optimasi SVG** (`#/optimize-svg`): SVGO (MIT) di browser, preset
+- [x] **Optimasi SVG** (`#/optimize-svg`): SVGO (MIT) di browser, preset
   aman/agresif, pratinjau sebelum/sesudah, ukuran dengan `SizeResult`,
   banyak file sekaligus, salin sebagai data URI atau komponen JSX.
-- [ ] **Meta Tag & Pratinjau Link** (`#/meta-tag`): isi judul, deskripsi,
+- [x] **Meta Tag & Pratinjau Link** (`#/meta-tag`): isi judul, deskripsi,
   gambar, URL → pratinjau hasil Google, WhatsApp, X, Facebook, LinkedIn,
   Telegram (digambar sendiri, tanpa aset merek), peringatan panjang teks dan
   ukuran gambar, salin tag HTML (title, description, OG, Twitter card,
   canonical); generator robots.txt dan sitemap.xml dari daftar URL.
-- [ ] **Playground HTML/CSS/JS** (`#/playground`): tiga panel editor
+- [x] **Playground HTML/CSS/JS** (`#/playground`): tiga panel editor
   (CodeMirror 6, MIT, dimuat dinamis) dengan pratinjau langsung di iframe
   `sandbox` (tanpa akses ke halaman toowl), konsol tertangkap, beberapa
   proyek tersimpan di perangkat, unduh ZIP atau satu file HTML. Tanpa
