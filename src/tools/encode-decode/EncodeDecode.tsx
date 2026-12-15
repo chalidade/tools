@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useRoute } from '@/lib/route'
 import { ArrowDownUp } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -6,6 +6,7 @@ import { CopyButton } from '@/components/tool/CopyButton'
 import { ErrorNote } from '@/components/tool/ErrorNote'
 import { Segmented } from '@/components/tool/Segmented'
 import { locale, useT } from '@/lib/i18n'
+import { CLAIMS, relative, verifyJwt, type VerifyResult } from './jwt'
 import { base64Decode, base64Encode, decodeJwt, htmlDecode, htmlEncode, urlDecode, urlEncode, type Mode } from './codec'
 
 const area =
@@ -20,6 +21,9 @@ export default function EncodeDecode() {
   const [urlSafe, setUrlSafe] = useState(false)
   const [wholeUrl, setWholeUrl] = useState(false)
   const [input, setInput] = useState('')
+  const [key, setKey] = useState('')
+  const [verdict, setVerdict] = useState<VerifyResult | null>(null)
+  const [now, setNow] = useState(() => Date.now())
 
   const isJwt = mode === 'jwt'
   const result = useMemo(() => {
@@ -35,6 +39,26 @@ export default function EncodeDecode() {
   }, [input, mode, decode, urlSafe, wholeUrl, isJwt])
   const jwt = 'jwt' in result ? result.jwt : undefined
   const pretty = (v: unknown) => JSON.stringify(v, null, 2)
+  const alg = jwt && jwt.header && typeof jwt.header === 'object' ? String((jwt.header as Record<string, unknown>).alg ?? '') : ''
+
+  // The clock only runs while a token is shown, so "in 5 minutes" stays true.
+  useEffect(() => {
+    if (!jwt) return
+    setNow(Date.now())
+    const id = setInterval(() => setNow(Date.now()), 15000)
+    return () => clearInterval(id)
+  }, [jwt])
+
+  // Check the signature whenever the token, algorithm or key changes.
+  useEffect(() => {
+    let live = true
+    setVerdict(null)
+    if (!jwt || !key.trim()) return
+    void verifyJwt(jwt.signingInput, jwt.signature, alg, key).then((v) => live && setVerdict(v))
+    return () => {
+      live = false
+    }
+  }, [jwt, alg, key])
 
   return (
     <div className="space-y-5">
@@ -121,23 +145,63 @@ export default function EncodeDecode() {
           ))}
           {jwt.times.length > 0 && (
             <ul className="space-y-1 text-sm">
-              {jwt.times.map((x) => (
-                <li key={x.name}>
-                  <span className="font-mono">{x.name}</span>: {x.date.toLocaleString(locale())}
-                  {x.name === 'exp' && (
-                    <span className={x.date.getTime() < Date.now() ? ' text-destructive' : ' text-muted-foreground'}>
+              {jwt.times.map((x) => {
+                const diff = x.date.getTime() - now
+                const bad = (x.name === 'exp' && diff < 0) || (x.name === 'nbf' && diff > 0)
+                return (
+                  <li key={x.name}>
+                    <span className="font-mono">{x.name}</span>: {x.date.toLocaleString(locale())}
+                    <span className={bad ? ' text-destructive' : ' text-muted-foreground'}>
                       {' '}
-                      · {x.date.getTime() < Date.now() ? t('sudah kedaluwarsa', 'expired') : t('masih berlaku', 'still valid')}
+                      · {relative(diff)}
+                      {x.name === 'exp' && ` · ${diff < 0 ? t('sudah kedaluwarsa', 'expired') : t('masih berlaku', 'still valid')}`}
+                      {x.name === 'nbf' && diff > 0 && ` · ${t('belum berlaku', 'not valid yet')}`}
                     </span>
-                  )}
-                </li>
-              ))}
+                  </li>
+                )
+              })}
             </ul>
           )}
+          {jwt.payload !== null && typeof jwt.payload === 'object' && (
+            <div className="space-y-1">
+              <h3 className="text-sm font-medium">{t('Klaim', 'Claims')}</h3>
+              <ul className="divide-y rounded-xl border text-sm">
+                {Object.entries(jwt.payload as Record<string, unknown>).map(([k, v]) => (
+                  <li key={k} className="flex flex-wrap gap-x-3 px-3 py-1.5">
+                    <code className={'shrink-0 ' + (CLAIMS[k] ? 'text-brand-2' : 'text-muted-foreground')}>{k}</code>
+                    <code className="min-w-0 flex-1 break-all">{typeof v === 'string' ? v : JSON.stringify(v)}</code>
+                    {CLAIMS[k] && <span className="w-full text-xs text-muted-foreground sm:w-auto">{t(CLAIMS[k][0], CLAIMS[k][1])}</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div className="space-y-2 rounded-xl border p-4">
+            <h3 className="text-sm font-medium">{t('Verifikasi tanda tangan', 'Verify the signature')}</h3>
+            <p className="text-xs text-muted-foreground">
+              {t(`Algoritma token: ${alg || '—'}. `, `Token algorithm: ${alg || '—'}. `)}
+              {alg.startsWith('HS')
+                ? t('Tempel secret-nya (teks biasa).', 'Paste the secret (plain text).')
+                : t('Tempel kunci publik (PEM "BEGIN PUBLIC KEY") atau JWK.', 'Paste the public key (PEM "BEGIN PUBLIC KEY") or a JWK.')}
+            </p>
+            <textarea
+              value={key}
+              onChange={(e) => setKey(e.target.value)}
+              rows={alg.startsWith('HS') ? 2 : 5}
+              spellCheck={false}
+              aria-label={t('Secret atau kunci publik', 'Secret or public key')}
+              className={area}
+            />
+            {verdict && (
+              <p className={verdict.problem ? 'text-sm text-destructive' : verdict.ok ? 'text-sm text-brand-2' : 'text-sm text-destructive'}>
+                {verdict.problem ?? (verdict.ok ? t('Tanda tangan valid.', 'The signature is valid.') : t('Tanda tangan TIDAK cocok.', 'The signature does NOT match.'))}
+              </p>
+            )}
+          </div>
           <p className="text-xs text-muted-foreground">
             {t(
-              'Hanya dibaca, tanda tangan tidak diverifikasi: jangan percaya isi token hanya dari tool ini. Token tidak dikirim ke mana pun.',
-              'Decoded only; the signature is not verified, so do not trust a token on this alone. The token is never sent anywhere.',
+              'Tanda tangan baru diperiksa bila kamu mengisi secret atau kunci publik; tanpa itu isi token hanya dibaca. Token dan kunci tidak dikirim ke mana pun (Web Crypto di browsermu).',
+              'The signature is checked only when you enter a secret or public key; otherwise the token is just read. The token and key never leave your browser (Web Crypto).',
             )}
           </p>
         </div>

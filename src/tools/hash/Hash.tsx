@@ -8,6 +8,7 @@ import { Segmented } from '@/components/tool/Segmented'
 import { useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import { ALGORITHMS, hashText, type Algorithm } from './algorithms'
+import Bcrypt from './Bcrypt'
 
 type Digests = Record<Algorithm, string>
 
@@ -17,7 +18,7 @@ const area =
 const size = (n: number) =>
   n < 1024 ? `${n} B` : n < 1024 ** 2 ? `${(n / 1024).toFixed(1)} KB` : n < 1024 ** 3 ? `${(n / 1024 ** 2).toFixed(1)} MB` : `${(n / 1024 ** 3).toFixed(2)} GB`
 
-export default function Hash() {
+function Digests() {
   const t = useT()
   const [source, setSource] = useState<'text' | 'file'>('text')
   const [text, setText] = useState('')
@@ -173,6 +174,25 @@ export default function Hash() {
           'MD5 and SHA-1 are no longer safe for security (signatures, passwords); use them only to check a file is intact. Files are hashed in pieces on your device, so even multi-GB files are never loaded into memory at once.',
         )}
       </p>
+    </div>
+  )
+}
+
+export default function Hash() {
+  const t = useT()
+  const [kind, setKind] = useState<'digest' | 'bcrypt'>('digest')
+  return (
+    <div className="space-y-5">
+      <Segmented
+        label={t('Jenis', 'Type')}
+        value={kind}
+        onChange={setKind}
+        options={[
+          { value: 'digest', label: 'MD5 / SHA' },
+          { value: 'bcrypt', label: 'bcrypt' },
+        ]}
+      />
+      {kind === 'digest' ? <Digests /> : <Bcrypt />}
     </div>
   )
 }

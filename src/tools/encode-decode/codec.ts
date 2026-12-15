@@ -59,6 +59,8 @@ export interface Jwt {
   header: unknown
   payload: unknown
   signature: string
+  /** header.payload as signed, for checking the signature */
+  signingInput: string
   times: { name: string; date: Date }[]
 }
 
@@ -80,5 +82,5 @@ export function decodeJwt(token: string): Jwt {
       if (typeof p[k] === 'number') times.push({ name: k, date: new Date((p[k] as number) * 1000) })
     }
   }
-  return { header, payload, signature: parts[2], times }
+  return { header, payload, signature: parts[2], signingInput: `${parts[0]}.${parts[1]}`, times }
 }

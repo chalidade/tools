@@ -3,6 +3,20 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-14 — Developer: jaringan & kode
+
+Tujuh tool baru di kategori Developer & Design plus dua tambahan di tool lama; total sekarang **257 tools**.
+
+- **Konverter Basis Bilangan** (`/basis-bilangan/`): biner, oktal, desimal, heksadesimal dan basis 2–36 dengan BigInt (tetap tepat di atas 64 bit), awalan 0x/0b/0o, pemisah spasi/garis bawah, angka negatif, dan tampilan komplemen dua untuk 8/16/32/64 bit.
+- **Kalkulator Subnet IP** (`/subnet/`): IPv4 dari CIDR atau netmask/wildcard (network, broadcast, rentang dan jumlah host, kelas, jenis privat/publik), bagi jadi subnet lebih kecil; IPv6 dasar (singkat/lengkap sesuai RFC 5952, prefix, rentang, jenis). Dicek di Node dengan contoh /26, /31, /32, ::ffff:1.2.3.4 dan /64.
+- **JSON ke Tipe Kode** (`/json-to-types/`): TypeScript (interface atau type), Zod, Go (tag json), Python (dataclass atau Pydantic), Kotlin dan C#. Elemen array digabung sehingga kunci yang tak selalu ada jadi opsional, angka bulat/pecahan dibedakan, null jadi nullable, nama tipe dari kunci.
+- **cURL ke Kode** (`/curl/`): parser argumen cURL sendiri (kutip tunggal/ganda/`$'…'`, `\` lanjutan baris, -X -H -d -F -u -G -I --json …) lalu fetch, axios, Python requests, Go (net/http, multipart) dan PHP, dan susun balik jadi cURL. Permintaan bisa diedit; perintah tidak pernah dijalankan.
+- **Parser URL** (`/url-parser/`): pecah jadi protokol, pengguna, host, port, path, query dan fragmen; tabel query bisa diedit (di-encode otomatis) lalu URL disusun ulang.
+- **Kalkulator chmod** (`/chmod/`): centang izin ⇄ angka octal ⇄ rwxr-xr-x, setuid/setgid/sticky, preset umum, dan perintah chmod (angka maupun simbolik) siap salin.
+- **Kode Status HTTP** (`/http-status/`): referensi 1xx–5xx dua bahasa dengan arti, kapan muncul dan cara menanganinya; dicari dengan angka atau kata.
+- **JWT Decoder** (halaman di `/encode-decode/`): kini menampilkan "x menit lagi / yang lalu" untuk exp/nbf/iat, menyorot klaim umum dengan penjelasan, dan memverifikasi tanda tangan HS/RS/PS/ES 256/384/512 dengan secret, PEM kunci publik atau JWK lewat Web Crypto. Diuji di Node dengan token bertanda tangan OpenSSL/Node crypto untuk semua keluarga algoritma.
+- **bcrypt** di `/hash/`: buat hash bcrypt (cost 4–14) dan cek password terhadap hash, memakai `bcryptjs` (BSD-3-Clause) di worker yang dimuat hanya saat tab bcrypt dipakai.
+
 ## 2026-12-13 — Paket: 8 tool lagi untuk plugin WordPress Pro (batch 11)
 
 - Paket baru (belum terbit di npm): Cek Bunga Pinjaman (`<loan-interest-checker>`), BBM & Pajak Kendaraan (`<vehicle-cost-calculator>`), Bahan Bangunan (`<building-materials-calculator>`), Dana Darurat & Pensiun (`<emergency-fund-planner>`), Pajak UMKM & PPN (`<small-business-tax-calculator>`), Nilai Rapor (`<report-grade-calculator>`), Kalender Libur (`<holiday-calendar>`), Kalender Cetak (`<printable-calendar>`). Total 161 paket; plugin Pro ter-build dengan 153 tool. API headless dicoba di Node (PDF kalender dibaca ulang dengan pypdf), elemen dicek di halaman uji berbahasa Inggris.

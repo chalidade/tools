@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **250 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **257 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -168,7 +168,14 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | CSV ⇄ JSON | [`/csv-json/`](https://lab.covatom.com/id/csv-json/) | Pemisah koma, titik koma (ekspor Excel berbahasa Indonesia), atau tab dikenali otomatis; sel berkutip dan baris baru di dalam sel; baris pertama jadi kunci; angka dan true/false bisa jadi tipe aslinya (nomor berawalan 0 tetap teks); pratinjau tabel. JSON ke CSV menerima array objek, array of array, atau objek berisi array; CSV unduhan diberi BOM UTF-8 untuk Excel. |
 | YAML ⇄ JSON | [`/yaml-json/`](https://lab.covatom.com/id/yaml-json/) | Dua arah dengan `yaml` (ISC): pesan galat berisi baris dan kolom, beberapa dokumen `---` jadi satu array, anchor dan alias diuraikan, pilihan indentasi. |
 | SQL Formatter | [`/sql-formatter/`](https://lab.covatom.com/id/sql-formatter/) | Rapikan atau padatkan query (`sql-formatter`, MIT) untuk SQL umum, MySQL, PostgreSQL, SQLite, SQL Server, dan BigQuery; kata kunci huruf besar/kecil/biarkan; indentasi 2/4. Query tidak pernah dijalankan. |
-| Generator Hash | [`/hash/`](https://lab.covatom.com/id/hash/) | MD5, SHA-1, SHA-256, SHA-384, SHA-512 untuk teks (langsung saat mengetik) atau file. File dibaca per 4 MB di Web Worker (`hash-wasm`, MIT), jadi file berukuran GB tidak dimuat utuh. Tempel checksum untuk dicocokkan otomatis dengan kelima hash. |
+| Konverter Basis Bilangan | [`/basis-bilangan/`](https://lab.covatom.com/id/basis-bilangan/) | Biner, oktal, desimal, heksadesimal dan basis 2–36 dengan BigInt (64 bit ke atas tetap tepat), awalan 0x/0b/0o, plus tampilan komplemen dua 8/16/32/64 bit. |
+| Kalkulator Subnet IP | [`/subnet/`](https://lab.covatom.com/id/subnet/) | IPv4 dari CIDR atau netmask: network, broadcast, rentang dan jumlah host, wildcard, kelas dan jenis; bagi jadi subnet lebih kecil. IPv6 dasar: singkat/lengkap, prefix, rentang alamat. |
+| JSON ke Tipe Kode | [`/json-to-types/`](https://lab.covatom.com/id/json-to-types/) | Contoh JSON jadi interface TypeScript, skema Zod, struct Go (tag json), dataclass/Pydantic, data class Kotlin dan class C#; tipe array digabung, kunci opsional dan nullable. |
+| cURL ke Kode | [`/curl/`](https://lab.covatom.com/id/curl/) | Parser argumen cURL sendiri (kutip, `\` lanjutan, -H -d -F -u --json…) → fetch, axios, Python requests, Go, PHP, dan susun balik jadi cURL. Perintah tidak dijalankan. |
+| Parser URL | [`/url-parser/`](https://lab.covatom.com/id/url-parser/) | Pecah URL jadi protokol/pengguna/host/port/path/query/fragmen; tabel query bisa diedit (encode otomatis) lalu URL disusun ulang. |
+| Kalkulator chmod | [`/chmod/`](https://lab.covatom.com/id/chmod/) | Centang izin ⇄ 755 ⇄ rwxr-xr-x, setuid/setgid/sticky, preset umum dan perintah chmod siap salin. |
+| Kode Status HTTP | [`/http-status/`](https://lab.covatom.com/id/http-status/) | Referensi 1xx–5xx dua bahasa dengan penjelasan, kapan muncul dan cara menanganinya; cari dengan angka atau kata. |
+| Generator Hash | [`/hash/`](https://lab.covatom.com/id/hash/) | MD5, SHA-1, SHA-256, SHA-384, SHA-512 untuk teks (langsung saat mengetik) atau file. File dibaca per 4 MB di Web Worker (`hash-wasm`, MIT), jadi file berukuran GB tidak dimuat utuh. Tempel checksum untuk dicocokkan otomatis dengan kelima hash. Juga bcrypt (`bcryptjs`, di worker): buat hash password dan cek kecocokannya. |
 | Regex Tester | [`/regex/`](https://lab.covatom.com/id/regex/) | Pola dan flag g/i/m/s/u, kecocokan disorot, tabel grup tangkapan (termasuk grup bernama), mode ganti dengan `$1`/`$<nama>`, contekan, dan contoh (email, nomor HP Indonesia, tanggal, rupiah, URL). Jalan di Web Worker yang dihentikan setelah 1,5 detik. Mesinnya RegExp JavaScript. |
 | Minify HTML/CSS/JS | [`/minify/`](https://lab.covatom.com/id/minify/) | Terser untuk JS, CSSO untuk CSS, dan peringkas HTML sendiri (spasi dirapatkan, komentar dibuang, `<pre>`/`<textarea>` utuh, `<script>`/`<style>` ikut dikecilkan). Ukuran sebelum/sesudah dan setelah gzip; mode rapikan dengan js-beautify. Satu worker per library, galat sintaks dengan baris dan kolom. |
 | Unix Timestamp | [`/timestamp/`](https://lab.covatom.com/id/timestamp/) | Epoch detik/milidetik/mikrodetik/nanodetik dikenali dari panjangnya, atau teks tanggal apa pun; hasil di WIB, WITA, WIT, UTC, zona perangkat, dan ISO 8601, plus selisih relatif. Tanggal dan jam di zona tertentu → epoch. Jam sekarang yang berjalan. |
