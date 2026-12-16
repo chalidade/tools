@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-261 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+264 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -224,6 +224,9 @@ Each reader opens the other three formats too.
 - [Bulk Photo Watermark](https://lab.covatom.com/watermark-foto/): logo or text on many product photos at once (position or repeating pattern, size, opacity), processed in a Web Worker, metadata dropped, downloaded as ZIP
 - [Barcode Generator](https://lab.covatom.com/barcode/): EAN-13, EAN-8, UPC-A, Code 128 and Code 39 with automatic check digit, PNG/SVG download and a print-ready A4 label sheet (pdf-lib), in-house encoders
 - [Receipt & Invoice](https://lab.covatom.com/kwitansi/): PDF receipt or invoice with items, discount and tax, amount in words from Terbilang, last entry kept on the device (pdf-lib)
+- [Bulk Certificates & Letters](https://lab.covatom.com/mail-merge/): certificates or letters for every row of an Excel/CSV list, text boxes on your own background, optional verification QR, ZIP of PDFs or one PDF (pdf-lib)
+- [Bulk Payslips](https://lab.covatom.com/slip-gaji/): one PDF payslip per employee from an Excel sheet, BPJS and PPh 21 from Take-home Pay, amount in words, optional PDF password per slip (pdf-lib, qpdf)
+- [Bulk ID Cards & Business Cards](https://lab.covatom.com/id-card/): ID cards or business cards from Excel, photos matched by file name, QR or Code 128 from a column, A4 sheet with crop marks (pdf-lib)
 - [Loan Instalment Calculator](https://lab.covatom.com/cicilan/): flat or annuity interest, month-by-month schedule, total interest, CSV export
 - [True Loan Interest Calculator](https://lab.covatom.com/bunga-pinjaman/): flat rate and upfront fees as a real APR, compare two offers, OJK daily-cap warning
 - [Fuel Cost & Vehicle Tax Calculator](https://lab.covatom.com/bbm-kendaraan/): trip fuel cost split between people, yearly STNK tax and 5-yearly plate renewal estimate
