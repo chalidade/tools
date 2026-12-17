@@ -3,6 +3,16 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-17 — Kantor: data & dokumen
+
+Empat tool baru di kategori Produktivitas; total sekarang **268 tools**.
+
+- **Bersihkan & Olah Data Excel** (`/olah-excel/`): langkah demi langkah di atas tabel dari Excel/CSV (`merge-excel/io.ts`): hapus duplikat per kolom pilihan, rapikan spasi, huruf besar/kecil, format nomor HP (08… ⇄ 62… ⇄ +62…), NIK/angka panjang jadi teks, pecah dan gabung kolom, isi sel kosong (nilai tetap atau dari atasnya), saring baris, dan gabung dua tabel ala VLOOKUP (kiri/dalam, kunci tak peduli huruf besar dan spasi ganda, baris yang tidak cocok dilaporkan dan bisa diunduh). Tiap langkah punya pratinjau, catatan jumlah perubahan, dan bisa dibatalkan; unduh XLSX atau CSV.
+- **Bandingkan Dokumen** (`/bandingkan-dokumen/`): dua versi DOCX, PDF, atau teks dibaca jadi paragraf (teks PDF dari `pdf-text.ts`, DOCX dari `word/document.xml`) lalu dibandingkan dengan diff Bandingkan Teks; sorotan per kata atau per paragraf, tampilan menyatu atau berdampingan, ringkasan paragraf diubah/ditambah/dihapus dan jumlah kata, lalu laporan PDF. PDF hasil scan diarahkan ke OCR.
+- **Cap PDF** (`/cap-pdf/`): cap teks (LUNAS, RAHASIA, COPY, DRAFT, DISETUJUI + tanggal, atau teks sendiri dengan `{tanggal} {no} {halaman} {total} {berkas}`) atau gambar sendiri; bingkai tunggal/ganda, warna, kemiringan, ketebalan, sembilan posisi, halaman pilihan, penomoran berurutan (awalan, nomor awal, digit; naik per halaman atau per file), banyak PDF sekaligus jadi ZIP. Lewat `pdf-doc.ts`; ini bukan tanda tangan digital, cap instansi, atau meterai.
+- **Form Reimburse & Perjalanan Dinas** (`/reimburse/`): daftar biaya (tanggal, kategori, keterangan, jumlah) dengan foto nota dan isi otomatis tanggal/toko/total lewat OCR Catatan Keuangan, uang harian dari tanggal berangkat–pulang, uang muka dan selisih, terbilang; satu PDF berisi rekap per kategori, kolom tanda tangan pemohon/atasan/keuangan, lalu satu halaman per nota. Isian (tanpa foto) diingat di peramban.
+- Tanpa dependensi baru. Logika (operasi tabel, paragraf DOCX/PDF, diff dan tata letak laporan, placeholder/nomor/rentang halaman cap, hitungan hari dan selisih biaya) dicek di Node; tampilan belum dicoba di peramban.
+
 ## 2026-12-16 — Kantor: dokumen massal
 
 Tiga tool baru di kategori Produktivitas, plus satu halaman pendaratan; total sekarang **264 tools**. Ketiganya membaca daftar dari Excel/CSV (`merge-excel/io.ts`), menggambar PDF dengan pdf-lib, dan menyimpan hasil sebagai ZIP (satu PDF per baris) atau satu PDF gabungan; helper bersama ada di `src/lib/bulk.ts` dan `src/components/tool/Bulk.tsx`.

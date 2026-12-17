@@ -1117,23 +1117,23 @@ PDF gabungan.
 
 ## Hari 45w — 2026-12-23 · Kantor: data & dokumen
 
-- [ ] **Bersihkan & Olah Data Excel** (`#/olah-excel`): hapus duplikat
+- [x] **Bersihkan & Olah Data Excel** (`#/olah-excel`): hapus duplikat
   (per kolom pilihan), rapikan spasi dan huruf besar/kecil, format nomor HP
   (08… ⇄ +62…), NIK/angka panjang tetap teks, pecah/gabung kolom, isi sel
   kosong, saring baris, dan "VLOOKUP tanpa rumus": gabung dua tabel dari
   kolom kunci (kiri/dalam, laporan baris yang tidak cocok). Tiap langkah
   berpratinjau dan bisa dibatalkan; unduh XLSX/CSV.
-- [ ] **Bandingkan Dokumen** (`#/bandingkan-dokumen`): dua versi DOCX, PDF,
+- [x] **Bandingkan Dokumen** (`#/bandingkan-dokumen`): dua versi DOCX, PDF,
   atau teks → perbedaan disorot berdampingan atau menyatu (per kata, per
   paragraf), ringkasan jumlah perubahan, ekspor laporan PDF. Teks PDF dari
   `src/lib/pdf-text.ts`, DOCX lewat pembaca `doc-to-pdf`; algoritme diff dari
   Bandingkan Teks. PDF hasil scan diarahkan ke OCR dulu.
-- [ ] **Cap PDF** (`#/cap-pdf`): stempel teks (LUNAS, RAHASIA, COPY, DRAFT,
+- [x] **Cap PDF** (`#/cap-pdf`): stempel teks (LUNAS, RAHASIA, COPY, DRAFT,
   DISETUJUI + tanggal/nama) dengan bingkai, warna, kemiringan; stempel gambar
   milik sendiri; penomoran dokumen berurutan (awalan + nomor per halaman
   atau per file). Lewat `src/lib/pdf-doc.ts`. Tidak menyediakan templat cap
   instansi atau meterai.
-- [ ] **Form Reimburse & Perjalanan Dinas** (`#/reimburse`): daftar biaya
+- [x] **Form Reimburse & Perjalanan Dinas** (`#/reimburse`): daftar biaya
   (tanggal, kategori, keterangan, jumlah) dengan foto nota dan OCR dari
   Catatan Keuangan, uang harian dan transport perjalanan dinas, → satu PDF
   rekap + lampiran nota, kolom tanda tangan pemohon/atasan/keuangan.

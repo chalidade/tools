@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-264 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+268 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -227,6 +227,10 @@ Each reader opens the other three formats too.
 - [Bulk Certificates & Letters](https://lab.covatom.com/mail-merge/): certificates or letters for every row of an Excel/CSV list, text boxes on your own background, optional verification QR, ZIP of PDFs or one PDF (pdf-lib)
 - [Bulk Payslips](https://lab.covatom.com/slip-gaji/): one PDF payslip per employee from an Excel sheet, BPJS and PPh 21 from Take-home Pay, amount in words, optional PDF password per slip (pdf-lib, qpdf)
 - [Bulk ID Cards & Business Cards](https://lab.covatom.com/id-card/): ID cards or business cards from Excel, photos matched by file name, QR or Code 128 from a column, A4 sheet with crop marks (pdf-lib)
+- [Clean & Process Excel Data](https://lab.covatom.com/olah-excel/): remove duplicates, tidy spaces and case, phone formats, ID numbers as text, split/join columns, fill, filter and VLOOKUP-style table join, with undo (ExcelJS)
+- [Compare Documents](https://lab.covatom.com/bandingkan-dokumen/): two DOCX/PDF/text versions side by side or merged, word or paragraph highlights, change counts, PDF report (pdf.js, pdf-lib)
+- [PDF Stamp](https://lab.covatom.com/cap-pdf/): text or image stamps (PAID, DRAFT, APPROVED + date…) with frame, tilt, page selection and sequential numbering per page or file, batch to ZIP (pdf-lib)
+- [Expense Claim & Business Trip Form](https://lab.covatom.com/reimburse/): expense list with receipt photos (optional OCR), daily allowance, advance and balance, one PDF with summary, receipts and signature boxes (pdf-lib, Tesseract)
 - [Loan Instalment Calculator](https://lab.covatom.com/cicilan/): flat or annuity interest, month-by-month schedule, total interest, CSV export
 - [True Loan Interest Calculator](https://lab.covatom.com/bunga-pinjaman/): flat rate and upfront fees as a real APR, compare two offers, OJK daily-cap warning
 - [Fuel Cost & Vehicle Tax Calculator](https://lab.covatom.com/bbm-kendaraan/): trip fuel cost split between people, yearly STNK tax and 5-yearly plate renewal estimate
