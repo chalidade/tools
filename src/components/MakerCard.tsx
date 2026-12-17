@@ -15,7 +15,7 @@ export function MakerCard({ className }: { className?: string }) {
   const thanked = gaveRecently()
   return (
     <aside className={className}>
-      <div className="flex items-center gap-3 rounded-2xl border bg-card p-3 pr-4 sm:gap-4 sm:p-4">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl border bg-card p-4 sm:flex-nowrap sm:gap-4">
         <img
           src={`${import.meta.env.BASE_URL}maker.jpg`}
           alt="Chalid"
@@ -36,11 +36,10 @@ export function MakerCard({ className }: { className?: string }) {
           <button
             type="button"
             onClick={openSupport}
-            className="flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-gradient-brand px-3 text-sm font-semibold text-brand-ink transition-transform active:scale-[0.98]"
+            className="flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-gradient-brand px-4 text-sm font-semibold text-brand-ink transition-transform active:scale-[0.98] max-sm:basis-full sm:h-10"
           >
             <Coffee className="size-4" />
-            <span className="max-sm:hidden">{t('Traktir kopi', 'Buy a coffee')}</span>
-            <span className="sm:hidden">{t('Traktir', 'Tip')}</span>
+            {t('Traktir kopi', 'Buy a coffee')}
           </button>
         )}
       </div>
