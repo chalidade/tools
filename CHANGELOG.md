@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-18 — Profesi 002: teknisi AC, bengkel, kayu & K3
+
+Batch kedua "tool per profesi" (ROADMAP: Profesi 002), sepuluh tool baru; total sekarang **281 tools**.
+
+- **Tabel Tekanan Freon** (`/tabel-tekanan-freon/`): R32, R410A, R22, R134a, R290, R600a, R404A, R407C; suhu ⇄ tekanan dalam psig/bar g/kPa, kolom cair dan uap untuk campuran yang glide, superheat dan subcool dari tekanan manifold + suhu pipa. Tabel −40…65 °C dibuat sekali dengan CoolProp (MIT) dan disimpan sebagai data; tidak ada library baru di situs.
+- **Kalkulator Berat Plat & Pipa Besi** (`/kalkulator-berat-plat-dan-pipa-besi/`): plat, pipa bulat, hollow, siku, strip, as bulat dan kotak; besi, stainless, aluminium, kuningan, tembaga; per meter, per batang, total dan harga; patokan plat 4×8.
+- **Kalkulator Kubikasi Kayu** (`/kalkulator-kubikasi-kayu/`): baris usuk/reng/balok, m³, batang per kubik, cadangan, harga per m³.
+- **Optimasi Potong Plywood** (`/optimasi-potong-plywood/`): MaxRects (best short side fit) dengan tebal gergaji dan opsi putar, pola per lembar berwarna, persentase pemakaian, cetak. Dicek di Node: tanpa tumpang tindih dan tidak keluar lembar.
+- **Moodboard Maker** (`/moodboard-maker/`): foto tersusun rata (justified), palet warna otomatis dari foto, catatan material, latar terang/gelap, PNG 2000 px.
+- **HIRADC / JSA Builder** (`/hiradc-jsa-builder/`): langkah, bahaya, akibat, L×S 5×5 berwarna, lima tingkat pengendalian, risiko sisa, PIC, peta matriks; Excel dan cetak A4 lanskap.
+- **Checklist Inspeksi K3** (`/checklist-inspeksi-k3/`): templat APD, APAR, scaffolding, P3K, listrik, housekeeping; sesuai/tidak/N/A, catatan, foto dari kamera, tanda tangan, laporan PDF (jsPDF).
+- **Statistik Kecelakaan Kerja** (`/statistik-kecelakaan-kerja/`): FR/LTIFR, SR (fatal = 6.000 hari), rata-rata hari hilang, TRIR (200.000 jam), TRIFR, AIFR.
+- **Kalkulator APAR** (`/kalkulator-apar/`): jumlah = terbesar dari aturan jarak 15 m (PER.04/MEN/1980) dan luas maksimum NFPA 10 per tingkat bahaya; jenis per kelas A/B/C/D/K; aturan pemasangan.
+- **Rambu & Poster K3** (`/rambu-dan-poster-k3/`): lima keluarga ISO 7010 (warna dan bentuk), 16 contoh siap pakai, ikon umum, tulisan sendiri, PDF A4 atau PNG.
+
 ## 2026-12-18 — Profesi 001: konstruksi & listrik
 
 Batch pertama "tool per profesi" (ROADMAP: Profesi 001), sepuluh tool baru untuk tukang, mandor, arsitek, surveyor dan teknisi listrik; total sekarang **271 tools**.

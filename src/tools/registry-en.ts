@@ -1934,6 +1934,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     keywords: ['resistor color code', 'resistor colour code', 'resistor calculator', 'resistor bands', 'electronics'],
     faq: [{ q: 'What is yellow violet red gold?', a: 'Yellow 4, violet 7, red ×100, gold ±5%: 4,700 Ω (4.7 kΩ).' }],
   },
+  'tabel-tekanan-freon': {
+    title: 'Refrigerant Pressure Chart',
+    description: 'Temperature ⇄ saturation pressure for R32, R410A, R22, R134a, R290, R600a, R404A and R407C in psig, bar or kPa, plus superheat and subcooling from gauge pressure and pipe temperature.',
+    formats: 'Temp ⇄ psig · R32, R410A, R22…',
+    keywords: ['pt chart', 'refrigerant pressure chart', 'r32 pressure', 'r410a pressure', 'r22 pressure', 'superheat', 'subcooling', 'hvac'],
+  },
+  'kalkulator-berat-plat-dan-pipa-besi': {
+    title: 'Steel Plate & Pipe Weight',
+    description: 'Weight of plate, round pipe, box section, angle, flat bar, round and square bar from their size: per metre, per 6 m bar, total and cost per kg; steel, stainless, aluminium, brass or copper.',
+    formats: 'Size → kg per bar/sheet',
+    keywords: ['steel weight calculator', 'metal weight', 'pipe weight', 'box section weight', 'angle weight', 'plate weight'],
+  },
+  'kalkulator-kubikasi-kayu': {
+    title: 'Timber Volume Calculator',
+    description: 'Thickness × width × length × pieces to m³, pieces per cubic metre, waste and cost from the price per m³.',
+    formats: 'T × W × L → m³ & cost',
+    keywords: ['timber volume', 'lumber calculator', 'cubic metre wood', 'wood volume'],
+  },
+  'optimasi-potong-plywood': {
+    title: 'Plywood Cut Optimizer',
+    description: 'Turn a cut list into layouts on 1220 × 2440 mm sheets (or any size) with saw kerf: sheets needed, waste percentage and cost; print the patterns.',
+    formats: 'Cut list → Sheet layouts',
+    keywords: ['cut list optimizer', 'sheet cutting', 'plywood layout', 'panel cutting', 'cutting diagram'],
+  },
+  'moodboard-maker': {
+    title: 'Moodboard Maker',
+    description: 'Arrange inspiration photos, a colour palette picked from them and material notes on one board, then save a PNG. Photos are not uploaded.',
+    formats: 'Photos → Moodboard PNG',
+    keywords: ['moodboard', 'mood board', 'interior design board', 'inspiration board', 'colour palette'],
+  },
+  'hiradc-jsa-builder': {
+    title: 'HIRADC / JSA Builder',
+    description: 'Build a JSA or HIRADC: job steps, hazards, 5×5 risk (likelihood × severity), controls by hierarchy from elimination to PPE, residual risk and owner; Excel or PDF.',
+    formats: 'Hazard → Risk → Controls → PDF/Excel',
+    keywords: ['jsa', 'job safety analysis', 'risk assessment', 'hira', 'risk matrix', 'hierarchy of controls', 'iso 45001'],
+  },
+  'checklist-inspeksi-k3': {
+    title: 'Safety Inspection Checklist',
+    description: 'Templates for PPE, extinguishers, scaffolding, first-aid boxes, electrical and housekeeping: OK/finding/N/A, notes and camera photos of findings, signature, then a PDF report.',
+    formats: 'Checklist + photos → PDF report',
+    keywords: ['safety inspection', 'inspection checklist', 'scaffold inspection', 'fire extinguisher inspection', 'ppe checklist'],
+  },
+  'statistik-kecelakaan-kerja': {
+    title: 'Injury Rate Calculator',
+    description: 'Frequency rate (LTIFR), severity rate, average days lost, TRIR (OSHA), TRIFR and AIFR from hours worked and case counts.',
+    formats: 'Cases & hours → FR, SR, TRIR',
+    keywords: ['ltifr', 'trir', 'frequency rate', 'severity rate', 'safety statistics', 'incident rate'], faq: [ { q: 'How is LTIFR calculated?', a: 'Lost-time injuries × 1,000,000 ÷ hours worked. 2 LTIs in 1,250,000 hours gives 1.6.' }, ],
+  },
+  'kalkulator-apar': {
+    title: 'Fire Extinguisher Calculator',
+    description: 'From floor area, floors and hazard: how many extinguishers by the Indonesian 15 m spacing rule and NFPA 10, suitable types for fire classes A/B/C/D/K, and mounting rules.',
+    formats: 'Area & hazard → Count & type',
+    keywords: ['fire extinguisher calculator', 'how many fire extinguishers', 'nfpa 10', 'extinguisher spacing'],
+  },
+  'rambu-dan-poster-k3': {
+    title: 'Safety Sign Maker',
+    description: 'Make printable safety signs: warning, mandatory, prohibition, safe condition and fire, with ISO 7010 colours and shapes and your own text; save an A4 PDF or PNG.',
+    formats: 'Pick a sign → A4 PDF / PNG',
+    keywords: ['safety sign', 'safety sign maker', 'no smoking sign', 'ppe sign', 'iso 7010', 'printable sign'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.

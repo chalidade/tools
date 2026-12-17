@@ -1741,18 +1741,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Ukuran Kabel & MCB** (`#/ukuran-kabel-dan-mcb`): Beban & panjang → mm², susut tegangan, rating MCB. _Untuk: Teknisi listrik._
 - [x] **Kode Warna Resistor** (`#/kode-warna-resistor`): Gelang warna ⇄ nilai resistor 4/5/6 band. _Untuk: Teknisi listrik._
 
-## Profesi 002 · Fase 1 · Konstruksi & Teknik / K3 & Industri: Teknisi AC & kulkas, Tukang las & bengkel bubut, Tukang kayu & furnitur +2
+## Profesi 002 · 2026-12-18 · Fase 1 · Konstruksi & Teknik / K3 & Industri: Teknisi AC & kulkas, Tukang las & bengkel bubut, Tukang kayu & furnitur +2
 
-- [ ] **Tabel Tekanan Freon** (`#/tabel-tekanan-freon`): Suhu ⇄ tekanan untuk R32, R410A, R22, R134a. _Untuk: Teknisi AC & kulkas._
-- [ ] **Kalkulator Berat Plat & Pipa Besi** (`#/kalkulator-berat-plat-dan-pipa-besi`): Ukuran → berat per batang/lembar. _Untuk: Tukang las & bengkel bubut._
-- [ ] **Kalkulator Kubikasi Kayu** (`#/kalkulator-kubikasi-kayu`): P × L × T → m³, harga per kubik. _Untuk: Tukang kayu & furnitur._
-- [ ] **Optimasi Potong Plywood** (`#/optimasi-potong-plywood`): Daftar potongan → tata letak di lembar 122×244. _Untuk: Tukang kayu & furnitur._
-- [ ] **Moodboard Maker** (`#/moodboard-maker`): Susun foto, warna, material jadi papan inspirasi. _Untuk: Desainer interior._
-- [ ] **HIRADC / JSA Builder** (`#/hiradc-jsa-builder`): Bahaya → risiko 5×5 → pengendalian berhierarki → PDF/Excel. _Untuk: Safety officer / Ahli K3._
-- [ ] **Checklist Inspeksi K3** (`#/checklist-inspeksi-k3`): Templat APD/APAR/scaffolding, foto temuan, laporan PDF. _Untuk: Safety officer / Ahli K3._
-- [ ] **Statistik Kecelakaan Kerja** (`#/statistik-kecelakaan-kerja`): Frequency Rate, Severity Rate, LTIFR, TRIR. _Untuk: Safety officer / Ahli K3._
-- [ ] **Kalkulator APAR** (`#/kalkulator-apar`): Luas & kelas bahaya → jumlah, jenis, dan jarak APAR. _Untuk: Safety officer / Ahli K3._
-- [ ] **Rambu & Poster K3** (`#/rambu-dan-poster-k3`): Pembuat rambu K3 (bahaya, wajib, larangan) siap cetak. _Untuk: Safety officer / Ahli K3._
+- [x] **Tabel Tekanan Freon** (`#/tabel-tekanan-freon`): Suhu ⇄ tekanan untuk R32, R410A, R22, R134a. _Untuk: Teknisi AC & kulkas._
+- [x] **Kalkulator Berat Plat & Pipa Besi** (`#/kalkulator-berat-plat-dan-pipa-besi`): Ukuran → berat per batang/lembar. _Untuk: Tukang las & bengkel bubut._
+- [x] **Kalkulator Kubikasi Kayu** (`#/kalkulator-kubikasi-kayu`): P × L × T → m³, harga per kubik. _Untuk: Tukang kayu & furnitur._
+- [x] **Optimasi Potong Plywood** (`#/optimasi-potong-plywood`): Daftar potongan → tata letak di lembar 122×244. _Untuk: Tukang kayu & furnitur._
+- [x] **Moodboard Maker** (`#/moodboard-maker`): Susun foto, warna, material jadi papan inspirasi. _Untuk: Desainer interior._
+- [x] **HIRADC / JSA Builder** (`#/hiradc-jsa-builder`): Bahaya → risiko 5×5 → pengendalian berhierarki → PDF/Excel. _Untuk: Safety officer / Ahli K3._
+- [x] **Checklist Inspeksi K3** (`#/checklist-inspeksi-k3`): Templat APD/APAR/scaffolding, foto temuan, laporan PDF. _Untuk: Safety officer / Ahli K3._
+- [x] **Statistik Kecelakaan Kerja** (`#/statistik-kecelakaan-kerja`): Frequency Rate, Severity Rate, LTIFR, TRIR. _Untuk: Safety officer / Ahli K3._
+- [x] **Kalkulator APAR** (`#/kalkulator-apar`): Luas & kelas bahaya → jumlah, jenis, dan jarak APAR. _Untuk: Safety officer / Ahli K3._
+- [x] **Rambu & Poster K3** (`#/rambu-dan-poster-k3`): Pembuat rambu K3 (bahaya, wajib, larangan) siap cetak. _Untuk: Safety officer / Ahli K3._
 
 ## Profesi 003 · Fase 1 · K3 & Industri / Pendidikan: Operator produksi & QC, Teknisi maintenance, Petugas gudang & logistik +2
 
