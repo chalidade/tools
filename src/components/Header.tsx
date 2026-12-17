@@ -7,7 +7,7 @@ import { useTheme } from '@/lib/use-theme'
 import { setLang, useLang, useT, type Lang } from '@/lib/i18n'
 import { getRoute, navigate, pageUrl } from '@/lib/route'
 import { toolText, type Tool } from '@/tools/registry'
-import { apifyProfileUrl } from '@/lib/apify'
+import { apifyActorUrl, apifyProfileUrl } from '@/lib/apify'
 import { cn } from '@/lib/utils'
 import { isNativeApp } from '@/lib/native'
 import { store } from '@/lib/premium'
@@ -15,6 +15,7 @@ import { openPaywall } from '@/components/Paywall'
 import { isPlayApp } from '@/lib/platform'
 import { openSupport } from '@/components/SupportSheet'
 import { canAskSupport } from '@/lib/support'
+import { openToolMode } from '@/lib/tool-mode'
 
 const REPO = 'https://github.com/chalidade/tools'
 
@@ -213,11 +214,23 @@ function PhoneMenu({ tool, onClose }: { tool?: Tool; onClose: () => void }) {
             <p className="px-3 pt-3 pb-1 font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
               {t('Untuk website & developer', 'For websites & developers')}
             </p>
-            <a href={pageUrl('embed', lang)} className={row}>
-              <Code2 className="size-4 text-muted-foreground" />
-              {t('Pasang tool di website-mu', 'Put a tool on your site')}
-            </a>
-            {apifyProfileUrl() && (
+            {tool ? (
+              <button type="button" onClick={() => openToolMode('web')} className={row}>
+                <Code2 className="size-4 text-muted-foreground" />
+                {t('Pasang tool ini di website-mu', 'Put this tool on your site')}
+              </button>
+            ) : (
+              <a href={pageUrl('embed', lang)} className={row}>
+                <Code2 className="size-4 text-muted-foreground" />
+                {t('Pasang tool di website-mu', 'Put a tool on your site')}
+              </a>
+            )}
+            {tool && apifyActorUrl(tool.slug) ? (
+              <button type="button" onClick={() => openToolMode('api')} className={row}>
+                <Workflow className="size-4 text-muted-foreground" />
+                {t('API untuk tool ini', 'API for this tool')}
+              </button>
+            ) : apifyProfileUrl() && (
               <a href={pageUrl('api', lang)} className={row}>
                 <Workflow className="size-4 text-muted-foreground" />
                 {t('API untuk developer', 'API for developers')}

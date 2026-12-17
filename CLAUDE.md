@@ -263,8 +263,10 @@ picture; the rules that matter when editing:
   keep it fast; don't bring heavy visuals back.
 - **Tool pages** differ by screen. A phone gets an app bar from `Header`
   (`tool` prop): back, the tool's name, and a "⋯" menu holding All tools,
-  language and theme — so the tool starts right under it, and its
-  description sits in a card below. A laptop keeps the full header plus a
+  language, theme, "Buy me a coffee" and, for site owners, this tool's embed
+  and API panels (`openToolMode` in `src/lib/tool-mode.ts`; ToolView shows
+  them in place of the tool with a "Back to the tool" button) — so the tool
+  starts right under it, with no tabs, and its description sits in a card below. A laptop keeps the full header plus a
   breadcrumb (to `/all/?c=<category>`), icon and title above the tool. Both
   titles are `<h1>`; only one is displayed at a time.
 - **Motion** is CSS only and lives in `src/theme.css`: `page-in` (a page

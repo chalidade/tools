@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Check, ChevronDown, ChevronRight, Loader2, Share2, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, Loader2, Share2, ShieldCheck } from 'lucide-react'
 import { InstallCard, INSTALL_CARD_ID } from '@/components/InstallCard'
 import { ToolAbout } from '@/components/ToolAbout'
 import { ToolExtras } from '@/components/ToolExtras'
@@ -17,6 +17,7 @@ import { cn } from '@/lib/utils'
 import { absoluteUrl, applyHead, toolMeta } from '@/lib/seo'
 import { shareTool } from '@/lib/share'
 import { apifyActorUrl } from '@/lib/apify'
+import type { ToolMode } from '@/lib/tool-mode'
 
 function NoUploadBadge({ className }: { className?: string }) {
   const t = useT()
@@ -73,7 +74,7 @@ function useEmbedLicense(embed: boolean, tool: Tool) {
   return state
 }
 
-type Mode = 'use' | 'web' | 'api'
+type Mode = ToolMode
 
 /** Phone, "Put on a site" tab: this tool on someone else's website, with the embed code right here. */
 function EmbedPanel({ tool }: { tool: Tool }) {
@@ -152,6 +153,15 @@ export function ToolView({ tool, embed = false }: { tool: Tool; embed?: boolean 
     setShown(tool.slug)
     setMode('use')
   }
+  useEffect(() => {
+    const onMode = (e: Event) => {
+      const m = (e as CustomEvent<Mode>).detail
+      setMode(m)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+    window.addEventListener('tools:mode', onMode)
+    return () => window.removeEventListener('tools:mode', onMode)
+  }, [])
 
   useEffect(() => {
     if (embed) {
@@ -204,11 +214,6 @@ export function ToolView({ tool, embed = false }: { tool: Tool; embed?: boolean 
   // Embed code and the paid API are for site owners on the web, not the store apps.
   const sells = !isNativeApp() && !isPlayApp()
   const api = sells ? apifyActorUrl(tool.slug) : null
-  const modes: [Mode, string][] = [
-    ['use', t('Pakai', 'Use')],
-    ['web', t('Pasang di web', 'Put on a site')],
-    ...(api ? ([['api', 'API']] as [Mode, string][]) : []),
-  ]
   const openInstall = () => {
     if (aboutRef.current) aboutRef.current.open = true
     requestAnimationFrame(() => {
@@ -254,25 +259,16 @@ export function ToolView({ tool, embed = false }: { tool: Tool; embed?: boolean 
       {/* Phone: what the tool does, before the tool, so the first screen explains itself. */}
       <div className="mb-4 lg:hidden">{about}</div>
 
-      {/* Phone: use the tool, or take it away (embed, API). Every visitor sees that both exist. */}
-      {sells && (
-        <div role="tablist" aria-label={t('Cara pakai tool ini', 'Ways to use this tool')} className="mb-4 flex rounded-[0.875rem] bg-muted p-[3px] lg:hidden">
-          {modes.map(([id, name]) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={mode === id}
-              onClick={() => setMode(id)}
-              className={cn(
-                'h-9 flex-1 rounded-[0.6875rem] text-[13.5px] transition-colors',
-                mode === id ? 'bg-background font-semibold text-foreground shadow-sm' : 'text-muted-foreground',
-              )}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
+      {/* Phone: the embed and API panels open from the "⋯" menu; this leads back to the tool. */}
+      {mode !== 'use' && (
+        <button
+          type="button"
+          onClick={() => setMode('use')}
+          className="mb-4 inline-flex h-9 items-center gap-1 rounded-lg border px-3 text-sm font-medium hover:bg-accent lg:hidden"
+        >
+          <ChevronLeft className="size-4" />
+          {t('Kembali ke tool', 'Back to the tool')}
+        </button>
       )}
       {mode === 'web' && <EmbedPanel tool={tool} />}
       {mode === 'api' && api && <ApiPanel tool={tool} url={api} />}

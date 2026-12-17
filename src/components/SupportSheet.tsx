@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { Check, ExternalLink, Heart, Loader2, Share2, X } from 'lucide-react'
+import { Check, ExternalLink, Heart, Loader2, Share2, ShieldCheck, X } from 'lucide-react'
 import { ErrorNote } from '@/components/tool/ErrorNote'
 import { locale, useLang, useT } from '@/lib/i18n'
 import { shareTool } from '@/lib/share'
@@ -240,8 +240,14 @@ function SupportSheet({ mode, onClose }: { mode: Mode; onClose: () => void }) {
             {busy && <Loader2 className="size-4 animate-spin" />}
             {valid ? t(`Traktir ${rupiah(chosen)}`, `Give ${rupiah(chosen)}`) : t('Traktir', 'Give')}
           </button>
-          <p className="mt-2 text-center text-xs text-muted-foreground text-pretty">
-            {t('QRIS, e-wallet, atau virtual account bank, lewat BorderPay.', 'QRIS, Indonesian e-wallets or bank transfer, through BorderPay.')}
+          <p className="mt-2 flex items-start justify-center gap-1.5 text-center text-xs text-muted-foreground text-pretty">
+            <ShieldCheck className="mt-px size-3.5 shrink-0 text-brand-2" />
+            <span>
+              {t(
+                'Kamu akan dibawa ke halaman pembayaran BorderPay (QRIS resmi, e-wallet, atau virtual account), lalu kembali ke sini. toowl tidak pernah melihat data rekening atau kartumu.',
+                'You’ll go to BorderPay’s payment page (official QRIS, e-wallets or bank transfer), then come back here. toowl never sees your bank or card details.',
+              )}
+            </span>
           </p>
           {error && (
             <div className="mt-3">
