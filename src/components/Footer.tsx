@@ -1,6 +1,7 @@
 import { BookOpen, Code2, Coffee, Github, Shield, Workflow } from 'lucide-react'
 import { Logo } from '@/components/Logo'
-import { SUPPORT_URL } from '@/components/SupportToast'
+import { openSupport } from '@/components/SupportSheet'
+import { canAskSupport } from '@/lib/support'
 import { apifyProfileUrl } from '@/lib/apify'
 import { useLang, useT } from '@/lib/i18n'
 import { isPlayApp } from '@/lib/platform'
@@ -48,12 +49,12 @@ export function Footer({ className, quiet = false }: { className?: string; quiet
             <Shield className="size-4" />
             {t('Privasi', 'Privacy')}
           </a>
-          {/* No tip link in the iOS app: App Store rules allow only in-app purchase there. */}
-          {!isNativeApp() && (
-            <a href={SUPPORT_URL} target="_blank" rel="noreferrer" className={link}>
+          {/* No tip link in the store apps: their rules allow only in-app purchase there. */}
+          {canAskSupport() && (
+            <button type="button" onClick={openSupport} className={link}>
               <Coffee className="size-4" />
               {t('Traktir kopi', 'Buy me a coffee')}
-            </a>
+            </button>
           )}
           <a href="https://github.com/chalidade/tools" target="_blank" rel="noreferrer" className={link}>
             <Github className="size-4" />

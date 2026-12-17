@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronLeft, Code2, Crown, Ellipsis, Github, LayoutGrid, Menu, Moon, Share2, Sun, Workflow } from 'lucide-react'
+import { ChevronLeft, Code2, Coffee, Crown, Ellipsis, Github, LayoutGrid, Menu, Moon, Share2, Sun, Workflow } from 'lucide-react'
 import { InstallButton, InstallHintCard, InstallRows, useInstallOffer } from '@/components/InstallButton'
 import { shareTool } from '@/lib/share'
 import { Logo } from '@/components/Logo'
@@ -13,6 +13,8 @@ import { isNativeApp } from '@/lib/native'
 import { store } from '@/lib/premium'
 import { openPaywall } from '@/components/Paywall'
 import { isPlayApp } from '@/lib/platform'
+import { openSupport } from '@/components/SupportSheet'
+import { canAskSupport } from '@/lib/support'
 
 const REPO = 'https://github.com/chalidade/tools'
 
@@ -190,6 +192,12 @@ function PhoneMenu({ tool, onClose }: { tool?: Tool; onClose: () => void }) {
           <button type="button" onClick={openPaywall} className={row}>
             <Crown className="size-4 text-brand-2" />
             toowl Pro
+          </button>
+        )}
+        {canAskSupport() && (
+          <button type="button" onClick={openSupport} className={row}>
+            <Coffee className="size-4 text-brand-2" />
+            {t('Traktir kopi', 'Buy me a coffee')}
           </button>
         )}
         <button type="button" onClick={() => switchLang(lang)} className={row}>
