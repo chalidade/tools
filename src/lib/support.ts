@@ -19,10 +19,18 @@ import { getRoute } from '@/lib/route'
 export const TRAKTEER_URL = 'https://trakteer.id/chalidade/tip'
 
 /**
- * A static QRIS image in public/ (e.g. 'qris.png'), any amount, scanned by
- * any bank or e-wallet app. Empty: the QRIS block stays hidden.
+ * Donations through BorderPay (QRIS, e-wallets, virtual accounts), by the
+ * covatom-pay Worker of chalidade/covatom-play (`/v1/donate/create`, site
+ * `toowl` in its pay/donations.json). The Worker holds the BorderPay key;
+ * this page only sends the amount and the path to come back to. Empty: the
+ * sheet offers Trakteer alone.
  */
-export const QRIS_IMAGE = ''
+export const DONATE_API = 'https://covatom-pay.chalidade.workers.dev'
+export const DONATE_SITE = 'toowl'
+/** Rupiah. Keep MIN/MAX within the Worker's donations.json bounds. */
+export const DONATE_AMOUNTS = [10_000, 25_000, 50_000, 100_000]
+export const DONATE_MIN = 5_000
+export const DONATE_MAX = 2_000_000
 
 /** Results taken away before the first ask. */
 const FIRST_ASK = 3
@@ -110,4 +118,42 @@ export function markAsked(now = Date.now()) {
 
 export function markGave(now = Date.now()) {
   write(STATE, { ...state(), gave: now })
+}
+
+/** Starts a BorderPay donation and sends the browser to its payment page. Throws with a message to show. */
+export async function startDonation(amount: number): Promise<void> {
+  const here = new URL(location.href)
+  here.searchParams.delete('bp')
+  const res = await fetch(`${DONATE_API}/v1/donate/create`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ site: DONATE_SITE, amount, path: here.pathname + here.search }),
+  })
+  const data = (await res.json().catch(() => null)) as { payUrl?: string; error?: string } | null
+  if (!res.ok || !data?.payUrl || !data.payUrl.startsWith('https://')) throw new Error(data?.error ?? String(res.status))
+  location.assign(data.payUrl)
+}
+
+export type DonationStatus = 'paid' | 'pending' | 'expired' | 'failed' | 'unknown'
+
+/** BorderPay's verdict on a donation, as the Worker checked it. */
+export async function donationStatus(ref: string): Promise<DonationStatus> {
+  try {
+    const res = await fetch(`${DONATE_API}/v1/borderpay/status?ref=${encodeURIComponent(ref)}`)
+    const data = (await res.json().catch(() => null)) as { status?: string } | null
+    const s = data?.status
+    return s === 'paid' || s === 'pending' || s === 'expired' || s === 'failed' ? s : 'unknown'
+  } catch {
+    return 'unknown'
+  }
+}
+
+/** The `bp=<reference>` BorderPay put on the address when the donor came back, taken off the address. */
+export function takeDonationReturn(): string | null {
+  const url = new URL(location.href)
+  const ref = url.searchParams.get('bp')
+  if (!ref || !/^[0-9a-f-]{36}$/i.test(ref)) return null
+  url.searchParams.delete('bp')
+  history.replaceState(history.state, '', url.pathname + url.search + url.hash)
+  return ref
 }
