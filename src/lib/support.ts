@@ -157,3 +157,9 @@ export function takeDonationReturn(): string | null {
   history.replaceState(history.state, '', url.pathname + url.search + url.hash)
   return ref
 }
+
+/** Has this visitor said they gave, recently enough to thank rather than ask? */
+export function gaveRecently(now = Date.now()): boolean {
+  const s = state()
+  return !!s.gave && now - s.gave < THANKED_DAYS * DAY
+}

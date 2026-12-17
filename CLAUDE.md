@@ -394,7 +394,9 @@ picture; the rules that matter when editing:
   count of results taken away on `tools:saved`; first ask on the 3rd, at most
   once a session, backing off 7/14/30 days, quiet 120 days after "I already
   gave") and holds the donation settings. `SupportToast` shows the coffee
-  card; `SupportSheet` (`openSupport()`, also from the footer and the phone
+  card; `MakerCard` (the owner's photo `public/maker.jpg`, one line and a
+  coffee button, under every tool, thanks instead after "I already gave");
+  `SupportSheet` (`openSupport()`, also from the maker card, the footer and the phone
   menu) takes a donation of any amount through BorderPay: `startDonation`
   POSTs `{site: 'toowl', amount, path}` to the covatom-pay Worker
   (chalidade/covatom-play `pay/`, site listed in `pay/donations.json`), which

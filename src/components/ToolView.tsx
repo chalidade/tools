@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, Loader2, S
 import { InstallCard, INSTALL_CARD_ID } from '@/components/InstallCard'
 import { ToolAbout } from '@/components/ToolAbout'
 import { ToolExtras } from '@/components/ToolExtras'
+import { MakerCard } from '@/components/MakerCard'
 import { ToolBoundary } from '@/components/tool/ToolBoundary'
 import { ProGate } from '@/components/tool/ProGate'
 import { categoryText, toolText, type Tool } from '@/tools/registry'
@@ -283,6 +284,9 @@ export function ToolView({ tool, embed = false }: { tool: Tool; embed?: boolean 
           </ToolBoundary>
         </ProGate>
       </div>
+
+      {/* The maker, under the result: a face and a coffee button, never a pop-up. */}
+      <MakerCard className={cn('mt-6 lg:mt-8', mode !== 'use' && 'max-lg:hidden')} />
 
       {/* What we sell (embed, API) stays in sight on a laptop; the rest folds away below. */}
       {/* A laptop shows them under the tool; a phone keeps them in the "⋯" menu and under "About this tool". */}
