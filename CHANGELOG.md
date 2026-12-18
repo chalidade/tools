@@ -3,6 +3,23 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-18 — Profesi 003: QC, maintenance, gudang & guru
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 291 tool):
+
+- **Lembar Periksa (Check Sheet)**: tally cacat per jenis per jam, rekap dan pareto otomatis, Excel.
+- **Diagram Pareto**: kategori & jumlah → pareto dengan garis kumulatif dan batas 80%, PNG/Excel.
+- **Jadwal Perawatan Preventif**: mesin & interval → kalender PM 12 bulan, status lewat jadwal, tombol selesai.
+- **Kalkulator Kapasitas Kontainer**: ukuran & berat karton → muat berapa di 20GP/40GP/40HC/45HC.
+- **Lembar Menebalkan Huruf**: latihan tracing huruf, angka, kata atau nama anak → PDF A4.
+- **Pembuat Soal & Paket Acak**: bank soal → paket A/B/C teracak + kunci, DOCX/PDF.
+- **Analisis Butir Soal**: kesukaran, daya beda, pengecoh dan KR-20 dari jawaban murid.
+- **Deskripsi Rapor Otomatis**: nilai per TP → kalimat capaian Kurikulum Merdeka.
+- **Modul Ajar / RPP**: templat CP, TP, profil lulusan, kegiatan, asesmen → DOCX.
+- **Lembar Kerja Matematika Acak**: soal hitung acak per tingkat kelas, beberapa paket, kunci jawaban.
+
+Pustaka bersama baru: `src/lib/simple-doc.ts` (dokumen sederhana → DOCX atau cetak).
+
 ## 2026-12-18 — Profesi 002: teknisi AC, bengkel, kayu & K3
 
 Batch kedua "tool per profesi" (ROADMAP: Profesi 002), sepuluh tool baru; total sekarang **281 tools**.
