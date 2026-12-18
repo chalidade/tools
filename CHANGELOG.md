@@ -33,6 +33,15 @@ Batch pertama "tool per profesi" (ROADMAP: Profesi 001), sepuluh tool baru untuk
 - **Ukuran Kabel & MCB** (`/ukuran-kabel-dan-mcb/`): arus beban + cadangan → MCB, kabel tembaga/aluminium dari KHA IEC 60364-5-52 metode B1 dikoreksi suhu sekitar, dinaikkan bila susut tegangan melewati batas; tabel semua ukuran.
 - **Kode Warna Resistor** (`/kode-warna-resistor/`): 3–6 gelang ⇄ nilai, toleransi, koefisien suhu, cek E12/E24/E96; ketik "4k7" untuk melihat warnanya.
 - `src/lib/use-saved.ts`: `useSaved` (state yang tersimpan di localStorage) untuk tool yang isiannya perlu ada lagi saat dibuka ulang.
+## 2026-12-16 — Kantor: dokumen massal
+
+Tiga tool baru di kategori Produktivitas, plus satu halaman pendaratan; total sekarang **274 tools**. Ketiganya membaca daftar dari Excel/CSV (`merge-excel/io.ts`), menggambar PDF dengan pdf-lib, dan menyimpan hasil sebagai ZIP (satu PDF per baris) atau satu PDF gabungan; helper bersama ada di `src/lib/bulk.ts` dan `src/components/tool/Bulk.tsx`.
+
+- **Sertifikat & Surat Massal** (`/mail-merge/`, halaman varian `/sertifikat-massal/`): mode sertifikat dengan latar gambar/PDF sendiri atau bingkai bawaan, kotak teks `{{kolom}}` (posisi, ukuran, warna, rata, satu baris yang mengecil atau membungkus) dan QR verifikasi opsional; mode surat dengan templat teks (bisa diambil dari .docx, formatnya tidak ikut), kop surat, dan pindah halaman otomatis. Pratinjau per baris, nama file dari kolom. Font bawaan PDF (Latin).
+- **Slip Gaji Massal** (`/slip-gaji/`): Excel gaji (templat bisa diunduh) → slip PDF per karyawan dengan logo dan data perusahaan, pendapatan dan potongan, BPJS dan PPh 21 dihitung dengan `gaji-bersih/payroll.ts` (atau PPh diisi dari kolom), terbilang, tanda tangan, dan kata sandi AES-256 per slip dari kolom (qpdf). Kolom dipasangkan otomatis dari judulnya dan bisa diubah.
+- **ID Card & Kartu Nama Massal** (`/id-card/`): CR80 atau kartu nama 90×55 mm, mendatar atau tegak, depan dan belakang, foto dicocokkan dari nama file dengan isi kolom, QR atau barcode Code 128 dari kolom, disusun di A4 dengan garis potong (belakang dicerminkan untuk cetak bolak-balik) atau satu kartu per halaman.
+- Tanpa dependensi baru. Logika (pemetaan kolom, hitungan slip, pengisian templat, nama file, PDF) dicek di Node; tampilan belum dicoba di peramban.
+
 
 ## 2026-12-15 — Developer: web & desain
 
