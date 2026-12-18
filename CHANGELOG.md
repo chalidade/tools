@@ -3,6 +3,20 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-18 — Profesi 006: bidan, apoteker & ahli gizi
+
+Sembilan tool baru dari daftar "Tool per profesi" (total 320 tool). Tool klinis ditandai `webOnly` dan memuat catatan alat bantu beserta sumbernya. Tabel Komposisi Pangan ditunda karena butuh data TKPI yang belum tersedia di repo.
+
+- **Jadwal Imunisasi Anak**: tanggal lahir → jadwal imunisasi rutin Kemenkes per dosis, centang yang sudah, cetak.
+- **Timer Kontraksi**: catat mulai/berhenti, rata-rata durasi dan jarak, tanda 5-1-1 dan tanda bahaya.
+- **Kalkulator KB Suntik**: tanggal suntik 1 atau 3 bulan → jadwal kembali, rentang aman, pengingat kalender (.ics).
+- **Etiket Obat**: etiket putih (obat dalam) dan biru (obat luar) dengan aturan pakai, cetak lembar label.
+- **Jadwal Minum Obat**: beberapa obat → jam minum per hari, lembar centang, pengingat kalender (.ics).
+- **Kebutuhan Energi**: Mifflin–St Jeor atau Harris–Benedict, faktor aktivitas dan stres, pembagian makronutrien.
+- **Timer Latihan Repetisi**: set, repetisi, tahan, istirahat dengan aba-aba suara.
+- **Odontogram**: diagram gigi FDI (dewasa dan anak), kondisi per permukaan, cetak/PDF.
+- **Kalkulator Pengenceran Larutan**: C₁V₁ = C₂V₂, pengenceran bertingkat, larutan dari padatan (% b/v).
+
 ## 2026-12-18 — Profesi 005: trainer, dokter umum & perawat
 
 Sepuluh tool baru dari daftar "Tool per profesi" (total 311 tool). Tool klinis ditandai `webOnly` (tidak tampil di aplikasi Play/App Store) dan memuat catatan bahwa ini alat bantu, bukan pengganti penilaian klinis, beserta sumber rumusnya.
