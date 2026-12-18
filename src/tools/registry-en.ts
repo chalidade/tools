@@ -2114,6 +2114,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Sessions → Memorization progress',
     keywords: ['quran memorization tracker', 'hifz tracker', 'iqro progress', 'tahfidz log'],
   },
+  'pre-test-dan-post-test': {
+    title: 'Pre-test & Post-test Analysis',
+    description: 'Paste scores before and after a training: each participant’s gain, Hake’s normalized gain and category, pass counts, a paired t-test, a per-person chart and Excel export.',
+    formats: 'Pre/post scores → N-gain & t-test',
+    keywords: ['pre post test', 'normalized gain', 'training evaluation', 'paired t test'],
+  },
+  'kalkulator-skor-klinis': {
+    title: 'Clinical Score Calculator',
+    description: 'GCS, qSOFA, CURB-65, Wells for PE, CHA₂DS₂-VASc and NEWS2 with interpretation and sources, ready to copy into notes.',
+    formats: 'GCS · qSOFA · CURB-65 · NEWS2…',
+    keywords: ['gcs calculator', 'qsofa', 'curb-65', 'news2', 'cha2ds2-vasc', 'wells score'],
+  },
+  'konversi-satuan-lab': {
+    title: 'Lab Unit Converter',
+    description: 'mg/dL ⇄ mmol/L or µmol/L for glucose, cholesterol, triglycerides, creatinine, urea, uric acid, bilirubin, electrolytes and more, plus HbA1c % ⇄ mmol/mol and estimated average glucose.',
+    formats: 'mg/dL ⇄ mmol/L · HbA1c',
+    keywords: ['mg/dl to mmol/l', 'lab unit conversion', 'hba1c converter', 'creatinine umol'],
+  },
+  'surat-keterangan-sehat': {
+    title: 'Medical Certificate Template',
+    description: 'Health certificate or sick-note template (Indonesian) for clinics and doctors: letterhead, number, patient details, findings, rest days with dates, signature; print A4 or A5.',
+    formats: 'Patient details → Printable letter',
+    keywords: ['medical certificate template', 'sick note', 'doctor note'],
+  },
+  'tetesan-infus': {
+    title: 'IV Drip Rate Calculator',
+    description: 'Volume, time and drop factor (macro 20/15, micro 60) to drops per minute, seconds per drop, mL/h for a pump and the time the bag ends; or the reverse from the drip rate.',
+    formats: 'Volume & time → drops/min',
+    keywords: ['iv drip rate', 'drops per minute', 'infusion calculator', 'drop factor'],
+  },
+  'balance-cairan-dan-iwl': {
+    title: 'Fluid Balance & IWL',
+    description: 'Intake (oral, IV, medication, tube feed, metabolic water) minus output (urine, stool, vomit, drains, insensible loss with fever correction) for 6–24 h, plus urine output in mL/kg/h.',
+    formats: 'Intake − output → Balance',
+    keywords: ['fluid balance calculator', 'insensible water loss', 'intake output', 'urine output'],
+  },
+  'skala-jatuh-morse-dan-humpty-dumpty': {
+    title: 'Morse & Humpty Dumpty Fall Scales',
+    description: 'Fall-risk scores for adults (Morse) and children (Humpty Dumpty) with risk level, matching prevention steps and a printable assessment form.',
+    formats: 'Assessment → Score & risk level',
+    keywords: ['morse fall scale', 'humpty dumpty scale', 'fall risk assessment'],
+  },
+  'hitung-nadi-dan-napas': {
+    title: 'Pulse & Breathing Counter',
+    description: 'Tap each beat or breath for 15, 30 or 60 seconds, or tap along with the rhythm, for a per-minute rate compared with normal ranges by age.',
+    formats: 'Tap → per minute',
+    keywords: ['pulse counter', 'heart rate tap', 'respiratory rate counter'],
+  },
+  'jadwal-dinas-perawat': {
+    title: 'Nurse Shift Roster',
+    description: 'Build a month of day, evening, night and off shifts from a rotation pattern, adjust with a tap, check minimum staffing and shifts after nights, then print or export to Excel.',
+    formats: 'Nurses & pattern → Monthly roster',
+    keywords: ['nurse roster', 'shift schedule', 'duty roster'],
+  },
+  'asuhan-keperawatan-sdki': {
+    title: 'Nursing Care Plan (SDKI)',
+    description: 'Write nursing care plans in Indonesia’s SDKI–SLKI–SIKI structure: pick a diagnosis from a starter library, adapt signs, outcome criteria and observe/therapeutic/education/collaboration actions, then save DOCX or print.',
+    formats: 'Diagnosis → Care plan DOCX',
+    keywords: ['nursing care plan', 'nursing diagnosis', 'care plan template'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
