@@ -1,26 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, Coffee, Share2, X } from 'lucide-react'
+import { openSupport } from '@/components/SupportSheet'
 import { useLang, useT } from '@/lib/i18n'
-import { isNativeApp } from '@/lib/native'
 import { dropLastSaved, takeLastSaved } from '@/lib/download'
+import { markAsked, recordUse, shouldAsk, type Usage } from '@/lib/support'
 import { canShareFile, shareFile, shareTool } from '@/lib/share'
 import { getRoute } from '@/lib/route'
 import { findTool } from '@/tools/registry'
 
-export const SUPPORT_URL = 'https://trakteer.id/chalidade/tip'
-const SEEN = 'tools:support-seen'
 /** Long enough to read and reach for, short enough not to sit on the next step. */
 const STAY = 9000
 
 // After a file is saved, a small note: share it (the file itself where the
-// device can, else a link to the tool). Once per session that note is instead
-// a coffee card — the moment the site has just been useful — with Later beside it. Plain links only: no
-// Trakteer script, so nothing tracks the visitor.
+// device can, else a link to the tool). Now and then (src/lib/support.ts: only
+// after toowl has helped a few times, at most once a session, less often each
+// time it is waved off) a save or a copy brings a coffee card instead, which
+// says how much toowl has done for this visitor and opens the support sheet.
 export function SupportToast() {
   const t = useT()
   const lang = useLang()
   const [open, setOpen] = useState(false)
-  const [coffee, setCoffee] = useState(false)
+  const [coffee, setCoffee] = useState<Usage | null>(null)
   const [done, setDone] = useState<'copied' | 'shared' | null>(null)
   const hide = useRef(0)
 
@@ -32,27 +32,33 @@ export function SupportToast() {
 
   useEffect(() => {
     let show = 0
+    let downloaded = false
+    // downloadBlob fires tools:downloaded, then tools:saved; a copy fires only tools:saved.
+    const onDownload = () => {
+      downloaded = true
+    }
     const onSave = () => {
-      let first = false
-      try {
-        first = !sessionStorage.getItem(SEEN)
-        sessionStorage.setItem(SEEN, '1')
-      } catch {
-        // Storage blocked: skip the coffee line rather than repeat it on every save.
-      }
-      // The iOS app may not point to outside payments (App Store guideline 3.1.1).
-      setCoffee(first && !isNativeApp())
+      const wasDownload = downloaded
+      downloaded = false
+      const used = recordUse(findTool(getRoute().slug)?.slug)
+      const ask = shouldAsk(used)
+      // A copy only ever brings the coffee card; the share note is for files.
+      if (!ask && !wasDownload) return
+      if (ask) markAsked()
+      setCoffee(ask ? used : null)
       setDone(null)
       clearTimeout(show)
       clearTimeout(hide.current)
       show = window.setTimeout(() => {
         setOpen(true)
-        hide.current = window.setTimeout(close, first ? STAY * 2 : STAY)
+        hide.current = window.setTimeout(close, ask ? STAY * 2 : STAY)
       }, 1200)
     }
-    window.addEventListener('tools:downloaded', onSave)
+    window.addEventListener('tools:downloaded', onDownload)
+    window.addEventListener('tools:saved', onSave)
     return () => {
-      window.removeEventListener('tools:downloaded', onSave)
+      window.removeEventListener('tools:downloaded', onDownload)
+      window.removeEventListener('tools:saved', onSave)
       clearTimeout(show)
       clearTimeout(hide.current)
     }
@@ -75,38 +81,46 @@ export function SupportToast() {
     }
   }
 
-  // Once a session, after a save: one calm card that only asks for a coffee, with a clear way out.
-  if (coffee)
+  // Now and then, after toowl has just helped: one calm card with a clear way out.
+  if (coffee) {
+    const n = coffee.n
+    const k = Math.max(coffee.tools.length, 1)
     return (
       <div role="status" className="rise-in fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 mx-auto max-w-sm rounded-2xl border bg-popover p-4 shadow-xl sm:bottom-5">
         <div className="flex items-start gap-3">
           <p className="min-w-0 flex-1">
             <span className="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
-              <Coffee className="size-4 text-brand-2" />
-              {t('Terbantu? Traktir kopi', 'Helpful? Buy me a coffee')}
+              <Coffee className="size-4 shrink-0 text-brand-2" />
+              {t(`Sudah ${n} kali toowl membantumu`, `toowl has helped you ${n} times`)}
             </span>
-            <span className="mt-0.5 block text-[13px] text-muted-foreground">{t('toowl gratis dan tanpa iklan.', 'toowl is free and has no ads.')}</span>
+            <span className="mt-0.5 block text-[13px] text-muted-foreground text-pretty">
+              {k > 1
+                ? t(`Di ${k} tool, gratis dan tanpa iklan. Mau traktir kopi pembuatnya?`, `In ${k} tools, free and ad-free. Buy the maker a coffee?`)
+                : t('Gratis dan tanpa iklan. Mau traktir kopi pembuatnya?', 'Free and ad-free. Buy the maker a coffee?')}
+            </span>
           </p>
           <button type="button" aria-label={t('Tutup', 'Close')} onClick={close} className="grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground">
             <X className="size-4" />
           </button>
         </div>
         <div className="mt-3 flex gap-2">
-          <a
-            href={SUPPORT_URL}
-            target="_blank"
-            rel="noreferrer"
-            onClick={close}
+          <button
+            type="button"
+            onClick={() => {
+              close()
+              openSupport()
+            }}
             className="flex h-10 flex-1 items-center justify-center rounded-xl bg-gradient-brand text-sm font-semibold text-brand-ink transition-transform active:scale-[0.98]"
           >
-            {t('Traktir', 'Buy a coffee')}
-          </a>
+            {t('Traktir kopi', 'Buy a coffee')}
+          </button>
           <button type="button" onClick={close} className="flex h-10 flex-1 items-center justify-center rounded-xl border text-sm font-medium hover:bg-accent">
             {t('Nanti', 'Later')}
           </button>
         </div>
       </div>
     )
+  }
 
   return (
     <div role="status" className="rise-in fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 mx-auto flex max-w-md flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border bg-popover p-3 pl-4 shadow-xl sm:bottom-5 sm:flex-nowrap">
