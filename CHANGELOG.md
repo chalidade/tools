@@ -3,6 +3,23 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-18 — Profesi 004: guru BK, dosen, pelajar, guru les & TPQ
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 301 tool):
+
+- **Angket Minat Bakat (RIASEC)**: 42 pernyataan → kode minat Holland, saran jurusan dan pekerjaan, cetak.
+- **Kalkulator Ukuran Sampel**: Slovin, Krejcie–Morgan, Cochran/Lemeshow, sampel untuk rata-rata dan per strata.
+- **Uji Statistik Dasar**: uji t (satu sampel, dua kelompok + Levene/Welch, berpasangan), chi-square, korelasi Pearson/Spearman.
+- **Uji Validitas & Reliabilitas**: r hitung vs r tabel, korelasi item-total terkoreksi, Cronbach's alpha, Excel.
+- **Template Skripsi**: DOCX sesuai pedoman kampus, nomor halaman romawi/arab, daftar isi otomatis.
+- **Tabel Periodik Interaktif**: 118 unsur, massa atom, konfigurasi elektron, model Bohr.
+- **Kalkulator Kimia**: massa molar dari rumus, mol, molaritas, pengenceran, pH.
+- **Grafik Fungsi**: sampai 5 fungsi, akar, titik puncak, perpotongan, PNG.
+- **Jadwal & Absen Murid Les**: jadwal mingguan, absen, sisa paket, pengingat WA, rekap bulanan.
+- **Buku Prestasi Iqro/Tahfidz**: setoran Iqro dan hafalan per santri, juz selesai, grafik, cetak.
+
+Pustaka bersama baru: `src/lib/stats.ts` (distribusi t/χ²/normal, dicek dengan SciPy) dan `src/lib/elements.ts` (data 118 unsur).
+
 ## 2026-12-18 — Profesi 003: QC, maintenance, gudang & guru
 
 Sepuluh tool baru dari daftar "Tool per profesi" (total 291 tool):
