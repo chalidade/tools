@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-18 — Profesi 005: trainer, dokter umum & perawat
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 311 tool). Tool klinis ditandai `webOnly` (tidak tampil di aplikasi Play/App Store) dan memuat catatan bahwa ini alat bantu, bukan pengganti penilaian klinis, beserta sumber rumusnya.
+
+- **Pre-test & Post-test**: kenaikan per peserta, N-gain Hake, kelulusan, uji t berpasangan, Excel.
+- **Kalkulator Skor Klinis**: GCS, qSOFA, CURB-65, Wells (PE), CHA₂DS₂-VASc, NEWS2.
+- **Konversi Satuan Lab**: mg/dL ⇄ mmol/L/µmol/L untuk 17 pemeriksaan, HbA1c ⇄ mmol/mol dan eAG.
+- **Surat Keterangan Sehat**: surat sehat/sakit dengan kop klinik, cetak A4/A5.
+- **Tetesan Infus**: tpm, detik per tetes, mL/jam, jam infus habis.
+- **Balance Cairan & IWL**: intake, output, IWL dengan koreksi demam, air metabolisme, diuresis.
+- **Skala Jatuh Morse & Humpty Dumpty**: skor, kategori, tindakan pencegahan, lembar cetak.
+- **Hitung Nadi & Napas**: ketuk 15/30/60 detik atau ikuti irama → per menit.
+- **Jadwal Dinas Perawat**: pola rotasi P/S/M/L, cek jumlah minimal dan dinas setelah malam, cetak/Excel.
+- **Asuhan Keperawatan SDKI**: rencana askep berstruktur SDKI–SLKI–SIKI dari pustaka awal, DOCX/cetak.
+
 ## 2026-12-18 — Profesi 004: guru BK, dosen, pelajar, guru les & TPQ
 
 Sepuluh tool baru dari daftar "Tool per profesi" (total 301 tool):

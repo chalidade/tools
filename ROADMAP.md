@@ -1780,18 +1780,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Jadwal & Absen Murid Les** (`#/jadwal-dan-absen-murid-les`): Jadwal per murid, absen, sisa pertemuan. _Untuk: Guru les & bimbel._
 - [x] **Buku Prestasi Iqro/Tahfidz** (`#/buku-prestasi-iqro-tahfidz`): Catatan halaman/ayat per santri, grafik progres. _Untuk: Guru ngaji & TPQ._
 
-## Profesi 005 · Fase 1 · Pendidikan / Kesehatan: Pelatih & trainer korporat, Dokter umum, Perawat
+## Profesi 005 · 2026-12-18 · Fase 1 · Pendidikan / Kesehatan: Pelatih & trainer korporat, Dokter umum, Perawat
 
-- [ ] **Pre-test & Post-test** (`#/pre-test-dan-post-test`): Soal → skor sebelum/sesudah dan peningkatan. _Untuk: Pelatih & trainer korporat._
-- [ ] **Kalkulator Skor Klinis** (`#/kalkulator-skor-klinis`): GCS, qSOFA, CURB-65, Wells, CHA2DS2-VASc, NEWS2. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Konversi Satuan Lab** (`#/konversi-satuan-lab`): mg/dL ⇄ mmol/L untuk gula, kolesterol, kreatinin, dll. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Surat Keterangan Sehat** (`#/surat-keterangan-sehat`): Templat surat sehat/sakit klinik siap cetak. _Untuk: Dokter umum._
-- [ ] **Tetesan Infus** (`#/tetesan-infus`): Volume, durasi, faktor tetes → tpm, dan kapan infus habis. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Balance Cairan & IWL** (`#/balance-cairan-dan-iwl`): Intake, output, IWL → balance per 24 jam. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Skala Jatuh Morse & Humpty Dumpty** (`#/skala-jatuh-morse-dan-humpty-dumpty`): Skor risiko jatuh dewasa dan anak. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Hitung Nadi & Napas** (`#/hitung-nadi-dan-napas`): Ketuk 15/30/60 detik → per menit. _Untuk: Perawat._
-- [ ] **Jadwal Dinas Perawat** (`#/jadwal-dinas-perawat`): Shift pagi/sore/malam per bulan dengan aturan libur. _Untuk: Perawat._
-- [ ] **Asuhan Keperawatan SDKI** (`#/asuhan-keperawatan-sdki`): Cari diagnosa SDKI, luaran SLKI, intervensi SIKI. _Untuk: Perawat._
+- [x] **Pre-test & Post-test** (`#/pre-test-dan-post-test`): Soal → skor sebelum/sesudah dan peningkatan. _Untuk: Pelatih & trainer korporat._
+- [x] **Kalkulator Skor Klinis** (`#/kalkulator-skor-klinis`): GCS, qSOFA, CURB-65, Wells, CHA2DS2-VASc, NEWS2. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Konversi Satuan Lab** (`#/konversi-satuan-lab`): mg/dL ⇄ mmol/L untuk gula, kolesterol, kreatinin, dll. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Surat Keterangan Sehat** (`#/surat-keterangan-sehat`): Templat surat sehat/sakit klinik siap cetak. _Untuk: Dokter umum._
+- [x] **Tetesan Infus** (`#/tetesan-infus`): Volume, durasi, faktor tetes → tpm, dan kapan infus habis. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Balance Cairan & IWL** (`#/balance-cairan-dan-iwl`): Intake, output, IWL → balance per 24 jam. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Skala Jatuh Morse & Humpty Dumpty** (`#/skala-jatuh-morse-dan-humpty-dumpty`): Skor risiko jatuh dewasa dan anak. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Hitung Nadi & Napas** (`#/hitung-nadi-dan-napas`): Ketuk 15/30/60 detik → per menit. _Untuk: Perawat._
+- [x] **Jadwal Dinas Perawat** (`#/jadwal-dinas-perawat`): Shift pagi/sore/malam per bulan dengan aturan libur. _Untuk: Perawat._
+- [x] **Asuhan Keperawatan SDKI** (`#/asuhan-keperawatan-sdki`): Cari diagnosa SDKI, luaran SLKI, intervensi SIKI. _Untuk: Perawat._
 
 ## Profesi 006 · Fase 1 · Kesehatan: Bidan, Apoteker & toko obat, Ahli gizi +3
 
