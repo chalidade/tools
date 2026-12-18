@@ -1867,6 +1867,73 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'Is the decibel meter accurate?', a: 'It\'s an estimate. Phone microphones differ, so 5–10 dB off is normal. If you have a real meter, match it with the calibration slider.' },
     ],
   },
+  'rab-sederhana': {
+    title: 'Simple Bill of Quantities',
+    description: 'Build a construction cost estimate: work items × quantity × unit price grouped by trade, overhead and VAT, then save to Excel or print a PDF. Saved on your device.',
+    formats: 'Items × qty × price → BoQ Excel/PDF',
+    keywords: ['bill of quantities', 'boq', 'cost estimate', 'construction estimate', 'building budget', 'contractor quote'],
+    faq: [{ q: 'How do I make a building cost estimate?', a: 'Split the work into groups (preparation, foundation, structure, walls, roof, finishes), take each item’s quantity from the drawings, multiply by a local unit price (materials + labour), add them up and add 10–15% overhead if a contractor runs it.' }],
+  },
+  'kalkulator-besi-beton': {
+    title: 'Rebar Calculator',
+    description: 'Rebar weight per diameter (6–32 mm), how many 12 m bars to buy from a cut list, the cutting pattern per bar with offcuts, and cost by the kilo.',
+    formats: 'Cut list → 12 m bars & kg',
+    keywords: ['rebar', 'rebar weight', 'reinforcing steel', 'bar cutting list', 'steel bar weight'],
+    faq: [{ q: 'How much does a 10 mm bar weigh?', a: '0.617 kg per metre, so a 12 m bar weighs 7.4 kg. The rule is d² × 0.00617 kg per metre with d in mm.' }],
+  },
+  'kalkulator-cor-beton': {
+    title: 'Concrete Calculator',
+    description: 'Work out the volume of columns, beams, slabs, pad footings and bored piles, then cement bags, sand, gravel and water for grades K-100 to K-300 (SNI 7394:2008).',
+    formats: 'Member sizes → Cement, sand, gravel',
+    keywords: ['concrete calculator', 'concrete volume', 'concrete mix', 'cement bags', 'slab', 'column', 'footing'],
+    faq: [{ q: 'How much cement for 1 m³ of K-225 concrete?', a: 'SNI 7394:2008 gives 371 kg of cement per m³ for K-225 (about 19 MPa): 7.4 bags of 50 kg, plus 698 kg sand, 1,047 kg gravel and 215 L water.' }],
+  },
+  'absen-dan-upah-tukang': {
+    title: 'Crew Attendance & Pay',
+    description: 'Daily attendance for builders and helpers (full, half day, off), overtime hours and cash advances, then a weekly pay sheet per person. Save to Excel or print; kept on your device.',
+    formats: 'Daily attendance → Pay sheet',
+    keywords: ['crew attendance', 'timesheet', 'daily wage', 'payroll', 'labour cost', 'site attendance'],
+  },
+  'skala-gambar': {
+    title: 'Drawing Scale',
+    description: 'Real size ⇄ size on paper for 1:50, 1:100, 1:200 and other scales, find the scale from two lengths, and the largest scale that fits A4 to A0.',
+    formats: 'Real size ⇄ On paper',
+    keywords: ['drawing scale', 'scale calculator', 'architect scale', 'map scale', 'scale conversion'],
+    faq: [{ q: 'What does 1:100 mean?', a: '1 cm on the drawing is 100 cm (1 m) in reality, so a 4.5 m wall is drawn 4.5 cm long.' }],
+  },
+  'denah-sederhana': {
+    title: 'Simple Floor Plan',
+    description: 'Draw a box floor plan on a grid: drag to add rooms, sizes and areas are labelled, then save a PNG or a scaled A4 PDF (e.g. 1:100).',
+    formats: 'Draw rooms → Plan PNG/PDF',
+    keywords: ['floor plan', 'floor plan maker', 'room layout', 'house plan', 'draw floor plan'],
+  },
+  'konversi-koordinat-utm-lat-long': {
+    title: 'UTM ⇄ Lat/Long Converter',
+    description: 'Convert latitude/longitude (decimal or degrees-minutes-seconds) to UTM and back on WGS84, one point or a whole list with CSV output.',
+    formats: 'Lat/Long ⇄ UTM',
+    keywords: ['utm converter', 'utm to lat long', 'lat long to utm', 'easting northing', 'wgs84', 'coordinate converter', 'dms'],
+    faq: [{ q: 'Which UTM zone is Jakarta in?', a: 'Zone 48 South (48M). Indonesia spans zones 46 to 54.' }],
+  },
+  'hukum-ohm-dan-daya': {
+    title: 'Ohm’s Law & Power',
+    description: 'Enter any two of voltage, current, resistance or power and get the other two. AC mode for single and three phase with power factor: amps, watts, VA and VAR.',
+    formats: 'V, I, R, P · 1/3 phase',
+    keywords: ['ohms law', 'power calculator', 'watts to amps', 'amps to watts', 'three phase power', 'power factor', 'va to watts'],
+    faq: [{ q: 'How many amps is 1000 watts?', a: 'At 230 V on a resistive load about 4.3 A (4.5 A at 220 V). With a 0.8 power factor it is 1000 / (220 × 0.8) ≈ 5.7 A.' }],
+  },
+  'ukuran-kabel-dan-mcb': {
+    title: 'Cable & Breaker Size',
+    description: 'From the total load (W), voltage, power factor and cable length: load current, breaker rating, copper or aluminium cable size (mm²) and voltage drop, single or three phase.',
+    formats: 'Load & length → mm² & breaker',
+    keywords: ['cable size calculator', 'wire size', 'breaker size', 'voltage drop', 'mcb', 'electrical wiring'],
+  },
+  'kode-warna-resistor': {
+    title: 'Resistor Colour Code',
+    description: 'Pick the band colours (3 to 6 bands) to see the value, tolerance, range and whether it is a standard E12/E24/E96 value; or type a value like 4k7 to see its colours.',
+    formats: 'Band colours ⇄ Ohms',
+    keywords: ['resistor color code', 'resistor colour code', 'resistor calculator', 'resistor bands', 'electronics'],
+    faq: [{ q: 'What is yellow violet red gold?', a: 'Yellow 4, violet 7, red ×100, gold ±5%: 4,700 Ω (4.7 kΩ).' }],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.

@@ -1715,7 +1715,7 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
   `#/foto-lapangan`): kamera dengan cap waktu, GPS, dan catatan di foto, lalu
   beberapa foto + isian + tanda tangan jadi PDF/WA. Dipakai laporan proyek,
   inspeksi K3, bukti antar kurir, patroli satpam, servis teknisi.
-- [ ] **Mesin RAB / daftar item × harga** (`src/lib/line-items.ts`): baris item,
+- [x] **Mesin RAB / daftar item × harga** (`src/lib/line-items.ts`, dibuat bersama RAB Sederhana; PPN dan overhead sudah, ekspor Excel/PDF lewat `ledger.ts`): baris item,
   volume, satuan, harga, kelompok, subtotal, PPN, ekspor PDF/Excel. Dipakai RAB
   bangunan, RAB listrik, penawaran, quotation, nota servis.
 - [ ] **Mesin register & rekap** (`src/lib/register.ts`): daftar record per orang/
@@ -1728,18 +1728,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
   daftar tool yang cocok untuk satu profesi dari tag `professions` di registry,
   dibuat `scripts/seo.mjs`. Langsung bisa diisi tool yang sudah ada.
 
-## Profesi 001 · Fase 1 · Konstruksi & Teknik: Tukang bangunan & mandor, Arsitek & drafter, Insinyur sipil & surveyor +1
+## Profesi 001 · 2026-12-18 · Fase 1 · Konstruksi & Teknik: Tukang bangunan & mandor, Arsitek & drafter, Insinyur sipil & surveyor +1
 
-- [ ] **RAB Sederhana** (`#/rab-sederhana`): Item pekerjaan × volume × harga satuan, kelompok pekerjaan, ekspor PDF/Excel. _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Besi Beton** (`#/kalkulator-besi-beton`): Berat besi per diameter, jumlah batang 12 m, daftar potongan. _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Cor Beton** (`#/kalkulator-cor-beton`): Volume kolom/balok/plat → semen, pasir, split per mutu K. _Untuk: Tukang bangunan & mandor._
-- [ ] **Absen & Upah Tukang** (`#/absen-dan-upah-tukang`): Absen harian, upah, lembur, kasbon, rekap gajian mingguan. _Untuk: Tukang bangunan & mandor._
-- [ ] **Skala Gambar** (`#/skala-gambar`): Ukuran nyata ⇄ ukuran di kertas untuk skala 1:50, 1:100, dst. _Untuk: Arsitek & drafter._
-- [ ] **Denah Sederhana** (`#/denah-sederhana`): Gambar denah kotak-kotak dengan ukuran, ekspor PNG/PDF. _Untuk: Arsitek & drafter._
-- [ ] **Konversi Koordinat UTM ⇄ Lat/Long** (`#/konversi-koordinat-utm-lat-long`): Termasuk zona UTM Indonesia (46–54). _Untuk: Insinyur sipil & surveyor._
-- [ ] **Hukum Ohm & Daya** (`#/hukum-ohm-dan-daya`): V, I, R, P satu fasa dan tiga fasa dengan cos φ. _Untuk: Teknisi listrik._
-- [ ] **Ukuran Kabel & MCB** (`#/ukuran-kabel-dan-mcb`): Beban & panjang → mm², susut tegangan, rating MCB. _Untuk: Teknisi listrik._
-- [ ] **Kode Warna Resistor** (`#/kode-warna-resistor`): Gelang warna ⇄ nilai resistor 4/5/6 band. _Untuk: Teknisi listrik._
+- [x] **RAB Sederhana** (`#/rab-sederhana`): Item pekerjaan × volume × harga satuan, kelompok pekerjaan, ekspor PDF/Excel. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Besi Beton** (`#/kalkulator-besi-beton`): Berat besi per diameter, jumlah batang 12 m, daftar potongan. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Cor Beton** (`#/kalkulator-cor-beton`): Volume kolom/balok/plat → semen, pasir, split per mutu K. _Untuk: Tukang bangunan & mandor._
+- [x] **Absen & Upah Tukang** (`#/absen-dan-upah-tukang`): Absen harian, upah, lembur, kasbon, rekap gajian mingguan. _Untuk: Tukang bangunan & mandor._
+- [x] **Skala Gambar** (`#/skala-gambar`): Ukuran nyata ⇄ ukuran di kertas untuk skala 1:50, 1:100, dst. _Untuk: Arsitek & drafter._
+- [x] **Denah Sederhana** (`#/denah-sederhana`): Gambar denah kotak-kotak dengan ukuran, ekspor PNG/PDF. _Untuk: Arsitek & drafter._
+- [x] **Konversi Koordinat UTM ⇄ Lat/Long** (`#/konversi-koordinat-utm-lat-long`): Termasuk zona UTM Indonesia (46–54). _Untuk: Insinyur sipil & surveyor._
+- [x] **Hukum Ohm & Daya** (`#/hukum-ohm-dan-daya`): V, I, R, P satu fasa dan tiga fasa dengan cos φ. _Untuk: Teknisi listrik._
+- [x] **Ukuran Kabel & MCB** (`#/ukuran-kabel-dan-mcb`): Beban & panjang → mm², susut tegangan, rating MCB. _Untuk: Teknisi listrik._
+- [x] **Kode Warna Resistor** (`#/kode-warna-resistor`): Gelang warna ⇄ nilai resistor 4/5/6 band. _Untuk: Teknisi listrik._
 
 ## Profesi 002 · Fase 1 · Konstruksi & Teknik / K3 & Industri: Teknisi AC & kulkas, Tukang las & bengkel bubut, Tukang kayu & furnitur +2
 
