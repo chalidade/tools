@@ -263,8 +263,10 @@ picture; the rules that matter when editing:
   keep it fast; don't bring heavy visuals back.
 - **Tool pages** differ by screen. A phone gets an app bar from `Header`
   (`tool` prop): back, the tool's name, and a "⋯" menu holding All tools,
-  language and theme — so the tool starts right under it, and its
-  description sits in a card below. A laptop keeps the full header plus a
+  language, theme, "Buy me a coffee" and, for site owners, this tool's embed
+  and API panels (`openToolMode` in `src/lib/tool-mode.ts`; ToolView shows
+  them in place of the tool with a "Back to the tool" button) — so the tool
+  starts right under it, with no tabs, and its description sits in a card below. A laptop keeps the full header plus a
   breadcrumb (to `/all/?c=<category>`), icon and title above the tool. Both
   titles are `<h1>`; only one is displayed at a time.
 - **Motion** is CSS only and lives in `src/theme.css`: `page-in` (a page
@@ -388,10 +390,21 @@ picture; the rules that matter when editing:
   "made with toowl" caption). `downloadBlob` keeps the last saved blob in
   memory (≤ 100 MB) until the save note closes, so `SupportToast` can offer
   it. Nothing is sent by the site itself.
-- **Support link (Trakteer):** `SUPPORT_URL` in `src/components/SupportToast.tsx`
-  is used by the footer and by a once-per-session toast shown after the first
-  save (`downloadBlob` fires `tools:downloaded`). Plain links only — never
-  Trakteer's embed `<script>`, which would break the no-third-party promise.
+- **Support (donations):** `src/lib/support.ts` decides when to ask (a local
+  count of results taken away on `tools:saved`; first ask on the 3rd, at most
+  once a session, backing off 7/14/30 days, quiet 120 days after "I already
+  gave") and holds the donation settings. `SupportToast` shows the coffee
+  card; `MakerCard` (the owner's photo `public/maker.jpg`, one line and a
+  coffee button, under every tool, thanks instead after "I already gave");
+  `SupportSheet` (`openSupport()`, also from the maker card, the footer and the phone
+  menu) takes a donation of any amount through BorderPay: `startDonation`
+  POSTs `{site: 'toowl', amount, path}` to the covatom-pay Worker
+  (chalidade/covatom-play `pay/`, site listed in `pay/donations.json`), which
+  holds the BorderPay key and returns the payment page; BorderPay sends the
+  donor back with `?bp=<ref>`, and the sheet confirms it via
+  `/v1/borderpay/status`. Trakteer stays as a plain link. Never load a payment
+  provider's `<script>`. The store apps and embeds never ask
+  (`canAskSupport`). Keep the privacy page's donation lines in step.
 - The repo is AGPL-3.0-only (`LICENSE`), packages included; releases up to commit 43c1e4a (2026-11-19) were MIT. The owner also sells commercial licences, so keep every new dependency AGPL-compatible (MIT, BSD, Apache-2.0, GPL-3.0 are fine).
 - `App.tsx` only composes sections; each section lives in
   `src/components/<Section>.tsx`. Style with the semantic shadcn tokens in

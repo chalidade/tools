@@ -3,14 +3,30 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-18 — Profesi 001: konstruksi & listrik
+
+Batch pertama "tool per profesi" (ROADMAP: Profesi 001), sepuluh tool baru untuk tukang, mandor, arsitek, surveyor dan teknisi listrik; total sekarang **271 tools**.
+
+- **RAB Sederhana** (`/rab-sederhana/`): kelompok pekerjaan (I, II, III…), item × volume × harga satuan, jasa/overhead dan PPN, total dibulatkan; simpan Excel atau cetak PDF. Mesinnya `src/lib/line-items.ts` (Fondasi bersama di ROADMAP) supaya RAB listrik, penawaran dan nota servis nanti tinggal memakainya.
+- **Kalkulator Besi Beton** (`/kalkulator-besi-beton/`): berat per meter d²/162 (SNI 2052:2017), daftar potongan per diameter jadi jumlah batang 12 m dengan pola potong first-fit decreasing, sisa potongan dan harga per kg.
+- **Kalkulator Cor Beton** (`/kalkulator-cor-beton/`): volume kolom, balok/sloof, plat, footplat, bore pile; semen (sak 40/50 kg), pasir, split dan air per mutu K-100–K-300 dari SNI 7394:2008.
+- **Absen & Upah Tukang** (`/absen-dan-upah-tukang/`): ketuk ✓/½/– per hari, jam lembur, kasbon, rekap gajian per orang, Excel/PDF, tombol minggu baru.
+- **Skala Gambar** (`/skala-gambar/`): nyata ⇄ di kertas, cari skala dari dua ukuran (dengan skala standar terdekat), skala terbesar yang muat di A4–A0.
+- **Denah Sederhana** (`/denah-sederhana/`): editor SVG di grid (seret buat/pindah/ubah ukuran ruang, luas otomatis), PNG atau PDF A4 lanskap dengan skala standar yang benar (1:50/1:75/1:100…).
+- **Konversi Koordinat UTM ⇄ Lat/Long** (`/konversi-koordinat-utm-lat-long/`): WGS84, deret Krüger orde 3 (dicek di Node: 40°N 105°W → 4.427.757,22 N; bolak-balik Monas selisih < 1 mm), desimal atau DMS, mode banyak titik dengan CSV.
+- **Hukum Ohm & Daya** (`/hukum-ohm-dan-daya/`): dua dari V/I/R/P → sisanya; AC 1 dan 3 fasa dengan cos φ (W, VA, VAR).
+- **Ukuran Kabel & MCB** (`/ukuran-kabel-dan-mcb/`): arus beban + cadangan → MCB, kabel tembaga/aluminium dari KHA IEC 60364-5-52 metode B1 dikoreksi suhu sekitar, dinaikkan bila susut tegangan melewati batas; tabel semua ukuran.
+- **Kode Warna Resistor** (`/kode-warna-resistor/`): 3–6 gelang ⇄ nilai, toleransi, koefisien suhu, cek E12/E24/E96; ketik "4k7" untuk melihat warnanya.
+- `src/lib/use-saved.ts`: `useSaved` (state yang tersimpan di localStorage) untuk tool yang isiannya perlu ada lagi saat dibuka ulang.
 ## 2026-12-16 — Kantor: dokumen massal
 
-Tiga tool baru di kategori Produktivitas, plus satu halaman pendaratan; total sekarang **264 tools**. Ketiganya membaca daftar dari Excel/CSV (`merge-excel/io.ts`), menggambar PDF dengan pdf-lib, dan menyimpan hasil sebagai ZIP (satu PDF per baris) atau satu PDF gabungan; helper bersama ada di `src/lib/bulk.ts` dan `src/components/tool/Bulk.tsx`.
+Tiga tool baru di kategori Produktivitas, plus satu halaman pendaratan; total sekarang **274 tools**. Ketiganya membaca daftar dari Excel/CSV (`merge-excel/io.ts`), menggambar PDF dengan pdf-lib, dan menyimpan hasil sebagai ZIP (satu PDF per baris) atau satu PDF gabungan; helper bersama ada di `src/lib/bulk.ts` dan `src/components/tool/Bulk.tsx`.
 
 - **Sertifikat & Surat Massal** (`/mail-merge/`, halaman varian `/sertifikat-massal/`): mode sertifikat dengan latar gambar/PDF sendiri atau bingkai bawaan, kotak teks `{{kolom}}` (posisi, ukuran, warna, rata, satu baris yang mengecil atau membungkus) dan QR verifikasi opsional; mode surat dengan templat teks (bisa diambil dari .docx, formatnya tidak ikut), kop surat, dan pindah halaman otomatis. Pratinjau per baris, nama file dari kolom. Font bawaan PDF (Latin).
 - **Slip Gaji Massal** (`/slip-gaji/`): Excel gaji (templat bisa diunduh) → slip PDF per karyawan dengan logo dan data perusahaan, pendapatan dan potongan, BPJS dan PPh 21 dihitung dengan `gaji-bersih/payroll.ts` (atau PPh diisi dari kolom), terbilang, tanda tangan, dan kata sandi AES-256 per slip dari kolom (qpdf). Kolom dipasangkan otomatis dari judulnya dan bisa diubah.
 - **ID Card & Kartu Nama Massal** (`/id-card/`): CR80 atau kartu nama 90×55 mm, mendatar atau tegak, depan dan belakang, foto dicocokkan dari nama file dengan isi kolom, QR atau barcode Code 128 dari kolom, disusun di A4 dengan garis potong (belakang dicerminkan untuk cetak bolak-balik) atau satu kartu per halaman.
 - Tanpa dependensi baru. Logika (pemetaan kolom, hitungan slip, pengisian templat, nama file, PDF) dicek di Node; tampilan belum dicoba di peramban.
+
 
 ## 2026-12-15 — Developer: web & desain
 
