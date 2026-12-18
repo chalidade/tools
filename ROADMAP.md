@@ -1754,18 +1754,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Kalkulator APAR** (`#/kalkulator-apar`): Luas & kelas bahaya → jumlah, jenis, dan jarak APAR. _Untuk: Safety officer / Ahli K3._
 - [x] **Rambu & Poster K3** (`#/rambu-dan-poster-k3`): Pembuat rambu K3 (bahaya, wajib, larangan) siap cetak. _Untuk: Safety officer / Ahli K3._
 
-## Profesi 003 · Fase 1 · K3 & Industri / Pendidikan: Operator produksi & QC, Teknisi maintenance, Petugas gudang & logistik +2
+## Profesi 003 · 2026-12-18 · Fase 1 · K3 & Industri / Pendidikan: Operator produksi & QC, Teknisi maintenance, Petugas gudang & logistik +2
 
-- [ ] **Lembar Periksa (Check Sheet)** (`#/lembar-periksa-check-sheet`): Tally cacat per jenis per jam, rekap otomatis. _Untuk: Operator produksi & QC._
-- [ ] **Diagram Pareto** (`#/diagram-pareto`): Data cacat → pareto 80/20. _Untuk: Operator produksi & QC._
-- [ ] **Jadwal Perawatan Preventif** (`#/jadwal-perawatan-preventif`): Mesin & interval → kalender PM, status lewat jadwal. _Untuk: Teknisi maintenance._
-- [ ] **Kalkulator Kapasitas Kontainer** (`#/kalkulator-kapasitas-kontainer`): Ukuran barang → muat berapa di kontainer 20/40 ft. _Untuk: Petugas gudang & logistik._
-- [ ] **Lembar Menebalkan Huruf** (`#/lembar-menebalkan-huruf`): Generator latihan tracing huruf/angka/nama anak. _Untuk: Guru TK & PAUD._
-- [ ] **Pembuat Soal & Paket Acak** (`#/pembuat-soal-dan-paket-acak`): Bank soal → paket A/B/C, kunci, ekspor DOCX/PDF. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Analisis Butir Soal** (`#/analisis-butir-soal`): Kesukaran, daya beda, pengecoh, KR-20 dari Excel. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Deskripsi Rapor Otomatis** (`#/deskripsi-rapor-otomatis`): Nilai per TP → kalimat capaian Kurikulum Merdeka. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Modul Ajar / RPP** (`#/modul-ajar-rpp`): Templat CP, TP, ATP, kegiatan, asesmen → DOCX. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Lembar Kerja Matematika Acak** (`#/lembar-kerja-matematika-acak`): Soal hitung acak per level + kunci. _Untuk: Guru SD/SMP/SMA._
+- [x] **Lembar Periksa (Check Sheet)** (`#/lembar-periksa-check-sheet`): Tally cacat per jenis per jam, rekap otomatis. _Untuk: Operator produksi & QC._
+- [x] **Diagram Pareto** (`#/diagram-pareto`): Data cacat → pareto 80/20. _Untuk: Operator produksi & QC._
+- [x] **Jadwal Perawatan Preventif** (`#/jadwal-perawatan-preventif`): Mesin & interval → kalender PM, status lewat jadwal. _Untuk: Teknisi maintenance._
+- [x] **Kalkulator Kapasitas Kontainer** (`#/kalkulator-kapasitas-kontainer`): Ukuran barang → muat berapa di kontainer 20/40 ft. _Untuk: Petugas gudang & logistik._
+- [x] **Lembar Menebalkan Huruf** (`#/lembar-menebalkan-huruf`): Generator latihan tracing huruf/angka/nama anak. _Untuk: Guru TK & PAUD._
+- [x] **Pembuat Soal & Paket Acak** (`#/pembuat-soal-dan-paket-acak`): Bank soal → paket A/B/C, kunci, ekspor DOCX/PDF. _Untuk: Guru SD/SMP/SMA._
+- [x] **Analisis Butir Soal** (`#/analisis-butir-soal`): Kesukaran, daya beda, pengecoh, KR-20 dari Excel. _Untuk: Guru SD/SMP/SMA._
+- [x] **Deskripsi Rapor Otomatis** (`#/deskripsi-rapor-otomatis`): Nilai per TP → kalimat capaian Kurikulum Merdeka. _Untuk: Guru SD/SMP/SMA._
+- [x] **Modul Ajar / RPP** (`#/modul-ajar-rpp`): Templat CP, TP, ATP, kegiatan, asesmen → DOCX. _Untuk: Guru SD/SMP/SMA._
+- [x] **Lembar Kerja Matematika Acak** (`#/lembar-kerja-matematika-acak`): Soal hitung acak per level + kunci. _Untuk: Guru SD/SMP/SMA._
 
 ## Profesi 004 · Fase 1 · Pendidikan: Guru BK, Dosen & peneliti, Pelajar & mahasiswa +2
 

@@ -1994,6 +1994,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Pick a sign → A4 PDF / PNG',
     keywords: ['safety sign', 'safety sign maker', 'no smoking sign', 'ppe sign', 'iso 7010', 'printable sign'],
   },
+  'lembar-periksa-check-sheet': {
+    title: 'Defect Check Sheet',
+    description: 'Tally defects by type and hour with one tap, see totals by type and hour and an automatic pareto chart, then save to Excel. Data stays on your device.',
+    formats: 'Hourly tally → Summary & Excel',
+    keywords: ['check sheet', 'defect tally', 'quality control', 'seven qc tools'],
+  },
+  'diagram-pareto': {
+    title: 'Pareto Chart Maker',
+    description: 'Paste categories and counts (defects, complaints, downtime causes) for a pareto chart with a cumulative line and 80% mark, a percentage table, and PNG or Excel export.',
+    formats: 'Categories & counts → Pareto PNG/Excel',
+    keywords: ['pareto chart', 'pareto analysis', '80/20', 'quality tools'],
+  },
+  'jadwal-perawatan-preventif': {
+    title: 'Preventive Maintenance Schedule',
+    description: 'Machines, tasks and intervals become a 12-month maintenance calendar with overdue and due-soon status and a done button that moves the next date; Excel export.',
+    formats: 'Machines & intervals → PM calendar',
+    keywords: ['preventive maintenance', 'pm schedule', 'maintenance planner', 'machine service'],
+  },
+  'kalkulator-kapasitas-kontainer': {
+    title: 'Container Loading Calculator',
+    description: 'Carton size and weight to how many fit in a 20GP, 40GP, 40HC or 45HC container, with the best orientation, weight limit, volume used and layers.',
+    formats: 'Carton size → How many fit',
+    keywords: ['container loading', 'container capacity', 'cartons per container', 'cbm'],
+  },
+  'lembar-menebalkan-huruf': {
+    title: 'Letter Tracing Worksheets',
+    description: 'Make tracing sheets for letters, numbers, words or a child’s name with guide lines, any size and repetitions, and save an A4 PDF ready to print.',
+    formats: 'Letters/name → A4 PDF',
+    keywords: ['tracing worksheet', 'handwriting practice', 'preschool worksheet', 'name tracing'],
+  },
+  'pembuat-soal-dan-paket-acak': {
+    title: 'Exam Builder & Shuffled Sets',
+    description: 'Write a bank of multiple-choice and essay questions, make sets A/B/C with shuffled questions and options and a key for each; save DOCX or print to PDF.',
+    formats: 'Question bank → Sets A/B/C + key',
+    keywords: ['exam generator', 'shuffle questions', 'test maker', 'answer key'],
+  },
+  'analisis-butir-soal': {
+    title: 'Test Item Analysis',
+    description: 'Paste student answers and the key for difficulty, discrimination, item-total correlation, distractor analysis and KR-20 reliability, with items flagged for revision.',
+    formats: 'Answers + key → p, D, KR-20',
+    keywords: ['item analysis', 'difficulty index', 'discrimination index', 'kr-20', 'distractor analysis'],
+  },
+  'deskripsi-rapor-otomatis': {
+    title: 'Report Card Comments',
+    description: 'Per-student scores for each learning objective become report-card sentences (Indonesia’s Kurikulum Merdeka style): objectives mastered and those needing support; copy or save to Excel.',
+    formats: 'Scores per objective → Comments',
+    keywords: ['report card comments', 'report comments generator', 'teacher'],
+  },
+  'modul-ajar-rpp': {
+    title: 'Lesson Plan (Modul Ajar)',
+    description: 'Fill in a Kurikulum Merdeka lesson-plan template: identity, learning outcomes and objectives, graduate profile, opening–core–closing activities, assessment and appendices; save DOCX or print.',
+    formats: 'Template → Lesson plan DOCX',
+    keywords: ['lesson plan', 'lesson plan template', 'modul ajar', 'teacher'],
+  },
+  'lembar-kerja-matematika-acak': {
+    title: 'Random Math Worksheets',
+    description: 'Random addition, subtraction, multiplication and division problems by grade level, several different sets at once, with answer keys; print or save as PDF.',
+    formats: 'Level → Random problems + key',
+    keywords: ['math worksheet generator', 'arithmetic worksheet', 'times tables', 'addition practice'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
