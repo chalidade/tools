@@ -2174,6 +2174,60 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Diagnosis → Care plan DOCX',
     keywords: ['nursing care plan', 'nursing diagnosis', 'care plan template'],
   },
+  'jadwal-imunisasi-anak': {
+    title: 'Child Immunisation Schedule',
+    description: 'From the date of birth: Indonesia’s routine immunisation schedule with due dates, ticks for doses given, the next visit and a printable card.',
+    formats: 'Date of birth → Vaccine schedule',
+    keywords: ['immunization schedule', 'baby vaccine schedule', 'vaccination calendar'],
+  },
+  'timer-kontraksi': {
+    title: 'Contraction Timer',
+    description: 'Tap when a contraction starts and stops: length, interval, last-hour averages, a 5-1-1 alert and danger signs that need a health facility now.',
+    formats: 'Tap → Contraction length & interval',
+    keywords: ['contraction timer', 'labor contractions', '5-1-1 rule'],
+  },
+  'kalkulator-kb-suntik': {
+    title: 'Contraceptive Injection Calendar',
+    description: 'Last injection date to the next due date for 3-monthly (DMPA) or monthly injectables, the allowed window, upcoming dates and calendar reminders.',
+    formats: 'Injection date → Next due date',
+    keywords: ['depo provera calculator', 'contraceptive injection', 'dmpa schedule'],
+  },
+  'etiket-obat': {
+    title: 'Pharmacy Label Maker',
+    description: 'Make and print pharmacy labels (Indonesian): white for oral medicines, blue for external use, with pharmacy, prescription number, patient, directions and notes; many per A4 sticker sheet.',
+    formats: 'Directions → Printable labels',
+    keywords: ['pharmacy label', 'medicine label', 'prescription label'],
+  },
+  'jadwal-minum-obat': {
+    title: 'Medication Schedule',
+    description: 'Enter several medicines and how many times a day: evenly spaced times, a printable tick sheet and daily phone-calendar reminders (.ics).',
+    formats: 'Medicines → Times & reminders',
+    keywords: ['medication schedule', 'pill reminder', 'dose times'],
+  },
+  'kebutuhan-energi': {
+    title: 'Energy Requirement Calculator',
+    description: 'Resting energy by Mifflin–St Jeor or Harris–Benedict, times activity and stress factors, with protein, fat and carbohydrate in grams, BMI and ideal weight.',
+    formats: 'Weight, height, age → kcal & macros',
+    keywords: ['calorie calculator', 'harris benedict', 'mifflin st jeor', 'tdee'],
+  },
+  'timer-latihan-repetisi': {
+    title: 'Exercise Repetition Timer',
+    description: 'Set sets, reps, hold time, pause between reps and rest between sets; the timer runs with distinct sounds for each phase and keeps the screen on.',
+    formats: 'Sets × reps → Audio timer',
+    keywords: ['exercise timer', 'interval timer', 'physio timer', 'rep timer'],
+  },
+  'odontogram': {
+    title: 'Odontogram (Dental Chart)',
+    description: 'Mark caries, fillings, missing teeth, crowns, root remnants and extractions on permanent and primary teeth (FDI, five surfaces), then print or save as PDF with a findings list.',
+    formats: 'Tap teeth → Dental chart PDF',
+    keywords: ['odontogram', 'dental chart', 'tooth chart', 'fdi notation'],
+  },
+  'kalkulator-pengenceran-larutan': {
+    title: 'Solution Dilution Calculator',
+    description: 'C₁V₁ = C₂V₂ in any units, serial dilutions (factor, transfer and diluent volumes per tube) and % w/v solutions from a solid.',
+    formats: 'C₁V₁ = C₂V₂ · serial dilution',
+    keywords: ['dilution calculator', 'c1v1 c2v2', 'serial dilution', 'lab calculator'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.

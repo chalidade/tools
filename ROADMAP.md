@@ -1793,18 +1793,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Jadwal Dinas Perawat** (`#/jadwal-dinas-perawat`): Shift pagi/sore/malam per bulan dengan aturan libur. _Untuk: Perawat._
 - [x] **Asuhan Keperawatan SDKI** (`#/asuhan-keperawatan-sdki`): Cari diagnosa SDKI, luaran SLKI, intervensi SIKI. _Untuk: Perawat._
 
-## Profesi 006 · Fase 1 · Kesehatan: Bidan, Apoteker & toko obat, Ahli gizi +3
+## Profesi 006 · 2026-12-18 · Fase 1 · Kesehatan: Bidan, Apoteker & toko obat, Ahli gizi +3
 
-- [ ] **Jadwal Imunisasi Anak** (`#/jadwal-imunisasi-anak`): Tanggal lahir → jadwal IDAI/Kemenkes, cetak. _Untuk: Bidan._
-- [ ] **Timer Kontraksi** (`#/timer-kontraksi`): Durasi dan jarak kontraksi, tanda ke faskes. _Untuk: Bidan._
-- [ ] **Kalkulator KB Suntik** (`#/kalkulator-kb-suntik`): Tanggal suntik → jadwal kembali 1/3 bulan. _Untuk: Bidan._
-- [ ] **Etiket Obat** (`#/etiket-obat`): Aturan pakai, etiket putih/biru, cetak label. _Untuk: Apoteker & toko obat._
-- [ ] **Jadwal Minum Obat** (`#/jadwal-minum-obat`): Beberapa obat → jadwal dan pengingat. _Untuk: Apoteker & toko obat._
-- [ ] **Kebutuhan Energi** (`#/kebutuhan-energi`): Harris-Benedict/Mifflin → kkal dan makronutrien. _Untuk: Ahli gizi._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Jadwal Imunisasi Anak** (`#/jadwal-imunisasi-anak`): Tanggal lahir → jadwal IDAI/Kemenkes, cetak. _Untuk: Bidan._
+- [x] **Timer Kontraksi** (`#/timer-kontraksi`): Durasi dan jarak kontraksi, tanda ke faskes. _Untuk: Bidan._
+- [x] **Kalkulator KB Suntik** (`#/kalkulator-kb-suntik`): Tanggal suntik → jadwal kembali 1/3 bulan. _Untuk: Bidan._
+- [x] **Etiket Obat** (`#/etiket-obat`): Aturan pakai, etiket putih/biru, cetak label. _Untuk: Apoteker & toko obat._
+- [x] **Jadwal Minum Obat** (`#/jadwal-minum-obat`): Beberapa obat → jadwal dan pengingat. _Untuk: Apoteker & toko obat._
+- [x] **Kebutuhan Energi** (`#/kebutuhan-energi`): Harris-Benedict/Mifflin → kkal dan makronutrien. _Untuk: Ahli gizi._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
 - [ ] **Tabel Komposisi Pangan** (`#/tabel-komposisi-pangan`): Cari kalori, protein, lemak per 100 g (TKPI). _Untuk: Ahli gizi._
-- [ ] **Timer Latihan Repetisi** (`#/timer-latihan-repetisi`): Set, repetisi, istirahat dengan suara. _Untuk: Fisioterapis._
-- [ ] **Odontogram** (`#/odontogram`): Tandai kondisi gigi pada diagram, ekspor PDF. _Untuk: Dokter gigi._
-- [ ] **Kalkulator Pengenceran Larutan** (`#/kalkulator-pengenceran-larutan`): C1V1 = C2V2, serial dilution. _Untuk: Analis laboratorium._
+- [x] **Timer Latihan Repetisi** (`#/timer-latihan-repetisi`): Set, repetisi, istirahat dengan suara. _Untuk: Fisioterapis._
+- [x] **Odontogram** (`#/odontogram`): Tandai kondisi gigi pada diagram, ekspor PDF. _Untuk: Dokter gigi._
+- [x] **Kalkulator Pengenceran Larutan** (`#/kalkulator-pengenceran-larutan`): C1V1 = C2V2, serial dilution. _Untuk: Analis laboratorium._
 
 ## Profesi 007 · Fase 1 · Kesehatan / Transportasi & Logistik: Kader posyandu, Dokter hewan & groomer, Psikolog & konselor +4
 
