@@ -1767,18 +1767,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Modul Ajar / RPP** (`#/modul-ajar-rpp`): Templat CP, TP, ATP, kegiatan, asesmen → DOCX. _Untuk: Guru SD/SMP/SMA._
 - [x] **Lembar Kerja Matematika Acak** (`#/lembar-kerja-matematika-acak`): Soal hitung acak per level + kunci. _Untuk: Guru SD/SMP/SMA._
 
-## Profesi 004 · Fase 1 · Pendidikan: Guru BK, Dosen & peneliti, Pelajar & mahasiswa +2
+## Profesi 004 · 2026-12-18 · Fase 1 · Pendidikan: Guru BK, Dosen & peneliti, Pelajar & mahasiswa +2
 
-- [ ] **Angket Minat Bakat (RIASEC)** (`#/angket-minat-bakat-riasec`): Kuesioner Holland → tipe minat dan saran jurusan. _Untuk: Guru BK._
-- [ ] **Kalkulator Ukuran Sampel** (`#/kalkulator-ukuran-sampel`): Slovin, Krejcie-Morgan, Cochran. _Untuk: Dosen & peneliti._
-- [ ] **Uji Statistik Dasar** (`#/uji-statistik-dasar`): Uji t, chi-square, korelasi dari data tempel. _Untuk: Dosen & peneliti._
-- [ ] **Uji Validitas & Reliabilitas** (`#/uji-validitas-dan-reliabilitas`): Korelasi item-total, Cronbach alpha dari data kuesioner. _Untuk: Dosen & peneliti._
-- [ ] **Template Skripsi** (`#/template-skripsi`): Format margin, heading, daftar isi sesuai pedoman kampus. _Untuk: Pelajar & mahasiswa._
-- [ ] **Tabel Periodik Interaktif** (`#/tabel-periodik-interaktif`): Unsur, massa atom, konfigurasi elektron. _Untuk: Pelajar & mahasiswa._
-- [ ] **Kalkulator Kimia** (`#/kalkulator-kimia`): Mol, molaritas, pengenceran, pH. _Untuk: Pelajar & mahasiswa._
-- [ ] **Grafik Fungsi** (`#/grafik-fungsi`): Gambar grafik f(x) dan titik potong. _Untuk: Pelajar & mahasiswa._
-- [ ] **Jadwal & Absen Murid Les** (`#/jadwal-dan-absen-murid-les`): Jadwal per murid, absen, sisa pertemuan. _Untuk: Guru les & bimbel._
-- [ ] **Buku Prestasi Iqro/Tahfidz** (`#/buku-prestasi-iqro-tahfidz`): Catatan halaman/ayat per santri, grafik progres. _Untuk: Guru ngaji & TPQ._
+- [x] **Angket Minat Bakat (RIASEC)** (`#/angket-minat-bakat-riasec`): Kuesioner Holland → tipe minat dan saran jurusan. _Untuk: Guru BK._
+- [x] **Kalkulator Ukuran Sampel** (`#/kalkulator-ukuran-sampel`): Slovin, Krejcie-Morgan, Cochran. _Untuk: Dosen & peneliti._
+- [x] **Uji Statistik Dasar** (`#/uji-statistik-dasar`): Uji t, chi-square, korelasi dari data tempel. _Untuk: Dosen & peneliti._
+- [x] **Uji Validitas & Reliabilitas** (`#/uji-validitas-dan-reliabilitas`): Korelasi item-total, Cronbach alpha dari data kuesioner. _Untuk: Dosen & peneliti._
+- [x] **Template Skripsi** (`#/template-skripsi`): Format margin, heading, daftar isi sesuai pedoman kampus. _Untuk: Pelajar & mahasiswa._
+- [x] **Tabel Periodik Interaktif** (`#/tabel-periodik-interaktif`): Unsur, massa atom, konfigurasi elektron. _Untuk: Pelajar & mahasiswa._
+- [x] **Kalkulator Kimia** (`#/kalkulator-kimia`): Mol, molaritas, pengenceran, pH. _Untuk: Pelajar & mahasiswa._
+- [x] **Grafik Fungsi** (`#/grafik-fungsi`): Gambar grafik f(x) dan titik potong. _Untuk: Pelajar & mahasiswa._
+- [x] **Jadwal & Absen Murid Les** (`#/jadwal-dan-absen-murid-les`): Jadwal per murid, absen, sisa pertemuan. _Untuk: Guru les & bimbel._
+- [x] **Buku Prestasi Iqro/Tahfidz** (`#/buku-prestasi-iqro-tahfidz`): Catatan halaman/ayat per santri, grafik progres. _Untuk: Guru ngaji & TPQ._
 
 ## Profesi 005 · Fase 1 · Pendidikan / Kesehatan: Pelatih & trainer korporat, Dokter umum, Perawat
 

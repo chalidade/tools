@@ -2054,6 +2054,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Level → Random problems + key',
     keywords: ['math worksheet generator', 'arithmetic worksheet', 'times tables', 'addition practice'],
   },
+  'angket-minat-bakat-riasec': {
+    title: 'Career Interest Inventory (RIASEC)',
+    description: '42 activity statements based on Holland’s interest types: an interest code (e.g. ISA), a score per type, suggested majors and example jobs, ready to print for career guidance.',
+    formats: '42 questions → RIASEC code + majors',
+    keywords: ['riasec test', 'holland code', 'career interest test', 'college major quiz'],
+  },
+  'kalkulator-ukuran-sampel': {
+    title: 'Sample Size Calculator',
+    description: 'Research sample size with Slovin, Krejcie–Morgan and Cochran, for estimating a mean, plus proportional allocation across strata.',
+    formats: 'Population & error → sample n',
+    keywords: ['sample size calculator', 'slovin formula', 'krejcie morgan', 'cochran formula'],
+  },
+  'uji-statistik-dasar': {
+    title: 'Basic Statistical Tests',
+    description: 'One-sample, independent (with Levene and Welch) and paired t-tests, chi-square on a contingency table, and Pearson and Spearman correlation from pasted Excel data, with a written conclusion.',
+    formats: 'Pasted data → t, χ², r + conclusion',
+    keywords: ['t test calculator', 'chi square calculator', 'pearson correlation', 'spearman correlation', 'levene test'],
+  },
+  'uji-validitas-dan-reliabilitas': {
+    title: 'Validity & Reliability Test',
+    description: 'Paste questionnaire data: each item’s r against the critical r, corrected item-total correlation, Cronbach’s alpha and alpha if item deleted; Excel export.',
+    formats: 'Survey data → r, critical r, α',
+    keywords: ['cronbach alpha calculator', 'item total correlation', 'questionnaire validity', 'reliability analysis'],
+  },
+  'template-skripsi': {
+    title: 'Thesis Template (Word)',
+    description: 'A Word thesis skeleton per your campus guide: margins, font, spacing, cover with logo, roman-numbered front matter, chapters with sections, automatic table of contents, references and appendices.',
+    formats: 'Campus guide → DOCX',
+    keywords: ['thesis template', 'thesis format', 'dissertation template', 'word thesis template'],
+  },
+  'tabel-periodik-interaktif': {
+    title: 'Interactive Periodic Table',
+    description: '118 elements with atomic number, atomic mass, group (1–18 and A/B), period, block, electron configuration, electrons per shell and a Bohr model; search and filter by category.',
+    formats: '118 elements · mass · configuration',
+    keywords: ['periodic table', 'electron configuration', 'atomic mass', 'chemical elements'],
+  },
+  'kalkulator-kimia': {
+    title: 'Chemistry Calculator',
+    description: 'Molar mass from a formula with mass percentages, gram–mole–particle–gas volume conversion, molarity and mass to weigh, dilution M₁V₁ = M₂V₂, and pH of strong and weak acids/bases.',
+    formats: 'Molar mass, moles, molarity, pH',
+    keywords: ['molar mass calculator', 'molarity calculator', 'dilution calculator', 'ph calculator'],
+  },
+  'grafik-fungsi': {
+    title: 'Function Grapher',
+    description: 'Plot up to five functions f(x) at once, pan and zoom, and see intercepts, roots, local maxima/minima and intersections; save as PNG.',
+    formats: 'f(x) → Graph + key points',
+    keywords: ['graphing calculator', 'function plotter', 'plot function online', 'find roots'],
+  },
+  'jadwal-dan-absen-murid-les': {
+    title: 'Tutoring Schedule & Attendance',
+    description: 'A weekly schedule per student, one-tap present/excused/absent, sessions left from the paid package, WhatsApp renewal reminders and a monthly Excel summary.',
+    formats: 'Schedule + attendance → Sessions left',
+    keywords: ['tutor attendance', 'private lesson tracker', 'lesson package tracker'],
+  },
+  'buku-prestasi-iqro-tahfidz': {
+    title: 'Iqro & Quran Memorization Log',
+    description: 'Record Iqro (book, page) and memorization (surah, verses) per student with fluent/fair/repeat grades, see verses memorized, completed juz and a progress chart, then print the progress book.',
+    formats: 'Sessions → Memorization progress',
+    keywords: ['quran memorization tracker', 'hifz tracker', 'iqro progress', 'tahfidz log'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
