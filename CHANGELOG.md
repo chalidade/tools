@@ -5,7 +5,7 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 ## 2026-12-18 — Kantor: rapat & perencanaan
 
-Lima tool baru di kategori Produktivitas; total sekarang **283 tools**.
+Lima tool baru di kategori Produktivitas; total sekarang **332 tools**.
 
 - **Notulen Rapat** (`/notulen/`): templat judul, waktu, tempat, pimpinan, notulis, peserta, agenda, pembahasan, keputusan, dan tindak lanjut (tugas, PIC, tenggat) jadi PDF (pdf-lib) atau DOCX (docx); bagian kosong tidak dicetak. Kolom bahan untuk tempelan hasil Transkrip (tanpa ringkasan otomatis) dan daftar tindak lanjut siap salin untuk WhatsApp.
 - **Jadwal Shift Karyawan** (`/jadwal-shift/`): shift dengan jam dan kebutuhan orang per hari, libur minimal per minggu, istirahat minimal antar shift (shift malam tidak disusul pagi), dan permintaan libur per orang. `shift.ts` mengisi hari demi hari dengan orang yang jamnya paling sedikit lalu menyeimbangkan jam lewat perbaikan lokal; tiap sel bisa diganti manual dan pelanggaran aturan (kurang orang, istirahat, libur mingguan, libur diminta) langsung diberi peringatan. Rekap jam dan libur per orang, cetak lanskap, ekspor Excel.
@@ -32,6 +32,84 @@ Tiga tool baru di kategori Produktivitas, plus satu halaman pendaratan; total se
 - **Slip Gaji Massal** (`/slip-gaji/`): Excel gaji (templat bisa diunduh) → slip PDF per karyawan dengan logo dan data perusahaan, pendapatan dan potongan, BPJS dan PPh 21 dihitung dengan `gaji-bersih/payroll.ts` (atau PPh diisi dari kolom), terbilang, tanda tangan, dan kata sandi AES-256 per slip dari kolom (qpdf). Kolom dipasangkan otomatis dari judulnya dan bisa diubah.
 - **ID Card & Kartu Nama Massal** (`/id-card/`): CR80 atau kartu nama 90×55 mm, mendatar atau tegak, depan dan belakang, foto dicocokkan dari nama file dengan isi kolom, QR atau barcode Code 128 dari kolom, disusun di A4 dengan garis potong (belakang dicerminkan untuk cetak bolak-balik) atau satu kartu per halaman.
 - Tanpa dependensi baru. Logika (pemetaan kolom, hitungan slip, pengisian templat, nama file, PDF) dicek di Node; tampilan belum dicoba di peramban.
+## 2026-12-18 — Profesi 006: bidan, apoteker & ahli gizi
+
+Sembilan tool baru dari daftar "Tool per profesi" (total 320 tool). Tool klinis ditandai `webOnly` dan memuat catatan alat bantu beserta sumbernya. Tabel Komposisi Pangan ditunda karena butuh data TKPI yang belum tersedia di repo.
+
+- **Jadwal Imunisasi Anak**: tanggal lahir → jadwal imunisasi rutin Kemenkes per dosis, centang yang sudah, cetak.
+- **Timer Kontraksi**: catat mulai/berhenti, rata-rata durasi dan jarak, tanda 5-1-1 dan tanda bahaya.
+- **Kalkulator KB Suntik**: tanggal suntik 1 atau 3 bulan → jadwal kembali, rentang aman, pengingat kalender (.ics).
+- **Etiket Obat**: etiket putih (obat dalam) dan biru (obat luar) dengan aturan pakai, cetak lembar label.
+- **Jadwal Minum Obat**: beberapa obat → jam minum per hari, lembar centang, pengingat kalender (.ics).
+- **Kebutuhan Energi**: Mifflin–St Jeor atau Harris–Benedict, faktor aktivitas dan stres, pembagian makronutrien.
+- **Timer Latihan Repetisi**: set, repetisi, tahan, istirahat dengan aba-aba suara.
+- **Odontogram**: diagram gigi FDI (dewasa dan anak), kondisi per permukaan, cetak/PDF.
+- **Kalkulator Pengenceran Larutan**: C₁V₁ = C₂V₂, pengenceran bertingkat, larutan dari padatan (% b/v).
+
+## 2026-12-18 — Profesi 005: trainer, dokter umum & perawat
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 311 tool). Tool klinis ditandai `webOnly` (tidak tampil di aplikasi Play/App Store) dan memuat catatan bahwa ini alat bantu, bukan pengganti penilaian klinis, beserta sumber rumusnya.
+
+- **Pre-test & Post-test**: kenaikan per peserta, N-gain Hake, kelulusan, uji t berpasangan, Excel.
+- **Kalkulator Skor Klinis**: GCS, qSOFA, CURB-65, Wells (PE), CHA₂DS₂-VASc, NEWS2.
+- **Konversi Satuan Lab**: mg/dL ⇄ mmol/L/µmol/L untuk 17 pemeriksaan, HbA1c ⇄ mmol/mol dan eAG.
+- **Surat Keterangan Sehat**: surat sehat/sakit dengan kop klinik, cetak A4/A5.
+- **Tetesan Infus**: tpm, detik per tetes, mL/jam, jam infus habis.
+- **Balance Cairan & IWL**: intake, output, IWL dengan koreksi demam, air metabolisme, diuresis.
+- **Skala Jatuh Morse & Humpty Dumpty**: skor, kategori, tindakan pencegahan, lembar cetak.
+- **Hitung Nadi & Napas**: ketuk 15/30/60 detik atau ikuti irama → per menit.
+- **Jadwal Dinas Perawat**: pola rotasi P/S/M/L, cek jumlah minimal dan dinas setelah malam, cetak/Excel.
+- **Asuhan Keperawatan SDKI**: rencana askep berstruktur SDKI–SLKI–SIKI dari pustaka awal, DOCX/cetak.
+
+## 2026-12-18 — Profesi 004: guru BK, dosen, pelajar, guru les & TPQ
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 301 tool):
+
+- **Angket Minat Bakat (RIASEC)**: 42 pernyataan → kode minat Holland, saran jurusan dan pekerjaan, cetak.
+- **Kalkulator Ukuran Sampel**: Slovin, Krejcie–Morgan, Cochran/Lemeshow, sampel untuk rata-rata dan per strata.
+- **Uji Statistik Dasar**: uji t (satu sampel, dua kelompok + Levene/Welch, berpasangan), chi-square, korelasi Pearson/Spearman.
+- **Uji Validitas & Reliabilitas**: r hitung vs r tabel, korelasi item-total terkoreksi, Cronbach's alpha, Excel.
+- **Template Skripsi**: DOCX sesuai pedoman kampus, nomor halaman romawi/arab, daftar isi otomatis.
+- **Tabel Periodik Interaktif**: 118 unsur, massa atom, konfigurasi elektron, model Bohr.
+- **Kalkulator Kimia**: massa molar dari rumus, mol, molaritas, pengenceran, pH.
+- **Grafik Fungsi**: sampai 5 fungsi, akar, titik puncak, perpotongan, PNG.
+- **Jadwal & Absen Murid Les**: jadwal mingguan, absen, sisa paket, pengingat WA, rekap bulanan.
+- **Buku Prestasi Iqro/Tahfidz**: setoran Iqro dan hafalan per santri, juz selesai, grafik, cetak.
+
+Pustaka bersama baru: `src/lib/stats.ts` (distribusi t/χ²/normal, dicek dengan SciPy) dan `src/lib/elements.ts` (data 118 unsur).
+
+## 2026-12-18 — Profesi 003: QC, maintenance, gudang & guru
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 291 tool):
+
+- **Lembar Periksa (Check Sheet)**: tally cacat per jenis per jam, rekap dan pareto otomatis, Excel.
+- **Diagram Pareto**: kategori & jumlah → pareto dengan garis kumulatif dan batas 80%, PNG/Excel.
+- **Jadwal Perawatan Preventif**: mesin & interval → kalender PM 12 bulan, status lewat jadwal, tombol selesai.
+- **Kalkulator Kapasitas Kontainer**: ukuran & berat karton → muat berapa di 20GP/40GP/40HC/45HC.
+- **Lembar Menebalkan Huruf**: latihan tracing huruf, angka, kata atau nama anak → PDF A4.
+- **Pembuat Soal & Paket Acak**: bank soal → paket A/B/C teracak + kunci, DOCX/PDF.
+- **Analisis Butir Soal**: kesukaran, daya beda, pengecoh dan KR-20 dari jawaban murid.
+- **Deskripsi Rapor Otomatis**: nilai per TP → kalimat capaian Kurikulum Merdeka.
+- **Modul Ajar / RPP**: templat CP, TP, profil lulusan, kegiatan, asesmen → DOCX.
+- **Lembar Kerja Matematika Acak**: soal hitung acak per tingkat kelas, beberapa paket, kunci jawaban.
+
+Pustaka bersama baru: `src/lib/simple-doc.ts` (dokumen sederhana → DOCX atau cetak).
+
+## 2026-12-18 — Profesi 002: teknisi AC, bengkel, kayu & K3
+
+Batch kedua "tool per profesi" (ROADMAP: Profesi 002), sepuluh tool baru; total sekarang **281 tools**.
+
+- **Tabel Tekanan Freon** (`/tabel-tekanan-freon/`): R32, R410A, R22, R134a, R290, R600a, R404A, R407C; suhu ⇄ tekanan dalam psig/bar g/kPa, kolom cair dan uap untuk campuran yang glide, superheat dan subcool dari tekanan manifold + suhu pipa. Tabel −40…65 °C dibuat sekali dengan CoolProp (MIT) dan disimpan sebagai data; tidak ada library baru di situs.
+- **Kalkulator Berat Plat & Pipa Besi** (`/kalkulator-berat-plat-dan-pipa-besi/`): plat, pipa bulat, hollow, siku, strip, as bulat dan kotak; besi, stainless, aluminium, kuningan, tembaga; per meter, per batang, total dan harga; patokan plat 4×8.
+- **Kalkulator Kubikasi Kayu** (`/kalkulator-kubikasi-kayu/`): baris usuk/reng/balok, m³, batang per kubik, cadangan, harga per m³.
+- **Optimasi Potong Plywood** (`/optimasi-potong-plywood/`): MaxRects (best short side fit) dengan tebal gergaji dan opsi putar, pola per lembar berwarna, persentase pemakaian, cetak. Dicek di Node: tanpa tumpang tindih dan tidak keluar lembar.
+- **Moodboard Maker** (`/moodboard-maker/`): foto tersusun rata (justified), palet warna otomatis dari foto, catatan material, latar terang/gelap, PNG 2000 px.
+- **HIRADC / JSA Builder** (`/hiradc-jsa-builder/`): langkah, bahaya, akibat, L×S 5×5 berwarna, lima tingkat pengendalian, risiko sisa, PIC, peta matriks; Excel dan cetak A4 lanskap.
+- **Checklist Inspeksi K3** (`/checklist-inspeksi-k3/`): templat APD, APAR, scaffolding, P3K, listrik, housekeeping; sesuai/tidak/N/A, catatan, foto dari kamera, tanda tangan, laporan PDF (jsPDF).
+- **Statistik Kecelakaan Kerja** (`/statistik-kecelakaan-kerja/`): FR/LTIFR, SR (fatal = 6.000 hari), rata-rata hari hilang, TRIR (200.000 jam), TRIFR, AIFR.
+- **Kalkulator APAR** (`/kalkulator-apar/`): jumlah = terbesar dari aturan jarak 15 m (PER.04/MEN/1980) dan luas maksimum NFPA 10 per tingkat bahaya; jenis per kelas A/B/C/D/K; aturan pemasangan.
+- **Rambu & Poster K3** (`/rambu-dan-poster-k3/`): lima keluarga ISO 7010 (warna dan bentuk), 16 contoh siap pakai, ikon umum, tulisan sendiri, PDF A4 atau PNG.
+
 ## 2026-12-18 — Profesi 001: konstruksi & listrik
 
 Batch pertama "tool per profesi" (ROADMAP: Profesi 001), sepuluh tool baru untuk tukang, mandor, arsitek, surveyor dan teknisi listrik; total sekarang **271 tools**.
