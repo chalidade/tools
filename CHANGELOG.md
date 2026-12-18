@@ -3,6 +3,17 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-18 — Kantor: rapat & perencanaan
+
+Lima tool baru di kategori Produktivitas; total sekarang **273 tools**.
+
+- **Notulen Rapat** (`/notulen/`): templat judul, waktu, tempat, pimpinan, notulis, peserta, agenda, pembahasan, keputusan, dan tindak lanjut (tugas, PIC, tenggat) jadi PDF (pdf-lib) atau DOCX (docx); bagian kosong tidak dicetak. Kolom bahan untuk tempelan hasil Transkrip (tanpa ringkasan otomatis) dan daftar tindak lanjut siap salin untuk WhatsApp.
+- **Jadwal Shift Karyawan** (`/jadwal-shift/`): shift dengan jam dan kebutuhan orang per hari, libur minimal per minggu, istirahat minimal antar shift (shift malam tidak disusul pagi), dan permintaan libur per orang. `shift.ts` mengisi hari demi hari dengan orang yang jamnya paling sedikit lalu menyeimbangkan jam lewat perbaikan lokal; tiap sel bisa diganti manual dan pelanggaran aturan (kurang orang, istirahat, libur mingguan, libur diminta) langsung diberi peringatan. Rekap jam dan libur per orang, cetak lanskap, ekspor Excel.
+- **Bagan Organisasi & Flowchart** (`/bagan/`): bagan organisasi dari teks berindentasi ("Nama - Jabatan") atau Excel (kolom nama, jabatan, atasan; siklus diputus) dengan foto opsional yang dicocokkan dari nama file; flowchart dari langkah bertulis (baris berakhiran "?" jadi keputusan dengan cabang "Ya:"/"Tidak:", "-> langkah" untuk kembali). Tata letak ditulis sendiri (pohon rapi; graf berlapis dengan simpul bantu dan jalur kembali di sisi kanan), digambar sebagai satu SVG yang dipakai layar, PNG, SVG, dan PDF.
+- **Gantt Chart** (`/gantt/`): tugas dengan mulai, durasi (0 = milestone), PJ, progres, dan "Setelah #" (selesai-lalu-mulai; siklus diabaikan). Hari kerja melewati akhir pekan dan libur nasional/cuti bersama dari `holidays.json`; skala hari, minggu, bulan; garis hari ini, panah ketergantungan, seret batang untuk menggeser mulai; impor/ekspor Excel, PNG dan PDF lewat ekspor SVG bersama Bagan.
+- **Zona Waktu & Jadwal Rapat** (`/zona-waktu/`): kota berdampingan dari basis data `Intl` peramban (tanpa library zona waktu, jam musim panas ikut), geser jam, rentang yang masuk jam kerja semua kota, WIB/WITA/WIT cepat, undangan teks dan file `.ics` (UTC). Tab timer agenda rapat: mata acara berdurasi, layar penuh, bunyi tiap pindah mata acara dan saat habis, dihitung dari `Date.now()`.
+- Tanpa dependensi baru. Logika (susunan notulen dan teks WhatsApp, penjadwal shift dan pemeriksa aturan, parser dan tata letak bagan, penjadwalan Gantt dengan hari libur, zona waktu, jendela bersama, `.ics`) dicek di Node; tampilan dicoba sekilas di Chromium headless, belum di perangkat sungguhan.
+
 ## 2026-12-17 — Kantor: data & dokumen
 
 Empat tool baru di kategori Produktivitas; total sekarang **268 tools**.

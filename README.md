@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-268 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+273 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -231,6 +231,11 @@ Each reader opens the other three formats too.
 - [Compare Documents](https://lab.covatom.com/bandingkan-dokumen/): two DOCX/PDF/text versions side by side or merged, word or paragraph highlights, change counts, PDF report (pdf.js, pdf-lib)
 - [PDF Stamp](https://lab.covatom.com/cap-pdf/): text or image stamps (PAID, DRAFT, APPROVED + date…) with frame, tilt, page selection and sequential numbering per page or file, batch to ZIP (pdf-lib)
 - [Expense Claim & Business Trip Form](https://lab.covatom.com/reimburse/): expense list with receipt photos (optional OCR), daily allowance, advance and balance, one PDF with summary, receipts and signature boxes (pdf-lib, Tesseract)
+- [Meeting Minutes](https://lab.covatom.com/notulen/): minutes from a template (attendees, agenda, discussion, decisions, action items with owner and due date) as PDF or DOCX, follow-up list copied for WhatsApp (pdf-lib, docx)
+- [Staff Shift Scheduler](https://lab.covatom.com/jadwal-shift/): monthly shift roster with staff needed per day, weekly days off, rest between shifts and requested days off; hours shared evenly, hand edits checked against the rules, print or Excel
+- [Org Chart & Flowchart Maker](https://lab.covatom.com/bagan/): org chart from indented text or Excel (name, title, boss) with optional photos, flowchart from written steps, own automatic layout, PNG, SVG or PDF
+- [Gantt Chart](https://lab.covatom.com/gantt/): tasks with start, duration, owner, progress, dependencies and milestones; working days skip weekends and public holidays, drag bars, Excel import/export, PNG or PDF
+- [Time Zones & Meeting Planner](https://lab.covatom.com/zona-waktu/): cities side by side from the browser's own time zone data, shared working hours, text invitation and .ics file, full-screen agenda timer
 - [Loan Instalment Calculator](https://lab.covatom.com/cicilan/): flat or annuity interest, month-by-month schedule, total interest, CSV export
 - [True Loan Interest Calculator](https://lab.covatom.com/bunga-pinjaman/): flat rate and upfront fees as a real APR, compare two offers, OJK daily-cap warning
 - [Fuel Cost & Vehicle Tax Calculator](https://lab.covatom.com/bbm-kendaraan/): trip fuel cost split between people, yearly STNK tax and 5-yearly plate renewal estimate

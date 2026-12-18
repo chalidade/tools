@@ -1140,26 +1140,26 @@ PDF gabungan.
 
 ## Hari 45x — 2026-12-24 · Kantor: rapat & perencanaan
 
-- [ ] **Notulen Rapat** (`#/notulen`): templat (judul, waktu, tempat,
+- [x] **Notulen Rapat** (`#/notulen`): templat (judul, waktu, tempat,
   peserta, agenda, pembahasan, keputusan, tindak lanjut dengan PIC dan
   tenggat) → PDF/DOCX; rekam rapat dan transkrip lewat `transkrip` sebagai
   bahan (ditaruh di samping untuk disalin; tanpa ringkasan otomatis). Daftar
   tindak lanjut bisa disalin ke WA.
-- [ ] **Jadwal Shift Karyawan** (`#/jadwal-shift`): karyawan, jenis shift
+- [x] **Jadwal Shift Karyawan** (`#/jadwal-shift`): karyawan, jenis shift
   dan kebutuhan per hari, aturan (libur per minggu, tidak malam lalu pagi,
   permintaan libur) → jadwal bulanan yang dibagi rata (pemecah sederhana
   dengan perbaikan lokal), bisa disunting manual dengan peringatan pelanggaran
   aturan, rekap jam per orang, cetak dan ekspor Excel.
-- [ ] **Bagan Organisasi & Flowchart** (`#/bagan`): bagan organisasi dari
+- [x] **Bagan Organisasi & Flowchart** (`#/bagan`): bagan organisasi dari
   teks berindentasi atau Excel (nama, jabatan, atasan) dengan tata letak
   pohon otomatis dan foto opsional; flowchart sederhana dari teks (langkah,
   keputusan ya/tidak) dengan tata letak otomatis. Ekspor PNG/SVG/PDF.
   Tata letak ditulis sendiri atau pakai library MIT (dagre).
-- [ ] **Gantt Chart** (`#/gantt`): tugas dengan mulai, durasi/selesai,
+- [x] **Gantt Chart** (`#/gantt`): tugas dengan mulai, durasi/selesai,
   penanggung jawab, progres, ketergantungan, dan milestone → diagram Gantt
   (skala hari/minggu/bulan, hari libur dari `holidays.json` dilewati), seret
   untuk menggeser, impor/ekspor Excel, ekspor PNG/PDF.
-- [ ] **Zona Waktu & Jadwal Rapat** (`#/zona-waktu`): beberapa kota
+- [x] **Zona Waktu & Jadwal Rapat** (`#/zona-waktu`): beberapa kota
   berdampingan (basis data `Intl`, tanpa library zona waktu), geser jam untuk
   mencari waktu yang masuk jam kerja semua pihak, salin undangan teks dan
   file `.ics`; WIB/WITA/WIT cepat. Timer agenda rapat (per mata acara, layar
