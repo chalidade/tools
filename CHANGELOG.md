@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-20 — Profesi 008: kru pesawat, petani, peternak & pembudidaya ikan
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 340 tool).
+
+- **Konversi Zona Waktu Penerbangan**: jam lokal berangkat ⇄ tiba, UTC/Zulu, lama terbang, selisih zona dan pergantian hari.
+- **Kalkulator Pupuk**: dosis per ha → kebutuhan untuk luas sawah (m², tumbak, bata, bau), per aplikasi, kg/karung, atau racik dari target N-P-K.
+- **Takaran Pestisida per Tangki**: dosis label → ml/gram per tangki, jumlah tangki dan total produk.
+- **Analisa Usaha Tani**: biaya satu musim vs hasil × harga → laba, R/C, BEP harga dan produksi, cetak.
+- **Konversi Luas Lokal**: m², are, ha, tumbak, bata, ru, bau, rante, dan satuan daerah sendiri.
+- **Kalkulator Nutrisi AB Mix**: target ppm/EC → ml pekatan A dan B, koreksi tandon, tabel ppm tanaman.
+- **Taksiran Bobot Ternak**: lingkar dada dan panjang badan → bobot (Schoorl, Smith, Winter, Lambourne).
+- **HPL Ternak**: tanggal kawin/IB → perkiraan lahir 7 jenis ternak, cek birahi ulang, kering kandang, .ics.
+- **FCR & IP Broiler**: daya hidup, bobot rata-rata, FCR, indeks performa dan rugi laba per ekor.
+- **Kalkulator Kolam Lele/Nila**: volume, padat tebar, perkiraan panen, pakan total dan harian, untung.
+
 ## 2026-12-20 — Profesi 007: kader posyandu, kurir, ojol & sopir
 
 Sepuluh tool baru dari daftar "Tool per profesi" (total 330 tool). Register Posyandu, Rekap SKDN dan Pencarian Kode ICD-10 ditandai `webOnly`.
