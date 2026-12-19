@@ -3,6 +3,16 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-19 — Hiburan: anak & keluarga
+
+Empat tool baru di kategori Hiburan & Permainan; total sekarang **336 tools**.
+
+- **Buku Mewarnai** (`/mewarnai/`): 14 gambar garis buatan sendiri (ikan, rumah, bunga, mobil, apel, kucing, pesawat, matahari, motif batik, huruf, angka) yang semua bidangnya tertutup. `fill.ts` mengisi satu bidang dengan flood fill scanline terhadap topeng garis; lapisan warna dan garis dipisah supaya tepi garis tidak kotor. Palet besar, kuas, batalkan (30 langkah), simpan PNG, cetak halaman kosong. Foto sendiri bisa dijadikan garis lewat deteksi tepi Sobel di perangkat.
+- **Puzzle dari Foto Sendiri** (`/puzzle-foto/`): jigsaw 3×3–8×8 dengan bentuk potongan dibangkitkan sendiri (`puzzle.ts`: tab dan lekuk bersisian saling cocok), diseret dan menempel di tempatnya; puzzle geser 3–5 yang diacak lewat langkah sah sehingga selalu bisa diselesaikan. Timer, jumlah langkah, dan tiga gambar contoh buatan sendiri.
+- **Hitung Cepat & Belajar Baca** (`/hitung-cepat/`): soal + − × ÷ dan campuran dalam tiga tingkat, 10 soal per ronde dengan batas 60 detik, bintang 0–3 dan rekor per tingkat di perangkat; tabel perkalian 1–12; huruf, angka 0–20, suku kata, dan kata dasar yang diucapkan suara bawaan perangkat.
+- **Kuis Indonesia** (`/kuis-indonesia/`): ibu kota dan kelompok pulau 38 provinsi, 27 bendera (digambar dari bentuk sederhana), pahlawan nasional, dan asal lagu daerah; mode belajar (tabel) dan kuis 15 soal dengan 20 detik per soal. Data di satu file (`data.ts`) dengan sumbernya. Peta provinsi belum ada: tidak ada data batas wilayah berlisensi terbuka yang bisa dibundel saat ini, jadi provinsi ditanyakan lewat ibu kota dan pulau.
+- Tanpa dependensi baru. Logika (flood fill dan deteksi tepi, bentuk potongan jigsaw dan keterselesaian puzzle geser, pembuat soal hitung, pembuat pilihan kuis) dicek di Node; tampilan belum dicoba di peramban sungguhan.
+
 ## 2026-12-18 — Kantor: rapat & perencanaan
 
 Lima tool baru di kategori Produktivitas; total sekarang **332 tools**.

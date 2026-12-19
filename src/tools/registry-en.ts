@@ -388,6 +388,30 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Random → Result',
     keywords: ['dice', 'coin flip', 'rock paper scissors', 'who pays', 'finger picker', 'wheel', 'd20', 'random'],
   },
+  mewarnai: {
+    title: 'Colouring Book',
+    description: 'Our own line drawings (animals, vehicles, fruit, letters, numbers, batik) coloured by tapping or with a brush; save a PNG or print it blank. Or turn your own photo into lines.',
+    formats: 'Drawing/photo → Coloured PNG',
+    keywords: ['colouring book', 'coloring book', 'coloring pages', 'kids', 'batik', 'photo to line art', 'paint bucket'],
+  },
+  'puzzle-foto': {
+    title: 'Photo Puzzle',
+    description: 'Turn your photo into a 3×3 to 8×8 jigsaw you drag into place, or a sliding puzzle, with a timer and move count. Built-in sample pictures included.',
+    formats: 'Photo → Puzzle',
+    keywords: ['jigsaw', 'photo puzzle', 'sliding puzzle', 'puzzle', 'kids', 'game'],
+  },
+  'hitung-cepat': {
+    title: 'Quick Maths & Learn to Read',
+    description: 'Add, subtract, multiply and divide drills by level with a timer and stars, times tables, plus letters, numbers and syllables spoken aloud. Records stay on the device.',
+    formats: 'Drill → Stars',
+    keywords: ['math drill', 'times table', 'multiplication', 'learn to read', 'kids', 'primary school', 'arithmetic'],
+  },
+  'kuis-indonesia': {
+    title: 'Indonesia Quiz',
+    description: 'Guess the capital and island group of all 38 provinces, country flags, national heroes and where folk songs come from. Study mode and a timed quiz, with records on the device.',
+    formats: 'Quiz → Score',
+    keywords: ['indonesia quiz', 'provinces', 'capitals', 'flags', 'national heroes', 'folk songs', 'general knowledge'],
+  },
   kuis: {
     title: 'Make Your Own Quiz',
     description: 'Write multiple-choice, true/false or short-answer questions (or import CSV/Excel) and run it on a big screen with timer, team scores and leaderboard.',

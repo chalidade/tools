@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-332 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+336 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -151,6 +151,10 @@ Each reader opens the other three formats too.
 - [Word Guess (Heads Up)](https://lab.covatom.com/tebak-kata/): phone on the forehead, tilt down for correct and up to skip (motion sensor, iOS asks permission), 60/90 s timer, categories and own list, full screen with Wake Lock
 - [Werewolf / Mafia Role Dealer](https://lab.covatom.com/bagi-peran/): secret roles on one passed-around phone, narrator guide per night with optional device voice, discussion timer
 - [Dice, Coin & Who Pays?](https://lab.covatom.com/dadu/): d4–d20 dice, coin flip, rock-paper-scissors against the phone, fingers-on-screen and name wheel; unbiased `crypto.getRandomValues`
+- [Colouring Book](https://lab.covatom.com/mewarnai/): our own line drawings coloured by tap-to-fill or brush, undo, save PNG, print blank; or turn your own photo into lines (edge detection)
+- [Photo Puzzle](https://lab.covatom.com/puzzle-foto/): your photo as a 3×3–8×8 jigsaw (generated piece shapes, drag and snap) or a sliding puzzle, timer and move count
+- [Quick Maths & Learn to Read](https://lab.covatom.com/hitung-cepat/): + − × ÷ drills by level with a timer and stars, times tables, spoken letters, numbers and syllables; records on the device
+- [Indonesia Quiz](https://lab.covatom.com/kuis-indonesia/): capitals and island groups of 38 provinces, flags, national heroes and folk songs; study mode and timed quiz
 - [Make Your Own Quiz](https://lab.covatom.com/kuis/): multiple choice, true/false or short answer (CSV/Excel import, share as a JSON file), big-screen timer, team scores, leaderboard
 - [Bingo Cards & Caller](https://lab.covatom.com/bingo/): 75-ball or own-word bingo cards as a print-ready PDF, plus a non-repeating caller
 - [Sudoku, Crossword & Word Search](https://lab.covatom.com/teka-teki/): sudoku with a unique solution (3 levels), crossword from words and clues, word search; PDF with solutions

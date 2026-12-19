@@ -1226,19 +1226,19 @@ Masuk kategori Hiburan & Permainan. Semua gambar, soal, dan data buatan
 sendiri atau domain publik; tanpa iklan dan tanpa tautan keluar di layar
 bermain anak.
 
-- [ ] **Buku Mewarnai** (`#/mewarnai`): gambar garis SVG buatan sendiri
+- [x] **Buku Mewarnai** (`#/mewarnai`): gambar garis SVG buatan sendiri
   (hewan, kendaraan, buah, huruf, angka, motif batik sederhana), isi warna
   dengan ketukan (flood fill per bidang) atau kuas, palet besar, batalkan,
   simpan PNG dan cetak halaman kosongnya. Bisa juga dari foto sendiri yang
   dijadikan garis (deteksi tepi).
-- [ ] **Puzzle dari Foto Sendiri** (`#/puzzle-foto`): foto → jigsaw (bentuk
+- [x] **Puzzle dari Foto Sendiri** (`#/puzzle-foto`): foto → jigsaw (bentuk
   potongan dibangkitkan sendiri, 3×3–8×8, seret dan menempel) atau puzzle
   geser; gambar contoh bawaan buatan sendiri, timer, dan jumlah langkah.
-- [ ] **Hitung Cepat & Belajar Baca** (`#/hitung-cepat`): latihan + − × ÷
+- [x] **Hitung Cepat & Belajar Baca** (`#/hitung-cepat`): latihan + − × ÷
   per tingkat dengan waktu dan bintang, tabel perkalian; kenal huruf, angka,
   dan suku kata dengan suara (Teks ke Suara) untuk TK/SD awal. Rekor di
   perangkat.
-- [ ] **Kuis Indonesia** (`#/kuis-indonesia`): tebak provinsi dari peta
+- [x] **Kuis Indonesia** (`#/kuis-indonesia`): tebak provinsi dari peta
   (peta digambar dari data batas wilayah berlisensi terbuka; sebut sumbernya),
   ibu kota, bendera negara (SVG domain publik), pahlawan nasional, dan lagu
   daerah (judul ⇄ asal). Data di satu file dengan sumber; mode belajar dan
