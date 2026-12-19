@@ -2348,6 +2348,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Pond → Stocking, feed, harvest',
     keywords: ['fish pond calculator', 'catfish farming', 'tilapia stocking'],
   },
+  'kalkulator-tambak-udang': {
+    title: 'Shrimp Pond Calculator',
+    description: 'From a size sample: ABW, population with survival, biomass, FCR, daily growth, feed per day from a vannamei feeding-rate table, and a harvest projection at a target size.',
+    formats: 'Sample → ABW, biomass, FCR',
+    keywords: ['shrimp pond calculator', 'abw', 'vannamei feeding'],
+  },
+  'buku-kasbon-pelanggan': {
+    title: 'Customer Tab Book',
+    description: 'Record credit purchases and payments per shop customer, see each balance and the total, send a polite WhatsApp reminder with the details, and save to Excel.',
+    formats: 'Credit & payments → Balance per name',
+    keywords: ['customer tab', 'store credit book', 'debt book'],
+  },
+  'label-harga-rak': {
+    title: 'Shelf Price Labels',
+    description: 'Print many shelf price labels at once: item name, size, price, crossed-out promo price and an EAN-13/Code 128 barcode, in three label sizes on A4.',
+    formats: 'Item list → A4 labels',
+    keywords: ['price labels', 'shelf tags', 'barcode labels'],
+  },
+  'kalkulator-fee-marketplace': {
+    title: 'Marketplace Fee Calculator',
+    description: 'Listing price less shop discount and voucher, admin fee, free-shipping/cashback programmes, per-order fee, shipping subsidy and packing: payout and net profit, or the price for a target profit.',
+    formats: 'Price → Payout & profit',
+    keywords: ['marketplace fee calculator', 'seller fees', 'online shop profit'],
+  },
+  'size-chart-maker': {
+    title: 'Size Chart Maker',
+    description: 'Fill in a size table, switch cm ⇄ inch automatically, pick a colour, then save a 1080 px 1:1 or 4:5 image for marketplace listings.',
+    formats: 'Size table → Listing image',
+    keywords: ['size chart maker', 'clothing size chart', 'size guide image'],
+  },
+  'foto-produk-latar-putih': {
+    title: 'White Background Product Photos',
+    description: 'Many product photos at once: background removed on this device, product centred on a white 1:1 square with even padding and a soft shadow, saved as JPG or ZIP.',
+    formats: 'Product photo → White 1:1',
+    keywords: ['white background', 'product photo', 'remove background batch'],
+  },
+  'skala-resep': {
+    title: 'Recipe Scaler',
+    description: 'Paste an ingredient list, change the portions or set the amount of one ingredient you have, and every amount follows, with fractions and g/kg conversion.',
+    formats: 'New portions → New amounts',
+    keywords: ['recipe scaler', 'scale recipe', 'portion calculator'],
+  },
+  'hpp-per-porsi': {
+    title: 'Cost per Portion',
+    description: 'Ingredient pack prices and amounts used give the recipe cost, plus packaging and overhead: cost per portion, food cost %, a suggested price from a target food cost, and profit per portion.',
+    formats: 'Recipe + prices → Cost per portion',
+    keywords: ['food cost calculator', 'recipe costing', 'menu pricing'],
+  },
+  'label-makanan': {
+    title: 'Food Labels',
+    description: 'Home-made food packaging labels: product name, ingredients, net weight, producer, P-IRT and halal certificate numbers, batch code and best-before date, printed in bulk on A4 sticker paper.',
+    formats: 'Product data → Label stickers',
+    keywords: ['food label maker', 'packaging label', 'best before label'],
+  },
+  'rasio-seduh-kopi': {
+    title: 'Coffee Brew Ratio',
+    description: 'Coffee-to-water ratios for V60, French press, AeroPress, tubruk, Vietnamese phin, cold brew and espresso, with grind, temperature, time and a V60 pour schedule.',
+    formats: 'Method → Coffee g & water ml',
+    keywords: ['coffee ratio', 'brew ratio', 'pour over calculator'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.

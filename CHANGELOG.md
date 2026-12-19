@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-20 — Profesi 009: petambak, warung, penjual online & kuliner
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 350 tool).
+
+- **Kalkulator Tambak Udang**: dari size sampling → ABW, populasi, biomassa, FCR, ADG, pakan harian dan proyeksi panen.
+- **Buku Kasbon Pelanggan**: kasbon dan bayar per pelanggan, sisa per nama, tagih lewat WA, Excel.
+- **Label Harga Rak**: label harga massal dengan harga coret dan barcode EAN-13/Code 128, cetak A4.
+- **Kalkulator Fee Marketplace**: diskon, voucher, biaya admin dan program → uang diterima dan laba, atau harga dari target laba.
+- **Size Chart Maker**: tabel ukuran jadi gambar 1080 px untuk listing, cm ⇄ inch otomatis.
+- **Foto Produk Latar Putih**: hapus latar di perangkat, produk di tengah kotak putih 1:1, simpan JPG/ZIP.
+- **Skala Resep**: ubah porsi atau patokan satu bahan, semua takaran menyesuaikan.
+- **HPP per Porsi**: biaya resep + kemasan + overhead → HPP, food cost %, saran harga jual.
+- **Label Makanan**: label kemasan P-IRT dengan komposisi, berat bersih, kode produksi, tanggal baik digunakan sebelum.
+- **Rasio Seduh Kopi**: rasio kopi : air tujuh metode, gilingan, suhu, waktu, jadwal tuang V60.
+
 ## 2026-12-20 — Profesi 008: kru pesawat, petani, peternak & pembudidaya ikan
 
 Sepuluh tool baru dari daftar "Tool per profesi" (total 340 tool).
