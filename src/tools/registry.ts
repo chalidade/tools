@@ -2553,6 +2553,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Biner / Hex / Desimal',
     badge: 'Baru',
     component: lazy(() => import('./basis-bilangan/BasisBilangan')),
+    package: { name: '@chalidade/basis-bilangan', element: 'number-base-converter', dir: 'basis-bilangan', published: false },
     faq: [
       { q: 'Kenapa angka 64 bit besar tetap tepat?', a: 'Perhitungan memakai BigInt, bukan angka desimal JavaScript biasa, jadi tidak ada pembulatan di atas 2^53.' },
     ],
@@ -2567,6 +2568,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'IP / CIDR → subnet',
     badge: 'Baru',
     component: lazy(() => import('./subnet/Subnet')),
+    package: { name: '@chalidade/subnet', element: 'subnet-calculator', dir: 'subnet', published: false },
     faq: [
       { q: 'Apa bedanya /24 dan 255.255.255.0?', a: 'Sama saja: /24 berarti 24 bit pertama adalah bagian jaringan, yang dituliskan sebagai netmask 255.255.255.0. Kolom mengerti keduanya.' },
     ],
@@ -2581,6 +2583,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'JSON → TS / Zod / Go / Python / Kotlin / C#',
     badge: 'Baru',
     component: lazy(() => import('./json-to-types/JsonToTypes')),
+    package: { name: '@chalidade/json-to-types', element: 'json-to-types', dir: 'json-to-types', published: false },
     faq: [
       { q: 'Bagaimana kunci opsional ditentukan?', a: 'Elemen array digabung: kunci yang hanya muncul di sebagian elemen ditandai opsional. Kunci yang nilainya null ditandai nullable.' },
     ],
@@ -2595,6 +2598,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'cURL ⇄ fetch / axios / Python / Go / PHP',
     badge: 'Baru',
     component: lazy(() => import('./curl/Curl')),
+    package: { name: '@chalidade/curl', element: 'curl-converter', dir: 'curl', published: false },
     faq: [
       { q: 'Apakah perintahnya dijalankan?', a: 'Tidak. Perintah hanya dibaca sebagai teks dan tidak ada permintaan yang dikirim.' },
     ],
@@ -2609,6 +2613,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'URL ⇄ bagian-bagiannya',
     badge: 'Baru',
     component: lazy(() => import('./url-parser/UrlParser')),
+    package: { name: '@chalidade/url-parser', element: 'url-parser', dir: 'url-parser', published: false },
   },
   {
     slug: 'chmod',
@@ -2620,6 +2625,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Izin ⇄ 755 ⇄ rwxr-xr-x',
     badge: 'Baru',
     component: lazy(() => import('./chmod/Chmod')),
+    package: { name: '@chalidade/chmod', element: 'chmod-calculator', dir: 'chmod', published: false },
   },
   {
     slug: 'http-status',
@@ -2631,6 +2637,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Kode HTTP → arti',
     badge: 'Baru',
     component: lazy(() => import('./http-status/HttpStatus')),
+    package: { name: '@chalidade/http-status', element: 'http-status-codes', dir: 'http-status', published: false },
   },
   {
     slug: 'css-generator',
@@ -2642,6 +2649,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Pengaturan → CSS / Tailwind',
     badge: 'Baru',
     component: lazy(() => import('./css-generator/CssGenerator')),
+    package: { name: '@chalidade/css-generator', element: 'css-generator', dir: 'css-generator', published: false },
   },
   {
     slug: 'optimize-svg',

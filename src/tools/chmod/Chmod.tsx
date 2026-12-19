@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { CopyButton } from '@/components/tool/CopyButton'
-import { useT } from '@/lib/i18n'
+import { tr, useT } from '@/lib/i18n'
 import { fromGrid, octal, parseMode, ROLES, symbolic, toGrid } from './perm'
 
 const PRESETS: { mode: number; id: string; en: string }[] = [
@@ -18,7 +18,7 @@ export default function Chmod() {
   const [mode, setMode] = useState(0o755)
   const [text, setText] = useState('755')
   const [recursive, setRecursive] = useState(false)
-  const [file, setFile] = useState('nama-file')
+  const [file, setFile] = useState(() => tr('nama-file', 'file-name'))
 
   const grid = toGrid(mode)
   const special = mode >> 9
