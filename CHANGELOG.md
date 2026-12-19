@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-20 — Profesi 007: kader posyandu, kurir, ojol & sopir
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 330 tool). Register Posyandu, Rekap SKDN dan Pencarian Kode ICD-10 ditandai `webOnly`.
+
+- **Register Posyandu**: data balita dan berat bulanan, status N/T/O/B otomatis dari KBM umur, tanda 2T, cetak dan Excel.
+- **Rekap SKDN**: S, K, D, N dari register atau isi manual, indikator K/S, D/S, N/D, N/S, D/K, tren 6 bulan, cetak.
+- **Kartu Vaksin Hewan**: jadwal vaksin kucing/anjing dan obat cacing dari tanggal lahir, catat tanggal diberikan, pengingat .ics, cetak kartu.
+- **Latihan Napas Kotak**: panduan napas 4-4-4-4, 4-7-8 atau 5-5 dengan kotak beranimasi dan bunyi lembut.
+- **Pencarian Kode ICD-10**: kode diagnosa yang paling sering dipakai di puskesmas/klinik, cari dengan kata sehari-hari, pilih dan salin.
+- **Daftar Antar**: tempel alamat, urutkan, rute Google Maps, WA penerima, centang terkirim/gagal, total COD.
+- **Rekap COD & Setoran**: COD tertagih vs disetor, selisih, tarik dari Daftar Antar, salin rekap untuk WA, Excel.
+- **Bukti Antar (POD)**: foto, jam, GPS, nama dan tanda tangan penerima jadi satu JPG/PDF siap kirim.
+- **Pendapatan Bersih Ojol**: potongan aplikasi, BBM, makan, parkir, kuota, penyusutan → bersih per jam/order/km, catatan harian.
+- **Uang Jalan Sopir**: solar, tol, makan, inap, retribusi, kuli, biaya lain, panjar → uang jalan per rit, slip cetak.
+
 ## 2026-12-18 — Profesi 006: bidan, apoteker & ahli gizi
 
 Sembilan tool baru dari daftar "Tool per profesi" (total 320 tool). Tool klinis ditandai `webOnly` dan memuat catatan alat bantu beserta sumbernya. Tabel Komposisi Pangan ditunda karena butuh data TKPI yang belum tersedia di repo.
