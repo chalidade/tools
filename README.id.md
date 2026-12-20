@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **336 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **342 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -231,6 +231,12 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Puzzle dari Foto Sendiri | [`/puzzle-foto/`](https://lab.covatom.com/id/puzzle-foto/) | Fotomu jadi jigsaw 3×3–8×8 yang diseret ke tempatnya atau puzzle geser, dengan timer dan jumlah langkah. |
 | Hitung Cepat & Belajar Baca | [`/hitung-cepat/`](https://lab.covatom.com/id/hitung-cepat/) | Latihan + − × ÷ per tingkat dengan waktu dan bintang, tabel perkalian, kenal huruf, angka, dan suku kata dengan suara. |
 | Kuis Indonesia | [`/kuis-indonesia/`](https://lab.covatom.com/id/kuis-indonesia/) | Ibu kota dan pulau 38 provinsi, bendera, pahlawan nasional, dan lagu daerah; mode belajar dan kuis berwaktu. |
+| Pixel Art Maker | [`/pixel-art/`](https://lab.covatom.com/id/pixel-art/) | Kanvas 8×8–128×128 dengan pensil, penghapus, ember, garis, cermin, palet, lapisan, dan frame animasi; ekspor PNG diperbesar tanpa blur dan GIF. |
+| Avatar Maker | [`/avatar/`](https://lab.covatom.com/id/avatar/) | Wajah kartun dari bagian SVG buatan sendiri (rambut, hijab, peci, kacamata, baju), acak satu tombol, unduh PNG/SVG persegi atau bulat. |
+| Generator Nama | [`/generator-nama/`](https://lab.covatom.com/id/generator-nama/) | Nama bayi beserta arti dan asal (saring huruf awal, suku kata, asal), rangkai 2–3 kata, nama tim, username, dan nama usaha; simpan favorit. |
+| Solitaire, Ranjau & Ular | [`/game-klasik/`](https://lab.covatom.com/id/game-klasik/) | Klondike solitaire, ranjau (ketukan pertama aman), dan ular dengan kontrol sentuh, suara bawaan, dan rekor di perangkat. |
+| Susun Kata & Anagram | [`/susun-kata/`](https://lab.covatom.com/id/susun-kata/) | Susun kata dari huruf acak dalam mode berwaktu dan pemecah anagram dengan daftar kata buatan sendiri. |
+| Kartu Remi Virtual & Putar Botol | [`/kartu-remi/`](https://lab.covatom.com/id/kartu-remi/) | Kocok dan bagi kartu ke 2–12 pemain (tangan dilihat bergantian), tarik kartu dengan/tanpa joker, putar botol dengan nama pemain. |
 | Kuis Buatan Sendiri | [`/kuis/`](https://lab.covatom.com/id/kuis/) | Soal pilihan ganda, benar-salah, isian (impor CSV/Excel, bagikan sebagai file), timer layar besar, skor tim, papan peringkat. |
 | Kartu Bingo & Pemanggil | [`/bingo/`](https://lab.covatom.com/id/bingo/) | Kartu bingo angka 1–75 atau kata sendiri dalam PDF siap cetak, plus pemanggil angka tanpa pengulangan. |
 | Sudoku, TTS & Cari Kata | [`/teka-teki/`](https://lab.covatom.com/id/teka-teki/) | Sudoku berjawaban tunggal (3 tingkat), teka-teki silang dari kata dan petunjuk, cari kata; PDF dengan solusi. |

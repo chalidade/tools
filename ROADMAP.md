@@ -1246,26 +1246,26 @@ bermain anak.
 
 ## Hari 45ab — 2026-12-28 · Hiburan: kreatif & klasik
 
-- [ ] **Pixel Art Maker** (`#/pixel-art`): kanvas 8×8–128×128, pensil,
+- [x] **Pixel Art Maker** (`#/pixel-art`): kanvas 8×8–128×128, pensil,
   penghapus, ember, garis, cermin, palet (bawaan dan sendiri), lapisan
   sederhana dan frame animasi; ekspor PNG diperbesar tanpa blur dan GIF
   (gifenc).
-- [ ] **Avatar Maker** (`#/avatar`): wajah kartun dari bagian SVG buatan
+- [x] **Avatar Maker** (`#/avatar`): wajah kartun dari bagian SVG buatan
   sendiri (bentuk wajah, kulit, rambut, mata, alis, mulut, kacamata, hijab,
   peci, baju, latar), acak dengan satu tombol, unduh PNG/SVG persegi atau
   bulat.
-- [ ] **Generator Nama** (`#/generator-nama`): nama bayi dengan arti dan
+- [x] **Generator Nama** (`#/generator-nama`): nama bayi dengan arti dan
   asal bahasa (data disusun sendiri di satu file, saring huruf awal/jumlah
   suku kata/asal), rangkai dua–tiga kata; nama tim/grup, username, dan nama
   usaha dari kata kunci dan pola. Simpan favorit.
-- [ ] **Solitaire, Ranjau & Ular** (`#/game-klasik`): Klondike solitaire,
+- [x] **Solitaire, Ranjau & Ular** (`#/game-klasik`): Klondike solitaire,
   ranjau (ukuran dan jumlah ranjau, ketukan pertama aman), dan ular; kartu,
   papan, dan suara buatan sendiri, kontrol sentuh, rekor di perangkat.
-- [ ] **Susun Kata & Anagram** (`#/susun-kata`): huruf acak → sebanyak
+- [x] **Susun Kata & Anagram** (`#/susun-kata`): huruf acak → sebanyak
   mungkin kata bahasa Indonesia; daftar kata dari sumber berlisensi terbuka
   (cek lisensi, sebut sumber) yang disaring dari kata kasar; mode berwaktu
   dan pemecah anagram.
-- [ ] **Kartu Remi Virtual & Putar Botol** (`#/kartu-remi`): kocok dan bagi
+- [x] **Kartu Remi Virtual & Putar Botol** (`#/kartu-remi`): kocok dan bagi
   kartu ke N pemain (tiap pemain melihat tangannya bergantian), tarik kartu
   acak, dek dengan/ tanpa joker; botol putar dengan nama pemain. Kartu
   digambar sendiri.

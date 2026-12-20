@@ -412,6 +412,42 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Quiz → Score',
     keywords: ['indonesia quiz', 'provinces', 'capitals', 'flags', 'national heroes', 'folk songs', 'general knowledge'],
   },
+  'pixel-art': {
+    title: 'Pixel Art Maker',
+    description: 'Draw pixel art on an 8×8 to 128×128 canvas with pencil, eraser, bucket, line, mirror, palettes, layers and animation frames. Export a PNG scaled up without blur, or an animated GIF.',
+    formats: 'Canvas → PNG/GIF',
+    keywords: ['pixel art', 'sprite', '8-bit', 'pixel art maker', 'animated gif', 'sprite editor'],
+  },
+  'avatar': {
+    title: 'Avatar Maker',
+    description: 'Build a cartoon avatar from our own SVG parts (face, hair, eyes, hijab, peci, glasses, clothes, background), randomise with one button, download PNG or SVG, square or round.',
+    formats: 'Choices → PNG/SVG',
+    keywords: ['avatar maker', 'profile picture', 'cartoon face', 'pfp', 'hijab avatar'],
+  },
+  'generator-nama': {
+    title: 'Name Generator',
+    description: 'Browse baby names with meaning and origin (filter by first letter, syllables, origin), combine two or three words, or make team names, usernames and business names from a keyword. Save favourites.',
+    formats: 'Choices → Names',
+    keywords: ['baby names', 'name meanings', 'team name generator', 'username generator', 'business name generator'],
+  },
+  'game-klasik': {
+    title: 'Solitaire, Minesweeper & Snake',
+    description: 'Three classic games on one page: Klondike solitaire, minesweeper (board size and mine count, first tap is always safe) and snake. Touch controls, built-in sounds, records on the device.',
+    formats: 'Game → Score',
+    keywords: ['solitaire', 'klondike', 'minesweeper', 'snake', 'classic games', 'offline games'],
+  },
+  'susun-kata': {
+    title: 'Word Scramble & Anagram',
+    description: 'Make as many Indonesian words as you can from scrambled letters in a timed game, or type your own letters to find every word and anagram. The word list is our own and free of rude words.',
+    formats: 'Letters → Words',
+    keywords: ['word scramble', 'anagram solver', 'indonesian words', 'word game', 'scrabble helper'],
+  },
+  'kartu-remi': {
+    title: 'Virtual Playing Cards & Spin the Bottle',
+    description: 'Shuffle and deal playing cards to 2–12 players (each sees their own hand in turn), draw a random card with or without jokers, and spin a bottle over your players.',
+    formats: 'Deck → Hand',
+    keywords: ['playing cards', 'shuffle cards', 'deal cards', 'spin the bottle', 'deck of cards', 'joker'],
+  },
   kuis: {
     title: 'Make Your Own Quiz',
     description: 'Write multiple-choice, true/false or short-answer questions (or import CSV/Excel) and run it on a big screen with timer, team scores and leaderboard.',

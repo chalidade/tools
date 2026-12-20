@@ -3,6 +3,18 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-20 — Hiburan: kreatif & klasik
+
+Enam tool baru di kategori Hiburan & Permainan; total sekarang **342 tools**.
+
+- **Pixel Art Maker** (`/pixel-art/`): kanvas 8×8 sampai 128×128, pensil, penghapus, ember (flood fill), garis (Bresenham), cermin horizontal/vertikal/keduanya, tiga palet bawaan plus warna sendiri, sampai 4 lapisan, frame animasi dengan pratinjau fps, batalkan/ulangi 50 langkah. Ekspor PNG diperbesar 1–32× tanpa blur dan GIF animasi (gifenc, dimuat saat dipakai; piksel transparan tetap transparan).
+- **Avatar Maker** (`/avatar/`): wajah kartun dari bagian SVG yang digambar sendiri (4 bentuk wajah, 6 warna kulit, 6 gaya rambut, mata, alis, mulut, kacamata, hijab/peci/topi, baju, latar), acak dengan satu tombol, unduh PNG 1024 px atau SVG, persegi atau bulat.
+- **Generator Nama** (`/generator-nama/`): ±100 nama bayi dengan arti dan asal bahasa (data disusun sendiri di `names.ts`), saring jenis/huruf awal/jumlah suku kata/asal, rangkai dua–tiga kata; nama tim, username, dan nama usaha dari kata kunci dan pola. Favorit disimpan di perangkat.
+- **Solitaire, Ranjau & Ular** (`/game-klasik/`): Klondike solitaire (ketuk kartu lalu tujuannya, ketuk dua kali ke tumpukan atas, batalkan), ranjau 9×9/16×16/24×16 dengan jumlah ranjau bebas dan ketukan pertama selalu aman (tekan lama atau klik kanan untuk bendera), ular dengan panah/WASD/geser/tombol arah. Kartu, papan, dan bunyi (Web Audio) dibuat sendiri; rekor di perangkat.
+- **Susun Kata & Anagram** (`/susun-kata/`): huruf acak (6 atau 7) yang selalu punya jawaban penuh, mode berwaktu 60/90/120 detik dengan skor menurut panjang kata, dan pemecah anagram untuk huruf buatan sendiri. Daftar ±600 kata disusun sendiri dari kosakata sehari-hari dan bebas kata kasar.
+- **Kartu Remi Virtual & Putar Botol** (`/kartu-remi/`): kocok (Fisher–Yates dengan `crypto.getRandomValues`) dan bagi 52/54 kartu ke 2–12 pemain yang membuka tangannya bergantian, tarik kartu dari dek, dan botol putar dengan nama pemain. Kartu digambar sendiri dengan CSS.
+- Satu-satunya dependensi adalah `gifenc` yang sudah ada (dipakai Kompres GIF). Logika (piksel, flood fill, solitaire, ranjau, ular, anagram, kocokan) dicek di Node; semua halaman dibuka di Chromium tanpa galat konsol, tetapi tata letak di HP sungguhan belum dicoba.
+
 ## 2026-12-19 — Hiburan: anak & keluarga
 
 Empat tool baru di kategori Hiburan & Permainan; total sekarang **336 tools**.
