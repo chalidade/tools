@@ -5,7 +5,7 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 ## 2026-12-20 — Hiburan: kreatif & klasik
 
-Enam tool baru di kategori Hiburan & Permainan; total sekarang **342 tools**.
+Enam tool baru di kategori Hiburan & Permainan; total sekarang **352 tools**.
 
 - **Pixel Art Maker** (`/pixel-art/`): kanvas 8×8 sampai 128×128, pensil, penghapus, ember (flood fill), garis (Bresenham), cermin horizontal/vertikal/keduanya, tiga palet bawaan plus warna sendiri, sampai 4 lapisan, frame animasi dengan pratinjau fps, batalkan/ulangi 50 langkah. Ekspor PNG diperbesar 1–32× tanpa blur dan GIF animasi (gifenc, dimuat saat dipakai; piksel transparan tetap transparan).
 - **Avatar Maker** (`/avatar/`): wajah kartun dari bagian SVG yang digambar sendiri (4 bentuk wajah, 6 warna kulit, 6 gaya rambut, mata, alis, mulut, kacamata, hijab/peci/topi, baju, latar), acak dengan satu tombol, unduh PNG 1024 px atau SVG, persegi atau bulat.
@@ -54,6 +54,22 @@ Tiga tool baru di kategori Produktivitas, plus satu halaman pendaratan; total se
 - **Slip Gaji Massal** (`/slip-gaji/`): Excel gaji (templat bisa diunduh) → slip PDF per karyawan dengan logo dan data perusahaan, pendapatan dan potongan, BPJS dan PPh 21 dihitung dengan `gaji-bersih/payroll.ts` (atau PPh diisi dari kolom), terbilang, tanda tangan, dan kata sandi AES-256 per slip dari kolom (qpdf). Kolom dipasangkan otomatis dari judulnya dan bisa diubah.
 - **ID Card & Kartu Nama Massal** (`/id-card/`): CR80 atau kartu nama 90×55 mm, mendatar atau tegak, depan dan belakang, foto dicocokkan dari nama file dengan isi kolom, QR atau barcode Code 128 dari kolom, disusun di A4 dengan garis potong (belakang dicerminkan untuk cetak bolak-balik) atau satu kartu per halaman.
 - Tanpa dependensi baru. Logika (pemetaan kolom, hitungan slip, pengisian templat, nama file, PDF) dicek di Node; tampilan belum dicoba di peramban.
+
+## 2026-12-20 — Profesi 007: kader posyandu, kurir, ojol & sopir
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 330 tool). Register Posyandu, Rekap SKDN dan Pencarian Kode ICD-10 ditandai `webOnly`.
+
+- **Register Posyandu**: data balita dan berat bulanan, status N/T/O/B otomatis dari KBM umur, tanda 2T, cetak dan Excel.
+- **Rekap SKDN**: S, K, D, N dari register atau isi manual, indikator K/S, D/S, N/D, N/S, D/K, tren 6 bulan, cetak.
+- **Kartu Vaksin Hewan**: jadwal vaksin kucing/anjing dan obat cacing dari tanggal lahir, catat tanggal diberikan, pengingat .ics, cetak kartu.
+- **Latihan Napas Kotak**: panduan napas 4-4-4-4, 4-7-8 atau 5-5 dengan kotak beranimasi dan bunyi lembut.
+- **Pencarian Kode ICD-10**: kode diagnosa yang paling sering dipakai di puskesmas/klinik, cari dengan kata sehari-hari, pilih dan salin.
+- **Daftar Antar**: tempel alamat, urutkan, rute Google Maps, WA penerima, centang terkirim/gagal, total COD.
+- **Rekap COD & Setoran**: COD tertagih vs disetor, selisih, tarik dari Daftar Antar, salin rekap untuk WA, Excel.
+- **Bukti Antar (POD)**: foto, jam, GPS, nama dan tanda tangan penerima jadi satu JPG/PDF siap kirim.
+- **Pendapatan Bersih Ojol**: potongan aplikasi, BBM, makan, parkir, kuota, penyusutan → bersih per jam/order/km, catatan harian.
+- **Uang Jalan Sopir**: solar, tol, makan, inap, retribusi, kuli, biaya lain, panjar → uang jalan per rit, slip cetak.
+
 ## 2026-12-18 — Profesi 006: bidan, apoteker & ahli gizi
 
 Sembilan tool baru dari daftar "Tool per profesi" (total 320 tool). Tool klinis ditandai `webOnly` dan memuat catatan alat bantu beserta sumbernya. Tabel Komposisi Pangan ditunda karena butuh data TKPI yang belum tersedia di repo.
