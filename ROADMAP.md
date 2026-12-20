@@ -1832,18 +1832,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **FCR & IP Broiler** (`#/fcr-dan-ip-broiler`): Pakan, bobot, deplesi → FCR dan indeks performa. _Untuk: Peternak ayam._
 - [x] **Kalkulator Kolam Lele/Nila** (`#/kalkulator-kolam-lele-nila`): Padat tebar, pakan per hari, FCR, panen. _Untuk: Pembudidaya ikan._
 
-## Profesi 009 · Fase 1 · Pertanian & Perikanan / Usaha & Dagang: Petambak udang, Pedagang warung & toko kelontong, Penjual online (marketplace) +2
+## Profesi 009 · 2026-12-20 · Fase 1 · Pertanian & Perikanan / Usaha & Dagang: Petambak udang, Pedagang warung & toko kelontong, Penjual online (marketplace) +2
 
-- [ ] **Kalkulator Tambak Udang** (`#/kalkulator-tambak-udang`): Padat tebar, ABW, SR, biomassa, FCR. _Untuk: Petambak udang._
-- [ ] **Buku Kasbon Pelanggan** (`#/buku-kasbon-pelanggan`): Utang pelanggan per nama, tagih via WA. _Untuk: Pedagang warung & toko kelontong._
-- [ ] **Label Harga Rak** (`#/label-harga-rak`): Label harga dengan barcode massal. _Untuk: Pedagang warung & toko kelontong._
-- [ ] **Kalkulator Fee Marketplace** (`#/kalkulator-fee-marketplace`): Harga jual → potongan admin, ongkir, voucher → bersih. _Untuk: Penjual online (marketplace)._
-- [ ] **Size Chart Maker** (`#/size-chart-maker`): Tabel ukuran jadi gambar untuk listing. _Untuk: Penjual online (marketplace)._
-- [ ] **Foto Produk Latar Putih** (`#/foto-produk-latar-putih`): Batch latar putih 1:1 untuk marketplace. _Untuk: Penjual online (marketplace)._
-- [ ] **Skala Resep** (`#/skala-resep`): Ubah jumlah porsi, bahan menyesuaikan. _Untuk: Usaha kuliner & katering._
-- [ ] **HPP per Porsi** (`#/hpp-per-porsi`): Resep + harga bahan → HPP, food cost %. _Untuk: Usaha kuliner & katering._
-- [ ] **Label Makanan** (`#/label-makanan`): Komposisi, tanggal produksi/kedaluwarsa, P-IRT, halal. _Untuk: Usaha kuliner & katering._
-- [ ] **Rasio Seduh Kopi** (`#/rasio-seduh-kopi`): Kopi : air untuk V60, French press, espresso. _Untuk: Barista & kafe._
+- [x] **Kalkulator Tambak Udang** (`#/kalkulator-tambak-udang`): Padat tebar, ABW, SR, biomassa, FCR. _Untuk: Petambak udang._
+- [x] **Buku Kasbon Pelanggan** (`#/buku-kasbon-pelanggan`): Utang pelanggan per nama, tagih via WA. _Untuk: Pedagang warung & toko kelontong._
+- [x] **Label Harga Rak** (`#/label-harga-rak`): Label harga dengan barcode massal. _Untuk: Pedagang warung & toko kelontong._
+- [x] **Kalkulator Fee Marketplace** (`#/kalkulator-fee-marketplace`): Harga jual → potongan admin, ongkir, voucher → bersih. _Untuk: Penjual online (marketplace)._
+- [x] **Size Chart Maker** (`#/size-chart-maker`): Tabel ukuran jadi gambar untuk listing. _Untuk: Penjual online (marketplace)._
+- [x] **Foto Produk Latar Putih** (`#/foto-produk-latar-putih`): Batch latar putih 1:1 untuk marketplace. _Untuk: Penjual online (marketplace)._
+- [x] **Skala Resep** (`#/skala-resep`): Ubah jumlah porsi, bahan menyesuaikan. _Untuk: Usaha kuliner & katering._
+- [x] **HPP per Porsi** (`#/hpp-per-porsi`): Resep + harga bahan → HPP, food cost %. _Untuk: Usaha kuliner & katering._
+- [x] **Label Makanan** (`#/label-makanan`): Komposisi, tanggal produksi/kedaluwarsa, P-IRT, halal. _Untuk: Usaha kuliner & katering._
+- [x] **Rasio Seduh Kopi** (`#/rasio-seduh-kopi`): Kopi : air untuk V60, French press, espresso. _Untuk: Barista & kafe._
 
 ## Profesi 010 · Fase 1 · Usaha & Dagang: Penjahit & konveksi, Salon, barbershop & MUA, Laundry +4
 
