@@ -1806,18 +1806,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Odontogram** (`#/odontogram`): Tandai kondisi gigi pada diagram, ekspor PDF. _Untuk: Dokter gigi._
 - [x] **Kalkulator Pengenceran Larutan** (`#/kalkulator-pengenceran-larutan`): C1V1 = C2V2, serial dilution. _Untuk: Analis laboratorium._
 
-## Profesi 007 · Fase 1 · Kesehatan / Transportasi & Logistik: Kader posyandu, Dokter hewan & groomer, Psikolog & konselor +4
+## Profesi 007 · 2026-12-20 · Fase 1 · Kesehatan / Transportasi & Logistik: Kader posyandu, Dokter hewan & groomer, Psikolog & konselor +4
 
-- [ ] **Register Posyandu** (`#/register-posyandu`): Data balita, penimbangan bulanan, status N/T. _Untuk: Kader posyandu._
-- [ ] **Rekap SKDN** (`#/rekap-skdn`): Laporan S, K, D, N bulanan otomatis. _Untuk: Kader posyandu._
-- [ ] **Kartu Vaksin Hewan** (`#/kartu-vaksin-hewan`): Jadwal vaksin kucing/anjing dan pengingat. _Untuk: Dokter hewan & groomer._
-- [ ] **Latihan Napas Kotak** (`#/latihan-napas-kotak`): Panduan napas 4-4-4-4 dengan animasi. _Untuk: Psikolog & konselor._
-- [ ] **Pencarian Kode ICD-10** (`#/pencarian-kode-icd-10`): Cari kode diagnosa ICD-10 bahasa Indonesia. _Untuk: Petugas rekam medis & admin klinik._
-- [ ] **Daftar Antar** (`#/daftar-antar`): Daftar alamat, urutkan, buka di Maps, centang terkirim. _Untuk: Kurir paket._
-- [ ] **Rekap COD & Setoran** (`#/rekap-cod-dan-setoran`): Uang ditagih vs disetor, selisih. _Untuk: Kurir paket._
-- [ ] **Bukti Antar (POD)** (`#/bukti-antar-pod`): Foto + jam + GPS + tanda tangan penerima → PDF/WA. _Untuk: Kurir paket._
-- [ ] **Pendapatan Bersih Ojol** (`#/pendapatan-bersih-ojol`): Order, potongan aplikasi, bensin, makan → bersih per jam. _Untuk: Ojol & taksi online._
-- [ ] **Uang Jalan Sopir** (`#/uang-jalan-sopir`): Solar, tol, makan, retribusi → uang jalan per rit. _Untuk: Sopir truk & ekspedisi._
+- [x] **Register Posyandu** (`#/register-posyandu`): Data balita, penimbangan bulanan, status N/T. _Untuk: Kader posyandu._
+- [x] **Rekap SKDN** (`#/rekap-skdn`): Laporan S, K, D, N bulanan otomatis. _Untuk: Kader posyandu._
+- [x] **Kartu Vaksin Hewan** (`#/kartu-vaksin-hewan`): Jadwal vaksin kucing/anjing dan pengingat. _Untuk: Dokter hewan & groomer._
+- [x] **Latihan Napas Kotak** (`#/latihan-napas-kotak`): Panduan napas 4-4-4-4 dengan animasi. _Untuk: Psikolog & konselor._
+- [x] **Pencarian Kode ICD-10** (`#/pencarian-kode-icd-10`): Cari kode diagnosa ICD-10 bahasa Indonesia. _Untuk: Petugas rekam medis & admin klinik._
+- [x] **Daftar Antar** (`#/daftar-antar`): Daftar alamat, urutkan, buka di Maps, centang terkirim. _Untuk: Kurir paket._
+- [x] **Rekap COD & Setoran** (`#/rekap-cod-dan-setoran`): Uang ditagih vs disetor, selisih. _Untuk: Kurir paket._
+- [x] **Bukti Antar (POD)** (`#/bukti-antar-pod`): Foto + jam + GPS + tanda tangan penerima → PDF/WA. _Untuk: Kurir paket._
+- [x] **Pendapatan Bersih Ojol** (`#/pendapatan-bersih-ojol`): Order, potongan aplikasi, bensin, makan → bersih per jam. _Untuk: Ojol & taksi online._
+- [x] **Uang Jalan Sopir** (`#/uang-jalan-sopir`): Solar, tol, makan, retribusi → uang jalan per rit. _Untuk: Sopir truk & ekspedisi._
 
 ## Profesi 008 · Fase 1 · Transportasi & Logistik / Pertanian & Perikanan: Penerbangan & pelayaran (kru), Petani padi & palawija, Petani hortikultura & hidroponik +3
 
