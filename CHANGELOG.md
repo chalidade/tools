@@ -5,7 +5,7 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 ## 2026-12-18 — Kantor: rapat & perencanaan
 
-Lima tool baru di kategori Produktivitas; total sekarang **342 tools**.
+Lima tool baru di kategori Produktivitas; total sekarang **362 tools**.
 
 - **Notulen Rapat** (`/notulen/`): templat judul, waktu, tempat, pimpinan, notulis, peserta, agenda, pembahasan, keputusan, dan tindak lanjut (tugas, PIC, tenggat) jadi PDF (pdf-lib) atau DOCX (docx); bagian kosong tidak dicetak. Kolom bahan untuk tempelan hasil Transkrip (tanpa ringkasan otomatis) dan daftar tindak lanjut siap salin untuk WhatsApp.
 - **Jadwal Shift Karyawan** (`/jadwal-shift/`): shift dengan jam dan kebutuhan orang per hari, libur minimal per minggu, istirahat minimal antar shift (shift malam tidak disusul pagi), dan permintaan libur per orang. `shift.ts` mengisi hari demi hari dengan orang yang jamnya paling sedikit lalu menyeimbangkan jam lewat perbaikan lokal; tiap sel bisa diganti manual dan pelanggaran aturan (kurang orang, istirahat, libur mingguan, libur diminta) langsung diberi peringatan. Rekap jam dan libur per orang, cetak lanskap, ekspor Excel.
@@ -32,6 +32,36 @@ Tiga tool baru di kategori Produktivitas, plus satu halaman pendaratan; total se
 - **Slip Gaji Massal** (`/slip-gaji/`): Excel gaji (templat bisa diunduh) → slip PDF per karyawan dengan logo dan data perusahaan, pendapatan dan potongan, BPJS dan PPh 21 dihitung dengan `gaji-bersih/payroll.ts` (atau PPh diisi dari kolom), terbilang, tanda tangan, dan kata sandi AES-256 per slip dari kolom (qpdf). Kolom dipasangkan otomatis dari judulnya dan bisa diubah.
 - **ID Card & Kartu Nama Massal** (`/id-card/`): CR80 atau kartu nama 90×55 mm, mendatar atau tegak, depan dan belakang, foto dicocokkan dari nama file dengan isi kolom, QR atau barcode Code 128 dari kolom, disusun di A4 dengan garis potong (belakang dicerminkan untuk cetak bolak-balik) atau satu kartu per halaman.
 - Tanpa dependensi baru. Logika (pemetaan kolom, hitungan slip, pengisian templat, nama file, PDF) dicek di Node; tampilan belum dicoba di peramban.
+## 2026-12-20 — Profesi 009: petambak, warung, penjual online & kuliner
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 350 tool).
+
+- **Kalkulator Tambak Udang**: dari size sampling → ABW, populasi, biomassa, FCR, ADG, pakan harian dan proyeksi panen.
+- **Buku Kasbon Pelanggan**: kasbon dan bayar per pelanggan, sisa per nama, tagih lewat WA, Excel.
+- **Label Harga Rak**: label harga massal dengan harga coret dan barcode EAN-13/Code 128, cetak A4.
+- **Kalkulator Fee Marketplace**: diskon, voucher, biaya admin dan program → uang diterima dan laba, atau harga dari target laba.
+- **Size Chart Maker**: tabel ukuran jadi gambar 1080 px untuk listing, cm ⇄ inch otomatis.
+- **Foto Produk Latar Putih**: hapus latar di perangkat, produk di tengah kotak putih 1:1, simpan JPG/ZIP.
+- **Skala Resep**: ubah porsi atau patokan satu bahan, semua takaran menyesuaikan.
+- **HPP per Porsi**: biaya resep + kemasan + overhead → HPP, food cost %, saran harga jual.
+- **Label Makanan**: label kemasan P-IRT dengan komposisi, berat bersih, kode produksi, tanggal baik digunakan sebelum.
+- **Rasio Seduh Kopi**: rasio kopi : air tujuh metode, gilingan, suhu, waktu, jadwal tuang V60.
+
+## 2026-12-20 — Profesi 008: kru pesawat, petani, peternak & pembudidaya ikan
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 340 tool).
+
+- **Konversi Zona Waktu Penerbangan**: jam lokal berangkat ⇄ tiba, UTC/Zulu, lama terbang, selisih zona dan pergantian hari.
+- **Kalkulator Pupuk**: dosis per ha → kebutuhan untuk luas sawah (m², tumbak, bata, bau), per aplikasi, kg/karung, atau racik dari target N-P-K.
+- **Takaran Pestisida per Tangki**: dosis label → ml/gram per tangki, jumlah tangki dan total produk.
+- **Analisa Usaha Tani**: biaya satu musim vs hasil × harga → laba, R/C, BEP harga dan produksi, cetak.
+- **Konversi Luas Lokal**: m², are, ha, tumbak, bata, ru, bau, rante, dan satuan daerah sendiri.
+- **Kalkulator Nutrisi AB Mix**: target ppm/EC → ml pekatan A dan B, koreksi tandon, tabel ppm tanaman.
+- **Taksiran Bobot Ternak**: lingkar dada dan panjang badan → bobot (Schoorl, Smith, Winter, Lambourne).
+- **HPL Ternak**: tanggal kawin/IB → perkiraan lahir 7 jenis ternak, cek birahi ulang, kering kandang, .ics.
+- **FCR & IP Broiler**: daya hidup, bobot rata-rata, FCR, indeks performa dan rugi laba per ekor.
+- **Kalkulator Kolam Lele/Nila**: volume, padat tebar, perkiraan panen, pakan total dan harian, untung.
+
 ## 2026-12-20 — Profesi 007: kader posyandu, kurir, ojol & sopir
 
 Sepuluh tool baru dari daftar "Tool per profesi" (total 330 tool). Register Posyandu, Rekap SKDN dan Pencarian Kode ICD-10 ditandai `webOnly`.
