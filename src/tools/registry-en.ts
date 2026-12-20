@@ -2228,6 +2228,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'C₁V₁ = C₂V₂ · serial dilution',
     keywords: ['dilution calculator', 'c1v1 c2v2', 'serial dilution', 'lab calculator'],
   },
+  'register-posyandu': {
+    title: 'Posyandu Weighing Register',
+    description: 'Record under-fives and their monthly weight: N (gained), T (no gain), O and B statuses worked out from the minimum gain for the age, 2T referral flags, an SKDN summary, print and Excel.',
+    formats: 'Weighing → N/T status',
+    keywords: ['posyandu register', 'child growth monitoring', 'under five weighing'],
+  },
+  'rekap-skdn': {
+    title: 'SKDN Report',
+    description: 'Monthly SKDN report from the Posyandu Register or typed-in numbers: S, K, D, N, the K/S, D/S, N/D, N/S and D/K indicators, a 6-month trend and print.',
+    formats: 'S, K, D, N → Monthly report',
+    keywords: ['skdn report', 'posyandu report', 'weighing coverage'],
+  },
+  'kartu-vaksin-hewan': {
+    title: 'Pet Vaccination Card',
+    description: 'Cat and dog vaccination plan from the date of birth (FVRCP/DHPP, rabies, lepto, yearly boosters) plus deworming, record dates given, calendar reminders and a printable card.',
+    formats: 'Date of birth → Vaccine plan',
+    keywords: ['pet vaccine schedule', 'kitten vaccines', 'puppy vaccines', 'rabies'],
+  },
+  'latihan-napas-kotak': {
+    title: 'Box Breathing Exercise',
+    description: 'A 4-4-4-4 breathing guide (or 4-7-8 and 5-5) with a growing and shrinking square, countdown, a soft sound at each phase and a set session length.',
+    formats: 'Follow the square → Steady breathing',
+    keywords: ['box breathing', 'breathing exercise', '4-7-8 breathing', 'calm down'],
+  },
+  'pencarian-kode-icd-10': {
+    title: 'ICD-10 Code Lookup',
+    description: 'Find ICD-10 diagnosis codes from everyday words or a code: the codes used most in Indonesian primary care and clinics, pick several and copy.',
+    formats: 'Diagnosis → ICD-10 code',
+    keywords: ['icd-10 lookup', 'diagnosis code', 'medical coding'],
+  },
+  'daftar-antar': {
+    title: 'Delivery List',
+    description: 'Today’s parcel addresses: paste many at once, put them in order, open the route in Google Maps, message recipients on WhatsApp, tick delivered or failed, and total the COD.',
+    formats: 'Addresses → Route & ticks',
+    keywords: ['delivery list', 'courier route', 'multi stop route'],
+  },
+  'rekap-cod-dan-setoran': {
+    title: 'COD & Deposit Recap',
+    description: 'Cash on delivery collected from delivered parcels against what has been deposited: shortfall or surplus, failed parcels, a recap to copy to WhatsApp, and Excel.',
+    formats: 'COD vs deposits → Difference',
+    keywords: ['cod recap', 'courier cash', 'cash on delivery'],
+  },
+  'bukti-antar-pod': {
+    title: 'Proof of Delivery (POD)',
+    description: 'Photo of the parcel, time, GPS location, recipient name and signature in one proof-of-delivery image (JPG/PDF) ready to send on WhatsApp.',
+    formats: 'Photo + signature → Proof',
+    keywords: ['proof of delivery', 'pod', 'delivery photo', 'recipient signature'],
+  },
+  'pendapatan-bersih-ojol': {
+    title: 'Ride-hailing Net Earnings',
+    description: 'App earnings minus commission, fuel, food, parking, data and vehicle wear: net per day, per hour, per order and per km, plus a daily log.',
+    formats: 'Orders & costs → Net per hour',
+    keywords: ['driver earnings', 'rideshare income', 'net per hour'],
+  },
+  'uang-jalan-sopir': {
+    title: 'Truck Trip Money',
+    description: 'Trip money per run: diesel from distance and economy, tolls, meals and lodging per day, levies, loading crew, other costs, less any advance; print a slip or copy to WhatsApp.',
+    formats: 'Route & costs → Money per trip',
+    keywords: ['truck trip cost', 'driver allowance', 'trip expenses'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.

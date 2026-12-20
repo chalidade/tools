@@ -5,7 +5,7 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 ## 2026-12-18 — Kantor: rapat & perencanaan
 
-Lima tool baru di kategori Produktivitas; total sekarang **332 tools**.
+Lima tool baru di kategori Produktivitas; total sekarang **342 tools**.
 
 - **Notulen Rapat** (`/notulen/`): templat judul, waktu, tempat, pimpinan, notulis, peserta, agenda, pembahasan, keputusan, dan tindak lanjut (tugas, PIC, tenggat) jadi PDF (pdf-lib) atau DOCX (docx); bagian kosong tidak dicetak. Kolom bahan untuk tempelan hasil Transkrip (tanpa ringkasan otomatis) dan daftar tindak lanjut siap salin untuk WhatsApp.
 - **Jadwal Shift Karyawan** (`/jadwal-shift/`): shift dengan jam dan kebutuhan orang per hari, libur minimal per minggu, istirahat minimal antar shift (shift malam tidak disusul pagi), dan permintaan libur per orang. `shift.ts` mengisi hari demi hari dengan orang yang jamnya paling sedikit lalu menyeimbangkan jam lewat perbaikan lokal; tiap sel bisa diganti manual dan pelanggaran aturan (kurang orang, istirahat, libur mingguan, libur diminta) langsung diberi peringatan. Rekap jam dan libur per orang, cetak lanskap, ekspor Excel.
@@ -32,6 +32,21 @@ Tiga tool baru di kategori Produktivitas, plus satu halaman pendaratan; total se
 - **Slip Gaji Massal** (`/slip-gaji/`): Excel gaji (templat bisa diunduh) → slip PDF per karyawan dengan logo dan data perusahaan, pendapatan dan potongan, BPJS dan PPh 21 dihitung dengan `gaji-bersih/payroll.ts` (atau PPh diisi dari kolom), terbilang, tanda tangan, dan kata sandi AES-256 per slip dari kolom (qpdf). Kolom dipasangkan otomatis dari judulnya dan bisa diubah.
 - **ID Card & Kartu Nama Massal** (`/id-card/`): CR80 atau kartu nama 90×55 mm, mendatar atau tegak, depan dan belakang, foto dicocokkan dari nama file dengan isi kolom, QR atau barcode Code 128 dari kolom, disusun di A4 dengan garis potong (belakang dicerminkan untuk cetak bolak-balik) atau satu kartu per halaman.
 - Tanpa dependensi baru. Logika (pemetaan kolom, hitungan slip, pengisian templat, nama file, PDF) dicek di Node; tampilan belum dicoba di peramban.
+## 2026-12-20 — Profesi 007: kader posyandu, kurir, ojol & sopir
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 330 tool). Register Posyandu, Rekap SKDN dan Pencarian Kode ICD-10 ditandai `webOnly`.
+
+- **Register Posyandu**: data balita dan berat bulanan, status N/T/O/B otomatis dari KBM umur, tanda 2T, cetak dan Excel.
+- **Rekap SKDN**: S, K, D, N dari register atau isi manual, indikator K/S, D/S, N/D, N/S, D/K, tren 6 bulan, cetak.
+- **Kartu Vaksin Hewan**: jadwal vaksin kucing/anjing dan obat cacing dari tanggal lahir, catat tanggal diberikan, pengingat .ics, cetak kartu.
+- **Latihan Napas Kotak**: panduan napas 4-4-4-4, 4-7-8 atau 5-5 dengan kotak beranimasi dan bunyi lembut.
+- **Pencarian Kode ICD-10**: kode diagnosa yang paling sering dipakai di puskesmas/klinik, cari dengan kata sehari-hari, pilih dan salin.
+- **Daftar Antar**: tempel alamat, urutkan, rute Google Maps, WA penerima, centang terkirim/gagal, total COD.
+- **Rekap COD & Setoran**: COD tertagih vs disetor, selisih, tarik dari Daftar Antar, salin rekap untuk WA, Excel.
+- **Bukti Antar (POD)**: foto, jam, GPS, nama dan tanda tangan penerima jadi satu JPG/PDF siap kirim.
+- **Pendapatan Bersih Ojol**: potongan aplikasi, BBM, makan, parkir, kuota, penyusutan → bersih per jam/order/km, catatan harian.
+- **Uang Jalan Sopir**: solar, tol, makan, inap, retribusi, kuli, biaya lain, panjar → uang jalan per rit, slip cetak.
+
 ## 2026-12-18 — Profesi 006: bidan, apoteker & ahli gizi
 
 Sembilan tool baru dari daftar "Tool per profesi" (total 320 tool). Tool klinis ditandai `webOnly` dan memuat catatan alat bantu beserta sumbernya. Tabel Komposisi Pangan ditunda karena butuh data TKPI yang belum tersedia di repo.
