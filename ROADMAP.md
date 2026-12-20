@@ -1819,18 +1819,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Pendapatan Bersih Ojol** (`#/pendapatan-bersih-ojol`): Order, potongan aplikasi, bensin, makan → bersih per jam. _Untuk: Ojol & taksi online._
 - [x] **Uang Jalan Sopir** (`#/uang-jalan-sopir`): Solar, tol, makan, retribusi → uang jalan per rit. _Untuk: Sopir truk & ekspedisi._
 
-## Profesi 008 · Fase 1 · Transportasi & Logistik / Pertanian & Perikanan: Penerbangan & pelayaran (kru), Petani padi & palawija, Petani hortikultura & hidroponik +3
+## Profesi 008 · 2026-12-20 · Fase 1 · Transportasi & Logistik / Pertanian & Perikanan: Penerbangan & pelayaran (kru), Petani padi & palawija, Petani hortikultura & hidroponik +3
 
-- [ ] **Konversi Zona Waktu Penerbangan** (`#/konversi-zona-waktu-penerbangan`): UTC ⇄ lokal, durasi terbang. _Untuk: Penerbangan & pelayaran (kru)._
-- [ ] **Kalkulator Pupuk** (`#/kalkulator-pupuk`): Dosis per ha → per luas sawah (m², tumbak, bata), campuran NPK. _Untuk: Petani padi & palawija._
-- [ ] **Takaran Pestisida per Tangki** (`#/takaran-pestisida-per-tangki`): ml/gram per tangki 14/16 L, jumlah tangki. _Untuk: Petani padi & palawija._
-- [ ] **Analisa Usaha Tani** (`#/analisa-usaha-tani`): Biaya vs hasil → laba, BEP harga gabah. _Untuk: Petani padi & palawija._
-- [ ] **Konversi Luas Lokal** (`#/konversi-luas-lokal`): Tumbak, bata, bau, ru, are, hektare. _Untuk: Petani padi & palawija._
-- [ ] **Kalkulator Nutrisi AB Mix** (`#/kalkulator-nutrisi-ab-mix`): Target PPM/EC → takaran AB mix per liter. _Untuk: Petani hortikultura & hidroponik._
-- [ ] **Taksiran Bobot Ternak** (`#/taksiran-bobot-ternak`): Lingkar dada → bobot (Schoorl/Winter). _Untuk: Peternak sapi & kambing._
-- [ ] **HPL Ternak** (`#/hpl-ternak`): Tanggal kawin → perkiraan lahir sapi/kambing/domba. _Untuk: Peternak sapi & kambing._
-- [ ] **FCR & IP Broiler** (`#/fcr-dan-ip-broiler`): Pakan, bobot, deplesi → FCR dan indeks performa. _Untuk: Peternak ayam._
-- [ ] **Kalkulator Kolam Lele/Nila** (`#/kalkulator-kolam-lele-nila`): Padat tebar, pakan per hari, FCR, panen. _Untuk: Pembudidaya ikan._
+- [x] **Konversi Zona Waktu Penerbangan** (`#/konversi-zona-waktu-penerbangan`): UTC ⇄ lokal, durasi terbang. _Untuk: Penerbangan & pelayaran (kru)._
+- [x] **Kalkulator Pupuk** (`#/kalkulator-pupuk`): Dosis per ha → per luas sawah (m², tumbak, bata), campuran NPK. _Untuk: Petani padi & palawija._
+- [x] **Takaran Pestisida per Tangki** (`#/takaran-pestisida-per-tangki`): ml/gram per tangki 14/16 L, jumlah tangki. _Untuk: Petani padi & palawija._
+- [x] **Analisa Usaha Tani** (`#/analisa-usaha-tani`): Biaya vs hasil → laba, BEP harga gabah. _Untuk: Petani padi & palawija._
+- [x] **Konversi Luas Lokal** (`#/konversi-luas-lokal`): Tumbak, bata, bau, ru, are, hektare. _Untuk: Petani padi & palawija._
+- [x] **Kalkulator Nutrisi AB Mix** (`#/kalkulator-nutrisi-ab-mix`): Target PPM/EC → takaran AB mix per liter. _Untuk: Petani hortikultura & hidroponik._
+- [x] **Taksiran Bobot Ternak** (`#/taksiran-bobot-ternak`): Lingkar dada → bobot (Schoorl/Winter). _Untuk: Peternak sapi & kambing._
+- [x] **HPL Ternak** (`#/hpl-ternak`): Tanggal kawin → perkiraan lahir sapi/kambing/domba. _Untuk: Peternak sapi & kambing._
+- [x] **FCR & IP Broiler** (`#/fcr-dan-ip-broiler`): Pakan, bobot, deplesi → FCR dan indeks performa. _Untuk: Peternak ayam._
+- [x] **Kalkulator Kolam Lele/Nila** (`#/kalkulator-kolam-lele-nila`): Padat tebar, pakan per hari, FCR, panen. _Untuk: Pembudidaya ikan._
 
 ## Profesi 009 · Fase 1 · Pertanian & Perikanan / Usaha & Dagang: Petambak udang, Pedagang warung & toko kelontong, Penjual online (marketplace) +2
 
