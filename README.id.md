@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **372 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **375 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -202,6 +202,9 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Kalkulator Zakat | [`/zakat/`](https://lab.covatom.com/id/zakat/) | Zakat penghasilan (nisab seperduabelas per bulan), harta/mal, emas/perak (dalam gram dan rupiah), dan fitrah (2,5 kg beras per jiwa). Nisab dari harga emas yang diisi pengguna, tanpa internet; rumus ditampilkan. |
 | Cek HP/Laptop Bekas | [`/cek-perangkat/`](https://lab.covatom.com/id/cek-perangkat/) | Tes yang dicentang satu per satu: layar warna penuh (dead pixel), sentuh, speaker kiri/kanan, mikrofon (rekam + putar), kamera depan/belakang, getar, sensor gerak, dan keyboard, plus info yang bisa dibaca browser; ringkasan bisa disalin. Juga untuk tes kamera/mic sebelum rapat. |
 | Tasbih Digital | [`/tasbih/`](https://lab.covatom.com/id/tasbih/) | Penghitung besar dengan target 33/99/bebas/sendiri, getar saat target tercapai (`navigator.vibrate`), pintasan Spasi/Enter/Backspace, total dan riwayat tersimpan di perangkat. |
+| Dzikir Pagi Petang & Doa Harian | [`/dzikir/`](https://lab.covatom.com/id/dzikir/) | Dzikir pagi/petang, setelah salat, dan doa harian dengan teks Arab, Latin, arti, sumber, dan penghitung harian |
+| Flashcard Hafalan | [`/flashcard/`](https://lab.covatom.com/id/flashcard/) | Dek kartu dengan pengulangan berjarak (SM-2), balik kartu/pilihan ganda, impor CSV, ekspor CSV/Excel |
+| Jadwal Pelajaran & Kuliah | [`/jadwal-pelajaran/`](https://lab.covatom.com/id/jadwal-pelajaran/) | Jadwal mingguan berwarna dengan peringatan bentrok, tema, gambar ukuran HP dan cetak/PDF |
 | Terbilang | [`/terbilang/`](https://lab.covatom.com/id/terbilang/) | Angka ke teks Indonesia dan Inggris sampai 18 digit, desimal, akhiran rupiah dan sen, pilihan huruf kecil/kapital/judul/besar semua. Pemisah titik dan koma dikenali otomatis. |
 | QRIS Nominal | [`/qris/`](https://lab.covatom.com/id/qris/) | Baca QRIS statis toko (gambar atau kamera), sisipkan nominal (tag 54), ubah ke dinamis, hitung ulang CRC-16, lalu unduh QR baru PNG/SVG. Semua di perangkat. |
 | Generator Surat | [`/surat/`](https://lab.covatom.com/id/surat/) | Surat lamaran kerja, izin tidak masuk, kuasa, pernyataan, dan pengunduran diri: isi formulir, pratinjau, unduh PDF (pdf-lib) atau Word (docx); isian terakhir tersimpan di perangkat. |

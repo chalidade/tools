@@ -436,6 +436,35 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Game → Score',
     keywords: ['solitaire', 'klondike', 'minesweeper', 'snake', 'classic games', 'offline games'],
   },
+  dzikir: {
+    title: 'Daily Dhikr & Duas',
+    description: 'Morning and evening dhikr, dhikr after prayer and everyday duas: Arabic, transliteration, meaning, hadith source and a counter per reading that resets each day. Kept on your device.',
+    formats: 'Reading → Count',
+    keywords: ['dhikr', 'dzikir', 'adhkar', 'morning adhkar', 'evening adhkar', 'daily dua', 'ayat al-kursi', 'sayyid al-istighfar', 'hisnul muslim', 'after prayer dhikr'],
+    faq: [
+      { q: 'When are the morning adhkar read?', a: 'After fajr until sunrise (up to the duha time is allowed); the evening adhkar after asr until maghrib. This tool picks morning or evening from your device clock.' },
+      { q: 'Do I lose my counts?', a: 'Counts are saved on this device and return to zero the next day. Nothing is sent to a server.' },
+    ],
+  },
+  flashcard: {
+    title: 'Flashcards',
+    description: 'Make decks of question–answer cards and study with spaced repetition (a simple SM-2), flip or multiple choice, with due counts and a day streak. Import CSV, export CSV/Excel, file backup.',
+    formats: 'CSV, entries → Cards',
+    keywords: ['flashcards', 'spaced repetition', 'anki alternative', 'study cards', 'vocabulary cards', 'memorize', 'sm-2'],
+    faq: [
+      { q: 'How does spaced repetition work?', a: 'Cards you answer easily come back less and less often (1, 3, 6 days and so on); a missed card returns the same day.' },
+      { q: 'Can I import from Excel or Anki?', a: 'Save as CSV with two columns (question, answer), then import it in the Cards tab. In Excel use Save As → CSV.' },
+    ],
+  },
+  'jadwal-pelajaran': {
+    title: 'Class & Lecture Timetable',
+    description: 'Build a colourful weekly timetable (subject, time, room, teacher/lecturer) with clash warnings and several themes, save a phone-sized image or print/PDF. Kept on your device.',
+    formats: 'Entries → PNG, PDF',
+    keywords: ['class timetable', 'school schedule', 'lecture schedule', 'weekly timetable', 'timetable wallpaper', 'study schedule'],
+    faq: [
+      { q: 'How do I make a timetable wallpaper for my phone?', a: 'Enter your subjects and times, pick a theme and press Save phone image. You get a 1080 px wide PNG you can use as a lock screen.' },
+    ],
+  },
   'susun-kata': {
     title: 'Word Scramble & Anagram',
     description: 'Make as many Indonesian words as you can from scrambled letters in a timed game, or type your own letters to find every word and anagram. The word list is our own and free of rude words.',

@@ -4,6 +4,7 @@ import { CATEGORIES_EN, TOOLS_EN } from './registry-en'
 import { CITY_PAGES, IMSAKIYAH_PAGES, cityName } from './jadwal-sholat/city-pages'
 import { bridgeText, holidayListText, longWeekendText, YEARS as HOLIDAY_YEARS } from './kalender/holidays'
 import {
+  Layers,
   Hourglass,
   Paintbrush,
   SquareCode,
@@ -1557,6 +1558,50 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Dek → Tangan',
     badge: 'Baru',
     component: lazy(() => import('./kartu-remi/KartuRemi')),
+  },
+  {
+    slug: 'dzikir',
+    category: 'productivity',
+    keywords: ['dzikir', 'zikir', 'dzikir pagi', 'dzikir petang', 'dzikir pagi petang', 'dzikir setelah sholat', 'doa harian', 'doa sehari-hari', 'ayat kursi', 'sayyidul istighfar', 'hisnul muslim', 'daily dhikr', 'morning adhkar', 'evening adhkar', 'dua'],
+    title: 'Dzikir Pagi Petang & Doa Harian',
+    description: 'Bacaan dzikir pagi dan petang, dzikir setelah salat, dan doa sehari-hari: teks Arab, Latin, arti, sumber hadis, dan penghitung per bacaan yang mulai dari nol tiap hari. Tersimpan di perangkat.',
+    icon: BookOpenText,
+    formats: 'Bacaan → Hitungan',
+    badge: 'Baru',
+    component: lazy(() => import('./dzikir/Dzikir')),
+    faq: [
+      { q: 'Dzikir pagi dibaca kapan?', a: 'Setelah subuh sampai terbit matahari (boleh hingga waktu duha); dzikir petang setelah asar sampai maghrib. Alat ini memilih pagi atau petang menurut jam di perangkatmu.' },
+      { q: 'Apakah hitungan saya hilang?', a: 'Hitungan tersimpan di perangkat ini dan kembali nol otomatis keesokan harinya. Tidak ada yang dikirim ke server.' },
+    ],
+  },
+  {
+    slug: 'flashcard',
+    category: 'productivity',
+    keywords: ['flashcard', 'kartu hafalan', 'kartu belajar', 'hafalan', 'pengulangan berjarak', 'spaced repetition', 'anki', 'sm-2', 'kosakata', 'vocabulary', 'study cards', 'kuis hafalan'],
+    title: 'Flashcard Hafalan',
+    description: 'Buat dek kartu tanya–jawab, belajar dengan pengulangan berjarak (SM-2 sederhana), balik kartu atau pilihan ganda, lihat jumlah kartu jatuh tempo dan hari beruntun. Impor CSV, ekspor CSV/Excel, cadangan file.',
+    icon: Layers,
+    formats: 'CSV, isian → Kartu',
+    badge: 'Baru',
+    component: lazy(() => import('./flashcard/Flashcard')),
+    faq: [
+      { q: 'Bagaimana cara kerja pengulangan berjarak?', a: 'Kartu yang kamu jawab dengan mudah muncul lagi makin jarang (1, 3, 6 hari dan seterusnya); kartu yang salah muncul lagi hari itu juga.' },
+      { q: 'Bisa impor dari Excel atau Anki?', a: 'Simpan sebagai CSV dengan dua kolom (pertanyaan, jawaban) lalu impor di tab Kartu. Dari Excel pakai Simpan Sebagai → CSV.' },
+    ],
+  },
+  {
+    slug: 'jadwal-pelajaran',
+    category: 'productivity',
+    keywords: ['jadwal pelajaran', 'jadwal kuliah', 'jadwal sekolah', 'jadwal kelas', 'timetable', 'class schedule', 'school timetable', 'wallpaper jadwal', 'jadwal mingguan'],
+    title: 'Jadwal Pelajaran & Kuliah',
+    description: 'Susun jadwal mingguan berwarna (mata pelajaran, jam, ruang, guru/dosen) dengan peringatan jam bertabrakan, beberapa tema, simpan gambar ukuran layar HP atau cetak/PDF. Tersimpan di perangkat.',
+    icon: CalendarRange,
+    formats: 'Isian → PNG, PDF',
+    badge: 'Baru',
+    component: lazy(() => import('./jadwal-pelajaran/JadwalPelajaran')),
+    faq: [
+      { q: 'Bagaimana membuat wallpaper jadwal pelajaran untuk HP?', a: 'Isi mata pelajaran dan jamnya, pilih tema, lalu tekan Simpan gambar HP. Hasilnya PNG selebar 1080 px yang bisa dijadikan layar kunci.' },
+    ],
   },
   {
     slug: 'kuis',

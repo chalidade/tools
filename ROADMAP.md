@@ -1272,7 +1272,7 @@ bermain anak.
 
 ## Hari 45ac — 2026-12-29 · Harian: ibadah & belajar
 
-- [ ] **Al-Qur'an & Dzikir Harian** (`#/quran`, `#/dzikir`): mushaf offline
+- [ ] **Al-Qur'an & Dzikir Harian** (`#/quran`, `#/dzikir`; 2026-12-21: dzikir sudah ada, mushaf belum — sumber teks tidak terjangkau dan lisensi perlu dipastikan): mushaf offline
   (teks Arab Uthmani dari sumber yang lisensinya membolehkan, mis. Tanzil:
   patuhi syarat atribusi dan larangan mengubah teks; font Arab berlisensi OFL
   dari situs sendiri), per surah/juz/halaman, penanda terakhir baca dan
@@ -1287,12 +1287,12 @@ bermain anak.
   logo dan nama masjid/usaha, beberapa desain; unduh PDF A4 dan gambar untuk
   WA/IG. Harus rilis paling lambat akhir Januari 2027 (Ramadan sekitar
   pertengahan Februari 2027).
-- [ ] **Flashcard Hafalan** (`#/flashcard`): dek kartu tanya–jawab (teks,
+- [x] **Flashcard Hafalan** (`#/flashcard`): dek kartu tanya–jawab (teks,
   gambar), pengulangan berjarak (algoritme SM-2 sederhana), impor/ekspor
   Excel/CSV, mode balik kartu dan pilihan ganda, statistik harian dan streak;
   di perangkat dengan backup file. Dek contoh buatan sendiri (kosakata
   Inggris dasar, tabel perkalian).
-- [ ] **Jadwal Pelajaran & Kuliah** (`#/jadwal-pelajaran`): jadwal mingguan
+- [x] **Jadwal Pelajaran & Kuliah** (`#/jadwal-pelajaran`): jadwal mingguan
   berwarna (mata pelajaran, jam, ruang, guru/dosen), beberapa tema, ekspor
   gambar ukuran wallpaper HP dan PDF cetak, tersimpan di perangkat.
 

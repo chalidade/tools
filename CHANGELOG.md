@@ -3,6 +3,16 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-21 — Harian: ibadah & belajar
+
+Tiga tool baru di kategori Produktivitas; total sekarang **375 tools**.
+
+- **Dzikir Pagi Petang & Doa Harian** (`/dzikir/`): dzikir pagi/petang (Ayat Kursi, tiga Qul, Sayyidul Istighfar, dan lainnya), dzikir setelah salat, dan doa sehari-hari dengan teks Arab, Latin, arti, dan sumber hadis. Tiap bacaan punya penghitung yang kembali nol keesokan harinya; ukuran huruf Arab bisa diatur, pagi/petang dipilih dari jam perangkat. Teks diketik sendiri dari kumpulan doa umum dan perlu dibaca ulang oleh orang yang paham sebelum rilis.
+- **Flashcard Hafalan** (`/flashcard/`): dek kartu tanya–jawab, penjadwal SM-2 sederhana (`sm2.ts`: Lagi/Sulit/Bagus/Mudah, ease minimal 1,3), mode balik kartu atau pilihan ganda (butuh 4 kartu), balik arah, hitungan kartu jatuh tempo dan hari beruntun. Impor CSV, ekspor CSV dan Excel, cadangan JSON seluruh dek; dua dek contoh (kosakata Inggris, tabel perkalian). Kartu bergambar belum ada.
+- **Jadwal Pelajaran & Kuliah** (`/jadwal-pelajaran/`): jadwal mingguan berwarna (mapel, jam, ruang, guru/dosen), peringatan jam bertabrakan, empat tema, simpan PNG selebar 1080 px untuk layar HP, cetak/PDF, dan cadangan JSON.
+- **Al-Qur'an offline belum dibuat**: sumber teks (Tanzil) tidak bisa diakses dari lingkungan pembuat dan lisensi/keaslian teks harus dipastikan dulu, jadi bagian ini tetap di ROADMAP.
+- Tanpa dependensi baru. Logika SM-2, pilihan ganda, impor CSV, streak, deteksi bentrok jadwal, dan pemilihan warna dicek di Node; tampilan belum dicoba di peramban.
+
 ## 2026-12-20 — Hiburan: kreatif & klasik
 
 Enam tool baru di kategori Hiburan & Permainan; total sekarang **372 tools**.
