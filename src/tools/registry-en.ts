@@ -2408,6 +2408,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Method → Coffee g & water ml',
     keywords: ['coffee ratio', 'brew ratio', 'pour over calculator'],
   },
+  'buku-ukur-pelanggan': {
+    title: 'Customer Measurement Book',
+    description: 'Keep each customer body measurements (tops and bottoms, in cm) with style notes, search by name, print a measurement card, and save everything to Excel.',
+    formats: 'Measurements → Card',
+    keywords: ['tailor measurements', 'measurement card', 'customer sizes'],
+  },
+  'kebutuhan-kain': {
+    title: 'Fabric Calculator',
+    description: 'Pick a style (shirt, long dress, trousers, skirt, uniform) and body measurements: estimated metres of fabric for 90, 115 and 150 cm widths, a pattern layout sketch, bulk pieces and fabric cost.',
+    formats: 'Style & size → Fabric metres',
+    keywords: ['fabric calculator', 'yardage calculator', 'how much fabric'],
+  },
+  'buku-booking': {
+    title: 'Appointment Book',
+    description: 'Bookings per stylist or make-up artist on a daily grid: durations from the service list, clashes flagged, WhatsApp confirmations and expected income for the day.',
+    formats: 'Bookings → Schedule per stylist',
+    keywords: ['salon booking', 'barbershop appointments', 'appointment book'],
+  },
+  'nota-laundry': {
+    title: 'Laundry Tickets',
+    description: 'Laundry tickets priced by weight or item, with express, automatic pick-up date, deposit and balance, 58/80 mm receipts, WhatsApp updates and a list of orders by status.',
+    formats: 'Weight/items → Ticket & receipt',
+    keywords: ['laundry receipt', 'laundry ticket', 'laundry pos'],
+  },
+  'nota-servis-bengkel': {
+    title: 'Workshop Service Bill',
+    description: 'Service bills with plate, odometer, complaint, labour and parts, discount, labour warranty and next service: print a 58/80 mm receipt or A4, send on WhatsApp, history per plate.',
+    formats: 'Labour + parts → Bill & warranty',
+    keywords: ['workshop invoice', 'service bill', 'mechanic receipt'],
+  },
+  'kalkulator-cc-dan-bore-up': {
+    title: 'Engine CC & Big Bore Calculator',
+    description: 'Bore × stroke → displacement (cc), compression ratio from chamber, gasket and dome volumes, big bore or stroker results, head volume for a target ratio, and a piston oversize table.',
+    formats: 'Bore × stroke → CC & ratio',
+    keywords: ['engine displacement', 'compression ratio calculator', 'big bore'],
+  },
+  'kalkulator-harga-cetak': {
+    title: 'Print Price Calculator',
+    description: 'Pages × copies, A4/F4/A3, paper stock, black or colour, double-sided, binding and lamination: total and per-copy price from your own shop price list, ready to copy for the customer.',
+    formats: 'Job specs → Print price',
+    keywords: ['print price calculator', 'photocopy price', 'print shop quote'],
+  },
+  'imposition-booklet': {
+    title: 'Booklet Imposition',
+    description: 'Arrange PDF pages to print as a folded booklet: two pages per side, A4 into an A5 book or A3 into A4, signatures for thick books, automatic blanks, one duplex file or two files for manual printing.',
+    formats: 'PDF → Fold-ready sheets',
+    keywords: ['booklet imposition', 'saddle stitch', 'print booklet'],
+  },
+  'kwitansi-sewa-bulanan': {
+    title: 'Monthly Rent Receipts',
+    description: 'Rooms and tenants, monthly payment status (paid, unpaid, late), printable receipts with the amount in words, WhatsApp reminders and thank-you notes, and an Excel summary.',
+    formats: 'Rooms & payments → Receipts & reminders',
+    keywords: ['rent receipt', 'boarding house', 'rent tracker'],
+  },
+  'biaya-jual-beli-rumah': {
+    title: 'House Sale & Purchase Costs',
+    description: 'Estimate BPHTB, seller final income tax, VAT on a new house with the government relief, PPAT fee, title transfer fee and agent commission: buyer costs, seller costs and what the seller nets.',
+    formats: 'House price → Buyer & seller costs',
+    keywords: ['property transfer cost', 'bphtb calculator', 'closing costs indonesia'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
