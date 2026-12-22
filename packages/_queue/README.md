@@ -61,7 +61,7 @@ dengan ZIP yang dijual.
 - [x] **Batch 10** (2026-12-10): pdf-reader, word-reader, excel-reader, ppt-reader (empat paket tipis di atas satu `Reader`: tiap elemen membuka keempat format, hanya urutan zona unggahnya yang beda; empat paket karena plugin WordPress dan registry memetakan satu paket ke satu slug)
 - [x] **Batch 11** (2026-12-13): bunga-pinjaman, bbm-kendaraan, bahan-bangunan, dana-darurat, pajak-umkm, nilai-rapor, kalender, kalender-cetak
 
-- [ ] **Batch 12** (alat developer): basis-bilangan, subnet, json-to-types, curl, url-parser, chmod, http-status, css-generator
+- [x] **Batch 12** (2026-12-20, alat developer): basis-bilangan, subnet, json-to-types, curl, url-parser, chmod, http-status, css-generator
 - [ ] **Batch 13** (developer dan desain): optimize-svg, meta-tag, playground, palet-warna, mesh-gradient, ukuran-sosmed, tulisan-keren, engagement-rate
 - [ ] **Batch 14** (permainan): truth-or-dare, tebak-kata, bagi-peran, dadu, kuis, bingo, teka-teki, kartu-memori
 - [ ] **Batch 15** (waktu dan produktivitas): jam, stopwatch, pomodoro, hitung-mundur, todo, acak, papan-klip, timer-latihan-repetisi

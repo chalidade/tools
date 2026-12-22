@@ -33,6 +33,10 @@ Sepuluh tool baru dari daftar "Tool per profesi" (total 360 tool).
 - **Kwitansi Sewa Bulanan**: kamar dan penyewa, status bayar per bulan, kwitansi dengan terbilang, pengingat WA, Excel.
 - **Biaya Jual Beli Rumah**: BPHTB, PPh penjual, PPN rumah baru dengan PPN DTP, honor PPAT, PNBP balik nama, komisi agen.
 
+## 2026-12-20 — Paket batch 12: alat developer
+
+- Delapan tool developer kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro (161 tool): Konversi Basis Bilangan, Kalkulator Subnet IP, JSON ke Tipe Kode, cURL ke Kode, Pengurai URL, Kalkulator chmod, Kode Status HTTP, CSS Generator. Nama file contoh di Kalkulator chmod kini ikut bahasa (`file-name` dalam bahasa Inggris).
+
 ## 2026-12-20 — Profesi 009: petambak, warung, penjual online & kuliner
 
 Sepuluh tool baru dari daftar "Tool per profesi" (total 350 tool).
