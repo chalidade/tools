@@ -231,6 +231,21 @@ npm run build:packages            # dari root repo: type-check + build semua pak
 Uji di halaman HTML biasa di luar situs ini, dengan CSS yang "nakal", supaya
 isolasi gaya benar-benar teruji. Lihat contoh di README paket.
 
+## Lisensi paket
+
+Bawaan generator adalah AGPL-3.0-only. Dua belas paket untuk npm gelombang kedua
+berlisensi MIT (pilihan pemilik, 22 Desember 2026): `cek-nik`, `gaji-bersih`, `thr-lembur`, `pajak-umkm`, `kalkulator-waris`, `weton`, `curl`, `json-to-types`, `cron`, `subnet`, `kontras-warna`, `meta-tag`.
+`pesangon` ditahan sampai pengalinya disesuaikan dengan UU 27/2026.
+
+Terbitkan semuanya sekaligus dari root repo (setelah `npm login`):
+
+```bash
+for p in cek-nik gaji-bersih thr-lembur pajak-umkm kalkulator-waris weton \
+  curl json-to-types cron subnet kontras-warna meta-tag; do
+  (cd packages/$p && npm publish --access public --auth-type=web) || break
+done
+```
+
 ## Menerbitkan ke npm
 
 Hanya pemilik akun npm yang bisa menjalankan langkah ini.

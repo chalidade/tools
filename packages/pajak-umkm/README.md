@@ -69,5 +69,5 @@ splitVat(111_000, 11) // { base: 100000, vat: 11000, total: 111000 } (floating p
 
 ## License
 
-AGPL-3.0-only © Chalid Ade Rahman (a commercial licence is available, see the [main repository](https://github.com/chalidade/tools#license)). The element bundles third-party libraries, see
+MIT © Chalid Ade Rahman. The element bundles third-party libraries, see
 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).

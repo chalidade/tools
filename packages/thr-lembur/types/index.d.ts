@@ -1,8 +1,8 @@
 // Public types of @chalidade/thr-lembur. They mirror the tool's source;
 // types/check.ts fails the build if they drift.
 
-export declare const RULES_AS_OF = "2025-03-01";
-export declare const RULES_SOURCE = "Permenaker 6/2016, PP 35/2021";
+export declare const RULES_AS_OF = "2026-12-22";
+export declare const RULES_SOURCE = "Permenaker 6/2016, UU 27/2026, PP 35/2021";
 /** Divisor turning monthly wage into hourly wage (PP 35/2021 art. 31 ayat 3). */
 export declare const HOURLY_DIVISOR = 173;
 /** Minimum service (whole months) to be entitled to THR. */

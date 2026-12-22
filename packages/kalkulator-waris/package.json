@@ -3,10 +3,17 @@
   "version": "0.1.0",
   "description": "Islamic inheritance (faraid) calculator: fixed shares, residuaries, blocking, 'awl and radd, with exact fractions and amounts: a drop-in <inheritance-calculator> element plus a headless API.",
   "keywords": [
+    "waris",
+    "faraid",
+    "faraidh",
+    "islamic inheritance",
+    "inheritance calculator",
+    "islam",
+    "mawaris",
     "web component",
     "custom element"
   ],
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "author": "Chalid Ade Rahman",
   "homepage": "https://lab.covatom.com/kalkulator-waris/",
   "repository": {

@@ -3,10 +3,19 @@
   "version": "0.1.0",
   "description": "Indonesian take-home pay estimate from gross salary (PPh 21 income tax, BPJS health, JHT and pension): a drop-in <take-home-pay> element plus a headless API.",
   "keywords": [
+    "gaji bersih",
+    "pph 21",
+    "pph21",
+    "bpjs",
+    "ptkp",
+    "take home pay",
+    "payroll",
+    "salary calculator",
+    "indonesia",
     "web component",
     "custom element"
   ],
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "author": "Chalid Ade Rahman",
   "homepage": "https://lab.covatom.com/gaji-bersih/",
   "repository": {

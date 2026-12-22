@@ -66,5 +66,5 @@ parseNik(cleanNik('3273.0156.0895.0001'), regions)
 
 ## License
 
-AGPL-3.0-only © Chalid Ade Rahman (a commercial licence is available, see the [main repository](https://github.com/chalidade/tools#license)). The element bundles third-party libraries, see
+MIT © Chalid Ade Rahman. The element bundles third-party libraries, see
 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).

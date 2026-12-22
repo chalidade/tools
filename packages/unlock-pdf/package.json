@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "description": "Remove the password or restrictions from your own PDF, in the browser. Nothing is uploaded.",
   "keywords": [
+    "unlock pdf",
+    "decrypt pdf",
+    "remove pdf password",
+    "pdf",
     "web component",
     "custom element"
   ],

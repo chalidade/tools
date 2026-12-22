@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "Read a shop's static QRIS and make a new QR with a set amount, CRC recomputed. In the browser.",
   "keywords": [
+    "qris",
+    "qris dinamis",
+    "dynamic qris",
+    "emv qr",
+    "emvco",
+    "qr code",
+    "payment",
+    "indonesia",
     "web component",
     "custom element"
   ],

@@ -3,6 +3,13 @@
   "version": "0.1.0",
   "description": "Zakat calculator for income, wealth (mal), gold/silver and fitrah, with nisab from a gold price you enter: a drop-in <zakat-calculator> element plus a headless API.",
   "keywords": [
+    "zakat",
+    "zakat calculator",
+    "nisab",
+    "zakat mal",
+    "zakat fitrah",
+    "islam",
+    "muslim",
     "web component",
     "custom element"
   ],

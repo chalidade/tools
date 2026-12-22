@@ -3,10 +3,18 @@
   "version": "0.1.0",
   "description": "Indonesian small-business tax calculator: final 0.5% UMKM income tax month by month with the Rp500 million tax-free band for individuals, plus adding or splitting VAT (PPN) on a price: a drop-in <small-business-tax-calculator> element plus a headless API.",
   "keywords": [
+    "pajak",
+    "umkm",
+    "pph final",
+    "ppn",
+    "vat",
+    "tax calculator",
+    "small business",
+    "indonesia",
     "web component",
     "custom element"
   ],
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "author": "Chalid Ade Rahman",
   "homepage": "https://lab.covatom.com/pajak-umkm/",
   "repository": {
