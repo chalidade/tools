@@ -1845,18 +1845,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Label Makanan** (`#/label-makanan`): Komposisi, tanggal produksi/kedaluwarsa, P-IRT, halal. _Untuk: Usaha kuliner & katering._
 - [x] **Rasio Seduh Kopi** (`#/rasio-seduh-kopi`): Kopi : air untuk V60, French press, espresso. _Untuk: Barista & kafe._
 
-## Profesi 010 · Fase 1 · Usaha & Dagang: Penjahit & konveksi, Salon, barbershop & MUA, Laundry +4
+## Profesi 010 · 2026-12-21 · Fase 1 · Usaha & Dagang: Penjahit & konveksi, Salon, barbershop & MUA, Laundry +4
 
-- [ ] **Buku Ukur Pelanggan** (`#/buku-ukur-pelanggan`): Ukuran badan per pelanggan, cetak kartu ukur. _Untuk: Penjahit & konveksi._
-- [ ] **Kebutuhan Kain** (`#/kebutuhan-kain`): Model & ukuran → meter kain per lebar kain. _Untuk: Penjahit & konveksi._
-- [ ] **Buku Booking** (`#/buku-booking`): Jadwal pelanggan per kapster/MUA. _Untuk: Salon, barbershop & MUA._
-- [ ] **Nota Laundry** (`#/nota-laundry`): Kiloan/satuan, tanggal ambil, cetak nota. _Untuk: Laundry._
-- [ ] **Nota Servis Bengkel** (`#/nota-servis-bengkel`): Plat, km, jasa + sparepart, garansi → nota. _Untuk: Montir & bengkel._
-- [ ] **Kalkulator CC & Bore Up** (`#/kalkulator-cc-dan-bore-up`): Diameter × langkah → CC, rasio kompresi. _Untuk: Montir & bengkel._
-- [ ] **Kalkulator Harga Cetak** (`#/kalkulator-harga-cetak`): Kertas, warna, jilid, laminasi → harga. _Untuk: Fotokopi & percetakan._
-- [ ] **Imposition Booklet** (`#/imposition-booklet`): Susun halaman untuk cetak buku lipat. _Untuk: Fotokopi & percetakan._
-- [ ] **Kwitansi Sewa Bulanan** (`#/kwitansi-sewa-bulanan`): Tagihan per kamar, kwitansi, pengingat WA. _Untuk: Pemilik kos & kontrakan._
-- [ ] **Biaya Jual Beli Rumah** (`#/biaya-jual-beli-rumah`): BPHTB, PPh penjual, AJB, notaris. _Untuk: Agen properti._
+- [x] **Buku Ukur Pelanggan** (`#/buku-ukur-pelanggan`): Ukuran badan per pelanggan, cetak kartu ukur. _Untuk: Penjahit & konveksi._
+- [x] **Kebutuhan Kain** (`#/kebutuhan-kain`): Model & ukuran → meter kain per lebar kain. _Untuk: Penjahit & konveksi._
+- [x] **Buku Booking** (`#/buku-booking`): Jadwal pelanggan per kapster/MUA. _Untuk: Salon, barbershop & MUA._
+- [x] **Nota Laundry** (`#/nota-laundry`): Kiloan/satuan, tanggal ambil, cetak nota. _Untuk: Laundry._
+- [x] **Nota Servis Bengkel** (`#/nota-servis-bengkel`): Plat, km, jasa + sparepart, garansi → nota. _Untuk: Montir & bengkel._
+- [x] **Kalkulator CC & Bore Up** (`#/kalkulator-cc-dan-bore-up`): Diameter × langkah → CC, rasio kompresi. _Untuk: Montir & bengkel._
+- [x] **Kalkulator Harga Cetak** (`#/kalkulator-harga-cetak`): Kertas, warna, jilid, laminasi → harga. _Untuk: Fotokopi & percetakan._
+- [x] **Imposition Booklet** (`#/imposition-booklet`): Susun halaman untuk cetak buku lipat. _Untuk: Fotokopi & percetakan._
+- [x] **Kwitansi Sewa Bulanan** (`#/kwitansi-sewa-bulanan`): Tagihan per kamar, kwitansi, pengingat WA. _Untuk: Pemilik kos & kontrakan._
+- [x] **Biaya Jual Beli Rumah** (`#/biaya-jual-beli-rumah`): BPHTB, PPh penjual, AJB, notaris. _Untuk: Agen properti._
 
 ## Profesi 011 · Fase 1 · Usaha & Dagang: Agen properti, Agen travel & umroh, Event organizer & wedding organizer +6
 
