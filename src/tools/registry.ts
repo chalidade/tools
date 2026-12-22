@@ -1235,6 +1235,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Kartu → Giliran main',
     badge: 'Baru',
     component: lazy(() => import('./truth-or-dare/TruthOrDare')),
+    package: { name: '@chalidade/truth-or-dare', element: 'truth-or-dare', dir: 'truth-or-dare', published: false },
   },
   {
     slug: 'tebak-kata',
@@ -1246,6 +1247,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Kategori → Ronde tebak',
     badge: 'Baru',
     component: lazy(() => import('./tebak-kata/TebakKata')),
+    package: { name: '@chalidade/tebak-kata', element: 'word-guess-game', dir: 'tebak-kata', published: false },
   },
   {
     slug: 'bagi-peran',
@@ -1257,6 +1259,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Pemain → Peran rahasia',
     badge: 'Baru',
     component: lazy(() => import('./bagi-peran/BagiPeran')),
+    package: { name: '@chalidade/bagi-peran', element: 'werewolf-role-dealer', dir: 'bagi-peran', published: false },
   },
   {
     slug: 'dadu',
@@ -1268,6 +1271,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Acak → Hasil',
     badge: 'Baru',
     component: lazy(() => import('./dadu/Dadu')),
+    package: { name: '@chalidade/dadu', element: 'dice-roller', dir: 'dadu', published: false },
   },
   {
     slug: 'kuis',
@@ -1279,6 +1283,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Soal → Kuis tim',
     badge: 'Baru',
     component: lazy(() => import('./kuis/Kuis')),
+    package: { name: '@chalidade/kuis', element: 'quiz-maker', dir: 'kuis', published: false },
   },
   {
     slug: 'bingo',
@@ -1290,6 +1295,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Daftar → PDF kartu bingo',
     badge: 'Baru',
     component: lazy(() => import('./bingo/Bingo')),
+    package: { name: '@chalidade/bingo', element: 'bingo-card-generator', dir: 'bingo', published: false },
   },
   {
     slug: 'teka-teki',
@@ -1301,6 +1307,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Daftar kata → PDF teka-teki',
     badge: 'Baru',
     component: lazy(() => import('./teka-teki/TekaTeki')),
+    package: { name: '@chalidade/teka-teki', element: 'puzzle-generator', dir: 'teka-teki', published: false },
   },
   {
     slug: 'photobooth',
@@ -1345,6 +1352,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Kartu → Pasangan',
     badge: 'Baru',
     component: lazy(() => import('./kartu-memori/KartuMemori')),
+    package: { name: '@chalidade/kartu-memori', element: 'memory-card-game', dir: 'kartu-memori', published: false },
   },
   {
     slug: 'undian',
