@@ -1,7 +1,7 @@
 # Paket: tools yang bisa dipasang di situs lain
 
 Setiap folder di sini adalah satu tool yang dikemas sebagai paket npm, supaya
-orang lain bisa memasangnya di website mereka. Semua 169 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
+orang lain bisa memasangnya di website mereka. Semua 176 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
 
 | Paket | Elemen | Status |
 | --- | --- | --- |
@@ -52,6 +52,7 @@ orang lain bisa memasangnya di website mereka. Semua 169 tool di bawah sudah pun
 | [`@chalidade/edit-video`](./edit-video) | `<video-editor>` | siap terbit (0.1.0) |
 | [`@chalidade/encode-decode`](./encode-decode) | `<encode-decode>` | siap terbit (0.1.0) |
 | [`@chalidade/encrypt-file`](./encrypt-file) | `<encrypt-file>` | siap terbit (0.1.0) |
+| [`@chalidade/engagement-rate`](./engagement-rate) | `<engagement-rate-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/epub-to-pdf`](./epub-to-pdf) | `<epub-to-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/excel-reader`](./excel-reader) | `<excel-reader>` | siap terbit (0.1.0) |
 | [`@chalidade/excel-to-pdf`](./excel-to-pdf) | `<excel-to-pdf>` | siap terbit (0.1.0) |
@@ -93,6 +94,8 @@ orang lain bisa memasangnya di website mereka. Semua 169 tool di bawah sudah pun
 | [`@chalidade/merge-audio`](./merge-audio) | `<merge-audio>` | siap terbit (0.1.0) |
 | [`@chalidade/merge-excel`](./merge-excel) | `<merge-excel>` | siap terbit (0.1.0) |
 | [`@chalidade/merge-pdf`](./merge-pdf) | `<merge-pdf>` | terbit (0.1.0) |
+| [`@chalidade/mesh-gradient`](./mesh-gradient) | `<mesh-gradient-generator>` | siap terbit (0.1.0) |
+| [`@chalidade/meta-tag`](./meta-tag) | `<meta-tag-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/metronome`](./metronome) | `<web-metronome>` | terbit (0.1.0) |
 | [`@chalidade/minify`](./minify) | `<code-minifier>` | siap terbit (0.1.0) |
 | [`@chalidade/mockup`](./mockup) | `<screenshot-mockup>` | siap terbit (0.1.0) |
@@ -102,6 +105,7 @@ orang lain bisa memasangnya di website mereka. Semua 169 tool di bawah sudah pun
 | [`@chalidade/organize-pdf`](./organize-pdf) | `<organize-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/page-numbers`](./page-numbers) | `<page-numbers>` | siap terbit (0.1.0) |
 | [`@chalidade/pajak-umkm`](./pajak-umkm) | `<small-business-tax-calculator>` | siap terbit (0.1.0) |
+| [`@chalidade/palet-warna`](./palet-warna) | `<image-color-palette>` | siap terbit (0.1.0) |
 | [`@chalidade/papan-skor`](./papan-skor) | `<game-scoreboard>` | siap terbit (0.1.0) |
 | [`@chalidade/pas-foto`](./pas-foto) | `<pas-foto>` | siap terbit (0.1.0) |
 | [`@chalidade/password-generator`](./password-generator) | `<password-generator>` | siap terbit (0.1.0) |
@@ -119,6 +123,7 @@ orang lain bisa memasangnya di website mereka. Semua 169 tool di bawah sudah pun
 | [`@chalidade/persen`](./persen) | `<percent-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/pesangon`](./pesangon) | `<severance-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/piano`](./piano) | `<piano-keyboard>` | siap terbit (0.1.0) |
+| [`@chalidade/playground`](./playground) | `<code-playground>` | siap terbit (0.1.0) |
 | [`@chalidade/ppt-reader`](./ppt-reader) | `<ppt-reader>` | siap terbit (0.1.0) |
 | [`@chalidade/ppt-to-pdf`](./ppt-to-pdf) | `<ppt-to-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/practice-recorder`](./practice-recorder) | `<practice-recorder>` | siap terbit (0.1.0) |
@@ -154,9 +159,11 @@ orang lain bisa memasangnya di website mereka. Semua 169 tool di bawah sudah pun
 | [`@chalidade/token-listrik`](./token-listrik) | `<pln-token-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/transkrip`](./transkrip) | `<speech-to-text>` | kit saja |
 | [`@chalidade/trim-media`](./trim-media) | `<trim-media>` | siap terbit (0.1.0) |
+| [`@chalidade/tulisan-keren`](./tulisan-keren) | `<fancy-text-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/twibbon`](./twibbon) | `<twibbon-maker>` | siap terbit (0.1.0) |
 | [`@chalidade/ubah-huruf`](./ubah-huruf) | `<text-case>` | siap terbit (0.1.0) |
 | [`@chalidade/ubah-nada`](./ubah-nada) | `<pitch-shifter>` | siap terbit (0.1.0) |
+| [`@chalidade/ukuran-sosmed`](./ukuran-sosmed) | `<social-image-resizer>` | siap terbit (0.1.0) |
 | [`@chalidade/undian`](./undian) | `<name-draw>` | siap terbit (0.1.0) |
 | [`@chalidade/unit-converter`](./unit-converter) | `<unit-converter>` | siap terbit (0.1.0) |
 | [`@chalidade/unlock-pdf`](./unlock-pdf) | `<unlock-pdf>` | terbit (0.1.0) |

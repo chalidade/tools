@@ -2679,6 +2679,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Judul + gambar → tag HTML',
     badge: 'Baru',
     component: lazy(() => import('./meta-tag/MetaTag')),
+    package: { name: '@chalidade/meta-tag', element: 'meta-tag-generator', dir: 'meta-tag', published: false },
   },
   {
     slug: 'playground',
@@ -2690,6 +2691,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'HTML + CSS + JS → pratinjau',
     badge: 'Baru',
     component: lazy(() => import('./playground/Playground')),
+    package: { name: '@chalidade/playground', element: 'code-playground', dir: 'playground', published: false },
   },
   {
     slug: 'regex',
@@ -3537,6 +3539,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Gambar → 14 ukuran (ZIP)',
     badge: 'Baru',
     component: lazy(() => import('./ukuran-sosmed/UkuranSosmed')),
+    package: { name: '@chalidade/ukuran-sosmed', element: 'social-image-resizer', dir: 'ukuran-sosmed', published: false },
     faq: [
       { q: 'Berapa ukuran feed Instagram yang benar?', a: '1080 × 1080 untuk persegi dan 1080 × 1350 untuk potret 4:5. Story dan Reels 1080 × 1920.' },
       { q: 'Bagaimana supaya foto tidak terpotong?', a: 'Pilih "Latar blur" atau "Latar warna": foto utuh diletakkan di tengah, sisanya diisi latar.' },
@@ -3552,6 +3555,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Foto → Palet (CSS / ASE / PNG)',
     badge: 'Baru',
     component: lazy(() => import('./palet-warna/PaletWarna')),
+    package: { name: '@chalidade/palet-warna', element: 'image-color-palette', dir: 'palet-warna', published: false },
     faq: [
       { q: 'Bisa dipakai di Photoshop atau Procreate?', a: 'Bisa. Unduh file ASE (Adobe Swatch Exchange), lalu impor sebagai swatch.' },
     ],
@@ -3566,6 +3570,7 @@ const ALL_TOOLS: Tool[] = [
     formats: '→ PNG / SVG / CSS',
     badge: 'Baru',
     component: lazy(() => import('./mesh-gradient/MeshGradient')),
+    package: { name: '@chalidade/mesh-gradient', element: 'mesh-gradient-generator', dir: 'mesh-gradient', published: false },
   },
   {
     slug: 'sebelum-sesudah',
@@ -3714,6 +3719,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Teks → 20 gaya huruf',
     badge: 'Baru',
     component: lazy(() => import('./tulisan-keren/TulisanKeren')),
+    package: { name: '@chalidade/tulisan-keren', element: 'fancy-text-generator', dir: 'tulisan-keren', published: false },
     faq: [
       { q: 'Kenapa beberapa huruf jadi kotak di HP lain?', a: 'Huruf ini adalah karakter Unicode, bukan font. Gaya yang jarang (mis. kotak atau terbalik) belum ada di semua HP lama; gaya tebal, miring, dan sambung aman di hampir semua perangkat.' },
       { q: 'Apakah aman untuk pembaca layar?', a: 'Pembaca layar sering membaca huruf ini satu per satu atau melewatinya. Pakai secukupnya, jangan untuk seluruh caption.' },
@@ -3743,6 +3749,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Angka akun → ER & tarif',
     badge: 'Baru',
     component: lazy(() => import('./engagement-rate/EngagementRate')),
+    package: { name: '@chalidade/engagement-rate', element: 'engagement-rate-calculator', dir: 'engagement-rate', published: false },
     faq: [
       { q: 'Berapa engagement rate yang bagus?', a: 'Tergantung ukuran akun: akun nano (di bawah 10 ribu pengikut) sering di atas 3%, akun besar wajar di bawah 1,5%. Alat ini membandingkan dengan kelompok ukuranmu.' },
     ],
