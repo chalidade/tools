@@ -456,6 +456,36 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'Can I import from Excel or Anki?', a: 'Save as CSV with two columns (question, answer), then import it in the Cards tab. In Excel use Save As → CSV.' },
     ],
   },
+  jurnal: {
+    title: 'Locked Daily Journal',
+    description: 'Write an entry per date with a mood, photos and tags. Everything is encrypted with your password (AES-256) and stays on this device. Calendar, search, "on this day" memories, PDF export and encrypted backup.',
+    formats: 'Text, photos → Encrypted journal, PDF',
+    keywords: ['private journal', 'encrypted diary', 'daily diary', 'mood journal', 'locked journal', 'on this day', 'password diary'],
+    faq: [
+      { q: 'What if I forget the password?', a: 'It cannot be recovered. The password is stored nowhere, including on this site, so there is no "forgot password" button. Keep it safe and make an encrypted backup now and then.' },
+      { q: 'Are my entries sent to a server?', a: 'No. Entries are encrypted in your browser (AES-GCM, key from PBKDF2) and kept in this device\'s IndexedDB. Clearing site data deletes the journal, so keep a backup.' },
+    ],
+  },
+  kalori: {
+    title: 'Daily Calorie Counter',
+    description: 'Log food from a list of Indonesian dishes with household portions (scoop, piece, bowl), see calories and protein-carbs-fat per day, a target from your BMR, a weekly summary and favourites. Estimates, not medical advice.',
+    formats: 'Food → Calories & nutrients',
+    keywords: ['calorie counter', 'food diary', 'calorie tracker', 'indonesian food calories', 'macros', 'bmr', 'tdee', 'diet log', 'nasi goreng calories'],
+    faq: [
+      { q: 'Where do the calorie numbers come from?', a: 'They are rounded estimates compiled by hand for everyday foods; compare with the Indonesian Food Composition Table (Ministry of Health). Real dishes vary with recipe, oil and portion, so treat results as approximate.' },
+      { q: 'How is the calorie target worked out?', a: 'From the Mifflin-St Jeor formula (BMR) times your activity level, minus 500 kcal to lose weight or plus 300 to gain. You can also set your own target.' },
+    ],
+  },
+  'daftar-belanja': {
+    title: 'Shopping List',
+    description: 'A shopping list by store or category with quantities, estimated prices and a total, tick-off while shopping (screen stays on) and items you buy often. Share by link or WhatsApp text; accepts a list from Recipe Book.',
+    formats: 'Entries → List, link, WhatsApp text',
+    keywords: ['shopping list', 'grocery list', 'shopping checklist', 'share shopping list', 'grocery budget', 'whatsapp shopping list'],
+    faq: [
+      { q: 'How do I share the list with my family?', a: 'Press "Copy list link" and send it in a chat, or "Send on WhatsApp" for a text version. The link holds the list in its address, with no server.' },
+      { q: 'My phone screen turns off while shopping.', a: 'Switch on "Shopping mode": the screen stays on while the page is open, and the input fields are hidden so the list has more room.' },
+    ],
+  },
   'jadwal-pelajaran': {
     title: 'Class & Lecture Timetable',
     description: 'Build a colourful weekly timetable (subject, time, room, teacher/lecturer) with clash warnings and several themes, save a phone-sized image or print/PDF. Kept on your device.',

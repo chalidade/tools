@@ -265,6 +265,9 @@ import {
   Wrench,
   Printer,
   House,
+  Apple,
+  Lock,
+  ShoppingBasket,
 } from 'lucide-react'
 import { isPlayApp } from '@/lib/platform'
 
@@ -1605,6 +1608,52 @@ const ALL_TOOLS: Tool[] = [
     component: lazy(() => import('./jadwal-pelajaran/JadwalPelajaran')),
     faq: [
       { q: 'Bagaimana membuat wallpaper jadwal pelajaran untuk HP?', a: 'Isi mata pelajaran dan jamnya, pilih tema, lalu tekan Simpan gambar HP. Hasilnya PNG selebar 1080 px yang bisa dijadikan layar kunci.' },
+    ],
+  },
+  {
+    slug: 'jurnal',
+    category: 'productivity',
+    keywords: ['jurnal', 'jurnal harian', 'buku harian', 'diary', 'journal', 'catatan harian', 'mood', 'suasana hati', 'terkunci', 'terenkripsi', 'private journal', 'encrypted diary', 'hari ini tahun lalu'],
+    title: 'Jurnal Harian Terkunci',
+    description: 'Tulis catatan per tanggal dengan suasana hati, foto, dan tag. Semua dienkripsi dengan kata sandimu (AES-256) dan hanya ada di perangkat ini. Kalender, pencarian, "hari ini di tahun lalu", ekspor PDF dan cadangan terenkripsi.',
+    icon: Lock,
+    formats: 'Teks, foto → Jurnal terenkripsi, PDF',
+    badge: 'Baru',
+    component: lazy(() => import('./jurnal/Jurnal')),
+    faq: [
+      { q: 'Bagaimana kalau saya lupa kata sandi?', a: 'Tidak bisa dipulihkan. Kata sandi tidak disimpan di mana pun, termasuk di situs ini, jadi tidak ada tombol "lupa kata sandi". Simpan kata sandinya baik-baik dan buat cadangan terenkripsi secara berkala.' },
+      { q: 'Apakah catatan saya dikirim ke server?', a: 'Tidak. Catatan dienkripsi di browser (AES-GCM, kunci dari PBKDF2) lalu disimpan di IndexedDB perangkat ini. Menghapus data situs menghapus jurnal, jadi simpan cadangan.' },
+    ],
+  },
+  {
+    slug: 'kalori',
+    webOnly: true,
+    category: 'productivity',
+    keywords: ['kalori', 'hitung kalori', 'kalori harian', 'catat makanan', 'diet', 'defisit kalori', 'makanan indonesia', 'nasi', 'tkpi', 'calorie counter', 'food diary', 'calorie tracker', 'macros', 'bmr', 'tdee'],
+    title: 'Hitung Kalori Harian',
+    description: 'Catat makanan dari daftar makanan Indonesia dengan ukuran rumah tangga (centong, potong, mangkuk), lihat kalori dan protein-karbo-lemak per hari, target dari BMR, ringkasan mingguan dan makanan favorit. Perkiraan, bukan nasihat medis.',
+    icon: Apple,
+    formats: 'Makanan → Kalori & gizi',
+    badge: 'Baru',
+    component: lazy(() => import('./kalori/Kalori')),
+    faq: [
+      { q: 'Dari mana angka kalorinya?', a: 'Angka dibulatkan dan disusun sendiri untuk makanan sehari-hari; bandingkan dengan Tabel Komposisi Pangan Indonesia (Kemenkes). Masakan nyata beda menurut resep, minyak, dan porsi, jadi anggap hasilnya perkiraan.' },
+      { q: 'Bagaimana target kalori dihitung?', a: 'Dari rumus Mifflin-St Jeor (BMR) dikali tingkat aktivitas, lalu dikurangi 500 kkal untuk menurunkan berat atau ditambah 300 untuk menaikkan. Kamu juga bisa mengisi target sendiri.' },
+    ],
+  },
+  {
+    slug: 'daftar-belanja',
+    category: 'productivity',
+    keywords: ['daftar belanja', 'belanja', 'shopping list', 'grocery list', 'catatan belanja', 'belanja bulanan', 'checklist belanja', 'anggaran belanja', 'kirim daftar belanja whatsapp'],
+    title: 'Daftar Belanja',
+    description: 'Daftar belanja per toko atau kategori dengan jumlah, perkiraan harga dan total, centang saat belanja (layar tetap menyala), barang yang sering dibeli. Bagikan lewat link atau teks WhatsApp; menerima daftar dari Buku Resep.',
+    icon: ShoppingBasket,
+    formats: 'Isian → Daftar, link, teks WA',
+    badge: 'Baru',
+    component: lazy(() => import('./daftar-belanja/DaftarBelanja')),
+    faq: [
+      { q: 'Bagaimana membagikan daftar ke pasangan atau keluarga?', a: 'Tekan "Salin link daftar" lalu kirim lewat chat, atau "Kirim ke WhatsApp" untuk versi teks. Link menyimpan isi daftar di alamatnya, tanpa server.' },
+      { q: 'Layar HP saya mati saat belanja.', a: 'Nyalakan "Mode belanja": layar tetap menyala selama halaman terbuka, dan kolom isian disembunyikan supaya daftar lebih lega.' },
     ],
   },
   {

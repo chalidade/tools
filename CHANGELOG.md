@@ -3,6 +3,15 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-22 — Harian: catatan pribadi
+
+Tiga tool baru di kategori Produktivitas; total sekarang **388 tools**.
+
+- **Jurnal Harian Terkunci** (`/jurnal/`): catatan per tanggal dengan suasana hati (5 tingkat), sampai 6 foto (diperkecil ke 1280 px), dan tag. Semuanya dienkripsi AES-256-GCM dengan kunci dari kata sandi (PBKDF2, memakai mesin `brankas/vault.ts`) dan disimpan di IndexedDB; jurnal terkunci lagi saat tab disembunyikan. Ada kalender bulan dengan titik di hari yang berisi, pencarian teks dan tag, "hari ini di tahun lalu", hitungan hari beruntun, ekspor PDF (cetak), ekspor teks (tidak terenkripsi, ada peringatan), serta cadangan terenkripsi `.twljurnal`. Lupa kata sandi = catatan tidak bisa dipulihkan, dan ini ditulis jelas sebelum jurnal dibuat.
+- **Hitung Kalori Harian** (`/kalori/`, `webOnly`): ±85 makanan dan minuman sehari-hari dengan ukuran rumah tangga (centong, piring, potong, mangkuk, gelas), catatan per waktu makan, kalori dan protein-karbo-lemak per hari, target dari BMR Mifflin-St Jeor × aktivitas (−500/+300 kkal, tidak di bawah 1.500/1.200), grafik 7 hari, makanan favorit, dan makanan buatan sendiri dari label kemasan. **Data TKPI Kemenkes tidak dipakai**: lisensi dan sumbernya tidak bisa dipastikan dari lingkungan pembuat, jadi angka di `foods.ts` adalah perkiraan bulat yang disusun sendiri dan halaman menyebut TKPI hanya sebagai pembanding. Perlu ditinjau ahli gizi sebelum dipromosikan; bukan nasihat medis.
+- **Daftar Belanja** (`/daftar-belanja/`): ketik "2 kg beras" atau "telur 10" dan jumlah, satuan serta nama terpisah otomatis; daftar per toko/kategori, harga satuan dan total, centang, mode belanja (layar tetap menyala lewat Wake Lock), barang yang sering dibeli, teks WhatsApp dan link bagikan yang menyimpan seluruh daftar di bagian `#` alamat (deflate-raw + base64url, tanpa server; daftar masuk menunggu persetujuan sebelum digabung). **Buku Resep** kini punya tombol "Kirim ke Daftar Belanja" untuk daftar belanja gabungannya.
+- Tanpa dependensi baru. Logika (tag, kalender, hari ini tahun lalu, beruntun, total kalori, target, pengurai baris belanja, kode link) dicek di Node; enkripsi dipakai ulang dari Brankas. Tampilan belum dicoba di peramban.
+
 ## 2026-12-21 — Harian: ibadah & belajar
 
 Tiga tool baru di kategori Produktivitas; total sekarang **385 tools**.

@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-385 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+388 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -207,6 +207,9 @@ Each reader opens the other three formats too.
 - [Daily Dhikr & Duas](https://lab.covatom.com/dzikir/): morning/evening dhikr, dhikr after prayer and everyday duas with Arabic, transliteration, meaning, hadith source and a per-day counter
 - [Flashcards](https://lab.covatom.com/flashcard/): decks with spaced repetition (simple SM-2), flip or multiple choice, CSV import, CSV/Excel export, file backup
 - [Class & Lecture Timetable](https://lab.covatom.com/jadwal-pelajaran/): weekly colour timetable with clash warnings, themes, phone-sized PNG and print/PDF
+- [Locked Daily Journal](https://lab.covatom.com/jurnal/): entries per date with mood, photos and tags, encrypted with your password (AES-256), calendar, "on this day", PDF export, encrypted backup
+- [Daily Calorie Counter](https://lab.covatom.com/kalori/): log Indonesian foods with household portions, calories and macros per day, BMR-based target, weekly summary
+- [Shopping List](https://lab.covatom.com/daftar-belanja/): list by store with prices and total, shopping mode, share by link or WhatsApp, receives lists from Recipe Book
 - [Number to Words](https://lab.covatom.com/terbilang/): numbers to Indonesian or English words with rupiah/sen suffix and letter-case options
 - [QRIS Amount](https://lab.covatom.com/qris/): read your shop's static QRIS (image or camera) and add an amount (tag 54, dynamic flag, CRC-16 recomputed) for a ready-to-scan QR; PNG/SVG
 - [Letter Generator](https://lab.covatom.com/surat/): job application, absence, power of attorney, statement and resignation letters as PDF (pdf-lib) or Word (docx), last entry kept on the device

@@ -1298,16 +1298,16 @@ bermain anak.
 
 ## Hari 45ad — 2026-12-30 · Harian: catatan pribadi
 
-- [ ] **Jurnal Harian Terkunci** (`#/jurnal`): catatan per tanggal dengan
+- [x] **Jurnal Harian Terkunci** (`#/jurnal`): catatan per tanggal dengan
   mood, foto, dan tag; terenkripsi dengan kata sandi lewat mesin `brankas`
   (tanpa kata sandi = data tidak bisa dipulihkan, tulis jelas); kalender dan
   "hari ini tahun lalu", ekspor PDF dan backup terenkripsi.
-- [ ] **Hitung Kalori Harian** (`#/kalori`): catat makanan dari tabel
+- [x] **Hitung Kalori Harian** (`#/kalori`): catat makanan dari tabel
   makanan Indonesia (TKPI Kemenkes; cek izin pakai datanya, sebut sumber dan
   tahun) dengan ukuran rumah tangga (centong, potong, mangkuk), target kalori
   dari BMR di `bmi`, ringkasan harian/mingguan, makanan favorit. Bukan
   nasihat medis; tandai `webOnly`.
-- [ ] **Daftar Belanja** (`#/daftar-belanja`): daftar per toko/kategori,
+- [x] **Daftar Belanja** (`#/daftar-belanja`): daftar per toko/kategori,
   jumlah dan perkiraan harga dengan total, centang saat belanja (layar tetap
   menyala), barang yang sering dibeli, bagikan lewat link (data di `#`
   alamat) atau teks WA. Menerima daftar dari Buku Resep.

@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **385 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **388 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -205,6 +205,9 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Dzikir Pagi Petang & Doa Harian | [`/dzikir/`](https://lab.covatom.com/id/dzikir/) | Dzikir pagi/petang, setelah salat, dan doa harian dengan teks Arab, Latin, arti, sumber, dan penghitung harian |
 | Flashcard Hafalan | [`/flashcard/`](https://lab.covatom.com/id/flashcard/) | Dek kartu dengan pengulangan berjarak (SM-2), balik kartu/pilihan ganda, impor CSV, ekspor CSV/Excel |
 | Jadwal Pelajaran & Kuliah | [`/jadwal-pelajaran/`](https://lab.covatom.com/id/jadwal-pelajaran/) | Jadwal mingguan berwarna dengan peringatan bentrok, tema, gambar ukuran HP dan cetak/PDF |
+| Jurnal Harian Terkunci | [`/jurnal/`](https://lab.covatom.com/id/jurnal/) | Catatan per tanggal dengan mood, foto, tag; dienkripsi kata sandi (AES-256), kalender, "hari ini di tahun lalu", PDF, cadangan terenkripsi |
+| Hitung Kalori Harian | [`/kalori/`](https://lab.covatom.com/id/kalori/) | Catat makanan Indonesia dengan ukuran rumah tangga, kalori dan gizi per hari, target dari BMR, ringkasan mingguan |
+| Daftar Belanja | [`/daftar-belanja/`](https://lab.covatom.com/id/daftar-belanja/) | Daftar per toko dengan harga dan total, mode belanja, bagikan lewat link atau WhatsApp, menerima daftar dari Buku Resep |
 | Terbilang | [`/terbilang/`](https://lab.covatom.com/id/terbilang/) | Angka ke teks Indonesia dan Inggris sampai 18 digit, desimal, akhiran rupiah dan sen, pilihan huruf kecil/kapital/judul/besar semua. Pemisah titik dan koma dikenali otomatis. |
 | QRIS Nominal | [`/qris/`](https://lab.covatom.com/id/qris/) | Baca QRIS statis toko (gambar atau kamera), sisipkan nominal (tag 54), ubah ke dinamis, hitung ulang CRC-16, lalu unduh QR baru PNG/SVG. Semua di perangkat. |
 | Generator Surat | [`/surat/`](https://lab.covatom.com/id/surat/) | Surat lamaran kerja, izin tidak masuk, kuasa, pernyataan, dan pengunduran diri: isi formulir, pratinjau, unduh PDF (pdf-lib) atau Word (docx); isian terakhir tersimpan di perangkat. |
