@@ -1,0 +1,44 @@
+{
+ "meta-tag": {
+  "title": "Meta Tag Generator",
+  "intro": "A meta tag generator for any website: one `<script>` tag, one element. Fill in the title, description, URL and share image and get the `<title>`, description, canonical, Open Graph and Twitter card tags, with Google, WhatsApp/Facebook and X previews and length warnings, plus robots.txt and sitemap.xml builders.",
+  "code": "import { metaHtml, checks, crumbs, robotsTxt, sitemapXml } from '@chalidade/meta-tag'\n\nconst meta = {\n  title: 'Toowl: free browser tools', description: 'Hundreds of tools that run in your browser.',\n  url: 'https://example.com/blog/post', image: 'https://example.com/og.png',\n  siteName: 'Example', twitter: '@example', lang: 'en', type: 'article',\n}\nmetaHtml(meta)    // '<title>Toowl: free browser tools</title>\\n<meta name=\"description\" …'\nchecks(meta).filter((w) => !w.ok).map((w) => w.en)\n// ['Description is 43 characters (ideal 70–160; cut around 160).']\ncrumbs(meta.url)  // 'example.com › blog › post'\n\nrobotsTxt({ allowAll: true, disallow: ['/admin'], sitemap: 'https://example.com/sitemap.xml' })\n// 'User-agent: *\\nDisallow: /admin\\n\\nSitemap: https://example.com/sitemap.xml\\n'\nsitemapXml(['https://example.com/'], '2026-12-22', 'weekly') // '<?xml version=\"1.0\" …'",
+  "notes": "\nEach `checks()` item has `ok` and the message in Indonesian (`id`) and English (`en`). Values are HTML-escaped in `metaHtml`. `host` and `clip` are the helpers the previews use to show the domain and cut text the way search results do.\n"
+ },
+ "playground": {
+  "title": "HTML/CSS/JS Playground",
+  "intro": "A code playground for any website: one `<script>` tag, one element. Three CodeMirror editors (HTML, CSS, JavaScript) with a live preview in a sandboxed iframe and its console, saved in the visitor's browser, and exported as one HTML file or a ZIP with separate files.",
+  "code": "import { starterFor, singleHtml } from '@chalidade/playground'\n\nconst project = { name: 'Demo', html: '<h1>Hi</h1>', css: 'h1 { color: red }', js: 'console.log(1)' }\nsingleHtml(project)\n// '<!doctype html>\\n<html lang=\"id\">\\n<head>\\n<meta charset=\"utf-8\"> … <style>h1 { color: red }</style> … <script>console.log(1)</script>'\n\nstarterFor('en') // { html, css, js }: the example the editor opens with (STARTER / STARTER_EN)",
+  "notes": "\n`previewDoc(project, token)` builds the document the preview iframe runs: it adds a small script that forwards `console` calls and errors to the parent with `postMessage`, tagged with `token` so messages from other frames are ignored. `zipIndex` is the `index.html` that links `style.css` and `script.js` in the ZIP export. The preview iframe is sandboxed (`allow-scripts allow-modals allow-forms`, no same-origin), so code typed into it cannot reach the host page.\n"
+ },
+ "palet-warna": {
+  "title": "Color Palette from Image",
+  "intro": "A color palette extractor for any website: one `<script>` tag, one element. Drop a photo and get its dominant colors (k-means in CIELAB, in a worker) with the share of each, lock colors you want to keep, and copy them as CSS variables, a Tailwind config or JSON, or download an Adobe ASE swatch file.",
+  "code": "import { kmeansPalette, toCss, toTailwind, toAse } from '@chalidade/palet-warna'\n\n// RGBA pixels, e.g. from canvas getImageData().data\nconst swatches = kmeansPalette(pixels, 5)\n// [{ rgb: { r: 220, g: 30, b: 30 }, share: 0.7 }, { rgb: { r: 20, g: 40, b: 200 }, share: 0.3 }, …]\n\nconst colors = swatches.map((s) => s.rgb)\ntoCss(colors)     // ':root {\\n  --color-1: #dc1e1e;\\n  --color-2: #1428c8;\\n}\\n'\ntoTailwind(colors)\ntoAse(colors)     // Blob, application/octet-stream (Adobe Swatch Exchange 1.0)",
+  "notes": "\n`kmeansPalette(data, k, seed, fixed)` is deterministic for a given `seed`; colors in `fixed` stay as centres, so the free ones settle around them. Fixed colors come first, in the order given. `rgbToLab`/`labToRgb` are the CIELAB conversions it uses, and `parseColor` reads HEX, `rgb()`, `hsl()` or `oklch()` text.\n"
+ },
+ "mesh-gradient": {
+  "title": "Mesh Gradient & Pattern Generator",
+  "intro": "A mesh gradient and pattern generator for any website: one `<script>` tag, one element. Drag color points on the canvas, blend them in CIELAB with adjustable sharpness and grain, and download a PNG or copy the CSS; or make a repeating SVG pattern (dots, lines, grid, waves, zigzag, triangles, checker) as CSS or SVG.",
+  "code": "import { meshCss, drawMesh, patternCss, patternSvg } from '@chalidade/mesh-gradient'\n\nconst points = [{ x: 0.2, y: 0.3, color: '#ff0066' }, { x: 0.8, y: 0.7, color: '#00ccff' }]\nmeshCss(points)\n// 'background-color: #ff0066;\\nbackground-image:\\n  radial-gradient(at 80% 70%, #00ccff 0px, transparent 55%);'\n\ndrawMesh(canvas.getContext('2d'), 1920, 1080, { points, grain: 20, sharpness: 2 })\n\nconst dots = { kind: 'dots', fg: '#111', bg: '#fff', size: 20, weight: 3 }\npatternCss(dots)            // 'background-color: #fff;\\nbackground-image: url(\"data:image/svg+xml,…\")'\npatternSvg(dots, 800, 600)  // '<svg …>' filled with the tile",
+  "notes": "\nPoint positions are 0–1 of the width and height. `meshCss` is a CSS approximation with stacked radial gradients; `drawMesh` paints the real CIELAB blend (inverse distance weighting) that the PNG export uses. `randomColors(n)` and `randomPoints(n)` are the shuffle the element's dice button uses.\n"
+ },
+ "ukuran-sosmed": {
+  "title": "Social Media Image Resizer",
+  "intro": "A social media image resizer for any website: one `<script>` tag, one element. Load one photo and fit it to every common size for Instagram, TikTok, Facebook, X, LinkedIn, YouTube and WhatsApp by cropping around a focus point, on a blurred copy of itself, or on a solid color, then download one size or all of them as a ZIP.",
+  "code": "import { SIZES, coverSource, containRect, drawFitted } from '@chalidade/ukuran-sosmed'\n\nSIZES[0] // { id: 'ig-square', group: 'Instagram', label: ['Feed 1:1', 'Feed 1:1'], w: 1080, h: 1080 }\n\n// which part of a 4000×3000 photo a 1080×1920 story keeps, centred\ncoverSource(4000, 3000, 1080, 1920, 0.5, 0.5) // { sx: 1156.25, sy: 0, sw: 1687.5, sh: 3000 }\ncontainRect(4000, 3000, 1080, 1920)           // { x: 0, y: 555, w: 1080, h: 810 }\n\nconst s = SIZES.find((s) => s.id === 'ig-story')\nconst canvas = new OffscreenCanvas(s.w, s.h)\ndrawFitted(canvas.getContext('2d'), img, img.width, img.height, s.w, s.h, { mode: 'blur', fx: 0.5, fy: 0.5, color: '#000' })",
+  "notes": "\n`CHECKED` is the date the size list was last checked against the networks' own help pages. `round: true` marks profile photos that the network shows as a circle. `drawFitted` works on a normal or an offscreen canvas.\n"
+ },
+ "tulisan-keren": {
+  "title": "Fancy Text Generator",
+  "intro": "A fancy text generator for any website: one `<script>` tag, one element. Type once and see the text in 20 Unicode styles (bold, italic, script, double-struck, bubble, small caps, strikethrough and more), each with a copy button, to paste into bios, captions and names.",
+  "code": "import { STYLES } from '@chalidade/tulisan-keren'\n\nSTYLES.length // 20\nSTYLES.map((s) => s.convert('Hello 123')).slice(0, 4)\n// ['𝐇𝐞𝐥𝐥𝐨 𝟏𝟐𝟑', '𝐻𝑒𝑙𝑙𝑜 123', '𝑯𝒆𝒍𝒍𝒐 123', '𝗛𝗲𝗹𝗹𝗼 𝟭𝟮𝟯']\n\nconst bold = STYLES.find((s) => s.id === 'bold')\nbold.convert('Toowl') // '𝐓𝐨𝐨𝐰𝐥'",
+  "notes": "\nEach style has an `id`, a `label` (`[Indonesian, English]`) and `convert`. Characters a style has no Unicode form for are kept as they are. Screen readers may read these characters letter by letter, so keep important text plain.\n"
+ },
+ "engagement-rate": {
+  "title": "Engagement Rate Calculator",
+  "intro": "An engagement rate calculator for any website: one `<script>` tag, one element. Enter followers and the likes, comments, shares and saves of a post to get the engagement rate by followers and by reach, how it compares with the usual rate for the account's follower tier, and an estimated rate card per post format in IDR or USD.",
+  "code": "import { erFollowers, erReach, tierOf, erLabel, estimate } from '@chalidade/engagement-rate'\n\nconst m = { followers: 12000, likes: 480, comments: 35, shares: 20, saves: 45, reach: 6000 }\nerFollowers(m)   // 0.0483 (4.8%)\nerReach(m)       // 0.0967\nconst tier = tierOf(m.followers) // { id: 'micro', name: 'Micro', min: 10000, typicalEr: 0.025, … }\nerLabel(erFollowers(m), tier)     // 'good'\n\nestimate(m, 'reels', 'idr')\n// { tier, adj: 1.93, low: 870000, high: 2784000 }: estimated fee per reel",
+  "notes": "\nRates are ratios (0.048 = 4.8%). `estimate` scales the tier's fee range by how the account's rate compares with the tier's typical rate and by `FORMAT_FACTOR` for the format; it is a starting point for negotiation, not a market price. `RATES_CHECKED` is the date the tier figures were last reviewed.\n"
+ }
+}

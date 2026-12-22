@@ -5,7 +5,7 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 ## 2026-12-21 — Harian: ibadah & belajar
 
-Tiga tool baru di kategori Produktivitas; total sekarang **385 tools**.
+Tiga tool baru di kategori Produktivitas; total sekarang **395 tools**.
 
 - **Dzikir Pagi Petang & Doa Harian** (`/dzikir/`): dzikir pagi/petang (Ayat Kursi, tiga Qul, Sayyidul Istighfar, dan lainnya), dzikir setelah salat, dan doa sehari-hari dengan teks Arab, Latin, arti, dan sumber hadis. Tiap bacaan punya penghitung yang kembali nol keesokan harinya; ukuran huruf Arab bisa diatur, pagi/petang dipilih dari jam perangkat. Teks diketik sendiri dari kumpulan doa umum dan perlu dibaca ulang oleh orang yang paham sebelum rilis.
 - **Flashcard Hafalan** (`/flashcard/`): dek kartu tanya–jawab, penjadwal SM-2 sederhana (`sm2.ts`: Lagi/Sulit/Bagus/Mudah, ease minimal 1,3), mode balik kartu atau pilihan ganda (butuh 4 kartu), balik arah, hitungan kartu jatuh tempo dan hari beruntun. Impor CSV, ekspor CSV dan Excel, cadangan JSON seluruh dek; dua dek contoh (kosakata Inggris, tabel perkalian). Kartu bergambar belum ada.
@@ -64,6 +64,25 @@ Tiga tool baru di kategori Produktivitas, plus satu halaman pendaratan; total se
 - **Slip Gaji Massal** (`/slip-gaji/`): Excel gaji (templat bisa diunduh) → slip PDF per karyawan dengan logo dan data perusahaan, pendapatan dan potongan, BPJS dan PPh 21 dihitung dengan `gaji-bersih/payroll.ts` (atau PPh diisi dari kolom), terbilang, tanda tangan, dan kata sandi AES-256 per slip dari kolom (qpdf). Kolom dipasangkan otomatis dari judulnya dan bisa diubah.
 - **ID Card & Kartu Nama Massal** (`/id-card/`): CR80 atau kartu nama 90×55 mm, mendatar atau tegak, depan dan belakang, foto dicocokkan dari nama file dengan isi kolom, QR atau barcode Code 128 dari kolom, disusun di A4 dengan garis potong (belakang dicerminkan untuk cetak bolak-balik) atau satu kartu per halaman.
 - Tanpa dependensi baru. Logika (pemetaan kolom, hitungan slip, pengisian templat, nama file, PDF) dicek di Node; tampilan belum dicoba di peramban.
+## 2026-12-22 — Paket batch 13: developer dan desain
+
+- Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Generator Meta Tag, Playground HTML/CSS/JS, Palet Warna dari Foto, Mesh Gradient & Pola, Ukuran Gambar Sosmed, Tulisan Keren, Kalkulator Engagement Rate. Contoh kode awal di Playground kini ikut bahasa (bahasa Inggris saat situs berbahasa Inggris). Optimasi SVG belum dikemas karena soal lisensi salah satu library-nya.
+
+## 2026-12-22 — Profesi 011: agen properti & travel, WO, hotel, dapur, emas, RT-RW net, pasar & parkir
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 370 tool).
+
+- **Brosur Listing Properti**: foto + spesifikasi rumah → gambar feed 4:5, story 9:16 dan PDF A4 dengan kontak agen.
+- **Itinerary Maker**: jadwal perjalanan per hari → cetak PDF rapi atau teks WhatsApp.
+- **Anggaran Pernikahan**: biaya per kategori, harga deal, DP, sisa dan jatuh tempo pelunasan, biaya per tamu, Excel.
+- **Daftar Tamu & RSVP**: undangan WA dengan nama tamu, konfirmasi, kartu QR, check-in dengan kamera.
+- **Kalender Okupansi Kamar**: papan kamar × tanggal, bentrok ditandai, okupansi, ADR dan RevPAR.
+- **Yield & Susut Bahan**: berat beli, buangan, susut masak → yield %, harga per kg bersih, biaya per porsi.
+- **Kalkulator Harga Emas**: gram × kadar × harga emas murni, ongkos bikin, buyback, tabel semua kadar.
+- **Tagihan Pelanggan RT-RW Net**: paket, status bayar per bulan, daftar isolir, tagihan WA, struk bukti bayar.
+- **Timbangan Hitung Harga**: harga per kg × kg/ons/gram, pembulatan, keranjang belanja dan kembalian.
+- **Karcis Parkir**: karcis bernomor dengan QR, tarif per jam dengan batas harian atau sekali bayar, pendapatan hari ini.
+
 ## 2026-12-21 — Profesi 010: penjahit, salon, laundry, bengkel, percetakan, kos & properti
 
 Sepuluh tool baru dari daftar "Tool per profesi" (total 360 tool).
@@ -78,6 +97,10 @@ Sepuluh tool baru dari daftar "Tool per profesi" (total 360 tool).
 - **Imposition Booklet**: susun PDF jadi buku lipat (A4 → A5, A3 → A4), katern, halaman kosong otomatis, file duplex atau dua file manual.
 - **Kwitansi Sewa Bulanan**: kamar dan penyewa, status bayar per bulan, kwitansi dengan terbilang, pengingat WA, Excel.
 - **Biaya Jual Beli Rumah**: BPHTB, PPh penjual, PPN rumah baru dengan PPN DTP, honor PPAT, PNBP balik nama, komisi agen.
+
+## 2026-12-20 — Paket batch 12: alat developer
+
+- Delapan tool developer kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro (161 tool): Konversi Basis Bilangan, Kalkulator Subnet IP, JSON ke Tipe Kode, cURL ke Kode, Pengurai URL, Kalkulator chmod, Kode Status HTTP, CSS Generator. Nama file contoh di Kalkulator chmod kini ikut bahasa (`file-name` dalam bahasa Inggris).
 
 ## 2026-12-20 — Profesi 009: petambak, warung, penjual online & kuliner
 

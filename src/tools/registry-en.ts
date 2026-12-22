@@ -2557,6 +2557,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'House price → Buyer & seller costs',
     keywords: ['property transfer cost', 'bphtb calculator', 'closing costs indonesia'],
   },
+  'brosur-listing-properti': {
+    title: 'Property Listing Flyer',
+    description: 'House photos and specs (price, land and floor area, rooms, title, location) become a 4:5 feed image, a 9:16 story and an A4 PDF flyer with the agent contact, made on this device.',
+    formats: 'Photos + specs → Feed, story, PDF',
+    keywords: ['property flyer', 'listing flyer', 'real estate post'],
+  },
+  'itinerary-maker': {
+    title: 'Itinerary Maker',
+    description: 'Plan a trip day by day (time, activity, place, notes) with travellers and hotel, then print a tidy PDF or copy it as WhatsApp text for the group.',
+    formats: 'Daily plan → PDF & WhatsApp text',
+    keywords: ['itinerary maker', 'trip planner', 'travel itinerary'],
+  },
+  'anggaran-pernikahan': {
+    title: 'Wedding Budget',
+    description: 'Wedding costs by category (venue, catering, decor, make-up, photo…) with planned amount, deal price, deposits paid, balance and due dates, cost per guest, and Excel.',
+    formats: 'Vendors & deposits → Balance due',
+    keywords: ['wedding budget', 'wedding cost planner', 'vendor payments'],
+  },
+  'daftar-tamu-dan-rsvp': {
+    title: 'Guest List & RSVP',
+    description: 'Guest list by group, WhatsApp invitations with each name, RSVP and party size, printable QR cards, and door check-in by scanning the QR with the camera.',
+    formats: 'Invite → RSVP → QR check-in',
+    keywords: ['guest list', 'rsvp tracker', 'qr check in'],
+  },
+  'kalender-okupansi-kamar': {
+    title: 'Room Occupancy Calendar',
+    description: 'Room × date board for small hotels and homestays: stays from check-in to check-out, double bookings flagged, arrivals and departures today, occupancy, ADR and RevPAR.',
+    formats: 'Rooms × dates → Occupancy',
+    keywords: ['room calendar', 'occupancy rate', 'homestay booking'],
+  },
+  'yield-dan-susut-bahan': {
+    title: 'Yield & Trim Loss',
+    description: 'Weight bought, trim and cooking loss → usable weight, yield %, cost per usable kg, portions and cost per portion for several ingredients at once.',
+    formats: 'Gross weight → Usable & cost/kg',
+    keywords: ['yield test', 'butcher yield', 'food cost'],
+  },
+  'kalkulator-harga-emas': {
+    title: 'Gold Price Calculator',
+    description: 'Grams × purity (karat or %) × fine gold price per gram: metal value, selling price with making charge, buyback with deduction, and a price table for every purity.',
+    formats: 'Grams × purity × price → Value',
+    keywords: ['gold calculator', 'gold value', 'karat price'],
+  },
+  'tagihan-pelanggan-rt-rw-net': {
+    title: 'Neighbourhood ISP Billing',
+    description: 'Internet plans, customers with PPPoE users, monthly payment status, a list past the grace period to suspend, WhatsApp bills and notices, payment receipts and Excel.',
+    formats: 'Plans & payments → Bills & suspensions',
+    keywords: ['isp billing', 'wifi billing', 'internet subscription tracker'],
+  },
+  'timbangan-hitung-harga': {
+    title: 'Price Scale Calculator',
+    description: 'Price per kg × weight in kg, ons or grams, quick ¼ and ½ kg buttons, rounding to Rp500, a basket of items and change to give.',
+    formats: 'Weight × price/kg → Price',
+    keywords: ['price per kg', 'market scale', 'weight price calculator'],
+  },
+  'karcis-parkir': {
+    title: 'Parking Tickets',
+    description: 'Numbered parking tickets with plate, vehicle type, time in and a QR, printed on a receipt printer; at the exit the duration and hourly fee (with a daily cap) or flat rate, plus today’s takings.',
+    formats: 'Entry → Ticket → Exit fee',
+    keywords: ['parking ticket', 'parking fee calculator', 'parking lot'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
