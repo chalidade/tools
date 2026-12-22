@@ -5,7 +5,7 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 ## 2026-12-21 — Harian: ibadah & belajar
 
-Tiga tool baru di kategori Produktivitas; total sekarang **375 tools**.
+Tiga tool baru di kategori Produktivitas; total sekarang **385 tools**.
 
 - **Dzikir Pagi Petang & Doa Harian** (`/dzikir/`): dzikir pagi/petang (Ayat Kursi, tiga Qul, Sayyidul Istighfar, dan lainnya), dzikir setelah salat, dan doa sehari-hari dengan teks Arab, Latin, arti, dan sumber hadis. Tiap bacaan punya penghitung yang kembali nol keesokan harinya; ukuran huruf Arab bisa diatur, pagi/petang dipilih dari jam perangkat. Teks diketik sendiri dari kumpulan doa umum dan perlu dibaca ulang oleh orang yang paham sebelum rilis.
 - **Flashcard Hafalan** (`/flashcard/`): dek kartu tanya–jawab, penjadwal SM-2 sederhana (`sm2.ts`: Lagi/Sulit/Bagus/Mudah, ease minimal 1,3), mode balik kartu atau pilihan ganda (butuh 4 kartu), balik arah, hitungan kartu jatuh tempo dan hari beruntun. Impor CSV, ekspor CSV dan Excel, cadangan JSON seluruh dek; dua dek contoh (kosakata Inggris, tabel perkalian). Kartu bergambar belum ada.
@@ -64,6 +64,20 @@ Tiga tool baru di kategori Produktivitas, plus satu halaman pendaratan; total se
 - **Slip Gaji Massal** (`/slip-gaji/`): Excel gaji (templat bisa diunduh) → slip PDF per karyawan dengan logo dan data perusahaan, pendapatan dan potongan, BPJS dan PPh 21 dihitung dengan `gaji-bersih/payroll.ts` (atau PPh diisi dari kolom), terbilang, tanda tangan, dan kata sandi AES-256 per slip dari kolom (qpdf). Kolom dipasangkan otomatis dari judulnya dan bisa diubah.
 - **ID Card & Kartu Nama Massal** (`/id-card/`): CR80 atau kartu nama 90×55 mm, mendatar atau tegak, depan dan belakang, foto dicocokkan dari nama file dengan isi kolom, QR atau barcode Code 128 dari kolom, disusun di A4 dengan garis potong (belakang dicerminkan untuk cetak bolak-balik) atau satu kartu per halaman.
 - Tanpa dependensi baru. Logika (pemetaan kolom, hitungan slip, pengisian templat, nama file, PDF) dicek di Node; tampilan belum dicoba di peramban.
+## 2026-12-21 — Profesi 010: penjahit, salon, laundry, bengkel, percetakan, kos & properti
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 360 tool).
+
+- **Buku Ukur Pelanggan**: ukuran badan atasan/bawahan per pelanggan, cetak kartu ukur, Excel.
+- **Kebutuhan Kain**: model + ukuran badan → meter kain untuk lebar 90/115/150 cm, gambar tata letak pola, biaya kain.
+- **Buku Booking**: jadwal harian per kapster/MUA, bentrok ditandai, konfirmasi WA, perkiraan pendapatan.
+- **Nota Laundry**: kiloan/satuan, express, tanggal ambil otomatis, DP, struk 58/80 mm, kabari lewat WA, daftar cucian per status.
+- **Nota Servis Bengkel**: plat, km, jasa + part, garansi dan servis berikutnya, struk atau A4, riwayat per plat.
+- **Kalkulator CC & Bore Up**: bore × stroke → cc, rasio kompresi dari ruang bakar/gasket/dome, bore up, tabel piston oversize.
+- **Kalkulator Harga Cetak**: halaman, rangkap, kertas, warna, bolak-balik, jilid, laminasi → harga dari daftar harga toko sendiri.
+- **Imposition Booklet**: susun PDF jadi buku lipat (A4 → A5, A3 → A4), katern, halaman kosong otomatis, file duplex atau dua file manual.
+- **Kwitansi Sewa Bulanan**: kamar dan penyewa, status bayar per bulan, kwitansi dengan terbilang, pengingat WA, Excel.
+- **Biaya Jual Beli Rumah**: BPHTB, PPh penjual, PPN rumah baru dengan PPN DTP, honor PPAT, PNBP balik nama, komisi agen.
 
 ## 2026-12-20 — Profesi 009: petambak, warung, penjual online & kuliner
 
