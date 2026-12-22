@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-22 — Profesi 011: agen properti & travel, WO, hotel, dapur, emas, RT-RW net, pasar & parkir
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 370 tool).
+
+- **Brosur Listing Properti**: foto + spesifikasi rumah → gambar feed 4:5, story 9:16 dan PDF A4 dengan kontak agen.
+- **Itinerary Maker**: jadwal perjalanan per hari → cetak PDF rapi atau teks WhatsApp.
+- **Anggaran Pernikahan**: biaya per kategori, harga deal, DP, sisa dan jatuh tempo pelunasan, biaya per tamu, Excel.
+- **Daftar Tamu & RSVP**: undangan WA dengan nama tamu, konfirmasi, kartu QR, check-in dengan kamera.
+- **Kalender Okupansi Kamar**: papan kamar × tanggal, bentrok ditandai, okupansi, ADR dan RevPAR.
+- **Yield & Susut Bahan**: berat beli, buangan, susut masak → yield %, harga per kg bersih, biaya per porsi.
+- **Kalkulator Harga Emas**: gram × kadar × harga emas murni, ongkos bikin, buyback, tabel semua kadar.
+- **Tagihan Pelanggan RT-RW Net**: paket, status bayar per bulan, daftar isolir, tagihan WA, struk bukti bayar.
+- **Timbangan Hitung Harga**: harga per kg × kg/ons/gram, pembulatan, keranjang belanja dan kembalian.
+- **Karcis Parkir**: karcis bernomor dengan QR, tarif per jam dengan batas harian atau sekali bayar, pendapatan hari ini.
+
 ## 2026-12-21 — Profesi 010: penjahit, salon, laundry, bengkel, percetakan, kos & properti
 
 Sepuluh tool baru dari daftar "Tool per profesi" (total 360 tool).
