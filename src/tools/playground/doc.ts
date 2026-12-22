@@ -13,6 +13,16 @@ export const STARTER = {
   js: "document.getElementById('btn').addEventListener('click', () => {\n  console.log('Diklik pada', new Date().toLocaleTimeString())\n})",
 }
 
+/** The same example in English (the element opens in the visitor's language). */
+export const STARTER_EN = {
+  html: '<h1>Hello!</h1>\n<p>Edit the HTML, CSS and JS here.</p>\n<button id="btn">Click me</button>',
+  css: STARTER.css,
+  js: "document.getElementById('btn').addEventListener('click', () => {\n  console.log('Clicked at', new Date().toLocaleTimeString())\n})",
+}
+
+/** The example for a language: English for 'en', Indonesian otherwise. */
+export const starterFor = (lang: string) => (lang === 'en' ? STARTER_EN : STARTER)
+
 /** Hooks console and errors inside the preview and reports them to the parent page. */
 const HOOK = `<script>(function(){var T=window.__T;function s(a){return Array.prototype.map.call(a,function(x){if(typeof x==='string')return x;try{return JSON.stringify(x,null,1)}catch(e){return String(x)}}).join(' ')}
 ['log','info','warn','error'].forEach(function(k){var o=console[k];console[k]=function(){try{parent.postMessage({t:T,k:k,m:s(arguments)},'*')}catch(e){}o.apply(console,arguments)}});

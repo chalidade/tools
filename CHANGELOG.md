@@ -5,7 +5,7 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 ## 2026-12-20 — Hiburan: kreatif & klasik
 
-Enam tool baru di kategori Hiburan & Permainan; total sekarang **382 tools**.
+Enam tool baru di kategori Hiburan & Permainan; total sekarang **392 tools**.
 
 - **Pixel Art Maker** (`/pixel-art/`): kanvas 8×8 sampai 128×128, pensil, penghapus, ember (flood fill), garis (Bresenham), cermin horizontal/vertikal/keduanya, tiga palet bawaan plus warna sendiri, sampai 4 lapisan, frame animasi dengan pratinjau fps, batalkan/ulangi 50 langkah. Ekspor PNG diperbesar 1–32× tanpa blur dan GIF animasi (gifenc, dimuat saat dipakai; piksel transparan tetap transparan).
 - **Avatar Maker** (`/avatar/`): wajah kartun dari bagian SVG yang digambar sendiri (4 bentuk wajah, 6 warna kulit, 6 gaya rambut, mata, alis, mulut, kacamata, hijab/peci/topi, baju, latar), acak dengan satu tombol, unduh PNG 1024 px atau SVG, persegi atau bulat.
@@ -55,6 +55,25 @@ Tiga tool baru di kategori Produktivitas, plus satu halaman pendaratan; total se
 - **ID Card & Kartu Nama Massal** (`/id-card/`): CR80 atau kartu nama 90×55 mm, mendatar atau tegak, depan dan belakang, foto dicocokkan dari nama file dengan isi kolom, QR atau barcode Code 128 dari kolom, disusun di A4 dengan garis potong (belakang dicerminkan untuk cetak bolak-balik) atau satu kartu per halaman.
 - Tanpa dependensi baru. Logika (pemetaan kolom, hitungan slip, pengisian templat, nama file, PDF) dicek di Node; tampilan belum dicoba di peramban.
 
+## 2026-12-22 — Paket batch 13: developer dan desain
+
+- Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Generator Meta Tag, Playground HTML/CSS/JS, Palet Warna dari Foto, Mesh Gradient & Pola, Ukuran Gambar Sosmed, Tulisan Keren, Kalkulator Engagement Rate. Contoh kode awal di Playground kini ikut bahasa (bahasa Inggris saat situs berbahasa Inggris). Optimasi SVG belum dikemas karena soal lisensi salah satu library-nya.
+
+## 2026-12-22 — Profesi 011: agen properti & travel, WO, hotel, dapur, emas, RT-RW net, pasar & parkir
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 370 tool).
+
+- **Brosur Listing Properti**: foto + spesifikasi rumah → gambar feed 4:5, story 9:16 dan PDF A4 dengan kontak agen.
+- **Itinerary Maker**: jadwal perjalanan per hari → cetak PDF rapi atau teks WhatsApp.
+- **Anggaran Pernikahan**: biaya per kategori, harga deal, DP, sisa dan jatuh tempo pelunasan, biaya per tamu, Excel.
+- **Daftar Tamu & RSVP**: undangan WA dengan nama tamu, konfirmasi, kartu QR, check-in dengan kamera.
+- **Kalender Okupansi Kamar**: papan kamar × tanggal, bentrok ditandai, okupansi, ADR dan RevPAR.
+- **Yield & Susut Bahan**: berat beli, buangan, susut masak → yield %, harga per kg bersih, biaya per porsi.
+- **Kalkulator Harga Emas**: gram × kadar × harga emas murni, ongkos bikin, buyback, tabel semua kadar.
+- **Tagihan Pelanggan RT-RW Net**: paket, status bayar per bulan, daftar isolir, tagihan WA, struk bukti bayar.
+- **Timbangan Hitung Harga**: harga per kg × kg/ons/gram, pembulatan, keranjang belanja dan kembalian.
+- **Karcis Parkir**: karcis bernomor dengan QR, tarif per jam dengan batas harian atau sekali bayar, pendapatan hari ini.
+
 ## 2026-12-21 — Profesi 010: penjahit, salon, laundry, bengkel, percetakan, kos & properti
 
 Sepuluh tool baru dari daftar "Tool per profesi" (total 360 tool).
@@ -69,6 +88,10 @@ Sepuluh tool baru dari daftar "Tool per profesi" (total 360 tool).
 - **Imposition Booklet**: susun PDF jadi buku lipat (A4 → A5, A3 → A4), katern, halaman kosong otomatis, file duplex atau dua file manual.
 - **Kwitansi Sewa Bulanan**: kamar dan penyewa, status bayar per bulan, kwitansi dengan terbilang, pengingat WA, Excel.
 - **Biaya Jual Beli Rumah**: BPHTB, PPh penjual, PPN rumah baru dengan PPN DTP, honor PPAT, PNBP balik nama, komisi agen.
+
+## 2026-12-20 — Paket batch 12: alat developer
+
+- Delapan tool developer kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro (161 tool): Konversi Basis Bilangan, Kalkulator Subnet IP, JSON ke Tipe Kode, cURL ke Kode, Pengurai URL, Kalkulator chmod, Kode Status HTTP, CSS Generator. Nama file contoh di Kalkulator chmod kini ikut bahasa (`file-name` dalam bahasa Inggris).
 
 ## 2026-12-20 — Profesi 009: petambak, warung, penjual online & kuliner
 
