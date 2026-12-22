@@ -5,9 +5,9 @@ import { Button } from '@/components/ui/button'
 import { ErrorNote } from '@/components/tool/ErrorNote'
 import { Segmented } from '@/components/tool/Segmented'
 import { downloadBlob } from '@/lib/download'
-import { useT } from '@/lib/i18n'
+import { useLang, useT } from '@/lib/i18n'
 import { localStore, newId, safeFileName } from '@/lib/local-store'
-import { previewDoc, singleHtml, STARTER, zipIndex, type Project } from './doc'
+import { previewDoc, singleHtml, starterFor, zipIndex, type Project } from './doc'
 import type { Lang } from './editor'
 
 const store = localStore<Project>('tools-playground')
@@ -46,7 +46,8 @@ function Pane({ lang, value, onChange, active }: { lang: Lang; value: string; on
 
 export default function Playground() {
   const t = useT()
-  const [project, setProject] = useState<Project>({ id: newId(), createdAt: Date.now(), name: t('Proyek baru', 'New project'), ...STARTER })
+  const lang = useLang()
+  const [project, setProject] = useState<Project>({ id: newId(), createdAt: Date.now(), name: t('Proyek baru', 'New project'), ...starterFor(lang) })
   const [saved, setSaved] = useState<Project[]>([])
   const [shown, setShown] = useState(project)
   const [tab, setTab] = useState<Lang>('html')
@@ -93,7 +94,7 @@ export default function Playground() {
     await store.remove(id).catch(() => {})
     setSaved(await store.list())
   }
-  const fresh = () => setProject({ id: newId(), createdAt: Date.now(), name: t('Proyek baru', 'New project'), ...STARTER })
+  const fresh = () => setProject({ id: newId(), createdAt: Date.now(), name: t('Proyek baru', 'New project'), ...starterFor(lang) })
   const base = safeFileName(project.name) || 'proyek'
   async function zip() {
     const { default: JSZip } = await import('jszip')
@@ -148,7 +149,7 @@ export default function Playground() {
 
       <div className="space-y-1">
         <p className="flex items-center gap-1 text-xs text-muted-foreground">
-          <Play className="size-3" /> {t('Pratinjau (terisolasi, tanpa akses ke halaman toowl)', 'Preview (isolated, no access to the toowl page)')}
+          <Play className="size-3" /> {t('Pratinjau (terisolasi, tanpa akses ke halaman ini)', 'Preview (isolated, no access to this page)')}
         </p>
         <iframe ref={frame} title={t('Pratinjau', 'Preview')} sandbox="allow-scripts allow-modals allow-forms" srcDoc={srcDoc} className="h-80 w-full rounded-xl border bg-white" />
       </div>

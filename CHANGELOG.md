@@ -3,9 +3,28 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-22 — Paket batch 13: developer dan desain
+
+- Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Generator Meta Tag, Playground HTML/CSS/JS, Palet Warna dari Foto, Mesh Gradient & Pola, Ukuran Gambar Sosmed, Tulisan Keren, Kalkulator Engagement Rate. Contoh kode awal di Playground kini ikut bahasa (bahasa Inggris saat situs berbahasa Inggris). Optimasi SVG belum dikemas karena soal lisensi salah satu library-nya.
+
+## 2026-12-22 — Profesi 011: agen properti & travel, WO, hotel, dapur, emas, RT-RW net, pasar & parkir
+
+Sepuluh tool baru dari daftar "Tool per profesi" (total 370 tool).
+
+- **Brosur Listing Properti**: foto + spesifikasi rumah → gambar feed 4:5, story 9:16 dan PDF A4 dengan kontak agen.
+- **Itinerary Maker**: jadwal perjalanan per hari → cetak PDF rapi atau teks WhatsApp.
+- **Anggaran Pernikahan**: biaya per kategori, harga deal, DP, sisa dan jatuh tempo pelunasan, biaya per tamu, Excel.
+- **Daftar Tamu & RSVP**: undangan WA dengan nama tamu, konfirmasi, kartu QR, check-in dengan kamera.
+- **Kalender Okupansi Kamar**: papan kamar × tanggal, bentrok ditandai, okupansi, ADR dan RevPAR.
+- **Yield & Susut Bahan**: berat beli, buangan, susut masak → yield %, harga per kg bersih, biaya per porsi.
+- **Kalkulator Harga Emas**: gram × kadar × harga emas murni, ongkos bikin, buyback, tabel semua kadar.
+- **Tagihan Pelanggan RT-RW Net**: paket, status bayar per bulan, daftar isolir, tagihan WA, struk bukti bayar.
+- **Timbangan Hitung Harga**: harga per kg × kg/ons/gram, pembulatan, keranjang belanja dan kembalian.
+- **Karcis Parkir**: karcis bernomor dengan QR, tarif per jam dengan batas harian atau sekali bayar, pendapatan hari ini.
+
 ## 2026-12-22 — Harian: catatan pribadi
 
-Tiga tool baru di kategori Produktivitas; total sekarang **388 tools**.
+Tiga tool baru di kategori Produktivitas; total sekarang **398 tools**.
 
 - **Jurnal Harian Terkunci** (`/jurnal/`): catatan per tanggal dengan suasana hati (5 tingkat), sampai 6 foto (diperkecil ke 1280 px), dan tag. Semuanya dienkripsi AES-256-GCM dengan kunci dari kata sandi (PBKDF2, memakai mesin `brankas/vault.ts`) dan disimpan di IndexedDB; jurnal terkunci lagi saat tab disembunyikan. Ada kalender bulan dengan titik di hari yang berisi, pencarian teks dan tag, "hari ini di tahun lalu", hitungan hari beruntun, ekspor PDF (cetak), ekspor teks (tidak terenkripsi, ada peringatan), serta cadangan terenkripsi `.twljurnal`. Lupa kata sandi = catatan tidak bisa dipulihkan, dan ini ditulis jelas sebelum jurnal dibuat.
 - **Hitung Kalori Harian** (`/kalori/`, `webOnly`): ±85 makanan dan minuman sehari-hari dengan ukuran rumah tangga (centong, piring, potong, mangkuk, gelas), catatan per waktu makan, kalori dan protein-karbo-lemak per hari, target dari BMR Mifflin-St Jeor × aktivitas (−500/+300 kkal, tidak di bawah 1.500/1.200), grafik 7 hari, makanan favorit, dan makanan buatan sendiri dari label kemasan. **Data TKPI Kemenkes tidak dipakai**: lisensi dan sumbernya tidak bisa dipastikan dari lingkungan pembuat, jadi angka di `foods.ts` adalah perkiraan bulat yang disusun sendiri dan halaman menyebut TKPI hanya sebagai pembanding. Perlu ditinjau ahli gizi sebelum dipromosikan; bukan nasihat medis.
@@ -87,6 +106,10 @@ Sepuluh tool baru dari daftar "Tool per profesi" (total 360 tool).
 - **Imposition Booklet**: susun PDF jadi buku lipat (A4 → A5, A3 → A4), katern, halaman kosong otomatis, file duplex atau dua file manual.
 - **Kwitansi Sewa Bulanan**: kamar dan penyewa, status bayar per bulan, kwitansi dengan terbilang, pengingat WA, Excel.
 - **Biaya Jual Beli Rumah**: BPHTB, PPh penjual, PPN rumah baru dengan PPN DTP, honor PPAT, PNBP balik nama, komisi agen.
+
+## 2026-12-20 — Paket batch 12: alat developer
+
+- Delapan tool developer kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro (161 tool): Konversi Basis Bilangan, Kalkulator Subnet IP, JSON ke Tipe Kode, cURL ke Kode, Pengurai URL, Kalkulator chmod, Kode Status HTTP, CSS Generator. Nama file contoh di Kalkulator chmod kini ikut bahasa (`file-name` dalam bahasa Inggris).
 
 ## 2026-12-20 — Profesi 009: petambak, warung, penjual online & kuliner
 

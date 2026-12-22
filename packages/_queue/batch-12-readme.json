@@ -1,0 +1,50 @@
+{
+ "basis-bilangan": {
+  "title": "Number Base Converter",
+  "intro": "A number base converter for any website: one `<script>` tag, one element. Type a number in binary, octal, decimal, hexadecimal or any base from 2 to 36 and see it in every other base at once, exact far beyond 64 bits (BigInt), with digits grouped for reading and a two's complement view for 8, 16, 32 and 64 bits.",
+  "code": "import { parseBase, toBase, group, twos } from '@chalidade/basis-bilangan'\n\nconst n = parseBase('ff', 16) // 255n\ntoBase(n, 2)                  // '11111111'\ngroup(toBase(n, 2), 4)        // '1111 1111'\ntoBase(parseBase('18446744073709551617', 10), 16) // '10000000000000001': exact past 2^64\n\ntwos(-5n, 8)\n// { bits: 8, min: -128n, max: 127n, fits: true, unsigned: 251n, asSigned: -5n }",
+  "notes": "\n`parseBase` ignores spaces and underscores between digits, accepts a leading `-` or `+`, and drops a `0x`/`0b`/`0o` prefix when it matches the base you pass (`PREFIX_BASE`). It throws an `Error` with a readable message for a digit that does not belong to the base. `WIDTHS` lists the two's complement widths the element shows.\n"
+ },
+ "subnet": {
+  "title": "IP Subnet Calculator",
+  "intro": "An IP subnet calculator for any website: one `<script>` tag, one element. Enter an IPv4 address with a CIDR prefix or a netmask and get the network, broadcast, usable host range, host count, mask and wildcard; split the network into smaller subnets; or paste an IPv6 address to expand, compress and see its prefix range.",
+  "code": "import { parseCidr4, info4, split4, v4, prefixFromMask, parseCidr6, info6, compressV6 } from '@chalidade/subnet'\n\nconst { ip, prefix } = parseCidr4('192.168.1.10/26')\nconst net = info4(ip, prefix)\nv4(net.network)   // '192.168.1.0'\nv4(net.broadcast) // '192.168.1.63'\nnet.hosts         // 62\nv4(net.wildcard)  // '0.0.0.63'\nprefixFromMask('255.255.255.0') // 24\n\nsplit4(net.network, 26, 28).rows.map((r) => v4(r.network))\n// ['192.168.1.0', '192.168.1.16', '192.168.1.32', '192.168.1.48']\n\nconst a = parseCidr6('2001:db8::1/64')\nconst n6 = info6(a.ip, a.prefix)\ncompressV6(n6.network) // '2001:db8::'\nn6.count               // 18446744073709551616n\nn6.kind                // 'Documentation (2001:db8::/32)'",
+  "notes": "\nIPv4 addresses are unsigned 32-bit numbers and IPv6 addresses are BigInts; `v4`, `expandV6` and `compressV6` (RFC 5952) turn them back into text. `parseCidr4` also takes a netmask instead of the prefix (`10.0.0.1 255.255.0.0` or `10.0.0.1/255.255.0.0`). `split4` caps the rows at `limit` (256) and reports the full `total`. Parse functions throw an `Error` with a readable message on bad input.\n"
+ },
+ "json-to-types": {
+  "title": "JSON to Code Types",
+  "intro": "A JSON-to-types generator for any website: one `<script>` tag, one element. Paste a JSON sample (an API response, a config file) and get TypeScript interfaces, a Zod schema, Go structs, Python dataclasses or Pydantic models, Kotlin data classes or C# classes. Arrays of objects are merged, so keys missing from some items become optional.",
+  "code": "import { generate } from '@chalidade/json-to-types'\n\nconst sample = { id: 1, name: 'Ana', items: [{ sku: 'x', qty: 2 }, { sku: 'y' }] }\ngenerate(sample, { lang: 'ts', root: 'User', optional: true, nullable: true, tsType: false, pydantic: false })\n// export interface User {\n//   id: number\n//   name: string\n//   items: Item[]\n// }\n//\n// export interface Item {\n//   sku: string\n//   qty?: number\n// }",
+  "notes": "\n`lang` is `'ts' | 'zod' | 'go' | 'python' | 'kotlin' | 'csharp'`. `optional` marks keys missing from some array items as optional; `nullable` keeps `null` in a key's type when some items have it (`b: null | string`; off, the `null` is dropped); `tsType` writes `type X = {…}` instead of interfaces; `pydantic` writes `BaseModel` classes instead of dataclasses. `infer` and `merge` expose the type tree (`T`) the generator works from.\n"
+ },
+ "curl": {
+  "title": "cURL to Code",
+  "intro": "A cURL converter for any website: one `<script>` tag, one element. Paste a cURL command (for example \"Copy as cURL\" from the browser's DevTools) and get the same request as fetch, axios, Python requests, Go net/http or PHP cURL; edit the method, headers and body and build a cURL command back.",
+  "code": "import { parseCurl, toFetch, toPython, toCurl } from '@chalidade/curl'\n\nconst req = parseCurl(`curl 'https://api.example.com/users' -X POST -H 'Content-Type: application/json' --data-raw '{\"name\":\"Ana\"}'`)\n// { method: 'POST', url: 'https://api.example.com/users', headers: [['Content-Type', 'application/json']],\n//   body: '{\"name\":\"Ana\"}', form: [], user: null, insecure: false }\n\ntoFetch(req)  // const res = await fetch(\"https://api.example.com/users\", { method: \"POST\", … body: JSON.stringify({ \"name\": \"Ana\" }) })\ntoPython(req) // response = requests.post(url, headers=headers, json=payload)\ntoCurl(req)   // curl 'https://api.example.com/users' \\\n              //   -H 'Content-Type: application/json' \\\n              //   --data-raw '{\"name\":\"Ana\"}'",
+  "notes": "\n`parseCurl` understands `-X`, `-H`, `-d`/`--data*`, `--data-urlencode`, `--json`, `-F` form fields, `-u` basic auth, `-A`, `-e`, `-b` cookies, `-k`, `-I` and `-G`, with shell quoting and line continuations (`tokenize`); flags that don't change the request (`-L`, `-s`, `-o`, …) are skipped. A JSON body is written as an object in fetch/axios/Python. `TARGETS` lists the outputs the element offers (`toAxios`, `toGo`, `toPhp` too). Throws an `Error` when the text holds no URL.\n"
+ },
+ "url-parser": {
+  "title": "URL Parser",
+  "intro": "A URL parser for any website: one `<script>` tag, one element. Paste a URL and see its protocol, user, host, port, path, query parameters (decoded, one row each) and fragment; edit any part or the parameter table and copy the rebuilt URL, encoded correctly.",
+  "code": "import { parseUrl, buildUrl } from '@chalidade/url-parser'\n\nconst p = parseUrl('https://user@example.com:8080/a/b?q=kopi%20susu&x=1#top')\n// { protocol: 'https', username: 'user', password: '', host: 'example.com', port: '8080',\n//   path: '/a/b', query: [['q', 'kopi susu'], ['x', '1']], hash: 'top' }\n\np.query.push(['y', 'a b'])\nbuildUrl(p) // 'https://user@example.com:8080/a/b?q=kopi%20susu&x=1&y=a%20b#top'",
+  "notes": "\nQuery values are decoded in `parseUrl` and percent-encoded again by `buildUrl`; repeated keys stay as separate rows in order. `parseUrl` throws an `Error` for text that is not a URL.\n"
+ },
+ "chmod": {
+  "title": "chmod Calculator",
+  "intro": "A chmod calculator for any website: one `<script>` tag, one element. Tick read, write and execute for user, group and others (plus setuid, setgid and the sticky bit) and get the octal mode, the `rwxr-xr-x` form and a ready-to-copy `chmod` command; or type either form and see the boxes fill in.",
+  "code": "import { parseMode, octal, symbolic, toGrid, fromGrid } from '@chalidade/chmod'\n\nconst m = parseMode('rwxr-xr-x') // 493 (0o755)\noctal(m)                       // '755'\nsymbolic(0o4755)               // 'rwsr-xr-x'\nparseMode('644')               // 420\ntoGrid(0o750)                  // [[true, true, true], [true, false, true], [false, false, false]]\noctal(fromGrid(toGrid(0o750), 0b001)) // '1750': sticky bit on",
+  "notes": "\n`fromGrid(grid, special)` takes the special bits as a 3-bit number (4 = setuid, 2 = setgid, 1 = sticky). `parseMode` reads `755`, `0755`, `rwxr-xr-x` or `ls -l`'s `-rwxr-xr-x` and returns `null` for anything else. `ROLES` and `BITS` are the row and column names.\n"
+ },
+ "http-status": {
+  "title": "HTTP Status Codes",
+  "intro": "An HTTP status code reference for any website: one `<script>` tag, one element. Every common 1xx to 5xx code with what it means, when you see it and how to handle it, grouped by class and searchable by number or word, in English or Indonesian.",
+  "code": "import { CODES, CLASSES } from '@chalidade/http-status'\n\nCODES.length // 61\nconst [code, name, , meaning, , when] = CODES.find(([c]) => c === 418)\n// 418, \"I'm a teapot\", 'April Fools joke (RFC 2324): the server is a teapot.',\n// 'Sometimes used by bot blockers or as an Easter egg.'\n\nCLASSES[3] // ['4', '4xx · Salah klien', '4xx · Client error']",
+  "notes": "\nEach `Row` is `[code, name, Indonesian meaning, English meaning, Indonesian when/fix, English when/fix]`. There is no logic to call: the package's headless side is the table itself.\n"
+ },
+ "css-generator": {
+  "title": "CSS Generator",
+  "intro": "A CSS generator for any website: one `<script>` tag, one element. Build linear, radial and conic gradients, layered box-shadows, border-radius blobs, glassmorphism cards and color palettes (harmonies, shades and tints with contrast ratios) with a live preview, then copy plain CSS or Tailwind arbitrary values.",
+  "code": "import { gradientCss, shadowCss, randomBlob, blobRadius, glassCss, parseColor, harmony, hex, ratio, tw } from '@chalidade/css-generator'\n\ngradientCss('linear', 90, [{ color: '#ff0000', pos: 0 }, { color: '#0000ff', pos: 100 }])\n// 'linear-gradient(90deg, #ff0000 0%, #0000ff 100%)'\nshadowCss([{ x: 0, y: 4, blur: 12, spread: 0, color: '#000000', opacity: 0.25, inset: false }])\n// '0px 4px 12px 0px rgba(0, 0, 0, 0.25)'\nconst { h, v } = randomBlob(3)\nblobRadius(h, v) // '39% 61% 52% 48% / 65% 61% 35% 39%'\nglassCss(10, 0.2, '#ffffff', 1) // 'background: rgba(255, 255, 255, 0.2);\\nbackdrop-filter: blur(10px); …'\n\nconst blue = parseColor('#3b82f6')\nharmony(blue, 'triadic').map(hex) // ['#3b82f6', '#f63b82', '#82f63b']\nratio(blue, { r: 255, g: 255, b: 255 }) // 3.68…: WCAG contrast against white\ntw('box-shadow', '0 4px 12px #0003') // '[box-shadow:0_4px_12px_#0003]'",
+  "notes": "\n`harmony` kinds: `'complementary' | 'analogous' | 'triadic' | 'split' | 'tetradic' | 'mono'`. `shades(color, n)` returns `n` darker shades and lighter tints. `withAlpha(color, alpha)` turns any color `parseColor` reads into `rgba()`. `randomBlob(seed)` is deterministic, so a seed in your URL reproduces a shape.\n"
+ }
+}
