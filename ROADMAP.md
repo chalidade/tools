@@ -1858,18 +1858,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Kwitansi Sewa Bulanan** (`#/kwitansi-sewa-bulanan`): Tagihan per kamar, kwitansi, pengingat WA. _Untuk: Pemilik kos & kontrakan._
 - [x] **Biaya Jual Beli Rumah** (`#/biaya-jual-beli-rumah`): BPHTB, PPh penjual, AJB, notaris. _Untuk: Agen properti._
 
-## Profesi 011 · Fase 1 · Usaha & Dagang: Agen properti, Agen travel & umroh, Event organizer & wedding organizer +6
+## Profesi 011 · 2026-12-22 · Fase 1 · Usaha & Dagang: Agen properti, Agen travel & umroh, Event organizer & wedding organizer +6
 
-- [ ] **Brosur Listing Properti** (`#/brosur-listing-properti`): Foto + spesifikasi → gambar feed/story & PDF. _Untuk: Agen properti._
-- [ ] **Itinerary Maker** (`#/itinerary-maker`): Jadwal perjalanan harian → PDF cantik. _Untuk: Agen travel & umroh._
-- [ ] **Anggaran Pernikahan** (`#/anggaran-pernikahan`): Kategori biaya, DP, sisa bayar. _Untuk: Event organizer & wedding organizer._
-- [ ] **Daftar Tamu & RSVP** (`#/daftar-tamu-dan-rsvp`): Daftar undangan, konfirmasi, QR check-in. _Untuk: Event organizer & wedding organizer._
-- [ ] **Kalender Okupansi Kamar** (`#/kalender-okupansi-kamar`): Kamar × tanggal, booking, check-in/out. _Untuk: Hotel, homestay & resepsionis._
-- [ ] **Yield & Susut Bahan** (`#/yield-dan-susut-bahan`): Berat kotor → bersih, yield %, harga per kg bersih. _Untuk: Chef & dapur restoran._
-- [ ] **Kalkulator Harga Emas** (`#/kalkulator-harga-emas`): Gram × kadar (karat) × harga → nilai. _Untuk: Pedagang emas & pegadaian._
-- [ ] **Tagihan Pelanggan RT-RW Net** (`#/tagihan-pelanggan-rt-rw-net`): Paket, tagihan bulanan, isolir telat bayar. _Untuk: Teknisi jaringan & RT-RW net._
-- [ ] **Timbangan Hitung Harga** (`#/timbangan-hitung-harga`): Berat × harga per kg cepat dengan ons/kg. _Untuk: Pedagang pasar sayur, buah & daging._
-- [ ] **Karcis Parkir** (`#/karcis-parkir`): Karcis bernomor, jam masuk, tarif per jam. _Untuk: Juru parkir & pengelola parkir._
+- [x] **Brosur Listing Properti** (`#/brosur-listing-properti`): Foto + spesifikasi → gambar feed/story & PDF. _Untuk: Agen properti._
+- [x] **Itinerary Maker** (`#/itinerary-maker`): Jadwal perjalanan harian → PDF cantik. _Untuk: Agen travel & umroh._
+- [x] **Anggaran Pernikahan** (`#/anggaran-pernikahan`): Kategori biaya, DP, sisa bayar. _Untuk: Event organizer & wedding organizer._
+- [x] **Daftar Tamu & RSVP** (`#/daftar-tamu-dan-rsvp`): Daftar undangan, konfirmasi, QR check-in. _Untuk: Event organizer & wedding organizer._
+- [x] **Kalender Okupansi Kamar** (`#/kalender-okupansi-kamar`): Kamar × tanggal, booking, check-in/out. _Untuk: Hotel, homestay & resepsionis._
+- [x] **Yield & Susut Bahan** (`#/yield-dan-susut-bahan`): Berat kotor → bersih, yield %, harga per kg bersih. _Untuk: Chef & dapur restoran._
+- [x] **Kalkulator Harga Emas** (`#/kalkulator-harga-emas`): Gram × kadar (karat) × harga → nilai. _Untuk: Pedagang emas & pegadaian._
+- [x] **Tagihan Pelanggan RT-RW Net** (`#/tagihan-pelanggan-rt-rw-net`): Paket, tagihan bulanan, isolir telat bayar. _Untuk: Teknisi jaringan & RT-RW net._
+- [x] **Timbangan Hitung Harga** (`#/timbangan-hitung-harga`): Berat × harga per kg cepat dengan ons/kg. _Untuk: Pedagang pasar sayur, buah & daging._
+- [x] **Karcis Parkir** (`#/karcis-parkir`): Karcis bernomor, jam masuk, tarif per jam. _Untuk: Juru parkir & pengelola parkir._
 
 ## Profesi 012 · Fase 1 · Usaha & Dagang / Kantor & Profesional: Pengusaha percetakan sablon & merchandise, HRD & personalia, Akuntan & finance +2
 
