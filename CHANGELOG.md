@@ -3,6 +3,11 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-24 — Paket batch 15: waktu dan produktivitas
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Jam & Alarm, Stopwatch & Timer, Pomodoro, Hitung Mundur, To-Do List, Acak, Papan Klip, Timer Latihan & Repetisi.
+- Perbaikan: tombol matikan alarm kini muncul juga saat Jam atau Stopwatch layar penuh, tugas To-Do bulanan dari tanggal 31 tidak lagi melompati bulan yang lebih pendek, dan Papan Klip bisa dipakai di halaman http.
+
 ## 2026-12-23 — Paket batch 14: permainan
 
 - Delapan tool permainan kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Jujur atau Tantangan, Tebak Kata, Bagi Peran, Dadu & Koin, Kuis, Bingo, Teka-Teki, Kartu Memori.

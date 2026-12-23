@@ -3691,6 +3691,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Tanggal → Hitung mundur',
     badge: 'Baru',
     component: lazy(() => import('./hitung-mundur/HitungMundur')),
+    package: { name: '@chalidade/hitung-mundur', element: 'event-countdown', dir: 'hitung-mundur', published: false },
   },
   {
     slug: 'kartu-ucapan',
@@ -3798,6 +3799,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Jam · Alarm · Kota dunia',
     badge: 'Baru',
     component: lazy(() => import('./jam/Jam')),
+    package: { name: '@chalidade/jam', element: 'alarm-clock', dir: 'jam', published: false },
     faq: [
       { q: 'Apakah alarm tetap bunyi kalau tab ditutup?', a: 'Tidak. Alarm di browser hanya jalan selama halaman terbuka. Biarkan tab terbuka dan HP tersambung daya, atau pakai alarm bawaan HP untuk hal penting.' },
     ],
@@ -3812,6 +3814,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Stopwatch · Timer',
     badge: 'Baru',
     component: lazy(() => import('./stopwatch/Stopwatch')),
+    package: { name: '@chalidade/stopwatch', element: 'stopwatch-timer', dir: 'stopwatch', published: false },
   },
   {
     slug: 'pomodoro',
@@ -3823,6 +3826,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Fokus · Istirahat',
     badge: 'Baru',
     component: lazy(() => import('./pomodoro/Pomodoro')),
+    package: { name: '@chalidade/pomodoro', element: 'pomodoro-timer', dir: 'pomodoro', published: false },
   },
   {
     slug: 'todo',
@@ -3834,6 +3838,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Tugas · Pengingat',
     badge: 'Baru',
     component: lazy(() => import('./todo/Todo')),
+    package: { name: '@chalidade/todo', element: 'todo-list', dir: 'todo', published: false },
   },
   {
     slug: 'penggaris',
@@ -3917,6 +3922,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Rentang/daftar → Hasil acak',
     badge: 'Baru',
     component: lazy(() => import('./acak/Acak')),
+    package: { name: '@chalidade/acak', element: 'random-picker', dir: 'acak', published: false },
     faq: [
       { q: 'Apakah hasilnya benar-benar acak?', a: 'Ya. Semua hasil memakai crypto.getRandomValues dari browser tanpa bias modulo, sama seperti yang dipakai untuk membuat kata sandi.' },
       { q: 'Bisa mengacak angka tanpa ada yang sama?', a: 'Bisa. Centang Tanpa pengulangan, misalnya 10 angka dari 1 sampai 50 yang semuanya berbeda.' },
@@ -3932,6 +3938,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Teks → Salin sekali ketuk',
     badge: 'Baru',
     component: lazy(() => import('./papan-klip/PapanKlip')),
+    package: { name: '@chalidade/papan-klip', element: 'snippet-board', dir: 'papan-klip', published: false },
     faq: [
       { q: 'Apakah aman menyimpan kata sandi di sini?', a: 'Jangan. Papan Klip untuk teks biasa. Kata sandi, PIN, dan nomor kartu simpan di Brankas Dokumen yang terenkripsi.' },
       { q: 'Bagaimana cara memakai isian {{nama}}?', a: 'Tulis misalnya Halo kak {{nama}}. Saat menyalin, kamu diminta mengisi nama dulu. {{tanggal}}, {{jam}}, dan {{hari}} terisi otomatis.' },
@@ -4727,6 +4734,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Set × repetisi → Timer berbunyi',
     badge: 'Baru',
     component: lazy(() => import('./timer-latihan-repetisi/TimerRepetisi')),
+    package: { name: '@chalidade/timer-latihan-repetisi', element: 'rep-timer', dir: 'timer-latihan-repetisi', published: false },
   },
   {
     slug: 'odontogram',
