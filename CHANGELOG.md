@@ -3,6 +3,14 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-23 — Aksesibilitas: Braille
+
+Satu tool baru di kategori Produktivitas; total sekarang **399 tools**.
+
+- **Penerjemah Braille** (`/braille/`): teks Indonesia/Inggris ⇄ Braille Unicode tanpa singkatan (Grade 1), dengan tanda angka ⠼, tanda kapital ⠠ (⠠⠠ untuk satu kata kapital), desimal dan tanda baca umum. Ada pratinjau titik besar untuk belajar, salin, unduh BRF untuk embosser, PDF titik timbul (jarak titik 2,5 mm, jarak sel 6 mm), dan arah sebaliknya: Braille → teks atau ketik pola titik dengan 6 tombol S-D-F-J-K-L ala Perkins (juga tombol layar untuk sentuh). Tanda baca memakai tabel Grade 1 umum dan belum dicocokkan dengan pedoman resmi Braille Indonesia; Grade 2 (liblouis) belum ada.
+- **Bahasa Isyarat BISINDO & SIBI** belum dikerjakan: ilustrasi abjad jari harus akurat dan ditinjau komunitas Tuli sebelum rilis, jadi dibiarkan di ROADMAP.
+- Tanpa dependensi baru (pdf-lib yang sudah ada, dimuat lazy). Logika dicek di Node; tampilan belum dicoba di peramban.
+
 ## 2026-12-22 — Paket batch 13: developer dan desain
 
 - Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Generator Meta Tag, Playground HTML/CSS/JS, Palet Warna dari Foto, Mesh Gradient & Pola, Ukuran Gambar Sosmed, Tulisan Keren, Kalkulator Engagement Rate. Contoh kode awal di Playground kini ikut bahasa (bahasa Inggris saat situs berbahasa Inggris). Optimasi SVG belum dikemas karena soal lisensi salah satu library-nya.

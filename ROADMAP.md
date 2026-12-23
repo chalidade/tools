@@ -1314,7 +1314,7 @@ bermain anak.
 
 ## Hari 45ae — 2026-12-31 · Aksesibilitas: Braille & bahasa isyarat
 
-- [ ] **Penerjemah Braille** (`#/braille`): teks Indonesia/Inggris ⇄ Braille
+- [x] **Penerjemah Braille** (`#/braille`): teks Indonesia/Inggris ⇄ Braille
   dalam karakter Unicode (⠁⠃⠉), mengikuti aturan huruf, angka (tanda angka
   ⠼), huruf kapital, dan tanda baca. Untuk Indonesia, Braille Indonesia
   Kemendikbud (sebut sumbernya). Untuk Inggris, Grade 1, dan Grade 2
@@ -1323,6 +1323,7 @@ bermain anak.
   untuk embosser, dan cetak PDF "titik timbul" berukuran standar (2,5 mm
   antartitik) untuk kertas tebal. Arah sebaliknya: ketik pola titik dengan
   6 tombol (S-D-F-J-K-L, seperti Perkins) → teks.
+  _Dirilis: Grade 1 Indonesia/Inggris saja; Grade 2 (liblouis) belum._
 - [ ] **Bahasa Isyarat BISINDO & SIBI** (`#/bahasa-isyarat`): kamus abjad
   jari A–Z, angka, dan ±100 kata dasar sehari-hari (salam, keluarga, angka,
   waktu, kebutuhan darurat) dengan ilustrasi/animasi SVG buatan sendiri (tanpa

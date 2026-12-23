@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **398 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **399 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -271,6 +271,7 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Jadwal Shift Karyawan | [`/jadwal-shift/`](https://lab.covatom.com/id/jadwal-shift/) | Jadwal shift bulanan dengan kebutuhan orang per hari, libur per minggu, jeda antar shift dan permintaan libur; jam dibagi rata, suntingan manual diperiksa aturan, cetak atau Excel. |
 | Bagan Organisasi & Flowchart | [`/bagan/`](https://lab.covatom.com/id/bagan/) | Bagan organisasi dari teks berindentasi atau Excel (nama, jabatan, atasan) dengan foto opsional, flowchart dari langkah bertulis, tata letak otomatis buatan sendiri, PNG, SVG, atau PDF. |
 | Gantt Chart | [`/gantt/`](https://lab.covatom.com/id/gantt/) | Tugas dengan mulai, durasi, PJ, progres, ketergantungan dan milestone; hari kerja melewati akhir pekan dan libur nasional, seret batang, impor/ekspor Excel, PNG atau PDF. |
+| Penerjemah Braille | [`/braille/`](https://lab.covatom.com/id/braille/) | Teks ⇄ Braille Unicode (Grade 1) dengan angka dan kapital, pratinjau titik, ketik 6 tombol ala Perkins, BRF untuk embosser dan PDF titik timbul (pdf-lib). |
 | Zona Waktu & Jadwal Rapat | [`/zona-waktu/`](https://lab.covatom.com/id/zona-waktu/) | Jam beberapa kota berdampingan dari data zona waktu peramban, jam kerja bersama, undangan teks dan file .ics, timer agenda layar penuh. |
 | Kalkulator Cicilan | [`/cicilan/`](https://lab.covatom.com/id/cicilan/) | Cicilan bunga flat atau anuitas (efektif), tabel angsuran per bulan, total bunga, dan ekspor CSV. |
 | Kalkulator Pinjaman & Bunga Asli | [`/bunga-pinjaman/`](https://lab.covatom.com/id/bunga-pinjaman/) | Bunga flat dan biaya admin jadi bunga efektif (APR), bandingkan dua tawaran, peringatan batas bunga harian OJK. |

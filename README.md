@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-398 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+399 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -251,6 +251,7 @@ Each reader opens the other three formats too.
 - [Staff Shift Scheduler](https://lab.covatom.com/jadwal-shift/): monthly shift roster with staff needed per day, weekly days off, rest between shifts and requested days off; hours shared evenly, hand edits checked against the rules, print or Excel
 - [Org Chart & Flowchart Maker](https://lab.covatom.com/bagan/): org chart from indented text or Excel (name, title, boss) with optional photos, flowchart from written steps, own automatic layout, PNG, SVG or PDF
 - [Gantt Chart](https://lab.covatom.com/gantt/): tasks with start, duration, owner, progress, dependencies and milestones; working days skip weekends and public holidays, drag bars, Excel import/export, PNG or PDF
+- [Braille Translator](https://lab.covatom.com/braille/): text ⇄ Unicode Braille (Grade 1) with numbers and capitals, dot preview, 6-key Perkins-style typing, BRF for embossers and a raised-dot PDF
 - [Time Zones & Meeting Planner](https://lab.covatom.com/zona-waktu/): cities side by side from the browser's own time zone data, shared working hours, text invitation and .ics file, full-screen agenda timer
 - [Loan Instalment Calculator](https://lab.covatom.com/cicilan/): flat or annuity interest, month-by-month schedule, total interest, CSV export
 - [True Loan Interest Calculator](https://lab.covatom.com/bunga-pinjaman/): flat rate and upfront fees as a real APR, compare two offers, OJK daily-cap warning
