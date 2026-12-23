@@ -1884,18 +1884,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Agenda Surat Masuk & Keluar** (`#/agenda-surat-masuk-dan-keluar`): Nomor surat otomatis, arsip. _Untuk: Admin & sekretaris._
 - [x] **Kop Surat Maker** (`#/kop-surat-maker`): Logo + identitas → kop surat DOCX/PDF. _Untuk: Admin & sekretaris._
 
-## Profesi 013 · Fase 1 · Kantor & Profesional: Sales & marketing, Notaris, pengacara & legal, Customer service +4
+## Profesi 013 · 2026-12-24 · Fase 1 · Kantor & Profesional: Sales & marketing, Notaris, pengacara & legal, Customer service +4
 
-- [ ] **Kalkulator Komisi Sales** (`#/kalkulator-komisi-sales`): Target, pencapaian, tier → komisi. _Untuk: Sales & marketing._
-- [ ] **Penawaran Harga (Quotation)** (`#/penawaran-harga-quotation`): Produk, diskon, PPN → quotation PDF. _Untuk: Sales & marketing._
-- [ ] **UTM Builder** (`#/utm-builder`): Link dengan parameter UTM. _Untuk: Sales & marketing._
-- [ ] **Hitung Masa Daluwarsa & Tenggat** (`#/hitung-masa-daluwarsa-dan-tenggat`): Tanggal putusan → batas banding/kasasi. _Untuk: Notaris, pengacara & legal._
-- [ ] **Template Balasan CS** (`#/template-balasan-cs`): Library balasan dengan variabel nama/nomor. _Untuk: Customer service._
-- [ ] **Mock Data Generator** (`#/mock-data-generator`): Nama, NIK palsu, alamat Indonesia → JSON/CSV. _Untuk: Programmer & IT._
-- [ ] **Font Pairing** (`#/font-pairing`): Kombinasi font Google dengan pratinjau. _Untuk: Desainer grafis._
-- [ ] **Kalkulator DPI & Ukuran Cetak** (`#/kalkulator-dpi-dan-ukuran-cetak`): Piksel ⇄ cm pada DPI tertentu. _Untuk: Desainer grafis._
-- [ ] **Kamus KBBI Offline Ringkas** (`#/kamus-kbbi-offline-ringkas`): Ejaan baku vs tidak baku. _Untuk: Penulis, jurnalis & penerjemah._
-- [ ] **Kalkulator Exposure** (`#/kalkulator-exposure`): Aperture, shutter, ISO setara. _Untuk: Fotografer & videografer._
+- [x] **Kalkulator Komisi Sales** (`#/kalkulator-komisi-sales`): Target, pencapaian, tier → komisi. _Untuk: Sales & marketing._
+- [x] **Penawaran Harga (Quotation)** (`#/penawaran-harga-quotation`): Produk, diskon, PPN → quotation PDF. _Untuk: Sales & marketing._
+- [x] **UTM Builder** (`#/utm-builder`): Link dengan parameter UTM. _Untuk: Sales & marketing._
+- [x] **Hitung Masa Daluwarsa & Tenggat** (`#/hitung-masa-daluwarsa-dan-tenggat`): Tanggal putusan → batas banding/kasasi. _Untuk: Notaris, pengacara & legal._
+- [x] **Template Balasan CS** (`#/template-balasan-cs`): Library balasan dengan variabel nama/nomor. _Untuk: Customer service._
+- [x] **Mock Data Generator** (`#/mock-data-generator`): Nama, NIK palsu, alamat Indonesia → JSON/CSV. _Untuk: Programmer & IT._
+- [x] **Font Pairing** (`#/font-pairing`): Kombinasi font Google dengan pratinjau. _Untuk: Desainer grafis._
+- [x] **Kalkulator DPI & Ukuran Cetak** (`#/kalkulator-dpi-dan-ukuran-cetak`): Piksel ⇄ cm pada DPI tertentu. _Untuk: Desainer grafis._
+- [x] **Kamus KBBI Offline Ringkas** (`#/kamus-kbbi-offline-ringkas`): Ejaan baku vs tidak baku. _Untuk: Penulis, jurnalis & penerjemah._
+- [x] **Kalkulator Exposure** (`#/kalkulator-exposure`): Aperture, shutter, ISO setara. _Untuk: Fotografer & videografer._
 
 ## Profesi 014 · Fase 1 · Kantor & Profesional: Fotografer & videografer, Konten kreator, Musisi & guru musik +5
 
