@@ -2648,6 +2648,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Aperture, shutter, ISO → Equivalents',
     keywords: ['exposure calculator', 'exposure triangle', 'nd filter calculator'],
   },
+  'golden-hour-dan-blue-hour': {
+    title: 'Golden Hour & Blue Hour',
+    description: 'Morning and evening golden and blue hour for your city or GPS location, sunrise and sunset with their directions, a light timeline, and the next seven days.',
+    formats: 'Location + date → Best light times',
+    keywords: ['golden hour calculator', 'blue hour', 'sunset time'],
+  },
+  'kalkulator-pendapatan-youtube': {
+    title: 'YouTube Earnings Calculator',
+    description: 'Long-form and Shorts views with RPM (or advertiser CPM) → estimated earnings per day, month and year, plus the views needed for an income target.',
+    formats: 'Views × RPM → Earnings',
+    keywords: ['youtube earnings calculator', 'youtube rpm', 'youtube money'],
+  },
+  'lirik-dan-chord-sheet': {
+    title: 'Lyrics & Chord Sheet',
+    description: 'Write lyrics with [chords] or a chord line above, see each chord over its syllable, transpose up or down, print in one or two columns, and keep a songbook.',
+    formats: 'Lyrics + chords → Clean sheet & transpose',
+    keywords: ['chord sheet maker', 'transpose chords', 'chordpro'],
+  },
+  'timer-pembicara': {
+    title: 'Speaker Timer',
+    description: 'A countdown for speakers: green, yellow and red at the minutes you choose, flashing overtime, full screen, a sound at each change, space to start or pause.',
+    formats: 'Duration → Green/yellow/red lights',
+    keywords: ['speaker timer', 'presentation timer', 'toastmasters timer'],
+  },
+  'pivot-table-di-browser': {
+    title: 'Pivot Table in the Browser',
+    description: 'Open a CSV/Excel file or paste a table, pick rows, columns and values, then sum, count, average, min or max; totals, a chart and Excel export. Nothing is uploaded.',
+    formats: 'CSV/Excel → Pivot & chart',
+    keywords: ['pivot table online', 'csv pivot', 'summarize data'],
+  },
+  'pembuat-grafik-dari-csv': {
+    title: 'Chart Maker from CSV',
+    description: 'Paste data or open a CSV/Excel file, pick the label column and series, and make bar, line, area, pie or donut charts with a title and values; download PNG or SVG.',
+    formats: 'Pasted data → PNG/SVG chart',
+    keywords: ['chart maker', 'csv to chart', 'graph from excel'],
+  },
+  'kalkulator-uang-pertanggungan': {
+    title: 'Life Cover Calculator',
+    description: 'How much life insurance you need: income replacement for the family, debts, education, final expenses and an emergency fund, minus savings and existing cover.',
+    formats: 'Income, debts, dependants → Life cover',
+    keywords: ['life insurance calculator', 'how much life insurance', 'human life value'],
+  },
+  'kalkulator-dana-pendidikan-anak': {
+    title: 'Education Fund Calculator',
+    description: 'Today’s costs from kindergarten to university, the child’s age and education inflation → the cost at entry and the monthly saving each stage needs; Excel.',
+    formats: 'Cost today + inflation → Target & saving',
+    keywords: ['education fund calculator', 'college savings', 'school cost inflation'],
+  },
+  'kalkulator-lot-dan-fee-saham': {
+    title: 'Stock Lot & Fee Calculator (IDX)',
+    description: 'Lots, buy and sell price and broker fees → cost, fees, net profit and return, break-even and target prices on IDX ticks; budget to lots, and the average price of several buys.',
+    formats: 'Lots × price − fees → Net profit',
+    keywords: ['stock profit calculator', 'idx lot calculator', 'average down calculator'],
+  },
+  'kalkulator-tarif-freelance': {
+    title: 'Freelance Rate Calculator',
+    description: 'Your take-home goal, business costs, tax and a buffer spread over the hours you can really bill → hourly and daily rates, and a project price with a revision margin.',
+    formats: 'Income goal & hours → Rate',
+    keywords: ['freelance rate calculator', 'hourly rate', 'project pricing'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
