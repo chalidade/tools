@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Download, Link2, Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Stage, StageButton, useStage } from '@/components/tool/Stage'
+import { PACKAGED } from '@/lib/packaged'
 import { canvasBlob, newCanvas } from '@/lib/image'
 import { downloadBlob } from '@/lib/download'
 import { locale, useT } from '@/lib/i18n'
@@ -44,7 +45,7 @@ function drawImage(name: string, r: ReturnType<typeof remaining>, t: (id: string
   ctx.font = sans(500, 44)
   ctx.fillText(`${pad(r.hours)} : ${pad(r.minutes)} : ${pad(r.seconds)}`, W / 2, 920)
   // A packaged tool (BASE_URL is the site's full address) puts no credit on another site's image.
-  if (!import.meta.env.BASE_URL.startsWith('http')) {
+  if (!PACKAGED) {
     ctx.font = sans(500, 30)
     ctx.fillText('lab.covatom.com', W / 2, H - 90)
   }

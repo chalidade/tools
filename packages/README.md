@@ -1,7 +1,7 @@
 # Paket: tools yang bisa dipasang di situs lain
 
 Setiap folder di sini adalah satu tool yang dikemas sebagai paket npm, supaya
-orang lain bisa memasangnya di website mereka. Semua 192 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
+orang lain bisa memasangnya di website mereka. Semua 200 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
 
 | Paket | Elemen | Status |
 | --- | --- | --- |
@@ -20,8 +20,10 @@ orang lain bisa memasangnya di website mereka. Semua 192 tool di bawah sudah pun
 | [`@chalidade/bmi`](./bmi) | `<bmi-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/bpm-key`](./bpm-key) | `<bpm-key>` | siap terbit (0.1.0) |
 | [`@chalidade/brankas`](./brankas) | `<file-vault>` | siap terbit (0.1.0) |
+| [`@chalidade/buku-resep`](./buku-resep) | `<recipe-book>` | siap terbit (0.1.0) |
 | [`@chalidade/bunga-pinjaman`](./bunga-pinjaman) | `<loan-interest-checker>` | siap terbit (0.1.0) |
 | [`@chalidade/calculator`](./calculator) | `<basic-calculator>` | siap terbit (0.1.0) |
+| [`@chalidade/catatan-keuangan`](./catatan-keuangan) | `<money-diary>` | siap terbit (0.1.0) |
 | [`@chalidade/cek-nik`](./cek-nik) | `<nik-checker>` | siap terbit (0.1.0) |
 | [`@chalidade/cek-perangkat`](./cek-perangkat) | `<device-test>` | siap terbit (0.1.0) |
 | [`@chalidade/change-speed`](./change-speed) | `<change-speed>` | siap terbit (0.1.0) |
@@ -46,6 +48,7 @@ orang lain bisa memasangnya di website mereka. Semua 192 tool di bawah sudah pun
 | [`@chalidade/curl`](./curl) | `<curl-converter>` | siap terbit (0.1.0) |
 | [`@chalidade/cv`](./cv) | `<cv-builder>` | siap terbit (0.1.0) |
 | [`@chalidade/dadu`](./dadu) | `<dice-roller>` | siap terbit (0.1.0) |
+| [`@chalidade/daftar-hadir`](./daftar-hadir) | `<attendance-sheet>` | siap terbit (0.1.0) |
 | [`@chalidade/dana-darurat`](./dana-darurat) | `<emergency-fund-planner>` | siap terbit (0.1.0) |
 | [`@chalidade/date-calculator`](./date-calculator) | `<date-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/denoise`](./denoise) | `<audio-denoise>` | kit saja |
@@ -78,6 +81,7 @@ orang lain bisa memasangnya di website mereka. Semua 192 tool di bawah sudah pun
 | [`@chalidade/image-to-dng`](./image-to-dng) | `<image-to-dng>` | siap terbit (0.1.0) |
 | [`@chalidade/image-to-pdf`](./image-to-pdf) | `<image-to-pdf>` | terbit (0.1.0) |
 | [`@chalidade/image-to-svg`](./image-to-svg) | `<image-to-svg>` | kit saja |
+| [`@chalidade/imsakiyah`](./imsakiyah) | `<ramadan-timetable>` | siap terbit (0.1.0) |
 | [`@chalidade/ipk`](./ipk) | `<gpa-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/jadwal-sholat`](./jadwal-sholat) | `<prayer-times>` | terbit (0.1.0) |
 | [`@chalidade/jam`](./jam) | `<alarm-clock>` | siap terbit (0.1.0) |
@@ -89,6 +93,8 @@ orang lain bisa memasangnya di website mereka. Semua 192 tool di bawah sudah pun
 | [`@chalidade/kalender-cetak`](./kalender-cetak) | `<printable-calendar>` | siap terbit (0.1.0) |
 | [`@chalidade/kalkulator-waris`](./kalkulator-waris) | `<inheritance-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/kartu-memori`](./kartu-memori) | `<memory-card-game>` | siap terbit (0.1.0) |
+| [`@chalidade/kas`](./kas) | `<group-cash-book>` | siap terbit (0.1.0) |
+| [`@chalidade/kebiasaan`](./kebiasaan) | `<habit-tracker>` | siap terbit (0.1.0) |
 | [`@chalidade/kolase`](./kolase) | `<photo-collage>` | siap terbit (0.1.0) |
 | [`@chalidade/kontras-warna`](./kontras-warna) | `<contrast-checker>` | siap terbit (0.1.0) |
 | [`@chalidade/kpr`](./kpr) | `<mortgage-calculator>` | siap terbit (0.1.0) |
@@ -116,6 +122,7 @@ orang lain bisa memasangnya di website mereka. Semua 192 tool di bawah sudah pun
 | [`@chalidade/palet-warna`](./palet-warna) | `<image-color-palette>` | siap terbit (0.1.0) |
 | [`@chalidade/papan-klip`](./papan-klip) | `<snippet-board>` | siap terbit (0.1.0) |
 | [`@chalidade/papan-skor`](./papan-skor) | `<game-scoreboard>` | siap terbit (0.1.0) |
+| [`@chalidade/papan-tugas`](./papan-tugas) | `<task-board>` | siap terbit (0.1.0) |
 | [`@chalidade/pas-foto`](./pas-foto) | `<pas-foto>` | siap terbit (0.1.0) |
 | [`@chalidade/password-generator`](./password-generator) | `<password-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/patungan`](./patungan) | `<bill-splitter>` | siap terbit (0.1.0) |
@@ -185,6 +192,7 @@ orang lain bisa memasangnya di website mereka. Semua 192 tool di bawah sudah pun
 | [`@chalidade/unlock-pdf`](./unlock-pdf) | `<unlock-pdf>` | terbit (0.1.0) |
 | [`@chalidade/upscale-image`](./upscale-image) | `<upscale-image>` | kit saja |
 | [`@chalidade/url-parser`](./url-parser) | `<url-parser>` | siap terbit (0.1.0) |
+| [`@chalidade/utang-piutang`](./utang-piutang) | `<debt-tracker>` | siap terbit (0.1.0) |
 | [`@chalidade/uuid`](./uuid) | `<uuid-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/vocal-remover`](./vocal-remover) | `<vocal-remover>` | kit saja |
 | [`@chalidade/watermark-foto`](./watermark-foto) | `<photo-watermark>` | siap terbit (0.1.0) |

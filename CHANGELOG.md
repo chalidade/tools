@@ -3,6 +3,12 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-24 — Paket batch 16: catatan dan keuangan
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Catatan Keuangan, Utang Piutang, Kas & Arisan, Daftar Hadir, Kebiasaan & Target Khatam, Buku Resep, Imsakiyah, Papan Tugas. Di paket, Catatan Keuangan hanya melampirkan foto nota; membaca isinya otomatis tetap khusus di situs.
+- Perbaikan: ekspor Excel Utang Piutang dalam bahasa Inggris tidak lagi gagal, dua papan bernama sama di Papan Tugas bisa diekspor, satuan resep ditampilkan seperti yang ditulis (tbsp, sendok makan), kategori awal Catatan Keuangan ikut bahasa Inggris, dan perkiraan khatam muncul walau bacaan dicatat sebelum rencana dimulai.
+- Perbaikan paket: mencetak dari Kalender, menyeret kartu di Papan Tugas, dan menggeser jari di Piano dan Gitar kini jalan saat tool dipasang di situs lain.
+
 ## 2026-12-24 — Paket batch 15: waktu dan produktivitas
 
 - Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Jam & Alarm, Stopwatch & Timer, Pomodoro, Hitung Mundur, To-Do List, Acak, Papan Klip, Timer Latihan & Repetisi.
