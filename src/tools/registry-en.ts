@@ -2708,6 +2708,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Income goal & hours → Rate',
     keywords: ['freelance rate calculator', 'hourly rate', 'project pricing'],
   },
+  'time-tracker-per-klien': {
+    title: 'Time Tracker per Client',
+    description: 'A start/stop timer per client and project that keeps running when the page is closed, manual entries, hours and amount per client for a date range, invoice text, and Excel.',
+    formats: 'Timer per client → Hours & billing',
+    keywords: ['time tracker', 'freelance timesheet', 'billable hours'],
+  },
+  'hitung-pecahan-uang': {
+    title: 'Cash Count by Denomination',
+    description: 'Enter the count of each rupiah note and coin → subtotals, total and the amount in words, with a printable slip; or break an amount into the fewest notes, skipping any you lack.',
+    formats: 'Count per note → Total & words',
+    keywords: ['cash count', 'denomination calculator', 'till count'],
+  },
+  'simulasi-deposito': {
+    title: 'Time Deposit Calculator',
+    description: 'Amount, yearly rate and tenor → gross interest counted daily, 20% tax (exempt up to Rp7.5 million), net interest, and automatic roll-over over several periods with the final balance.',
+    formats: 'Amount × rate × tenor → Net interest',
+    keywords: ['time deposit calculator', 'deposit interest', 'certificate of deposit'],
+  },
+  'surat-pengantar-rt-rw': {
+    title: 'RT/RW Cover Letters',
+    description: 'Make a general cover letter, proof of address, business statement or low-income statement from the RT/RW, with automatic letter numbers; print/PDF or Word.',
+    formats: 'Resident details → RT/RW letter',
+    keywords: ['rt rw letter', 'proof of address letter', 'neighbourhood letter indonesia'],
+  },
+  'data-warga-per-kk': {
+    title: 'Residents by Family Card',
+    description: 'Keep residents by family card: NIK, sex, birth date, relation and work; totals of households, people, men/women and age groups, duplicate NIK check, Excel and backup.',
+    formats: 'Per family → Resident summary & Excel',
+    keywords: ['resident register', 'household census', 'family card list'],
+  },
+  'buku-tamu-digital': {
+    title: 'Digital Visitor Log',
+    description: 'Log visitors in and out: name, company, who they meet, purpose, and an optional small camera photo; list by date, who is still inside, print and Excel.',
+    formats: 'Visitors in/out → Visitor log',
+    keywords: ['visitor log', 'guest book', 'sign in sheet'],
+  },
+  'patroli-qr': {
+    title: 'QR Guard Patrol',
+    description: 'Set patrol points and print QR codes to stick up, then scan them with a phone on rounds: time and guard logged, round progress, manual entries, history by date and Excel.',
+    formats: 'QR points + scan → Patrol report',
+    keywords: ['guard tour', 'qr patrol', 'security checkpoint'],
+  },
+  'jadwal-imam-dan-khatib': {
+    title: 'Imam & Khatib Roster',
+    description: 'Friday khatib, imam and muadhin turns for several weeks, or imams for the five daily prayers, from your lists of names; swap any cell, print, Excel and WhatsApp text.',
+    formats: 'Lists of names → Duty roster',
+    keywords: ['khatib roster', 'imam schedule', 'mosque duty roster'],
+  },
+  'laporan-kas-masjid-mingguan': {
+    title: 'Weekly Mosque Cash Report',
+    description: 'Opening balance, this week’s income and spending → closing balance, a 1080×1350 PNG poster for WhatsApp groups, a printable sheet and read-out text; the balance carries to next week.',
+    formats: 'Income & spending → Report poster',
+    keywords: ['mosque cash report', 'mosque finance report', 'weekly donation report'],
+  },
+  'jam-masjid-digital': {
+    title: 'Digital Mosque Clock',
+    description: 'A mosque wall clock for a TV or tablet: big clock, Gregorian and Hijri dates, today’s prayer times, countdown to the next, iqamah, a prayer screen and running text. Works offline.',
+    formats: 'City → Prayer display & iqamah',
+    keywords: ['mosque clock', 'prayer time display', 'iqamah countdown'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
