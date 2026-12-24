@@ -2768,6 +2768,54 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'City → Prayer display & iqamah',
     keywords: ['mosque clock', 'prayer time display', 'iqamah countdown'],
   },
+  'simpan-pinjam-koperasi': {
+    title: 'Cooperative Savings & Loans',
+    description: 'Members, principal, compulsory and voluntary savings, withdrawals, and flat, declining or annuity loans with an instalment schedule you tick off as paid; balances, cash summary, Excel and backup.',
+    formats: 'Savings & loans → Cooperative books',
+    keywords: ['cooperative savings and loans', 'credit union ledger', 'loan instalments'],
+  },
+  'hitung-shu': {
+    title: 'Cooperative Surplus (SHU) Split',
+    description: 'Split the year’s surplus into reserve, capital service, business service and other funds per your bylaws, then share the members’ parts by each member’s savings and transactions; print and Excel.',
+    formats: 'Surplus + savings + trade → Member share',
+    keywords: ['cooperative dividend calculator', 'patronage refund', 'surplus sharing'],
+  },
+  'timer-interval-hiit-dan-tabata': {
+    title: 'HIIT & Tabata Interval Timer',
+    description: 'Work and rest times, rounds and sets with a sound at each change and a countdown on the last three seconds; Tabata, HIIT, EMOM and boxing presets, full screen in colour.',
+    formats: 'Work/rest × rounds → Beeping timer',
+    keywords: ['tabata timer', 'hiit timer', 'interval timer'],
+  },
+  'kalkulator-pace-lari': {
+    title: 'Running Pace Calculator',
+    description: 'Any two of distance, time and pace give the third, plus km/h for the treadmill, splits per km or mile, and predicted 5K, 10K, half and full marathon times.',
+    formats: 'Distance & time → Pace & predictions',
+    keywords: ['running pace calculator', 'marathon time predictor', 'pace per km'],
+  },
+  'bagan-turnamen': {
+    title: 'Tournament Bracket',
+    description: 'A seeded single-elimination bracket with byes, tap the winner to advance; or a round robin with fixtures per matchday, scores and an automatic table; random draw and print.',
+    formats: 'Entrants → Bracket & standings',
+    keywords: ['tournament bracket maker', 'round robin generator', 'league table'],
+  },
+  'sensitivitas-mouse-antar-game': {
+    title: 'Mouse Sensitivity Converter',
+    description: 'Convert sensitivity between games (CS2, Valorant, Apex, Overwatch 2, Call of Duty and more) for the same turn, plus cm/360°, eDPI, and a new sens after a DPI change.',
+    formats: 'Sens + DPI → Sens in another game',
+    keywords: ['sensitivity converter', 'valorant to cs2 sens', 'cm per 360'],
+  },
+  'menu-mingguan-keluarga': {
+    title: 'Weekly Family Menu',
+    description: 'Pick breakfast, lunch and dinner for each day or fill at random, set how many eat, and get a shopping list that adds up every ingredient; add your own dishes, print and copy.',
+    formats: '7-day menu → Shopping list',
+    keywords: ['weekly meal planner', 'family menu planner', 'shopping list generator'],
+  },
+  'jadwal-menyusui-dan-tidur-bayi': {
+    title: 'Baby Feeding & Sleep Log',
+    description: 'Breastfeeding timer per side, bottle feeds in ml, sleep with a timer, and wet/dirty nappies; today’s totals, time since the last feed, the next side, daily history and Excel.',
+    formats: 'Feeds, sleep, nappies → Daily log',
+    keywords: ['baby tracker', 'breastfeeding log', 'baby sleep log'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.

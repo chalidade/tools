@@ -1923,16 +1923,16 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Laporan Kas Masjid Mingguan** (`#/laporan-kas-masjid-mingguan`): Pemasukan/pengeluaran → poster laporan Jumat. _Untuk: Pengurus masjid & DKM._
 - [x] **Jam Masjid Digital** (`#/jam-masjid-digital`): Layar TV jadwal sholat + iqamah countdown. _Untuk: Pengurus masjid & DKM._
 
-## Profesi 016 · Fase 1 · Pemerintahan & Sosial / Rumah Tangga: Pengurus koperasi & arisan, Pelatih olahraga & personal trainer, Atlet & pemain e-sport +1
+## Profesi 016 · 2026-12-25 · Fase 1 · Pemerintahan & Sosial / Rumah Tangga: Pengurus koperasi & arisan, Pelatih olahraga & personal trainer, Atlet & pemain e-sport +1
 
-- [ ] **Simpan Pinjam Koperasi** (`#/simpan-pinjam-koperasi`): Simpanan pokok/wajib, pinjaman, angsuran. _Untuk: Pengurus koperasi & arisan._
-- [ ] **Hitung SHU** (`#/hitung-shu`): Jasa modal & jasa usaha per anggota. _Untuk: Pengurus koperasi & arisan._
-- [ ] **Timer Interval HIIT & Tabata** (`#/timer-interval-hiit-dan-tabata`): Kerja/istirahat, ronde, suara. _Untuk: Pelatih olahraga & personal trainer._
-- [ ] **Kalkulator Pace Lari** (`#/kalkulator-pace-lari`): Jarak & waktu → pace, prediksi waktu. _Untuk: Pelatih olahraga & personal trainer._
-- [ ] **Bagan Turnamen** (`#/bagan-turnamen`): Sistem gugur & setengah kompetisi. _Untuk: Pelatih olahraga & personal trainer._
-- [ ] **Sensitivitas Mouse Antar Game** (`#/sensitivitas-mouse-antar-game`): Konversi sens & eDPI. _Untuk: Atlet & pemain e-sport._
-- [ ] **Menu Mingguan Keluarga** (`#/menu-mingguan-keluarga`): Rencana menu + daftar belanja otomatis. _Untuk: ART, pengasuh & ibu rumah tangga._
-- [ ] **Jadwal Menyusui & Tidur Bayi** (`#/jadwal-menyusui-dan-tidur-bayi`): Catat sisi, durasi, popok. _Untuk: ART, pengasuh & ibu rumah tangga._
+- [x] **Simpan Pinjam Koperasi** (`#/simpan-pinjam-koperasi`): Simpanan pokok/wajib, pinjaman, angsuran. _Untuk: Pengurus koperasi & arisan._
+- [x] **Hitung SHU** (`#/hitung-shu`): Jasa modal & jasa usaha per anggota. _Untuk: Pengurus koperasi & arisan._
+- [x] **Timer Interval HIIT & Tabata** (`#/timer-interval-hiit-dan-tabata`): Kerja/istirahat, ronde, suara. _Untuk: Pelatih olahraga & personal trainer._
+- [x] **Kalkulator Pace Lari** (`#/kalkulator-pace-lari`): Jarak & waktu → pace, prediksi waktu. _Untuk: Pelatih olahraga & personal trainer._
+- [x] **Bagan Turnamen** (`#/bagan-turnamen`): Sistem gugur & setengah kompetisi. _Untuk: Pelatih olahraga & personal trainer._
+- [x] **Sensitivitas Mouse Antar Game** (`#/sensitivitas-mouse-antar-game`): Konversi sens & eDPI. _Untuk: Atlet & pemain e-sport._
+- [x] **Menu Mingguan Keluarga** (`#/menu-mingguan-keluarga`): Rencana menu + daftar belanja otomatis. _Untuk: ART, pengasuh & ibu rumah tangga._
+- [x] **Jadwal Menyusui & Tidur Bayi** (`#/jadwal-menyusui-dan-tidur-bayi`): Catat sisi, durasi, popok. _Untuk: ART, pengasuh & ibu rumah tangga._
 
 ## Profesi 017 · Fase 2 · Konstruksi & Teknik: Tukang bangunan & mandor
 
