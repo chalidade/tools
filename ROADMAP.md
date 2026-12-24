@@ -1934,18 +1934,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Menu Mingguan Keluarga** (`#/menu-mingguan-keluarga`): Rencana menu + daftar belanja otomatis. _Untuk: ART, pengasuh & ibu rumah tangga._
 - [x] **Jadwal Menyusui & Tidur Bayi** (`#/jadwal-menyusui-dan-tidur-bayi`): Catat sisi, durasi, popok. _Untuk: ART, pengasuh & ibu rumah tangga._
 
-## Profesi 017 · Fase 2 · Konstruksi & Teknik: Tukang bangunan & mandor
+## Profesi 017 · 2026-12-25 · Fase 2 · Konstruksi & Teknik: Tukang bangunan & mandor
 
-- [ ] **Kalkulator Tangga** (`#/kalkulator-tangga`): Tinggi lantai → jumlah anak tangga, optrede/antrede (2R+G). _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Atap & Genteng** (`#/kalkulator-atap-dan-genteng`): Sudut atap → panjang kaso, luas atap, jumlah genteng per jenis. _Untuk: Tukang bangunan & mandor._
-- [ ] **Galian & Urugan** (`#/galian-dan-urugan`): Volume tanah galian/urugan dan jumlah rit truk. _Untuk: Tukang bangunan & mandor._
-- [ ] **Laporan Harian Proyek** (`#/laporan-harian-proyek`): Foto progres + cuaca + tenaga kerja → PDF harian. _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Pondasi** (`#/kalkulator-pondasi`): Pondasi batu kali/footplat → volume batu, semen, pasir. _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Plafon** (`#/kalkulator-plafon`): Luas plafon → gypsum/PVC, rangka hollow, sekrup. _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Pagar & Teralis** (`#/kalkulator-pagar-dan-teralis`): Panjang pagar → besi hollow, cat, ongkos. _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Paving & Batako** (`#/kalkulator-paving-dan-batako`): Luas → jumlah paving per jenis, pasir alas. _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Rangka Baja Ringan** (`#/kalkulator-rangka-baja-ringan`): Luas atap → batang kanal C, reng, sekrup. _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Kusen & Pintu** (`#/kalkulator-kusen-dan-pintu`): Jumlah bukaan → kayu/aluminium, kaca, engsel. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Tangga** (`#/kalkulator-tangga`): Tinggi lantai → jumlah anak tangga, optrede/antrede (2R+G). _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Atap & Genteng** (`#/kalkulator-atap-dan-genteng`): Sudut atap → panjang kaso, luas atap, jumlah genteng per jenis. _Untuk: Tukang bangunan & mandor._
+- [x] **Galian & Urugan** (`#/galian-dan-urugan`): Volume tanah galian/urugan dan jumlah rit truk. _Untuk: Tukang bangunan & mandor._
+- [x] **Laporan Harian Proyek** (`#/laporan-harian-proyek`): Foto progres + cuaca + tenaga kerja → PDF harian. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Pondasi** (`#/kalkulator-pondasi`): Pondasi batu kali/footplat → volume batu, semen, pasir. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Plafon** (`#/kalkulator-plafon`): Luas plafon → gypsum/PVC, rangka hollow, sekrup. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Pagar & Teralis** (`#/kalkulator-pagar-dan-teralis`): Panjang pagar → besi hollow, cat, ongkos. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Paving & Batako** (`#/kalkulator-paving-dan-batako`): Luas → jumlah paving per jenis, pasir alas. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Rangka Baja Ringan** (`#/kalkulator-rangka-baja-ringan`): Luas atap → batang kanal C, reng, sekrup. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Kusen & Pintu** (`#/kalkulator-kusen-dan-pintu`): Jumlah bukaan → kayu/aluminium, kaca, engsel. _Untuk: Tukang bangunan & mandor._
 
 ## Profesi 018 · Fase 2 · Konstruksi & Teknik: Tukang bangunan & mandor, Arsitek & drafter
 

@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-25 — Profesi 017: tukang bangunan & mandor
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 428 tool):
+
+- **Kalkulator Tangga** — tinggi lantai → jumlah anak tangga, optrede/antrede (2R + G), kemiringan, bordes, gambar samping, volume beton.
+- **Kalkulator Atap & Genteng** — pelana/limasan/sandar: tinggi kuda-kuda, panjang kaso, luas atap miring, genteng per jenis, bubungan, kaso, reng, lisplang.
+- **Galian & Urugan** — volume parit trapesium dan lubang, faktor mengembang atau pemadatan, jumlah rit dan biaya angkut.
+- **Laporan Harian Proyek** — cuaca, tenaga kerja, bahan masuk, pekerjaan, kendala dan foto → laporan cetak/PDF bertanda tangan.
+- **Kalkulator Pondasi** — batu kali dengan koefisien SNI 2836:2008 atau footplat dengan pedestal → batu, semen, pasir, kerikil.
+- **Kalkulator Plafon** — gypsum/GRC/PVC, rangka hollow, penggantung, sekrup, list dan kompon.
+- **Kalkulator Pagar & Teralis** — profil hollow per bagian, batang 6 m, berat besi, cat dan perkiraan biaya.
+- **Kalkulator Paving & Batako** — paving per jenis, pasir alas, kanstin; dinding batako/roster dengan perkiraan adukan.
+- **Kalkulator Rangka Baja Ringan** — kuda-kuda, kanal C, reng, sekrup, angkur dan perkiraan harga.
+- **Kalkulator Kusen & Pintu** — panjang/volume kusen kayu atau batang aluminium, kaca, engsel, kunci, hak angin, grendel.
+
 ## 2026-12-25 — Profesi 016: koperasi, olahraga, e-sport & rumah tangga
 
 Delapan tool baru dari roadmap "Tool per profesi" (total 418 tool):
