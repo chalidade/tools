@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-26 — Profesi 020: teknisi listrik & teknisi AC
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 458 tool):
+
+- **RAB Instalasi Listrik** — titik lampu, sakelar, stop kontak, AC → kabel NYM, pipa, dus, MCB dan box, grounding, jasa per titik; cetak atau Excel.
+- **Kalkulator Panel Surya** — beban harian → jumlah panel, kWp, baterai Ah, MPPT, inverter, luas atap, produksi, biaya dan balik modal.
+- **Kalkulator Genset & UPS** — daya jalan dan lonjakan start motor → kVA genset, BBM per jam, VA UPS, lama backup aki.
+- **Kalkulator Kapasitor (cos φ)** — kVAR, µF per fasa, bank bertahap, arus sebelum-sesudah, hemat denda kVARh.
+- **Kalkulator Grounding** — resistivitas tanah, batang arde → tahanan, jumlah batang untuk target ohm, tabel per jumlah batang.
+- **Hitung Lilitan Trafo** — VA dan tegangan (bisa CT) → lilit per volt, lilitan primer/sekunder, diameter kawat email.
+- **Kode Warna Kabel** — PUIL 2011/IEC, PUIL lama, NEC, DC, peta warna lama ke baru, jenis kabel NYA/NYM/NYY/NYAF/NYMHY/BC.
+- **Nota Servis AC** — pekerjaan dengan harga cepat → nota 58/80 mm, garansi, jadwal cuci berikutnya, kirim WhatsApp.
+- **Pengingat Servis Pelanggan** — jatuh tempo berurutan, yang terlewat, pengingat WhatsApp, ekspor CSV dan kalender .ics.
+- **Kalkulator Pipa AC** — ukuran dan panjang pipa, tambahan freon per gram, kabel, selang, oil trap, batas umum, biaya.
+
 ## 2026-12-25 — Profesi 019: arsitek & insinyur sipil
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 448 tool):

@@ -1973,18 +1973,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Logbook Lapangan Surveyor** (`#/logbook-lapangan-surveyor`): Catatan titik, foto, koordinat, ekspor CSV/KML. _Untuk: Insinyur sipil & surveyor._
 - [x] **Kalkulator Aspal & Jalan** (`#/kalkulator-aspal-dan-jalan`): Panjang × lebar × tebal → tonase aspal. _Untuk: Insinyur sipil & surveyor._
 
-## Profesi 020 · Fase 2 · Konstruksi & Teknik: Teknisi listrik, Teknisi AC & kulkas
+## Profesi 020 · 2026-12-26 · Fase 2 · Konstruksi & Teknik: Teknisi listrik, Teknisi AC & kulkas
 
-- [ ] **RAB Instalasi Listrik** (`#/rab-instalasi-listrik`): Titik lampu, stop kontak, panel → bahan & jasa. _Untuk: Teknisi listrik._
-- [ ] **Kalkulator Panel Surya** (`#/kalkulator-panel-surya`): Beban harian → kapasitas panel, baterai, inverter. _Untuk: Teknisi listrik._
-- [ ] **Kalkulator Genset & UPS** (`#/kalkulator-genset-dan-ups`): Beban → kapasitas genset/UPS dan lama backup. _Untuk: Teknisi listrik._
-- [ ] **Kalkulator Kapasitor** (`#/kalkulator-kapasitor`): Perbaikan cos φ → nilai kVAR yang dibutuhkan. _Untuk: Teknisi listrik._
-- [ ] **Kalkulator Grounding** (`#/kalkulator-grounding`): Resistivitas tanah → panjang/jumlah batang arde. _Untuk: Teknisi listrik._
-- [ ] **Hitung Lilitan Trafo** (`#/hitung-lilitan-trafo`): Tegangan primer/sekunder → jumlah lilitan dan kawat. _Untuk: Teknisi listrik._
-- [ ] **Kode Warna Kabel** (`#/kode-warna-kabel`): Standar warna kabel PUIL/IEC untuk fasa, netral, arde. _Untuk: Teknisi listrik._
-- [ ] **Nota Servis AC** (`#/nota-servis-ac`): Cuci, isi freon, bongkar pasang → nota & garansi. _Untuk: Teknisi AC & kulkas._
-- [ ] **Pengingat Servis Pelanggan** (`#/pengingat-servis-pelanggan`): Daftar pelanggan dan jadwal cuci AC berikutnya. _Untuk: Teknisi AC & kulkas._
-- [ ] **Kalkulator Pipa AC** (`#/kalkulator-pipa-ac`): Jarak indoor-outdoor → panjang pipa, tambahan freon. _Untuk: Teknisi AC & kulkas._
+- [x] **RAB Instalasi Listrik** (`#/rab-instalasi-listrik`): Titik lampu, stop kontak, panel → bahan & jasa. _Untuk: Teknisi listrik._
+- [x] **Kalkulator Panel Surya** (`#/kalkulator-panel-surya`): Beban harian → kapasitas panel, baterai, inverter. _Untuk: Teknisi listrik._
+- [x] **Kalkulator Genset & UPS** (`#/kalkulator-genset-dan-ups`): Beban → kapasitas genset/UPS dan lama backup. _Untuk: Teknisi listrik._
+- [x] **Kalkulator Kapasitor** (`#/kalkulator-kapasitor`): Perbaikan cos φ → nilai kVAR yang dibutuhkan. _Untuk: Teknisi listrik._
+- [x] **Kalkulator Grounding** (`#/kalkulator-grounding`): Resistivitas tanah → panjang/jumlah batang arde. _Untuk: Teknisi listrik._
+- [x] **Hitung Lilitan Trafo** (`#/hitung-lilitan-trafo`): Tegangan primer/sekunder → jumlah lilitan dan kawat. _Untuk: Teknisi listrik._
+- [x] **Kode Warna Kabel** (`#/kode-warna-kabel`): Standar warna kabel PUIL/IEC untuk fasa, netral, arde. _Untuk: Teknisi listrik._
+- [x] **Nota Servis AC** (`#/nota-servis-ac`): Cuci, isi freon, bongkar pasang → nota & garansi. _Untuk: Teknisi AC & kulkas._
+- [x] **Pengingat Servis Pelanggan** (`#/pengingat-servis-pelanggan`): Daftar pelanggan dan jadwal cuci AC berikutnya. _Untuk: Teknisi AC & kulkas._
+- [x] **Kalkulator Pipa AC** (`#/kalkulator-pipa-ac`): Jarak indoor-outdoor → panjang pipa, tambahan freon. _Untuk: Teknisi AC & kulkas._
 
 ## Profesi 021 · Fase 2 · Konstruksi & Teknik: Teknisi AC & kulkas, Tukang las & bengkel bubut, Tukang kayu & furnitur +1
 
