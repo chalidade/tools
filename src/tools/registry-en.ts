@@ -2816,6 +2816,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Feeds, sleep, nappies → Daily log',
     keywords: ['baby tracker', 'breastfeeding log', 'baby sleep log'],
   },
+  'kalkulator-tangga': {
+    title: 'Stair Calculator',
+    description: 'Floor-to-floor height → number of steps, riser height and tread depth by the 2R + G rule, run length, slope, landing, a side drawing and the concrete volume.',
+    formats: 'Floor height → Risers & treads',
+    keywords: ['stair calculator', 'riser and tread', 'stair rise run'],
+  },
+  'kalkulator-atap-dan-genteng': {
+    title: 'Roof & Tile Calculator',
+    description: 'Building size, overhang and pitch for gable, hip or lean-to roofs → ridge height, rafter length, sloped roof area, tiles per type, ridge tiles, rafters, battens and fascia.',
+    formats: 'Pitch & size → Roof area & tiles',
+    keywords: ['roof tile calculator', 'roof area calculator', 'rafter length'],
+  },
+  'galian-dan-urugan': {
+    title: 'Excavation & Fill Calculator',
+    description: 'Volumes of trapezoid trenches, pits and areas, times the soil swell or fill compaction factor, then the number of truck loads and haulage cost.',
+    formats: 'Dig size → m³ & truck loads',
+    keywords: ['excavation calculator', 'soil swell factor', 'truck loads of dirt'],
+  },
+  'laporan-harian-proyek': {
+    title: 'Daily Site Report',
+    description: 'Project details, morning/midday/afternoon weather, workforce by trade, deliveries, work done, problems, progress and captioned photos → a printable report or PDF with signature boxes.',
+    formats: 'Weather, crew, photos → PDF report',
+    keywords: ['daily site report', 'construction daily log', 'foreman report'],
+  },
+  'kalkulator-pondasi': {
+    title: 'Foundation Calculator',
+    description: 'Rubble-stone strip footings with a dry-stone base and sand bed by SNI coefficients (stone, cement, sand per mix), or pad footings with pedestals → concrete, cement, sand and gravel.',
+    formats: 'Footing size → Stone, cement, sand',
+    keywords: ['foundation calculator', 'strip footing materials', 'pad footing concrete'],
+  },
+  'kalkulator-plafon': {
+    title: 'Ceiling Calculator',
+    description: 'Room size → gypsum/GRC sheets or PVC planks, hollow-section frame, hangers, screws, cornice and joint compound.',
+    formats: 'Ceiling area → Boards, frame, screws',
+    keywords: ['ceiling calculator', 'drywall ceiling materials', 'pvc ceiling'],
+  },
+  'kalkulator-pagar-dan-teralis': {
+    title: 'Fence & Window Grille Calculator',
+    description: 'Fence length and height or window size and count → metres of each hollow section, 6 m lengths, steel weight, paint and primer, and a rough cost from the price per kg and welding rate.',
+    formats: 'Fence size → Hollow steel & cost',
+    keywords: ['steel fence calculator', 'window grille', 'hollow section weight'],
+  },
+  'kalkulator-paving-dan-batako': {
+    title: 'Paver & Block Calculator',
+    description: 'Yard area → pavers by shape (rectangle, zigzag, hexagon, bishop’s hat, grass block), bedding sand and kerbs; or a concrete-block or breeze-block wall with estimated cement and sand.',
+    formats: 'Area → Pavers, sand, kerbs',
+    keywords: ['paver calculator', 'paving blocks per m2', 'concrete block wall'],
+  },
+  'kalkulator-rangka-baja-ringan': {
+    title: 'Light Steel Truss Calculator',
+    description: 'Building size, pitch and truss spacing → number of trusses, C-channel lengths, battens for the roof cover, screws, anchors and a material price estimate.',
+    formats: 'Roof → C-channel, battens, screws',
+    keywords: ['light steel truss calculator', 'steel roof truss', 'c channel roof'],
+  },
+  'kalkulator-kusen-dan-pintu': {
+    title: 'Door & Window Frame Calculator',
+    description: 'A list of doors, windows and fanlights with size, leaves and count → timber frame length and volume (or aluminium lengths), glass area, hinges, locks, stays and bolts.',
+    formats: 'Openings → Frames, glass, hinges',
+    keywords: ['door frame calculator', 'window frame materials', 'hinges per door'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
