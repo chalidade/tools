@@ -2936,6 +2936,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Area per floor → Total for approval',
     keywords: ['floor area calculator', 'gross floor area', 'terrace 50 percent'],
   },
+  'estimasi-biaya-per-m': {
+    title: 'Building Cost per m² Estimate',
+    description: 'Building type, region, storeys and floor area → a cost range per m² and in total, the midpoint, design fee and the split by work group; prices can be replaced with your own.',
+    formats: 'Type & area → Cost range',
+    keywords: ['building cost per m2', 'construction cost estimate', 'house build cost'],
+  },
+  'template-presentasi-desain': {
+    title: 'Design Presentation Template',
+    description: 'Moodboards, plans, elevations, sections and renders with titles and captions → an A4 landscape client presentation PDF with a cover, one or two pictures a page, dark or light theme.',
+    formats: 'Pictures & captions → Presentation PDF',
+    keywords: ['architecture presentation', 'client presentation pdf', 'design board pdf'],
+  },
+  'hitung-poligon-dan-luas-koordinat': {
+    title: 'Polygon Area from Coordinates',
+    description: 'Plot corner coordinates (X/Y metres or GPS latitude/longitude) → area in m², ha and are, perimeter, each side length and bearing, interior angles, a scale drawing, Excel and SVG.',
+    formats: 'Coordinates → Area, perimeter, drawing',
+    keywords: ['area from coordinates', 'land area from gps', 'shoelace formula'],
+  },
+  'kalkulator-kemiringan-dan-elevasi': {
+    title: 'Slope & Elevation Calculator',
+    description: 'Two elevations and a distance, or a slope in %, degrees or 1:n → every slope form, height difference, sloped length, a station elevation table, and checks for ramps, drains and roads.',
+    formats: 'Rise & run → %, °, stations',
+    keywords: ['slope calculator', 'percent to degrees', 'grade elevation'],
+  },
+  'kalkulator-volume-cut-dan-fill': {
+    title: 'Cut & Fill Volume Calculator',
+    description: 'A grid of existing levels, grid spacing and a design level (flat or sloped) → cut, fill, surplus or shortfall, truck loads, balance level and a cut/fill map.',
+    formats: 'Level grid → Cut & fill volumes',
+    keywords: ['cut and fill calculator', 'earthwork volume', 'grid method'],
+  },
+  'kalkulator-balok-sederhana': {
+    title: 'Simple Beam Calculator',
+    description: 'Span, point and uniform loads, material and section → reactions, shear, moment and deflection diagrams, max moment, bending stress and L/240, L/360 checks (for learning).',
+    formats: 'Loads & span → Moment & deflection',
+    keywords: ['beam calculator', 'bending moment diagram', 'beam deflection'],
+  },
+  'hitung-debit-saluran': {
+    title: 'Channel Flow (Manning)',
+    description: 'Channel shape and size (rectangle, trapezoid, triangle, pipe), water depth, roughness n and slope → flow area, hydraulic radius, velocity, discharge, Froude, velocity check and the depth for a design flow.',
+    formats: 'Size & slope → Manning flow',
+    keywords: ['manning equation', 'channel flow calculator', 'drain capacity'],
+  },
+  'kalkulator-kuat-tekan-beton': {
+    title: 'Concrete Compressive Strength',
+    description: 'Failure loads of cylinder or cube specimens and their age → strength in MPa, 28-day fc′ equivalent, mean, standard deviation, characteristic strength and acceptance check, plus a K ⇄ fc′ converter.',
+    formats: 'Test results → fc′ & acceptance',
+    keywords: ['concrete compressive strength', 'cube to cylinder', 'concrete test acceptance'],
+  },
+  'logbook-lapangan-surveyor': {
+    title: 'Surveyor Field Logbook',
+    description: 'Field points with name, code, phone GPS coordinates and accuracy, elevation, note and photo → a list kept on the device, exported to CSV or KML for Google Earth and QGIS.',
+    formats: 'Points & photos → CSV / KML',
+    keywords: ['survey field book', 'gps point logger', 'export kml'],
+  },
+  'kalkulator-aspal-dan-jalan': {
+    title: 'Asphalt & Road Calculator',
+    description: 'Road length and width with AC-WC, AC-BC, AC-Base and class A aggregate layers → tonnes per layer, truck loads, prime and tack coat litres and a cost per m² estimate.',
+    formats: 'Length × width × depth → Asphalt tonnes',
+    keywords: ['asphalt tonnage calculator', 'hot mix asphalt', 'prime coat tack coat'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.

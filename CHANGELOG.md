@@ -3,6 +3,23 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-25 — Profesi 019: arsitek & insinyur sipil
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 448 tool):
+
+- **Estimasi Biaya Bangun per m²** — tipe bangunan, wilayah, lantai, luas → kisaran biaya, nilai tengah, jasa desain, pembagian per kelompok pekerjaan; harga bisa diganti.
+- **Template Presentasi Desain** — moodboard, denah, render dengan judul dan keterangan → PDF presentasi klien A4 landscape dengan sampul, tema gelap/terang.
+- **Hitung Poligon & Luas Koordinat** — X/Y meter atau lintang/bujur GPS → luas, keliling, jarak, azimut, sudut dalam, gambar berskala, Excel/SVG.
+- **Kalkulator Kemiringan & Elevasi** — %, derajat, 1:n, beda tinggi, tabel elevasi patok, cek batas ramp, saluran dan jalan.
+- **Kalkulator Volume Cut & Fill** — grid elevasi vs rencana datar/miring → galian, timbunan, sisa tanah, rit truk, elevasi seimbang, peta.
+- **Kalkulator Balok Sederhana** — beban terpusat/merata → reaksi, diagram lintang, momen, lendutan, tegangan lentur, cek L/240 dan L/360 (edukasi).
+- **Hitung Debit Saluran** — Manning untuk persegi, trapesium, segitiga, pipa → kecepatan, debit, Froude, tinggi air untuk debit rencana.
+- **Kalkulator Kuat Tekan Beton** — silinder/kubus, koreksi umur → fc′ 28 hari, simpangan baku, karakteristik, penerimaan SNI 2847, konversi K ⇄ fc′.
+- **Logbook Lapangan Surveyor** — titik dengan GPS ponsel, akurasi, elevasi, catatan, foto → ekspor CSV dan KML.
+- **Kalkulator Aspal & Jalan** — AC-WC, AC-BC, AC-Base, agregat kelas A → tonase, rit truk, prime/tack coat, biaya per m².
+
+`dec()` baru di `Form.tsx` membaca angka ukur seperti 0,013 atau 100,125 apa adanya (`num()` membaca tiga digit sebagai ribuan).
+
 ## 2026-12-25 — Profesi 018: kontraktor & arsitek
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 438 tool):
