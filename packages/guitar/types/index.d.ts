@@ -17,6 +17,8 @@ export declare function renderString(rate: number, freq: number, tone: Tone, out
 export declare class GuitarSynth {
   constructor()
   readonly ctx: AudioContext
+  /** The output gain; connect it elsewhere to record or mix. */
+  readonly master: GainNode
   /** Master gain, default 0.8. */
   set volume(v: number)
   /** Swaps the tone stage, also while notes ring. */

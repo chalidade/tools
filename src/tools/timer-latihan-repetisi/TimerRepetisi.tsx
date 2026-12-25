@@ -3,25 +3,11 @@ import { Pause, Play, RotateCcw } from 'lucide-react'
 import { Field, Note, num } from '@/components/tool/Form'
 import { unlockAudio, useWakeLock } from '@/lib/alarm'
 import { useT } from '@/lib/i18n'
+import { plan, totalSeconds, type Phase } from './plan'
 
 // Exercise timer: sets × reps, each rep = hold seconds (+ relax), rest
 // between sets; spoken-free beeps (Web Audio) for each rep and a longer tone
 // for rests. Time from performance.now(), not interval ticks.
-
-type Phase = { kind: 'ready' | 'hold' | 'relax' | 'rest' | 'done'; set: number; rep: number; len: number }
-
-function plan(sets: number, reps: number, hold: number, relax: number, rest: number): Phase[] {
-  const out: Phase[] = [{ kind: 'ready', set: 1, rep: 0, len: 5 }]
-  for (let s = 1; s <= sets; s++) {
-    for (let r = 1; r <= reps; r++) {
-      out.push({ kind: 'hold', set: s, rep: r, len: hold })
-      if (relax > 0 && r < reps) out.push({ kind: 'relax', set: s, rep: r, len: relax })
-    }
-    if (s < sets && rest > 0) out.push({ kind: 'rest', set: s, rep: reps, len: rest })
-  }
-  out.push({ kind: 'done', set: sets, rep: reps, len: 0 })
-  return out
-}
 
 let ctx: AudioContext | null = null
 function beep(freq: number, ms: number) {
@@ -102,12 +88,12 @@ export default function TimerRepetisi() {
   }
   const LABEL: Record<Phase['kind'], [string, string]> = { ready: ['Bersiap', 'Get ready'], hold: ['Gerak / tahan', 'Work / hold'], relax: ['Lemaskan', 'Relax'], rest: ['Istirahat', 'Rest'], done: ['Selesai', 'Done'] }
   const COLOR: Record<Phase['kind'], string> = { ready: 'bg-muted', hold: 'bg-brand-fill text-brand-ink', relax: 'bg-sky-500/20', rest: 'bg-amber-500/20', done: 'bg-muted' }
-  const total = phases.reduce((a, x) => a + x.len, 0)
+  const total = totalSeconds(phases)
 
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-5 gap-2">
-        <Field label="Set" value={cfg.sets} onChange={(v) => { setCfg({ ...cfg, sets: v }); reset() }} />
+        <Field label={t('Set', 'Sets')} value={cfg.sets} onChange={(v) => { setCfg({ ...cfg, sets: v }); reset() }} />
         <Field label={t('Repetisi', 'Reps')} value={cfg.reps} onChange={(v) => { setCfg({ ...cfg, reps: v }); reset() }} />
         <Field label={t('Tahan (dtk)', 'Hold (s)')} value={cfg.hold} onChange={(v) => { setCfg({ ...cfg, hold: v }); reset() }} />
         <Field label={t('Jeda rep (dtk)', 'Between reps (s)')} value={cfg.relax} onChange={(v) => { setCfg({ ...cfg, relax: v }); reset() }} />

@@ -7,6 +7,8 @@ export interface Ingredient {
   qty: number | null
   /** Canonical unit ('' when counted by piece). */
   unit: string
+  /** The unit as written ("tbsp", "cloves"), shown instead of the canonical one unless it is metric. */
+  word?: string
   name: string
 }
 
@@ -25,6 +27,8 @@ const UNIT_ALIASES: Record<string, string> = {
   ruas: 'ruas', bungkus: 'bungkus', sachet: 'sachet', ikat: 'ikat', potong: 'potong', papan: 'papan',
   sendok: 'sdm', piece: 'buah', pieces: 'buah', clove: 'siung', cloves: 'siung', pinch: 'sejumput', sejumput: 'sejumput',
 }
+
+const METRIC = new Set(['g', 'kg', 'ml', 'l'])
 
 function parseAmount(s: string): { qty: number; rest: string } | null {
   let m = s.match(/^(\d+)?\s*([½⅓⅔¼¾⅛⅕])\s*/)
@@ -47,10 +51,14 @@ export function parseIngredient(line: string): Ingredient {
   if (!a) return { raw, qty: null, unit: '', name: raw }
   let rest = a.rest
   let unit = ''
+  let word: string | undefined
+  const spoon = rest.match(/^sendok\s+(makan|teh)\b\s*/i)
+  if (spoon) return { raw, qty: a.qty, unit: spoon[1].toLowerCase() === 'teh' ? 'sdt' : 'sdm', word: spoon[0].trim(), name: rest.slice(spoon[0].length).trim() }
   const w = rest.match(/^([A-Za-z]+)\.?(?=\s|$|\d)/)
   const hit = w && UNIT_ALIASES[w[1].toLowerCase()]
   if (w && hit) {
     unit = hit
+    word = w[1]
     rest = rest.slice(w[0].length).trim()
   } else {
     // "250gr" is glued; "2butir" too
@@ -58,10 +66,11 @@ export function parseIngredient(line: string): Ingredient {
     const g = glued && UNIT_ALIASES[glued[1].toLowerCase()]
     if (glued && g) {
       unit = g
+      word = glued[1]
       rest = a.rest.slice(glued[0].length).trim()
     }
   }
-  return { raw, qty: a.qty, unit, name: rest.replace(/^(of|dari)\s+/i, '').trim() }
+  return { raw, qty: a.qty, unit, ...(word && !METRIC.has(unit) ? { word } : {}), name: rest.replace(/^(of|dari)\s+/i, '').trim() }
 }
 
 export const parseIngredients = (text: string) => text.split('\n').map((l) => l.trim()).filter(Boolean).map(parseIngredient)
@@ -93,7 +102,7 @@ export function tidyUnit(qty: number, unit: string): [number, string] {
 export function scaleIngredient(ing: Ingredient, factor: number, decimal = ','): string {
   if (ing.qty === null) return ing.raw
   const [q, u] = tidyUnit(ing.qty * factor, ing.unit)
-  return [formatQty(q, decimal), u, ing.name].filter(Boolean).join(' ')
+  return [formatQty(q, decimal), ing.word ?? u, ing.name].filter(Boolean).join(' ')
 }
 
 export interface Timer {
@@ -127,6 +136,7 @@ export interface Line {
   key: string
   qty: number | null
   unit: string
+  word?: string
   name: string
 }
 
@@ -143,7 +153,7 @@ export function mergeShopping(items: { ing: Ingredient; factor: number }[]): Lin
     const cur = map.get(key)
     if (cur) {
       if (qty !== null) cur.qty = (cur.qty ?? 0) + qty
-    } else map.set(key, { key, qty, unit, name: ing.name.replace(/,.*$/, '').trim() || ing.raw })
+    } else map.set(key, { key, qty, unit, ...(ing.word ? { word: ing.word } : {}), name: ing.name.replace(/,.*$/, '').trim() || ing.raw })
   }
   return [...map.values()].sort((a, b) => a.name.localeCompare(b.name))
 }
@@ -153,7 +163,7 @@ export function shoppingText(lines: Line[], title: string, decimal = ','): strin
     .map((l) => {
       if (l.qty === null) return `☐ ${l.name}`
       const [q, u] = tidyUnit(l.qty, l.unit)
-      return `☐ ${[formatQty(q, decimal), u, l.name].filter(Boolean).join(' ')}`
+      return `☐ ${[formatQty(q, decimal), l.word ?? u, l.name].filter(Boolean).join(' ')}`
     })
     .join('\n')
   return `${title}\n\n${body}`

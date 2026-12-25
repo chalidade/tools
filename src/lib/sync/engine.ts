@@ -28,7 +28,7 @@ export interface SyncRecord {
 export type SyncStatus = 'off' | 'idle' | 'syncing' | 'offline' | 'error'
 
 export interface SyncState {
-  /** False when no relay is configured for this build. */
+  /** False when no relay is configured for this build, or the page cannot encrypt (http). */
   available: boolean
   enabled: boolean
   status: SyncStatus
@@ -176,7 +176,8 @@ export async function writeRecords(col: string, changes: { id: string; v?: unkno
 
 let keys: SyncKeys | null = null
 let seq = 0
-let state: SyncState = { available: !!syncUrl(), enabled: false, status: 'off', error: null, lastSync: null, pending: 0, secret: null }
+// Without https (a packaged tool on an http page) there is no crypto.subtle, so nothing could be encrypted.
+let state: SyncState = { available: !!syncUrl() && !!globalThis.crypto?.subtle, enabled: false, status: 'off', error: null, lastSync: null, pending: 0, secret: null }
 
 export function syncUrl(): string {
   try {
@@ -477,4 +478,4 @@ export async function leaveSync(wipe = false) {
   await reloadSpace()
 }
 
-export const pairingLink = (secret: string, base = location.origin + location.pathname) => `${base}#sync=${secret}`
+export const pairingLink = (secret: string, base = location.origin + location.pathname + location.search) => `${base}#sync=${secret}`

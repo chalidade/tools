@@ -140,7 +140,7 @@ export function khatamStats(k: Khatam, today: string) {
   const daysLeft = Math.max(1, toDay(k.target) - toDay(today) + 1)
   const perDay = left / daysLeft
   // pace: pages logged over the last 7 days (or since the start, if shorter)
-  const since = Math.max(toDay(k.start), toDay(today) - 6)
+  const since = Math.min(toDay(today), Math.max(toDay(k.start), toDay(today) - 6)) // reading may begin before the plan does
   const span = toDay(today) - since + 1
   const recent = k.log.filter((l) => toDay(l.date) >= since && toDay(l.date) <= toDay(today)).reduce((a, l) => a + l.pages, 0)
   const pace = recent / span

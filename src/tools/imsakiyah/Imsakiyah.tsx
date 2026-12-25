@@ -4,6 +4,7 @@ import { useRoute } from '@/lib/route'
 import { locale, useLang, useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import { printElement } from '@/lib/print'
+import { PACKAGED } from '@/lib/packaged'
 import { downloadBlob } from '@/lib/download'
 import { canvasBlob } from '@/lib/image'
 import { Segmented } from '@/components/tool/Segmented'
@@ -121,7 +122,7 @@ export default function Imsakiyah() {
       })
       g.fillStyle = '#71717a'
       g.font = font(400, 20)
-      g.fillText(t('Metode Kemenag RI · Imsak 10 menit sebelum Subuh · lab.covatom.com/imsakiyah', 'Kemenag RI method · Imsak 10 min before Fajr · lab.covatom.com/imsakiyah'), W / 2, H - 40)
+      g.fillText(t('Metode Kemenag RI · Imsak 10 menit sebelum Subuh', 'Kemenag RI method · Imsak 10 min before Fajr') + (PACKAGED ? '' : ' · lab.covatom.com/imsakiyah'), W / 2, H - 40)
       const blob = await canvasBlob(c, 'image/png')
       downloadBlob(blob, `imsakiyah-${ramadan.hijri}-${spot.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`)
     } finally {

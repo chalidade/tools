@@ -63,9 +63,9 @@ dengan ZIP yang dijual.
 
 - [x] **Batch 12** (2026-12-20, alat developer): basis-bilangan, subnet, json-to-types, curl, url-parser, chmod, http-status, css-generator
 - [x] **Batch 13** (2026-12-22, developer dan desain): meta-tag, playground, palet-warna, mesh-gradient, ukuran-sosmed, tulisan-keren, engagement-rate (optimize-svg dilewati, lihat di bawah)
-- [ ] **Batch 14** (permainan): truth-or-dare, tebak-kata, bagi-peran, dadu, kuis, bingo, teka-teki, kartu-memori
-- [ ] **Batch 15** (waktu dan produktivitas): jam, stopwatch, pomodoro, hitung-mundur, todo, acak, papan-klip, timer-latihan-repetisi
-- [ ] **Batch 16** (catatan dan keuangan): catatan-keuangan, utang-piutang, kas, daftar-hadir, kebiasaan, buku-resep, imsakiyah, papan-tugas
+- [x] **Batch 14** (2026-12-23, permainan): truth-or-dare, tebak-kata, bagi-peran, dadu, kuis, bingo, teka-teki, kartu-memori
+- [x] **Batch 15** (2026-12-24, waktu dan produktivitas): jam, stopwatch, pomodoro, hitung-mundur, todo, acak, papan-klip, timer-latihan-repetisi
+- [x] **Batch 16** (2026-12-24, catatan dan keuangan; Catatan Keuangan tanpa pembaca nota otomatis karena OCR-nya 12 MB): catatan-keuangan, utang-piutang, kas, daftar-hadir, kebiasaan, buku-resep, imsakiyah, papan-tugas
 - [ ] **Batch 17** (tes dan psikotes): tes-reaksi, tes-membaca, gaya-belajar, kraepelin, latihan-psikotes, big-five, angket-minat-bakat-riasec
 - [ ] **Batch 18** (konstruksi): rab-sederhana, kalkulator-besi-beton, kalkulator-cor-beton, absen-dan-upah-tukang, skala-gambar, denah-sederhana, konversi-koordinat-utm-lat-long, kalkulator-kubikasi-kayu
 - [ ] **Batch 19** (teknik): hukum-ohm-dan-daya, ukuran-kabel-dan-mcb, kode-warna-resistor, tabel-tekanan-freon, kalkulator-berat-plat-dan-pipa-besi, optimasi-potong-plywood, kalkulator-kapasitas-kontainer, kalkulator-pengenceran-larutan

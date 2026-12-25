@@ -6,8 +6,8 @@ import { Field, inputCls, num, rp } from '@/components/tool/Form'
 import { htmlTable, printHtml, saveXlsx, todayIso, escapeHtml } from '@/lib/ledger'
 import { locale, useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
-import { DEFAULT_SETTINGS, deleteTx, lastMonths, listTx, loadSettings, monthOf, newId, saveSettings, saveTx, summarize, walletBalances, type Settings, type Tx, type TxType } from './books'
-import { prepareReceipt, readReceipt, type ReceiptGuess } from './receipt'
+import { defaultSettings, deleteTx, keepSettings, lastMonths, listTx, loadSettings, monthOf, newId, saveSettings, saveTx, summarize, walletBalances, type Settings, type Tx, type TxType } from './books'
+import { CAN_READ, prepareReceipt, readReceipt, type ReceiptGuess } from './receipt'
 
 const TOOL = 'catatan-keuangan'
 
@@ -57,6 +57,7 @@ export default function CatatanKeuangan() {
   async function save(d: Draft) {
     const amount = num(d.amount)
     if (!(amount > 0)) return
+    keepSettings(settings)
     await saveTx({ id: d.id ?? newId(), createdAt: d.createdAt ?? Date.now(), type: d.type, amount, date: d.date || todayIso(), category: d.category, wallet: d.wallet, note: d.note.trim(), photo: d.photo })
     setDraft(null)
     setMonth(monthOf(d.date || todayIso()))
@@ -115,7 +116,7 @@ export default function CatatanKeuangan() {
         </div>
       </div>
 
-      {draft && <TxForm key={`${draft.id ?? 'new'}-${draft.type}-${draft.amount}-${draft.date}-${draft.note}`} draft={draft} settings={settings} onCancel={() => setDraft(null)} onSave={save} />}
+      {draft && <TxForm key={`${draft.id ?? 'new'}-${draft.type}-${draft.amount}-${draft.date}-${draft.note}-${draft.photo?.size ?? 0}`} draft={draft} settings={settings} onCancel={() => setDraft(null)} onSave={save} />}
 
       <div className="grid gap-3 rounded-xl border bg-muted/40 p-4 sm:grid-cols-3">
         <div>
@@ -269,7 +270,7 @@ export default function CatatanKeuangan() {
         onRestore={async (d: { settings: Settings; txs: Tx[] }) => {
           for (const x of txs) await deleteTx(x.id)
           for (const x of d.txs ?? []) await saveTx(x)
-          setSettings(d.settings ?? DEFAULT_SETTINGS)
+          setSettings(d.settings ?? defaultSettings())
           await reload()
         }}
       />
@@ -303,7 +304,7 @@ function ReceiptButton({ onDraft }: { onDraft: (g: ReceiptGuess, photo: Blob) =>
   return (
     <>
       <button type="button" disabled={busy !== null} onClick={() => input.current?.click()} className="inline-flex items-center gap-1 rounded-xl border px-4 py-2 text-sm font-medium hover:bg-muted disabled:opacity-60">
-        <Camera className="size-4" /> {busy !== null ? t(`Membaca nota… ${Math.round(busy * 100)}%`, `Reading… ${Math.round(busy * 100)}%`) : t('Foto nota', 'Scan receipt')}
+        <Camera className="size-4" /> {busy !== null ? t(`Membaca nota… ${Math.round(busy * 100)}%`, `Reading… ${Math.round(busy * 100)}%`) : CAN_READ ? t('Foto nota', 'Scan receipt') : t('Foto nota', 'Add a receipt photo')}
       </button>
       <input ref={input} type="file" accept="image/*" capture="environment" hidden onChange={(e) => void go(e.target.files?.[0])} />
       {err && <p className="w-full text-sm text-red-600">{err}</p>}
@@ -365,7 +366,7 @@ function TxForm({ draft, settings, onCancel, onSave }: { draft: Draft; settings:
         <div className="flex items-start gap-3">
           <img src={url} alt={t('Foto nota', 'Receipt photo')} className="max-h-48 rounded border" />
           <div className="space-y-2 text-xs text-muted-foreground">
-            <p>{t('Cek jumlah dan tanggal hasil baca nota sebelum disimpan.', 'Check the amount and date read from the receipt before saving.')}</p>
+            {CAN_READ && <p>{t('Cek jumlah dan tanggal hasil baca nota sebelum disimpan.', 'Check the amount and date read from the receipt before saving.')}</p>}
             <button type="button" onClick={() => setD({ ...d, photo: undefined })} className="underline">
               {t('Jangan simpan foto', 'Don’t keep the photo')}
             </button>
