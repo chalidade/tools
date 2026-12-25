@@ -2996,6 +2996,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Length × width × depth → Asphalt tonnes',
     keywords: ['asphalt tonnage calculator', 'hot mix asphalt', 'prime coat tack coat'],
   },
+  'rab-instalasi-listrik': {
+    title: 'House Wiring Estimate',
+    description: 'Numbers of light points, switches, sockets and AC points, average cable run and meter power → NYM cable by size, conduit, boxes, breakers and panel, earthing, labour per point, printable or Excel.',
+    formats: 'Points → Materials & labour',
+    keywords: ['house wiring cost', 'electrical installation estimate', 'cable per point'],
+  },
+  'kalkulator-panel-surya': {
+    title: 'Solar Panel Calculator',
+    description: 'Appliances and hours → daily energy, number of panels and kWp, battery Ah (off-grid), MPPT, inverter, roof area, monthly output, cost and payback.',
+    formats: 'Daily load → Panels, battery, inverter',
+    keywords: ['solar panel calculator', 'solar battery size', 'off grid solar'],
+  },
+  'kalkulator-genset-dan-ups': {
+    title: 'Generator & UPS Calculator',
+    description: 'Loads and motors → running and starting power, generator kVA, fuel per hour, UPS VA and battery backup time.',
+    formats: 'Loads → Generator kVA & backup time',
+    keywords: ['generator size calculator', 'ups backup time', 'motor starting surge'],
+  },
+  'kalkulator-kapasitor': {
+    title: 'Power Factor Capacitor Calculator',
+    description: 'Real power, present and target power factor → capacitor kVAR, µF per phase, a step bank, current and kVA before and after, and the kVARh charge saved.',
+    formats: 'PF → kVAR & µF',
+    keywords: ['power factor correction', 'kvar calculator', 'capacitor bank'],
+  },
+  'kalkulator-grounding': {
+    title: 'Earth Rod Calculator',
+    description: 'Soil type or resistivity, rod length and diameter → one-rod resistance, rods needed for a target, the single-rod length alternative and a resistance table.',
+    formats: 'Resistivity → Earth rods',
+    keywords: ['earth rod resistance', 'grounding calculator', 'soil resistivity'],
+  },
+  'hitung-lilitan-trafo': {
+    title: 'Transformer Winding Calculator',
+    description: 'VA, primary and secondary voltage (centre tap optional), core from power or measured → turns per volt, primary and secondary turns, currents and enamelled wire diameter.',
+    formats: 'Voltage & VA → Turns & wire',
+    keywords: ['transformer winding calculator', 'turns per volt', 'magnet wire size'],
+  },
+  'kode-warna-kabel': {
+    title: 'Wire Colour Codes',
+    description: 'Phase, neutral and earth colours under PUIL 2011/IEC, older PUIL, NEC and DC, an old-to-new colour map, and what NYA, NYM, NYY, NYAF, NYMHY and BC cables are for.',
+    formats: 'IEC/PUIL → Phase, N, PE colours',
+    keywords: ['wire colour code', 'iec 60445 colours', 'phase neutral earth colours'],
+  },
+  'nota-servis-ac': {
+    title: 'AC Service Receipt',
+    description: 'Customer, AC units and jobs (cleaning, refrigerant top-up, moving, install, parts) → total, warranty, next cleaning date, a 58/80 mm receipt or a WhatsApp message.',
+    formats: 'Jobs → Receipt & warranty',
+    keywords: ['ac service receipt', 'air conditioner service invoice', 'technician receipt'],
+  },
+  'pengingat-servis-pelanggan': {
+    title: 'Customer Service Reminder',
+    description: 'Customers with units, last service and interval → due dates in order, overdue and this week, ready WhatsApp reminders, CSV and calendar (.ics) export.',
+    formats: 'Customers → Schedule & WA reminder',
+    keywords: ['service reminder', 'customer maintenance schedule', 'whatsapp reminder'],
+  },
+  'kalkulator-pipa-ac': {
+    title: 'AC Pipe & Refrigerant Calculator',
+    description: 'Capacity, refrigerant, run length and height → pipe sizes, copper length, extra refrigerant in grams, cable and drain hose, oil traps, usual limits and material cost.',
+    formats: 'Run & HP → Pipe & extra charge',
+    keywords: ['ac pipe size', 'refrigerant charge per meter', 'split ac piping'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
