@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { ChevronLeft, ChevronRight, Piano as PianoIcon } from 'lucide-react'
+import { elementAt } from '@/lib/element-at'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Segmented } from '@/components/tool/Segmented'
@@ -214,7 +215,7 @@ export default function Piano() {
 
   // Pointer / touch: every finger is its own voice, and sliding plays a glissando.
   const keyAt = (x: number, y: number) => {
-    const el = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-midi]')
+    const el = elementAt(x, y)?.closest<HTMLElement>('[data-midi]')
     if (!el) return null
     const r = el.getBoundingClientRect()
     // Lower on the key = played harder, like a real key's lever.

@@ -132,8 +132,12 @@ export async function prepareReceipt(file: File): Promise<{ page: HTMLCanvasElem
   }
 }
 
+/** Packages leave the reader out: Tesseract and its language data would add 12 MB to each. There the photo is attached and the amount typed. */
+export const CAN_READ = import.meta.env.BASE_URL !== 'https://lab.covatom.com/' // written out, so the bundler can drop the reader's files
+
 /** OCR the prepared page. Loads Tesseract on first use. */
 export async function readReceipt(page: HTMLCanvasElement, onProgress: (p: number) => void): Promise<ReceiptGuess> {
+  if (!CAN_READ) return parseReceipt('')
   const { createOcr } = await import('@/tools/ocr/engine')
   const worker = await createOcr('ind+eng', (p) => p.status.startsWith('recognizing') && onProgress(p.progress))
   try {

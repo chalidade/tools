@@ -11,5 +11,7 @@ The files in `dist/` bundle the following open-source software, unmodified.
 | clsx | MIT | https://github.com/lukeed/clsx |
 | tailwind-merge | MIT | https://github.com/dcastil/tailwind-merge |
 | class-variance-authority | Apache-2.0 | https://github.com/joe-bell/cva |
+| node-qrcode (qrcode, with dijkstrajs) | MIT | https://github.com/soldair/node-qrcode |
+| Capacitor (core, filesystem, share; loaded only inside the iOS app) | MIT | https://github.com/ionic-team/capacitor |
 
 The full license texts are in each project's repository.

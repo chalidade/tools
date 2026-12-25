@@ -85,7 +85,11 @@ export function SyncPanel({ toolName }: { toolName: string }) {
         <p className="flex items-center gap-2 font-medium text-foreground">
           <CloudOff className="size-4" /> {t('Sinkron antar perangkat', 'Sync between devices')}
         </p>
-        <p className="mt-1">{t('Segera hadir. Untuk sekarang, pindahkan data dengan Simpan cadangan → Pulihkan.', 'Coming soon. For now, move data with Save backup → Restore.')}</p>
+        <p className="mt-1">
+          {window.isSecureContext
+            ? t('Segera hadir. Untuk sekarang, pindahkan data dengan Simpan cadangan → Pulihkan.', 'Coming soon. For now, move data with Save backup → Restore.')
+            : t('Sinkron butuh halaman https. Di sini, pindahkan data dengan Simpan cadangan → Pulihkan.', 'Sync needs an https page. Here, move data with Save backup → Restore.')}
+        </p>
       </section>
     )
 
