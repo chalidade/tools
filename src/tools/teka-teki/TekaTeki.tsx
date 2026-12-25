@@ -120,7 +120,7 @@ export default function TekaTeki() {
       {kind !== 'sudoku' && (
         <label className="block max-w-xl space-y-1 text-xs font-medium text-muted-foreground">
           {kind === 'cross' ? t('Kata dan petunjuk, satu per baris: KATA: petunjuk (minimal 3)', 'Word and clue, one per line: WORD: clue (at least 3)') : t('Kata, satu per baris (minimal 3; hanya huruf A–Z)', 'Words, one per line (at least 3; letters A–Z only)')}
-          <textarea value={text} onChange={(e) => setText(e.target.value)} rows={6} className="w-full rounded-xl border bg-background px-3 py-2 text-base text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring" placeholder={kind === 'cross' ? 'rendang: masakan Padang\nsate: ditusuk dan dibakar' : 'kucing\ngajah\nkomodo'} />
+          <textarea value={text} onChange={(e) => setText(e.target.value)} rows={6} className="w-full rounded-xl border bg-background px-3 py-2 text-base text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring" placeholder={kind === 'cross' ? t('rendang: masakan Padang\nsate: ditusuk dan dibakar', 'violin: played with a bow\nlemon: a sour yellow fruit') : t('kucing\ngajah\nkomodo', 'tiger\nelephant\nrabbit')} />
         </label>
       )}
       {kind === 'words' && <Segmented label={t('Ukuran kotak', 'Grid size')} value={size} onChange={setSize} options={[10, 12, 15].map((n) => ({ value: n, label: `${n}×${n}` }))} />}

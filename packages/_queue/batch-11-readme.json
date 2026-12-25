@@ -37,6 +37,7 @@
  },
  "kalender": {
   "title": "Indonesian Holiday Calendar",
+  "privacy": "**Everything runs in the visitor's browser** and stays there, unless the visitor turns on sync between their own devices: then the data goes, encrypted on the device first, through the relay that lab.covatom.com runs. Nothing is sent before that.",
   "intro": "An Indonesian public holiday calendar for any website: one `<script>` tag, one element. A year calendar with national holidays and collective leave (cuti bersama) from the joint ministerial decree, a list view, long weekends and the bridge days worth taking off, and a print button.",
   "code": "import { YEARS, daysOff, longWeekends, bridgeDays, longDate } from '@chalidade/kalender'\n\nYEARS // [2025, 2026, 2027]\ndaysOff(2027).length // 26 holidays and leave days\nlongWeekends(2027, true)[0] // { from: '2027-01-01', to: '2027-01-03', days: 3, names: ['Tahun Baru Masehi'] }\nbridgeDays(2027, true).length // 5 working days that join two stretches off\nlongDate('2027-01-01', true) // 'Friday, 1 January'",
   "notes": "\nDates are ISO strings (`YYYY-MM-DD`). Holiday names are the decree's Indonesian names; `holidayName(name, true)` gives the English one. `holidayListText`, `longWeekendText` and `bridgeText` return plain-text lists. Holiday data is updated with each package release when a new decree is out.\n"

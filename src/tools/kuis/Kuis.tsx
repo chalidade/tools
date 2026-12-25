@@ -25,7 +25,7 @@ export default function Kuis() {
   const stage = useStage()
   const [quiz, setQuiz] = useState<Quiz>(load)
   const [playing, setPlaying] = useState(false)
-  const [teamsText, setTeamsText] = useState('Tim A\nTim B')
+  const [teamsText, setTeamsText] = useState(() => t('Tim A\nTim B', 'Team A\nTeam B'))
   const [err, setErr] = useState('')
 
   useEffect(() => {
@@ -148,7 +148,7 @@ function beep(f: number) {
 
 function Play_({ questions, teams, onExit }: { questions: Question[]; teams: string[]; onExit: () => void }) {
   const t = useT()
-  const names = teams.length ? teams : ['Tim 1']
+  const names = teams.length ? teams : [t('Tim 1', 'Team 1')]
   const [i, setI] = useState(0)
   const [revealed, setRevealed] = useState(false)
   const [left, setLeft] = useState(questions[0].seconds)

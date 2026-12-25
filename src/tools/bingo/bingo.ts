@@ -28,7 +28,7 @@ export function cards(count: number, words: string[] | null): string[][][] {
   return Array.from({ length: count }, () => (words ? wordCard(words) : numberCard()))
 }
 
-/** A bingo caller: draws without repeats. */
+/** The number as the caller says it: 7 → "B7", 75 → "O75". */
 export function ballLabel(n: number) {
   return 'BINGO'[Math.floor((n - 1) / 15)] + n
 }
