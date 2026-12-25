@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { locale, useT } from '@/lib/i18n'
 import { num } from '@/tools/cicilan/loan'
 import { severance } from './calc'
-import { LEAVE_DIVISOR, REASONS, RULES_AS_OF, RULES_SOURCE } from './rules'
+import { LEAVE_DIVISOR, REASONS, RULES_AS_OF, RULES_SINCE, RULES_SOURCE } from './rules'
 
 const inputCls =
   'w-full rounded-xl border bg-background px-3 py-2 text-base text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring'
@@ -87,6 +87,17 @@ export default function Pesangon() {
                 </td>
                 <td className="py-1 text-right">{rp(res.upmk)}</td>
               </tr>
+              {res.pisah > 0 && (
+                <tr className="border-t">
+                  <td className="py-1">
+                    {t('Uang pisah (minimum)', 'Separation pay (minimum)')}
+                    <span className="block text-xs text-muted-foreground">
+                      {x(r.pisah!)} {t('bulan upah', 'months of wage')}
+                    </span>
+                  </td>
+                  <td className="py-1 text-right">{rp(res.pisah)}</td>
+                </tr>
+              )}
               <tr className="border-t">
                 <td className="py-1">
                   {t('Penggantian hak: cuti', 'Entitlements: leave')}
@@ -113,8 +124,14 @@ export default function Pesangon() {
       <div className="space-y-2 text-xs text-muted-foreground">
         <p>
           {t(
-            `Rumus: ${RULES_SOURCE} Pasal 40. Pesangon 1–9 bulan upah menurut masa kerja (mulai 8 tahun: 9 bulan), penghargaan masa kerja 2–10 bulan upah (mulai 3 tahun), lalu dikalikan faktor sesuai alasan PHK. Untuk PKWT (kontrak) yang berlaku adalah uang kompensasi, bukan pesangon. Aturan per ${RULES_AS_OF}; nomor pasal ada di berkas data dan sebaiknya dicocokkan dengan teks resmi.`,
-            `Formula: ${RULES_SOURCE} Article 40. Severance is 1–9 months of wage by years served (9 from 8 years), the long-service award 2–10 months (from 3 years), then multiplied by a factor for the reason. Fixed-term (PKWT) staff get a compensation payment instead of severance. Rules as of ${RULES_AS_OF}; article numbers live in the data file and should be checked against the official text.`,
+            `Rumus: ${RULES_SOURCE} Pasal 232. Pesangon 1–9 bulan upah menurut masa kerja (mulai 8 tahun: 9 bulan), penghargaan masa kerja 2–10 bulan upah (mulai 3 tahun), lalu dikalikan faktor sesuai alasan PHK. Untuk PKWT (kontrak) yang berlaku adalah uang kompensasi, bukan pesangon. Aturan per ${RULES_AS_OF}; cocokkan nomor pasal dengan teks resmi.`,
+            `Formula: ${RULES_SOURCE} Article 232. Severance is 1–9 months of wage by years served (9 from 8 years), the long-service award 2–10 months (from 3 years), then multiplied by a factor for the reason. Fixed-term (PKWT) staff get a compensation payment instead of severance. Rules as of ${RULES_AS_OF}; check article numbers against the official text.`,
+          )}
+        </p>
+        <p>
+          {t(
+            `Berlaku untuk PHK sejak ${RULES_SINCE}. PHK sebelum tanggal itu memakai PP 35/2021, yang pengalinya berbeda. Efisiensi tidak lagi tercantum sebagai alasan PHK tersendiri. Di usaha mikro dan kecil, besarnya ditetapkan lewat kesepakatan (Pasal 250).`,
+            `For terminations from ${RULES_SINCE}. Earlier ones follow PP 35/2021, whose multipliers differ. Efficiency is no longer listed as a ground of its own. In micro and small businesses the amounts are set by agreement (Article 250).`,
           )}
         </p>
         <p>

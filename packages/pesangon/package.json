@@ -1,7 +1,7 @@
 {
   "name": "@chalidade/pesangon",
   "version": "0.1.0",
-  "description": "Indonesian severance calculator under PP 35/2021: pesangon, long-service pay (UPMK) and compensation pay by reason of termination: a drop-in <severance-calculator> element plus a headless API.",
+  "description": "Indonesian severance calculator under UU 27/2026: pesangon, long-service pay (UPMK) and compensation pay by reason of termination: a drop-in <severance-calculator> element plus a headless API.",
   "keywords": [
     "web component",
     "custom element"

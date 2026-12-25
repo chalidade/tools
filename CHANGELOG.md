@@ -35,6 +35,10 @@ Sepuluh tool baru dari roadmap "Tool per profesi" (total 428 tool):
 - **Kalkulator Rangka Baja Ringan** — kuda-kuda, kanal C, reng, sekrup, angkur dan perkiraan harga.
 - **Kalkulator Kusen & Pintu** — panjang/volume kusen kayu atau batang aluminium, kaca, engsel, kunci, hak angin, grendel.
 
+## 2026-12-25 — Pesangon ikut UU 27/2026
+
+- **Kalkulator Pesangon** memakai UU 27/2026 tentang Pelindungan Ketenagakerjaan (berlaku 28 Oktober 2026): pengali baru, misalnya pensiun 1,75× jadi 2× dan pelanggaran setelah SP 3 0,5× jadi 1×; alasan baru (keputusan pemilik, perbuatan pengusaha, ditahan pihak berwajib); efisiensi dihapus; uang pisah minimal 1 bulan upah untuk resign dan mangkir.
+
 ## 2026-12-25 — Profesi 016: koperasi, olahraga, e-sport & rumah tangga
 
 Delapan tool baru dari roadmap "Tool per profesi" (total 418 tool):
