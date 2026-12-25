@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { getLang, locale, useT } from '@/lib/i18n'
+import { scrollToToolTop } from '@/lib/scroll-top'
 import { cn } from '@/lib/utils'
 import { ITEMS, scores, type Factor } from './items'
 
@@ -147,17 +148,17 @@ export default function BigFive() {
       </ol>
 
       <div className="flex justify-between">
-        <Button variant="outline" disabled={page === 0} onClick={() => (setPage(page - 1), scrollTo({ top: 0 }))}>
+        <Button variant="outline" disabled={page === 0} onClick={(e) => (setPage(page - 1), scrollToToolTop(e.currentTarget))}>
           <ChevronLeft />
           {t('Sebelumnya', 'Back')}
         </Button>
         {page + 1 < pages ? (
-          <Button disabled={!pageDone} onClick={() => (setPage(page + 1), scrollTo({ top: 0 }))}>
+          <Button disabled={!pageDone} onClick={(e) => (setPage(page + 1), scrollToToolTop(e.currentTarget))}>
             {t('Berikutnya', 'Next')}
             <ChevronRight />
           </Button>
         ) : (
-          <Button disabled={answered < ITEMS.length} onClick={() => (setState((s) => ({ ...s, done: Date.now() })), scrollTo({ top: 0 }))}>
+          <Button disabled={answered < ITEMS.length} onClick={(e) => (setState((s) => ({ ...s, done: Date.now() })), scrollToToolTop(e.currentTarget))}>
             {t('Lihat hasil', 'See results')}
           </Button>
         )}

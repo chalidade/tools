@@ -66,7 +66,7 @@ dengan ZIP yang dijual.
 - [x] **Batch 14** (2026-12-23, permainan): truth-or-dare, tebak-kata, bagi-peran, dadu, kuis, bingo, teka-teki, kartu-memori
 - [x] **Batch 15** (2026-12-24, waktu dan produktivitas): jam, stopwatch, pomodoro, hitung-mundur, todo, acak, papan-klip, timer-latihan-repetisi
 - [x] **Batch 16** (2026-12-24, catatan dan keuangan; Catatan Keuangan tanpa pembaca nota otomatis karena OCR-nya 12 MB): catatan-keuangan, utang-piutang, kas, daftar-hadir, kebiasaan, buku-resep, imsakiyah, papan-tugas
-- [ ] **Batch 17** (tes dan psikotes): tes-reaksi, tes-membaca, gaya-belajar, kraepelin, latihan-psikotes, big-five, angket-minat-bakat-riasec
+- [x] **Batch 17** (2026-12-26, tes dan psikotes): tes-reaksi, tes-membaca, gaya-belajar, kraepelin, latihan-psikotes, big-five, angket-minat-bakat-riasec
 - [ ] **Batch 18** (konstruksi): rab-sederhana, kalkulator-besi-beton, kalkulator-cor-beton, absen-dan-upah-tukang, skala-gambar, denah-sederhana, konversi-koordinat-utm-lat-long, kalkulator-kubikasi-kayu
 - [ ] **Batch 19** (teknik): hukum-ohm-dan-daya, ukuran-kabel-dan-mcb, kode-warna-resistor, tabel-tekanan-freon, kalkulator-berat-plat-dan-pipa-besi, optimasi-potong-plywood, kalkulator-kapasitas-kontainer, kalkulator-pengenceran-larutan
 - [ ] **Batch 20** (K3 dan mutu): hiradc-jsa-builder, checklist-inspeksi-k3, statistik-kecelakaan-kerja, kalkulator-apar, rambu-dan-poster-k3, lembar-periksa-check-sheet, diagram-pareto, jadwal-perawatan-preventif

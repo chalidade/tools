@@ -3292,6 +3292,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Ketukan → ms & rekor',
     badge: 'Baru',
     component: lazy(() => import('./tes-reaksi/TesReaksi')),
+    package: { name: '@chalidade/tes-reaksi', element: 'reaction-test', dir: 'tes-reaksi', published: false },
     faq: [
       { q: 'Berapa waktu reaksi yang normal?', a: 'Untuk isyarat visual kebanyakan orang sehat berada di kisaran 200–300 ms. Layar dengan jeda tampilan, sentuhan versus mouse, dan rasa kantuk ikut memengaruhi, jadi bandingkan hanya di perangkat yang sama.' },
       { q: 'Apakah tes daya ingat ini tes IQ?', a: 'Bukan. Ini permainan latihan sederhana (digit span dan ingatan visual) untuk melihat perkembanganmu sendiri, bukan penilaian klinis.' },
@@ -3322,6 +3323,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Bacaan → Kata/menit',
     badge: 'Baru',
     component: lazy(() => import('./tes-membaca/TesMembaca')),
+    package: { name: '@chalidade/tes-membaca', element: 'reading-speed-test', dir: 'tes-membaca', published: false },
     faq: [
       { q: 'Berapa kecepatan membaca yang normal?', a: 'Orang dewasa membaca teks nonfiksi sekitar 200–250 kata per menit dengan pemahaman baik. Angka yang jauh lebih tinggi biasanya berarti teks hanya dipindai, karena itu tool ini memakai kecepatan efektif: kata per menit dikali persen jawaban benar.' },
       { q: 'Apakah bacaannya diambil dari internet?', a: 'Tidak. Semua bacaan dan soalnya ditulis untuk tool ini dan sudah ada di dalam halaman; tidak ada yang dikirim atau diunduh saat tes.' },
@@ -3337,6 +3339,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Kuesioner → Persen gaya',
     badge: 'Baru',
     component: lazy(() => import('./gaya-belajar/GayaBelajar')),
+    package: { name: '@chalidade/gaya-belajar', element: 'learning-style-quiz', dir: 'gaya-belajar', published: false },
     faq: [
       { q: 'Apakah gaya belajar itu terbukti secara ilmiah?', a: 'Orang memang punya preferensi, tetapi bukti bahwa mengajar sesuai gaya membuat hasil belajar lebih baik masih terbatas. Pakai hasil ini sebagai ide untuk mencoba cara belajar baru, bukan label permanen.' },
       { q: 'Apakah ini tes VARK?', a: 'Bukan. VARK punya hak cipta; kuesioner di sini disusun sendiri dengan tiga pilihan per soal.' },
@@ -3841,6 +3844,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Latihan → Grafik',
     badge: 'Baru',
     component: lazy(() => import('./kraepelin/Kraepelin')),
+    package: { name: '@chalidade/kraepelin', element: 'kraepelin-test', dir: 'kraepelin', published: false },
     faq: [
       { q: 'Apa beda tes Kraepelin dan Pauli?', a: 'Sama-sama menjumlahkan dua angka bersebelahan. Kraepelin dikerjakan dari bawah ke atas dengan kolom pendek dan pindah kolom tiap belasan detik; Pauli dari atas ke bawah dan biasanya lebih lama.' },
       { q: 'Apa itu panker, tianker, janker, dan hanker?', a: 'Kecepatan (rata-rata jawaban per kolom), ketelitian (jumlah salah), keajegan (seberapa rata grafiknya), dan ketahanan (apakah grafik turun menjelang akhir).' },
@@ -3857,6 +3861,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Soal → Skor & pembahasan',
     badge: 'Baru',
     component: lazy(() => import('./latihan-psikotes/LatihanPsikotes')),
+    package: { name: '@chalidade/latihan-psikotes', element: 'aptitude-practice', dir: 'latihan-psikotes', published: false },
     faq: [
       { q: 'Apakah soalnya sama dengan psikotes sungguhan?', a: 'Jenisnya sama (deret, padanan kata, analogi, silogisme, hitung, pola gambar), tapi semua soal buatan sendiri dan dibuat ulang tiap sesi, jadi bisa latihan berkali-kali.' },
       { q: 'Kenapa tidak ada skor IQ?', a: 'Skor IQ butuh tes baku dan norma populasi. Di sini kamu mendapat jumlah benar, waktu, dan pembahasan, yang lebih berguna untuk latihan.' },
@@ -3872,6 +3877,7 @@ const ALL_TOOLS: Tool[] = [
     formats: '50 pertanyaan → Profil',
     badge: 'Baru',
     component: lazy(() => import('./big-five/BigFive')),
+    package: { name: '@chalidade/big-five', element: 'big-five-test', dir: 'big-five', published: false },
     faq: [
       { q: 'Apa itu Big Five?', a: 'Model kepribadian lima dimensi yang paling banyak dipakai dalam penelitian psikologi: keterbukaan, kehati-hatian, ekstraversi, keramahan, dan stabilitas emosi.' },
       { q: 'Dari mana butir pertanyaannya?', a: 'Dari 50 butir IPIP Big-Five Factor Markers (Goldberg, 1992) di ipip.ori.org, yang berstatus domain publik. Terjemahan Indonesia dibuat sendiri.' },
@@ -4725,6 +4731,7 @@ const ALL_TOOLS: Tool[] = [
     formats: '42 pertanyaan → Kode RIASEC + jurusan',
     badge: 'Baru',
     component: lazy(() => import('./angket-minat-bakat-riasec/AngketRiasec')),
+    package: { name: '@chalidade/angket-minat-bakat-riasec', element: 'career-interest-quiz', dir: 'angket-minat-bakat-riasec', published: false },
     faq: [
       { q: 'Apa itu tes RIASEC?', a: 'RIASEC adalah enam tipe minat dari John Holland: Realistic, Investigative, Artistic, Social, Enterprising dan Conventional. Tiga tipe tertinggi membentuk kode minat yang dipakai untuk mencocokkan jurusan dan pekerjaan.' },
     ],
