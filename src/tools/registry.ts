@@ -4,7 +4,6 @@ import { CATEGORIES_EN, TOOLS_EN } from './registry-en'
 import { CITY_PAGES, IMSAKIYAH_PAGES, cityName } from './jadwal-sholat/city-pages'
 import { bridgeText, holidayListText, longWeekendText, YEARS as HOLIDAY_YEARS } from './kalender/holidays'
 import {
-  Layers,
   Hourglass,
   Paintbrush,
   SquareCode,
@@ -91,7 +90,6 @@ import {
   Eraser,
   IdCard,
   Award,
-  Banknote,
   BriefcaseBusiness,
   Zap,
   HandCoins,
