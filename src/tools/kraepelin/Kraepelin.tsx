@@ -301,6 +301,7 @@ function Result({ run }: { run: Run }) {
 }
 
 function Chart({ cols }: { cols: ColumnResult[] }) {
+  const t = useT()
   const W = 600
   const H = 180
   const P = 24
@@ -309,7 +310,7 @@ function Chart({ cols }: { cols: ColumnResult[] }) {
   const y = (v: number) => H - P - (v / max) * (H - 2 * P)
   const line = (key: keyof ColumnResult) => cols.map((c, i) => `${x(i)},${y(c[key])}`).join(' ')
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Grafik">
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={t('Grafik', 'Chart')}>
       {[0, 0.5, 1].map((f) => (
         <g key={f}>
           <line x1={P} x2={W - P} y1={y(max * f)} y2={y(max * f)} className="stroke-border" strokeWidth={1} />

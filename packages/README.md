@@ -1,12 +1,13 @@
 # Paket: tools yang bisa dipasang di situs lain
 
 Setiap folder di sini adalah satu tool yang dikemas sebagai paket npm, supaya
-orang lain bisa memasangnya di website mereka. Semua 200 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
+orang lain bisa memasangnya di website mereka. Semua 207 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
 
 | Paket | Elemen | Status |
 | --- | --- | --- |
 | [`@chalidade/acak`](./acak) | `<random-picker>` | siap terbit (0.1.0) |
 | [`@chalidade/add-music`](./add-music) | `<add-music-to-video>` | siap terbit (0.1.0) |
+| [`@chalidade/angket-minat-bakat-riasec`](./angket-minat-bakat-riasec) | `<career-interest-quiz>` | siap terbit (0.1.0) |
 | [`@chalidade/arah-kiblat`](./arah-kiblat) | `<qibla-direction>` | siap terbit (0.1.0) |
 | [`@chalidade/arw-to-jpg`](./arw-to-jpg) | `<raw-to-jpg>` | siap terbit (0.1.0) |
 | [`@chalidade/audio-recorder`](./audio-recorder) | `<audio-recorder>` | terbit (0.1.0) |
@@ -16,6 +17,7 @@ orang lain bisa memasangnya di website mereka. Semua 200 tool di bawah sudah pun
 | [`@chalidade/basis-bilangan`](./basis-bilangan) | `<number-base-converter>` | siap terbit (0.1.0) |
 | [`@chalidade/batch-rename`](./batch-rename) | `<batch-rename>` | siap terbit (0.1.0) |
 | [`@chalidade/bbm-kendaraan`](./bbm-kendaraan) | `<vehicle-cost-calculator>` | siap terbit (0.1.0) |
+| [`@chalidade/big-five`](./big-five) | `<big-five-test>` | siap terbit (0.1.0) |
 | [`@chalidade/bingo`](./bingo) | `<bingo-card-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/bmi`](./bmi) | `<bmi-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/bpm-key`](./bpm-key) | `<bpm-key>` | siap terbit (0.1.0) |
@@ -68,6 +70,7 @@ orang lain bisa memasangnya di website mereka. Semua 200 tool di bawah sudah pun
 | [`@chalidade/fill-pdf`](./fill-pdf) | `<fill-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/foto-ke-video`](./foto-ke-video) | `<photo-slideshow>` | siap terbit (0.1.0) |
 | [`@chalidade/gaji-bersih`](./gaji-bersih) | `<take-home-pay>` | siap terbit (0.1.0) |
+| [`@chalidade/gaya-belajar`](./gaya-belajar) | `<learning-style-quiz>` | siap terbit (0.1.0) |
 | [`@chalidade/gif-mp4`](./gif-mp4) | `<gif-mp4>` | siap terbit (0.1.0) |
 | [`@chalidade/grid-instagram`](./grid-instagram) | `<instagram-grid>` | siap terbit (0.1.0) |
 | [`@chalidade/guitar`](./guitar) | `<virtual-guitar>` | siap terbit (0.1.0) |
@@ -98,9 +101,11 @@ orang lain bisa memasangnya di website mereka. Semua 200 tool di bawah sudah pun
 | [`@chalidade/kolase`](./kolase) | `<photo-collage>` | siap terbit (0.1.0) |
 | [`@chalidade/kontras-warna`](./kontras-warna) | `<contrast-checker>` | siap terbit (0.1.0) |
 | [`@chalidade/kpr`](./kpr) | `<mortgage-calculator>` | siap terbit (0.1.0) |
+| [`@chalidade/kraepelin`](./kraepelin) | `<kraepelin-test>` | siap terbit (0.1.0) |
 | [`@chalidade/kuis`](./kuis) | `<quiz-maker>` | siap terbit (0.1.0) |
 | [`@chalidade/kwitansi`](./kwitansi) | `<receipt-invoice>` | siap terbit (0.1.0) |
 | [`@chalidade/label-pengiriman`](./label-pengiriman) | `<shipping-label>` | siap terbit (0.1.0) |
+| [`@chalidade/latihan-psikotes`](./latihan-psikotes) | `<aptitude-practice>` | siap terbit (0.1.0) |
 | [`@chalidade/link-wa`](./link-wa) | `<link-wa>` | siap terbit (0.1.0) |
 | [`@chalidade/lorem-ipsum`](./lorem-ipsum) | `<lorem-ipsum>` | siap terbit (0.1.0) |
 | [`@chalidade/mana-lebih-murah`](./mana-lebih-murah) | `<unit-price-compare>` | siap terbit (0.1.0) |
@@ -172,7 +177,9 @@ orang lain bisa memasangnya di website mereka. Semua 200 tool di bawah sudah pun
 | [`@chalidade/teka-teki`](./teka-teki) | `<puzzle-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/teleprompter`](./teleprompter) | `<web-teleprompter>` | siap terbit (0.1.0) |
 | [`@chalidade/terbilang`](./terbilang) | `<terbilang-converter>` | terbit (0.1.0) |
+| [`@chalidade/tes-membaca`](./tes-membaca) | `<reading-speed-test>` | siap terbit (0.1.0) |
 | [`@chalidade/tes-mengetik`](./tes-mengetik) | `<typing-test>` | siap terbit (0.1.0) |
+| [`@chalidade/tes-reaksi`](./tes-reaksi) | `<reaction-test>` | siap terbit (0.1.0) |
 | [`@chalidade/text-diff`](./text-diff) | `<text-diff>` | siap terbit (0.1.0) |
 | [`@chalidade/thr-lembur`](./thr-lembur) | `<thr-overtime-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/timer-latihan-repetisi`](./timer-latihan-repetisi) | `<rep-timer>` | siap terbit (0.1.0) |

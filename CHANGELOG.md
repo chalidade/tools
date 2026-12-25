@@ -3,6 +3,11 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-26 — Paket batch 17: tes dan psikotes
+
+- Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Tes Waktu Reaksi & Daya Ingat, Tes Kecepatan Membaca, Tes Gaya Belajar, Latihan Tes Kraepelin / Pauli, Latihan Soal Psikotes, Tes Kepribadian Big Five, Angket Minat Bakat (RIASEC).
+- Perbaikan: setelah menekan "Lihat hasil" di Tes Gaya Belajar dan Angket Minat Bakat, halaman kembali ke atas hasil. Di situs lain, ketiga kuesioner panjang (termasuk Big Five) kembali ke awal tool, bukan ke puncak halaman situs itu.
+
 ## 2026-12-23 — Aksesibilitas: Braille
 
 Satu tool baru di kategori Produktivitas; total sekarang **467 tools**.
