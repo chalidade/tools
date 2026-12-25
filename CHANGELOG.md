@@ -14,6 +14,51 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 - Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Jam & Alarm, Stopwatch & Timer, Pomodoro, Hitung Mundur, To-Do List, Acak, Papan Klip, Timer Latihan & Repetisi.
 - Perbaikan: tombol matikan alarm kini muncul juga saat Jam atau Stopwatch layar penuh, tugas To-Do bulanan dari tanggal 31 tidak lagi melompati bulan yang lebih pendek, dan Papan Klip bisa dipakai di halaman http.
 
+## 2026-12-24 — Profesi 014: kreator, data analyst & perencana keuangan
+
+Sepuluh tool baru untuk fotografer, konten kreator, musisi, pembicara, data analyst, agen asuransi, investor dan freelancer. Semua berjalan di browser.
+
+- **Golden Hour & Blue Hour**: jam cahaya terbaik pagi dan sore, terbit/terbenam beserta arahnya, garis waktu, tujuh hari ke depan.
+- **Kalkulator Pendapatan YouTube**: views × RPM (atau CPM), video panjang dan Shorts, views untuk target penghasilan.
+- **Lirik & Chord Sheet**: chord [di dalam kurung] atau di atas lirik, transpose, cetak 1–2 kolom, ChordPro, buku lagu.
+- **Timer Pembicara**: lampu hijau/kuning/merah, hitungan lebih waktu, layar penuh, bunyi.
+- **Pivot Table di Browser**: CSV/Excel → pivot (jumlah, hitung, rata-rata, min, max), total, grafik, Excel.
+- **Pembuat Grafik dari CSV**: batang, garis, area, pie, donut; PNG atau SVG.
+- **Kalkulator Uang Pertanggungan**: analisis kebutuhan UP jiwa atau cara cepat 10× penghasilan.
+- **Kalkulator Dana Pendidikan Anak**: biaya TK–kuliah nanti dan setoran bulanan per jenjang, Excel.
+- **Kalkulator Lot & Fee Saham**: untung bersih, harga impas dan target sesuai fraksi BEI, modal → lot, harga rata-rata.
+- **Kalkulator Tarif Freelance**: tarif per jam, per hari dan harga proyek dari target pendapatan.
+
+## 2026-12-24 — Profesi 013: sales, legal, CS, developer & desainer
+
+Sepuluh tool baru untuk sales dan marketing, pengacara, customer service, programmer, desainer, penulis dan fotografer. Semua berjalan di browser.
+
+- **Kalkulator Komisi Sales**: skema flat, tier, atau tier progresif plus bonus; tarif efektif, sisa penjualan ke tier berikutnya, tabel tim dan Excel.
+- **Penawaran Harga (Quotation)**: kop dan logo, diskon per item dan total, PPN 12% (DPP 11/12 atau penuh), masa berlaku, PDF, riwayat penawaran.
+- **UTM Builder**: preset saluran, banyak saluran sekaligus, QR code, baca kembali link ber-UTM.
+- **Hitung Masa Daluwarsa & Tenggat**: batas banding, kasasi, memori, verzet, PK dan gugatan TUN (termasuk KUHAP baru), hari kerja PHI, daluwarsa penuntutan KUHP baru dan lama, simpan ke kalender.
+- **Template Balasan CS**: pustaka balasan dengan /pintasan dan variabel {nama}, salin atau WhatsApp, ekspor/impor.
+- **Mock Data Generator**: nama, NIK dummy, alamat dengan wilayah asli, email, HP, sebagai JSON, CSV atau SQL dengan seed.
+- **Font Pairing**: 20 pasangan Google Fonts dengan alasannya, pratinjau tanpa memuat font dari luar, salin CSS.
+- **Kalkulator DPI & Ukuran Cetak**: piksel ⇄ cm, piksel untuk A4/4R/pasfoto, cek foto di tiap ukuran kertas.
+- **Cek Kata Baku (KBBI Ringkas)**: 220+ kata tidak baku, tandai di teks dan perbaiki sekaligus, offline.
+- **Kalkulator Exposure**: EV, setelan setara, shutter tiap bukaan, filter ND.
+
+## 2026-12-23 — Profesi 012: kantor, keuangan & HR
+
+Sepuluh tool baru untuk admin kantor, akuntan, HRD, konsultan pajak dan usaha sablon. Semua berjalan di browser.
+
+- **Kalkulator BEP**: titik impas unit dan rupiah, unit untuk target laba, margin of safety, grafik.
+- **Kalkulator NPV, IRR & Payback**: arus kas tahunan atau bulanan, NPV, IRR, profitability index, payback dan discounted payback.
+- **Penyusutan Aset**: garis lurus, saldo menurun, saldo menurun ganda; kelompok harta pajak 1–4 dan bangunan; Excel.
+- **Kalkulator PPh Badan**: tarif 22% dengan fasilitas Pasal 31E, kredit PPh 22/23/24/25, PPh 29 dan angsuran PPh 25, pembanding PP 55/2022.
+- **Sisa Cuti**: jatah tahunan setelah 12 bulan, cuti bersama, cuti terpakai dalam hari kerja, rekap Excel.
+- **Jurnal Umum & Buku Besar**: jurnal seimbang, buku besar dengan saldo berjalan, neraca saldo, Excel.
+- **Agenda Surat Masuk & Keluar**: nomor surat otomatis dengan bulan romawi, mulai ulang tiap tahun, disposisi, Excel.
+- **Kop Surat Maker**: logo dan identitas jadi kop surat di header Word, atau PDF.
+- **Surat Keputusan & Kontrak Kerja**: draf PKWT, PKWTT, SK pengangkatan dan SP-1 sampai SP-3 (Word atau cetak).
+- **Mockup Kaos & Merchandise**: desain di kaos, mug melengkung atau totebag, warna produk, unduh PNG.
+
 ## 2026-12-23 — Paket batch 14: permainan
 
 - Delapan tool permainan kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Jujur atau Tantangan, Tebak Kata, Bagi Peran, Dadu & Koin, Kuis, Bingo, Teka-Teki, Kartu Memori.
