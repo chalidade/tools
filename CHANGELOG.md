@@ -3,6 +3,64 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-25 — Profesi 016: koperasi, olahraga, e-sport & rumah tangga
+
+Delapan tool baru dari roadmap "Tool per profesi" (total 418 tool):
+
+- **Simpan Pinjam Koperasi** — anggota, simpanan pokok/wajib/sukarela, penarikan, pinjaman flat/menurun/anuitas dengan jadwal angsuran yang dicentang, rekap kas, Excel dan cadangan.
+- **Hitung SHU Koperasi** — alokasi SHU sesuai AD/ART, lalu jasa modal dan jasa usaha per anggota menurut simpanan dan transaksi; tempel dari Excel, cetak.
+- **Timer Interval HIIT & Tabata** — kerja/istirahat, ronde dan set, bunyi tiap pergantian, preset Tabata/HIIT/EMOM/tinju, layar penuh berwarna.
+- **Kalkulator Pace Lari** — jarak, waktu dan pace saling menghitung, kecepatan treadmill, split per km/mil, prediksi 5K sampai maraton (Riegel).
+- **Bagan Turnamen** — sistem gugur dengan unggulan dan bye, atau setengah kompetisi dengan skor dan klasemen otomatis; undian acak dan cetak.
+- **Sensitivitas Mouse Antar Game** — konversi sens antar CS2, Valorant, Apex, Overwatch 2, Call of Duty dan lainnya, cm/360°, eDPI, ganti DPI.
+- **Menu Mingguan Keluarga** — menu 7 hari (isi acak atau pilih), jumlah orang, daftar belanja otomatis, masakan sendiri, cetak dan salin.
+- **Catatan Menyusui & Tidur Bayi** — timer menyusui kiri/kanan, botol, tidur, popok; total harian, sisi berikutnya, riwayat dan Excel.
+
+## 2026-12-25 — Profesi 015: freelancer, bank, RT/RW, satpam & masjid
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 410 tool):
+
+- **Time Tracker per Klien** — timer per klien/proyek yang tetap jalan walau halaman ditutup, catatan manual, rekap jam & tagihan per rentang tanggal, teks tagihan dan Excel.
+- **Hitung Pecahan Uang** — lembar/keping per pecahan rupiah → total dan terbilang dengan slip cetak; nominal → pecahan paling sedikit.
+- **Simulasi Deposito** — bunga harian (hari ÷ 365), pajak final 20% (bebas sampai Rp7,5 juta), bunga bersih, dan ARO beberapa periode.
+- **Surat Pengantar RT/RW** — pengantar umum, domisili, keterangan usaha, SKTM; nomor surat otomatis, cetak/PDF atau Word.
+- **Data Warga per KK** — anggota per kartu keluarga, rekap jiwa, L/P dan kelompok umur, cek NIK ganda, Excel dan cadangan.
+- **Buku Tamu Digital** — tamu masuk/keluar dengan foto kecil opsional, daftar per tanggal, cetak dan Excel.
+- **Patroli QR Satpam** — cetak QR titik patroli, pindai saat keliling, kemajuan putaran, riwayat dan Excel.
+- **Jadwal Imam & Khatib** — giliran petugas Jumat atau imam lima waktu, sel bisa ditukar, cetak, Excel, teks WhatsApp.
+- **Laporan Kas Masjid Mingguan** — saldo awal, pemasukan, pengeluaran → poster PNG 1080×1350, lembar cetak dan teks; saldo terbawa ke pekan berikutnya.
+- **Jam Masjid Digital** — layar TV: jam besar, tanggal Masehi & Hijriah, jadwal salat, hitung mundur, iqamah, layar salat dan teks berjalan; jalan tanpa internet.
+
+## 2026-12-24 — Profesi 014: kreator, data analyst & perencana keuangan
+
+Sepuluh tool baru untuk fotografer, konten kreator, musisi, pembicara, data analyst, agen asuransi, investor dan freelancer. Semua berjalan di browser.
+
+- **Golden Hour & Blue Hour**: jam cahaya terbaik pagi dan sore, terbit/terbenam beserta arahnya, garis waktu, tujuh hari ke depan.
+- **Kalkulator Pendapatan YouTube**: views × RPM (atau CPM), video panjang dan Shorts, views untuk target penghasilan.
+- **Lirik & Chord Sheet**: chord [di dalam kurung] atau di atas lirik, transpose, cetak 1–2 kolom, ChordPro, buku lagu.
+- **Timer Pembicara**: lampu hijau/kuning/merah, hitungan lebih waktu, layar penuh, bunyi.
+- **Pivot Table di Browser**: CSV/Excel → pivot (jumlah, hitung, rata-rata, min, max), total, grafik, Excel.
+- **Pembuat Grafik dari CSV**: batang, garis, area, pie, donut; PNG atau SVG.
+- **Kalkulator Uang Pertanggungan**: analisis kebutuhan UP jiwa atau cara cepat 10× penghasilan.
+- **Kalkulator Dana Pendidikan Anak**: biaya TK–kuliah nanti dan setoran bulanan per jenjang, Excel.
+- **Kalkulator Lot & Fee Saham**: untung bersih, harga impas dan target sesuai fraksi BEI, modal → lot, harga rata-rata.
+- **Kalkulator Tarif Freelance**: tarif per jam, per hari dan harga proyek dari target pendapatan.
+
+## 2026-12-24 — Profesi 013: sales, legal, CS, developer & desainer
+
+Sepuluh tool baru untuk sales dan marketing, pengacara, customer service, programmer, desainer, penulis dan fotografer. Semua berjalan di browser.
+
+- **Kalkulator Komisi Sales**: skema flat, tier, atau tier progresif plus bonus; tarif efektif, sisa penjualan ke tier berikutnya, tabel tim dan Excel.
+- **Penawaran Harga (Quotation)**: kop dan logo, diskon per item dan total, PPN 12% (DPP 11/12 atau penuh), masa berlaku, PDF, riwayat penawaran.
+- **UTM Builder**: preset saluran, banyak saluran sekaligus, QR code, baca kembali link ber-UTM.
+- **Hitung Masa Daluwarsa & Tenggat**: batas banding, kasasi, memori, verzet, PK dan gugatan TUN (termasuk KUHAP baru), hari kerja PHI, daluwarsa penuntutan KUHP baru dan lama, simpan ke kalender.
+- **Template Balasan CS**: pustaka balasan dengan /pintasan dan variabel {nama}, salin atau WhatsApp, ekspor/impor.
+- **Mock Data Generator**: nama, NIK dummy, alamat dengan wilayah asli, email, HP, sebagai JSON, CSV atau SQL dengan seed.
+- **Font Pairing**: 20 pasangan Google Fonts dengan alasannya, pratinjau tanpa memuat font dari luar, salin CSS.
+- **Kalkulator DPI & Ukuran Cetak**: piksel ⇄ cm, piksel untuk A4/4R/pasfoto, cek foto di tiap ukuran kertas.
+- **Cek Kata Baku (KBBI Ringkas)**: 220+ kata tidak baku, tandai di teks dan perbaiki sekaligus, offline.
+- **Kalkulator Exposure**: EV, setelan setara, shutter tiap bukaan, filter ND.
+
 ## 2026-12-23 — Profesi 012: kantor, keuangan & HR
 
 Sepuluh tool baru untuk admin kantor, akuntan, HRD, konsultan pajak dan usaha sablon. Semua berjalan di browser.
