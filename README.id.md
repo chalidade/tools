@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **261 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **460 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -227,6 +227,16 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Tebak Kata di Dahi | [`/tebak-kata/`](https://lab.covatom.com/id/tebak-kata/) | HP di dahi, miringkan ke bawah = benar, ke atas = lewati; timer 60/90 detik, kategori kata Indonesia, daftar kata sendiri, layar penuh. |
 | Pembagi Peran Werewolf / Mafia | [`/bagi-peran/`](https://lab.covatom.com/id/bagi-peran/) | Peran rahasia lewat satu HP yang diedarkan, panduan narator per malam (suara opsional), timer diskusi. |
 | Dadu, Koin & Siapa yang Bayar? | [`/dadu/`](https://lab.covatom.com/id/dadu/) | Dadu d4–d20, koin, batu-gunting-kertas lawan HP, jari di layar dan roda nama; acak `crypto.getRandomValues` tanpa bias. |
+| Buku Mewarnai | [`/mewarnai/`](https://lab.covatom.com/id/mewarnai/) | Gambar garis buatan sendiri diwarnai dengan ketukan atau kuas, batalkan, simpan PNG atau cetak kosong; bisa dari fotomu yang dijadikan garis. |
+| Puzzle dari Foto Sendiri | [`/puzzle-foto/`](https://lab.covatom.com/id/puzzle-foto/) | Fotomu jadi jigsaw 3×3–8×8 yang diseret ke tempatnya atau puzzle geser, dengan timer dan jumlah langkah. |
+| Hitung Cepat & Belajar Baca | [`/hitung-cepat/`](https://lab.covatom.com/id/hitung-cepat/) | Latihan + − × ÷ per tingkat dengan waktu dan bintang, tabel perkalian, kenal huruf, angka, dan suku kata dengan suara. |
+| Kuis Indonesia | [`/kuis-indonesia/`](https://lab.covatom.com/id/kuis-indonesia/) | Ibu kota dan pulau 38 provinsi, bendera, pahlawan nasional, dan lagu daerah; mode belajar dan kuis berwaktu. |
+| Pixel Art Maker | [`/pixel-art/`](https://lab.covatom.com/id/pixel-art/) | Kanvas 8×8–128×128 dengan pensil, penghapus, ember, garis, cermin, palet, lapisan, dan frame animasi; ekspor PNG diperbesar tanpa blur dan GIF. |
+| Avatar Maker | [`/avatar/`](https://lab.covatom.com/id/avatar/) | Wajah kartun dari bagian SVG buatan sendiri (rambut, hijab, peci, kacamata, baju), acak satu tombol, unduh PNG/SVG persegi atau bulat. |
+| Generator Nama | [`/generator-nama/`](https://lab.covatom.com/id/generator-nama/) | Nama bayi beserta arti dan asal (saring huruf awal, suku kata, asal), rangkai 2–3 kata, nama tim, username, dan nama usaha; simpan favorit. |
+| Solitaire, Ranjau & Ular | [`/game-klasik/`](https://lab.covatom.com/id/game-klasik/) | Klondike solitaire, ranjau (ketukan pertama aman), dan ular dengan kontrol sentuh, suara bawaan, dan rekor di perangkat. |
+| Susun Kata & Anagram | [`/susun-kata/`](https://lab.covatom.com/id/susun-kata/) | Susun kata dari huruf acak dalam mode berwaktu dan pemecah anagram dengan daftar kata buatan sendiri. |
+| Kartu Remi Virtual & Putar Botol | [`/kartu-remi/`](https://lab.covatom.com/id/kartu-remi/) | Kocok dan bagi kartu ke 2–12 pemain (tangan dilihat bergantian), tarik kartu dengan/tanpa joker, putar botol dengan nama pemain. |
 | Kuis Buatan Sendiri | [`/kuis/`](https://lab.covatom.com/id/kuis/) | Soal pilihan ganda, benar-salah, isian (impor CSV/Excel, bagikan sebagai file), timer layar besar, skor tim, papan peringkat. |
 | Kartu Bingo & Pemanggil | [`/bingo/`](https://lab.covatom.com/id/bingo/) | Kartu bingo angka 1–75 atau kata sendiri dalam PDF siap cetak, plus pemanggil angka tanpa pengulangan. |
 | Sudoku, TTS & Cari Kata | [`/teka-teki/`](https://lab.covatom.com/id/teka-teki/) | Sudoku berjawaban tunggal (3 tingkat), teka-teki silang dari kata dan petunjuk, cari kata; PDF dengan solusi. |
@@ -244,6 +254,18 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Watermark Foto Massal | [`/watermark-foto/`](https://lab.covatom.com/id/watermark-foto/) | Logo atau teks toko di banyak foto produk sekaligus: posisi atau pola berulang, ukuran, opasitas; diproses di Web Worker, metadata dibuang, unduh ZIP. |
 | Generator Barcode | [`/barcode/`](https://lab.covatom.com/id/barcode/) | EAN-13, EAN-8, UPC-A, Code 128, Code 39 dengan digit cek otomatis, unduh PNG/SVG, dan lembar label A4 siap cetak (pdf-lib). |
 | Kwitansi & Invoice | [`/kwitansi/`](https://lab.covatom.com/id/kwitansi/) | Kwitansi atau invoice PDF dengan item, diskon, pajak, dan nominal terbilang otomatis; data terakhir tersimpan di perangkat (pdf-lib). |
+| Sertifikat & Surat Massal | [`/mail-merge/`](https://lab.covatom.com/id/mail-merge/) | Sertifikat atau surat untuk tiap baris daftar Excel/CSV: kotak teks di atas latar sendiri, QR verifikasi opsional, ZIP berisi PDF atau satu PDF (pdf-lib). |
+| Slip Gaji Massal | [`/slip-gaji/`](https://lab.covatom.com/id/slip-gaji/) | Satu slip gaji PDF per karyawan dari Excel, BPJS dan PPh 21 dihitung, terbilang, kata sandi PDF per slip (pdf-lib, qpdf). |
+| ID Card & Kartu Nama Massal | [`/id-card/`](https://lab.covatom.com/id/id-card/) | ID card atau kartu nama dari Excel, foto dicocokkan dari nama file, QR atau Code 128 dari kolom, A4 dengan garis potong (pdf-lib). |
+| Bersihkan & Olah Data Excel | [`/olah-excel/`](https://lab.covatom.com/id/olah-excel/) | Hapus duplikat, rapikan spasi dan huruf, format nomor HP, NIK jadi teks, pecah/gabung kolom, isi sel kosong, saring baris, dan gabung dua tabel ala VLOOKUP; tiap langkah bisa dibatalkan (ExcelJS). |
+| Bandingkan Dokumen | [`/bandingkan-dokumen/`](https://lab.covatom.com/id/bandingkan-dokumen/) | Dua versi DOCX/PDF/teks disorot per kata atau paragraf, berdampingan atau menyatu, ringkasan perubahan dan laporan PDF (pdf.js, pdf-lib). |
+| Cap PDF | [`/cap-pdf/`](https://lab.covatom.com/id/cap-pdf/) | Cap teks (LUNAS, DRAFT, DISETUJUI + tanggal) atau gambar sendiri dengan bingkai, kemiringan, pilihan halaman, dan penomoran berurutan per halaman/file; banyak PDF sekaligus jadi ZIP (pdf-lib). |
+| Form Reimburse & Perjalanan Dinas | [`/reimburse/`](https://lab.covatom.com/id/reimburse/) | Daftar biaya dengan foto nota (OCR opsional), uang harian, uang muka dan selisih, satu PDF rekap + lampiran nota + kolom tanda tangan (pdf-lib, Tesseract). |
+| Notulen Rapat | [`/notulen/`](https://lab.covatom.com/id/notulen/) | Notulen dari templat (peserta, agenda, pembahasan, keputusan, tindak lanjut dengan PIC dan tenggat) jadi PDF atau DOCX; daftar tindak lanjut disalin untuk WhatsApp (pdf-lib, docx). |
+| Jadwal Shift Karyawan | [`/jadwal-shift/`](https://lab.covatom.com/id/jadwal-shift/) | Jadwal shift bulanan dengan kebutuhan orang per hari, libur per minggu, jeda antar shift dan permintaan libur; jam dibagi rata, suntingan manual diperiksa aturan, cetak atau Excel. |
+| Bagan Organisasi & Flowchart | [`/bagan/`](https://lab.covatom.com/id/bagan/) | Bagan organisasi dari teks berindentasi atau Excel (nama, jabatan, atasan) dengan foto opsional, flowchart dari langkah bertulis, tata letak otomatis buatan sendiri, PNG, SVG, atau PDF. |
+| Gantt Chart | [`/gantt/`](https://lab.covatom.com/id/gantt/) | Tugas dengan mulai, durasi, PJ, progres, ketergantungan dan milestone; hari kerja melewati akhir pekan dan libur nasional, seret batang, impor/ekspor Excel, PNG atau PDF. |
+| Zona Waktu & Jadwal Rapat | [`/zona-waktu/`](https://lab.covatom.com/id/zona-waktu/) | Jam beberapa kota berdampingan dari data zona waktu peramban, jam kerja bersama, undangan teks dan file .ics, timer agenda layar penuh. |
 | Kalkulator Cicilan | [`/cicilan/`](https://lab.covatom.com/id/cicilan/) | Cicilan bunga flat atau anuitas (efektif), tabel angsuran per bulan, total bunga, dan ekspor CSV. |
 | Kalkulator Pinjaman & Bunga Asli | [`/bunga-pinjaman/`](https://lab.covatom.com/id/bunga-pinjaman/) | Bunga flat dan biaya admin jadi bunga efektif (APR), bandingkan dua tawaran, peringatan batas bunga harian OJK. |
 | Kalkulator BBM & Pajak Kendaraan | [`/bbm-kendaraan/`](https://lab.covatom.com/id/bbm-kendaraan/) | Biaya bensin per perjalanan dibagi beberapa orang, perkiraan pajak STNK tahunan dan ganti pelat 5 tahunan. |
