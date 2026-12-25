@@ -2881,17 +2881,17 @@ const ALL_TOOLS: Tool[] = [
   {
     slug: 'pesangon',
     category: 'productivity',
-    keywords: ['pesangon', 'phk', 'pemutusan hubungan kerja', 'uang penghargaan masa kerja', 'upmk', 'uang penggantian hak', 'pp 35/2021', 'kena phk', 'dipecat', 'resign', 'pensiun', 'kompensasi phk', 'severance', 'severance pay', 'layoff', 'termination', 'redundancy'],
+    keywords: ['pesangon', 'phk', 'pemutusan hubungan kerja', 'uang penghargaan masa kerja', 'upmk', 'uang penggantian hak', 'uang pisah', 'uu 27/2026', 'pp 35/2021', 'kena phk', 'dipecat', 'resign', 'pensiun', 'kompensasi phk', 'severance', 'severance pay', 'layoff', 'termination', 'redundancy'],
     title: 'Kalkulator Pesangon',
-    description: 'Hitung uang pesangon, penghargaan masa kerja, dan penggantian hak menurut PP 35/2021 untuk tiap alasan PHK, lengkap dengan rumus dan pasalnya.',
+    description: 'Hitung uang pesangon, penghargaan masa kerja, dan penggantian hak menurut UU 27/2026 untuk tiap alasan PHK, lengkap dengan rumus dan pasalnya.',
     icon: HandCoins,
     formats: 'Upah + Masa kerja → Pesangon',
     badge: 'Baru',
     component: lazy(() => import('./pesangon/Pesangon')),
     package: { name: '@chalidade/pesangon', element: 'severance-calculator', dir: 'pesangon', published: false },
     faq: [
-      { q: 'Bagaimana cara menghitung pesangon PHK?', a: 'Pilih alasan PHK, isi upah sebulan terakhir (gaji pokok + tunjangan tetap) dan masa kerja. Hasilnya uang pesangon + penghargaan masa kerja + penggantian hak menurut PP 35/2021, dengan rumusnya. Ini perkiraan, perjanjian kerja atau PKB bisa memberi lebih.' },
-      { q: 'Dapat pesangon kalau resign?', a: 'Menurut PP 35/2021, pekerja yang mengundurkan diri atas kemauan sendiri hanya berhak atas uang penggantian hak (misalnya sisa cuti); uang pisah bisa ada bila diatur di perjanjian kerja, peraturan perusahaan, atau PKB.' },
+      { q: 'Bagaimana cara menghitung pesangon PHK?', a: 'Pilih alasan PHK, isi upah sebulan terakhir (gaji pokok + tunjangan tetap) dan masa kerja. Hasilnya uang pesangon + penghargaan masa kerja + penggantian hak menurut UU 27/2026, dengan rumusnya. Ini perkiraan, perjanjian kerja atau PKB bisa memberi lebih.' },
+      { q: 'Dapat pesangon kalau resign?', a: 'Tidak dapat uang pesangon. Menurut UU 27/2026, pekerja yang mengundurkan diri atas kemauan sendiri berhak atas uang penggantian hak (misalnya sisa cuti) dan uang pisah, minimal 1 bulan upah bila perusahaan tidak mengaturnya.' },
     ],
   },
   {

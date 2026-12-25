@@ -3,6 +3,10 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-25 — Pesangon ikut UU 27/2026
+
+- **Kalkulator Pesangon** memakai UU 27/2026 tentang Pelindungan Ketenagakerjaan (berlaku 28 Oktober 2026): pengali baru, misalnya pensiun 1,75× jadi 2× dan pelanggaran setelah SP 3 0,5× jadi 1×; alasan baru (keputusan pemilik, perbuatan pengusaha, ditahan pihak berwajib); efisiensi dihapus; uang pisah minimal 1 bulan upah untuk resign dan mangkir.
+
 ## 2026-12-23 — Profesi 012: kantor, keuangan & HR
 
 Sepuluh tool baru untuk admin kantor, akuntan, HRD, konsultan pajak dan usaha sablon. Semua berjalan di browser.
