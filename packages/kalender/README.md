@@ -1,6 +1,6 @@
 # @chalidade/kalender
 
-An Indonesian public holiday calendar for any website: one `<script>` tag, one element. A year calendar with national holidays and collective leave (cuti bersama) from the joint ministerial decree, a list view, long weekends and the bridge days worth taking off, and a print button. **Everything runs in the visitor's browser**; nothing is sent anywhere.
+An Indonesian public holiday calendar for any website: one `<script>` tag, one element. A year calendar with national holidays and collective leave (cuti bersama) from the joint ministerial decree, a list view, long weekends and the bridge days worth taking off, and a print button. **Everything runs in the visitor's browser** and stays there, unless the visitor turns on sync between their own devices: then the data goes, encrypted on the device first, through the relay that lab.covatom.com runs. Nothing is sent before that.
 
 This is the [Indonesian Holiday Calendar](https://lab.covatom.com/kalender/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop

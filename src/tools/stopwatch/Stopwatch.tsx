@@ -80,6 +80,12 @@ export default function Stopwatch() {
   const lapsText = state.watch.laps.map((l, i) => `${i + 1}. ${fmtDuration(lapSplits[i], true)}  (${fmtDuration(l, true)})`).join('\n')
   const big = stage.full ? 'text-[min(22vw,40vh)]' : 'text-6xl sm:text-8xl'
 
+  const ringer = ringing && (
+    <button onClick={dismiss} className="flex w-full animate-pulse items-center justify-center gap-3 rounded-2xl bg-brand-fill p-5 text-lg font-semibold text-brand-ink">
+      <Bell /> {ringing}: {t('waktu habis! Ketuk untuk berhenti', "time's up! Tap to stop")}
+    </button>
+  )
+
   return (
     <div className="space-y-5">
       <Segmented
@@ -92,15 +98,12 @@ export default function Stopwatch() {
         ]}
       />
 
-      {ringing && (
-        <button onClick={dismiss} className="flex w-full animate-pulse items-center justify-center gap-3 rounded-2xl bg-brand-fill p-5 text-lg font-semibold text-brand-ink">
-          <Bell /> {ringing}: {t('waktu habis! Ketuk untuk berhenti', "time's up! Tap to stop")}
-        </button>
-      )}
+      {!stage.full && ringer}
 
       {mode === 'stopwatch' && (
         <>
           <Stage stage={stage} title={t('Stopwatch', 'Stopwatch')} className="space-y-4">
+            {stage.full && ringer}
             <div className={cn('flex flex-col items-center justify-center gap-6', stage.full && 'flex-1')}>
               <p className={cn('font-mono font-semibold tabular-nums leading-none tracking-tight', big)}>{fmtDuration(el, true)}</p>
               <div className="flex gap-3">
