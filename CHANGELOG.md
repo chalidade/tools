@@ -8,6 +8,21 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 - Delapan tool permainan kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Jujur atau Tantangan, Tebak Kata, Bagi Peran, Dadu & Koin, Kuis, Bingo, Teka-Teki, Kartu Memori.
 - Perbaikan: PDF Bingo tidak lagi bertumpuk (dua kartu kini muat di satu halaman A4), Tebak Kata bisa dimulai di halaman http tanpa sensor gerak, nama tim awal di Kuis dan contoh isian di Teka-Teki ikut bahasa Inggris.
 
+## 2026-12-23 — Profesi 012: kantor, keuangan & HR
+
+Sepuluh tool baru untuk admin kantor, akuntan, HRD, konsultan pajak dan usaha sablon. Semua berjalan di browser.
+
+- **Kalkulator BEP**: titik impas unit dan rupiah, unit untuk target laba, margin of safety, grafik.
+- **Kalkulator NPV, IRR & Payback**: arus kas tahunan atau bulanan, NPV, IRR, profitability index, payback dan discounted payback.
+- **Penyusutan Aset**: garis lurus, saldo menurun, saldo menurun ganda; kelompok harta pajak 1–4 dan bangunan; Excel.
+- **Kalkulator PPh Badan**: tarif 22% dengan fasilitas Pasal 31E, kredit PPh 22/23/24/25, PPh 29 dan angsuran PPh 25, pembanding PP 55/2022.
+- **Sisa Cuti**: jatah tahunan setelah 12 bulan, cuti bersama, cuti terpakai dalam hari kerja, rekap Excel.
+- **Jurnal Umum & Buku Besar**: jurnal seimbang, buku besar dengan saldo berjalan, neraca saldo, Excel.
+- **Agenda Surat Masuk & Keluar**: nomor surat otomatis dengan bulan romawi, mulai ulang tiap tahun, disposisi, Excel.
+- **Kop Surat Maker**: logo dan identitas jadi kop surat di header Word, atau PDF.
+- **Surat Keputusan & Kontrak Kerja**: draf PKWT, PKWTT, SK pengangkatan dan SP-1 sampai SP-3 (Word atau cetak).
+- **Mockup Kaos & Merchandise**: desain di kaos, mug melengkung atau totebag, warna produk, unduh PNG.
+
 ## 2026-12-22 — Paket batch 13: developer dan desain
 
 - Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Generator Meta Tag, Playground HTML/CSS/JS, Palet Warna dari Foto, Mesh Gradient & Pola, Ukuran Gambar Sosmed, Tulisan Keren, Kalkulator Engagement Rate. Contoh kode awal di Playground kini ikut bahasa (bahasa Inggris saat situs berbahasa Inggris). Optimasi SVG belum dikemas karena soal lisensi salah satu library-nya.
