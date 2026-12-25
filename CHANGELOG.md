@@ -284,6 +284,25 @@ Batch kedua "tool per profesi" (ROADMAP: Profesi 002), sepuluh tool baru; total 
 - **Statistik Kecelakaan Kerja** (`/statistik-kecelakaan-kerja/`): FR/LTIFR, SR (fatal = 6.000 hari), rata-rata hari hilang, TRIR (200.000 jam), TRIFR, AIFR.
 - **Kalkulator APAR** (`/kalkulator-apar/`): jumlah = terbesar dari aturan jarak 15 m (PER.04/MEN/1980) dan luas maksimum NFPA 10 per tingkat bahaya; jenis per kelas A/B/C/D/K; aturan pemasangan.
 - **Rambu & Poster K3** (`/rambu-dan-poster-k3/`): lima keluarga ISO 7010 (warna dan bentuk), 16 contoh siap pakai, ikon umum, tulisan sendiri, PDF A4 atau PNG.
+## 2026-12-17 — Kantor: data & dokumen
+
+Empat tool baru di kategori Produktivitas; total sekarang **327 tools** (setelah digabung dengan batch Profesi).
+
+- **Bersihkan & Olah Data Excel** (`/olah-excel/`): langkah demi langkah di atas tabel dari Excel/CSV (`merge-excel/io.ts`): hapus duplikat per kolom pilihan, rapikan spasi, huruf besar/kecil, format nomor HP (08… ⇄ 62… ⇄ +62…), NIK/angka panjang jadi teks, pecah dan gabung kolom, isi sel kosong (nilai tetap atau dari atasnya), saring baris, dan gabung dua tabel ala VLOOKUP (kiri/dalam, kunci tak peduli huruf besar dan spasi ganda, baris yang tidak cocok dilaporkan dan bisa diunduh). Tiap langkah punya pratinjau, catatan jumlah perubahan, dan bisa dibatalkan; unduh XLSX atau CSV.
+- **Bandingkan Dokumen** (`/bandingkan-dokumen/`): dua versi DOCX, PDF, atau teks dibaca jadi paragraf (teks PDF dari `pdf-text.ts`, DOCX dari `word/document.xml`) lalu dibandingkan dengan diff Bandingkan Teks; sorotan per kata atau per paragraf, tampilan menyatu atau berdampingan, ringkasan paragraf diubah/ditambah/dihapus dan jumlah kata, lalu laporan PDF. PDF hasil scan diarahkan ke OCR.
+- **Cap PDF** (`/cap-pdf/`): cap teks (LUNAS, RAHASIA, COPY, DRAFT, DISETUJUI + tanggal, atau teks sendiri dengan `{tanggal} {no} {halaman} {total} {berkas}`) atau gambar sendiri; bingkai tunggal/ganda, warna, kemiringan, ketebalan, sembilan posisi, halaman pilihan, penomoran berurutan (awalan, nomor awal, digit; naik per halaman atau per file), banyak PDF sekaligus jadi ZIP. Lewat `pdf-doc.ts`; ini bukan tanda tangan digital, cap instansi, atau meterai.
+- **Form Reimburse & Perjalanan Dinas** (`/reimburse/`): daftar biaya (tanggal, kategori, keterangan, jumlah) dengan foto nota dan isi otomatis tanggal/toko/total lewat OCR Catatan Keuangan, uang harian dari tanggal berangkat–pulang, uang muka dan selisih, terbilang; satu PDF berisi rekap per kategori, kolom tanda tangan pemohon/atasan/keuangan, lalu satu halaman per nota. Isian (tanpa foto) diingat di peramban.
+- Tanpa dependensi baru. Logika (operasi tabel, paragraf DOCX/PDF, diff dan tata letak laporan, placeholder/nomor/rentang halaman cap, hitungan hari dan selisih biaya) dicek di Node; tampilan belum dicoba di peramban.
+
+## 2026-12-16 — Kantor: dokumen massal
+
+Tiga tool baru di kategori Produktivitas, plus satu halaman pendaratan; total sekarang **264 tools**. Ketiganya membaca daftar dari Excel/CSV (`merge-excel/io.ts`), menggambar PDF dengan pdf-lib, dan menyimpan hasil sebagai ZIP (satu PDF per baris) atau satu PDF gabungan; helper bersama ada di `src/lib/bulk.ts` dan `src/components/tool/Bulk.tsx`.
+
+- **Sertifikat & Surat Massal** (`/mail-merge/`, halaman varian `/sertifikat-massal/`): mode sertifikat dengan latar gambar/PDF sendiri atau bingkai bawaan, kotak teks `{{kolom}}` (posisi, ukuran, warna, rata, satu baris yang mengecil atau membungkus) dan QR verifikasi opsional; mode surat dengan templat teks (bisa diambil dari .docx, formatnya tidak ikut), kop surat, dan pindah halaman otomatis. Pratinjau per baris, nama file dari kolom. Font bawaan PDF (Latin).
+- **Slip Gaji Massal** (`/slip-gaji/`): Excel gaji (templat bisa diunduh) → slip PDF per karyawan dengan logo dan data perusahaan, pendapatan dan potongan, BPJS dan PPh 21 dihitung dengan `gaji-bersih/payroll.ts` (atau PPh diisi dari kolom), terbilang, tanda tangan, dan kata sandi AES-256 per slip dari kolom (qpdf). Kolom dipasangkan otomatis dari judulnya dan bisa diubah.
+- **ID Card & Kartu Nama Massal** (`/id-card/`): CR80 atau kartu nama 90×55 mm, mendatar atau tegak, depan dan belakang, foto dicocokkan dari nama file dengan isi kolom, QR atau barcode Code 128 dari kolom, disusun di A4 dengan garis potong (belakang dicerminkan untuk cetak bolak-balik) atau satu kartu per halaman.
+- Tanpa dependensi baru. Logika (pemetaan kolom, hitungan slip, pengisian templat, nama file, PDF) dicek di Node; tampilan belum dicoba di peramban.
+
 
 ## 2026-12-18 — Profesi 001: konstruksi & listrik
 
