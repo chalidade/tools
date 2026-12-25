@@ -3,6 +3,22 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-26 — Profesi 021: tukang las, bubut, kayu & ledeng
+
+Sembilan tool baru dari roadmap "Tool per profesi" (total 467 tool):
+
+- **Kalkulator Kawat Las** — sambungan fillet/kampuh V/tumpul, tebal dan panjang → berat logam las, batang elektroda per diameter, dus, ampere, waktu dan biaya.
+- **Kecepatan Potong & RPM Bubut** — material, pahat HSS/karbida, diameter → RPM bubut/bor/frais, putaran terdekat di mesin, feeding, waktu potong.
+- **Ukuran Mur Baut & Ulir** — ulir metrik kasar/halus dan UNC/UNF: kisar, mata bor tap, lubang lolos, kunci pas ISO/DIN, kunci L.
+- **Konversi Kekerasan Material** — HRC ⇄ HV ⇄ HB untuk baja, perkiraan kuat tarik, tabel kekerasan.
+- **Nota & Penawaran Bengkel Las** — bahan, jasa, untung bahan → surat penawaran atau nota dengan uang muka, terbilang, cetak A4, WhatsApp.
+- **Kalkulator Lemari & Rak** — ukuran, ambalan, pintu, laci → daftar potong, lembar papan, edging, engsel, rel laci, biaya; cetak daftar potong.
+- **Kalkulator Finishing Kayu** — melamin, NC/duco, plitur, PU, water-based, cat → liter dan kaleng per lapis, thinner, amplas, biaya.
+- **Katalog & Penawaran Furnitur** — foto produk, ukuran, bahan, harga → katalog PDF dengan sampul dan daftar harga.
+- **Kalkulator Pipa Air** — titik air atau debit, PVC/PPR/galvanis → ukuran pipa, kecepatan, kehilangan tekanan (Hazen–Williams), head pompa.
+
+Kode Error AC belum dibuat: butuh data kode error per merek yang belum ada di repo.
+
 ## 2026-12-26 — Profesi 020: teknisi listrik & teknisi AC
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 458 tool):
