@@ -1,0 +1,50 @@
+{
+ "truth-or-dare": {
+  "title": "Truth or Dare",
+  "intro": "A truth or dare game for any website: one `<script>` tag, one element. Pick a level (family, friends, couple, office), enter player names if you like, and draw cards turn by turn; no card repeats until the deck runs out. Players can add their own cards.",
+  "code": "import { LEVELS, TRUTHS, DARES } from '@chalidade/truth-or-dare'\n\nLEVELS.map((l) => l.id)   // ['family', 'friends', 'couple', 'office']\nTRUTHS.family[0]\n// ['Makanan apa yang paling kamu rindukan dari masa kecil?', 'Which food from your childhood do you miss the most?']\nDARES.office[0][1]        // 'Pitch an item on your desk as a new product, 30 seconds.'",
+  "notes": "\nEvery card is an `[Indonesian, English]` pair, written for this tool. Player names and custom cards are kept in the visitor's `localStorage`.\n"
+ },
+ "tebak-kata": {
+  "title": "Word Guess (forehead game)",
+  "intro": "A forehead word guessing game for any website: one `<script>` tag, one element. Hold the phone on your forehead, let friends give clues, tilt down for correct and up to skip. Rounds of 60 or 90 seconds, five built-in categories or your own words, and a recap after each round.",
+  "code": "import { CATEGORIES, faceUp } from '@chalidade/tebak-kata'\n\nCATEGORIES.map((c) => c.label[1]) // ['Food', 'Places', 'Animals', 'Jobs', 'Culture']\nCATEGORIES[2].words[0]            // ['Kucing', 'Cat']\n\n// beta and gamma from a deviceorientation event\nfaceUp(0, 0)    // 1: screen to the ceiling (skip)\nfaceUp(180, 0)  // -1: screen to the floor (correct)\nfaceUp(90, 0)   // about 0: upright on the forehead",
+  "notes": "\nLabels and words are `[Indonesian, English]` pairs. Tilting needs an https page (browsers hide the motion sensor on http) and, on iPhone, the visitor's permission; without it the on-screen buttons do the same. Own words are kept in the visitor's `localStorage`.\n"
+ },
+ "bagi-peran": {
+  "title": "Werewolf Role Dealer",
+  "intro": "A Werewolf (Mafia) role dealer for any website: one `<script>` tag, one element. Set the number of players and roles, pass one phone around so everyone sees their own role in secret, then follow the narrator guide (optionally read aloud by the device) and the day discussion timer.",
+  "code": "import { defaultRoles, deal, ROLES, NIGHT } from '@chalidade/bagi-peran'\n\ndefaultRoles(8)\n// ['wolf', 'wolf', 'seer', 'doctor', 'hunter', 'villager', 'villager', 'villager']\ndeal(defaultRoles(8))   // the same roles in random order, one per player\n\nROLES.find((r) => r.id === 'seer').name // ['Peramal', 'Seer']\nNIGHT[0][1]                             // 'Everyone, close your eyes.'",
+  "notes": "\n`deal` shuffles with `crypto.getRandomValues`. Names, help texts and narrator lines are `[Indonesian, English]` pairs. Reading aloud uses the browser's own `speechSynthesis`; depending on the browser, the voice chosen may be an online one.\n"
+ },
+ "dadu": {
+  "title": "Dice, Coin & Who Pays",
+  "intro": "A dice roller for any website: one `<script>` tag, one element. Roll one to six dice from d4 to d20, flip a coin, play rock-paper-scissors against the device, or decide who pays with a finger picker or a name wheel.",
+  "code": "import { roll, rpsResult, SIDES } from '@chalidade/dadu'\n\nroll(6, 2)    // two six-sided dice, e.g. [4, 3]\nSIDES         // [4, 6, 8, 10, 12, 20]\n\nrpsResult('rock', 'scissors') // 1: the first player wins\nrpsResult('rock', 'paper')    // -1: the second player wins\nrpsResult('rock', 'rock')     // 0: a tie",
+  "notes": "\nRolls use `crypto.getRandomValues` with rejection sampling, so every side is equally likely.\n"
+ },
+ "kuis": {
+  "title": "Quiz Maker",
+  "intro": "A quiz maker and host screen for any website: one `<script>` tag, one element. Write multiple choice, true/false and short answer questions or import them from CSV, Excel or JSON, then run the quiz full screen with a timer per question, team scores and a leaderboard.",
+  "code": "import { parseCsv, rowsToQuestions, answerText, parseQuiz } from '@chalidade/kuis'\n\nconst csv = `Question,A,B,C,Answer\nCapital of France?,Paris,Rome,Madrid,A\nThe sun is a star,TRUE\nLargest ocean?,Pacific`\n\nconst questions = rowsToQuestions(parseCsv(csv))\nquestions[0]\n// { q: 'Capital of France?', type: 'mcq', options: ['Paris', 'Rome', 'Madrid'], answer: 0, text: '', seconds: 20 }\nquestions.map((q) => answerText(q, ['True', 'False'])) // ['Paris', 'True', 'Pacific']\n\nparseQuiz(JSON.stringify({ title: 'Demo', questions })) // the quiz, checked and cleaned\nparseQuiz('nope')                                       // null",
+  "notes": "\nColumns: the question, the choices, and the answer last (a letter A–F, the choice text, or True/False/Benar/Salah). A row without choices becomes a true/false or short answer question. There is no server: the host taps the team that answered correctly. The quiz being edited is kept in the visitor's `localStorage`.\n"
+ },
+ "bingo": {
+  "title": "Bingo Cards & Caller",
+  "intro": "A bingo card generator for any website: one `<script>` tag, one element. Make up to 200 cards with numbers 1–75 or your own words, download them as an A4 PDF (two per page), and call numbers without repeats.",
+  "code": "import { numberCard, wordCard, cards, ballLabel, FREE } from '@chalidade/bingo'\n\nnumberCard()\n// five rows of five, e.g. [['15', '30', '44', '48', '68'], …]; the middle cell is FREE ('')\ncards(3, null).length  // 3 number cards\n\nconst words = Array.from({ length: 30 }, (_, i) => `word${i}`)\nwordCard(words)        // a card from 24 of your own words\n\nballLabel(7)           // 'B7'\nballLabel(75)          // 'O75'",
+  "notes": "\n`wordCard` needs at least 24 words. Shuffling uses `crypto.getRandomValues`. The PDF export is part of the element.\n"
+ },
+ "teka-teki": {
+  "title": "Puzzle Generator",
+  "intro": "A puzzle generator for any website: one `<script>` tag, one element. Make sudoku in three levels, word searches and crosswords from your own words, and download each as a PDF with the solution on its own page.",
+  "code": "import { sudoku, countSolutions, wordSearch, crossword } from '@chalidade/teka-teki'\n\nconst { puzzle, solution } = sudoku('medium') // 81 cells row by row, 0 = empty\ncountSolutions(puzzle)                        // 1\n\nconst ws = wordSearch(['tiger', 'elephant', 'rabbit'], 10)\nws.placed   // ['ELEPHANT', 'RABBIT', 'TIGER']\nws.grid     // 10 × 10 letters; ws.solved has only the words\n\nconst cw = crossword([\n  { word: 'violin', clue: 'Played with a bow' },\n  { word: 'lemon', clue: 'A sour yellow fruit' },\n  { word: 'tiger', clue: 'A striped cat' },\n])\ncw.entries[0] // e.g. { word: 'LEMON', clue: 'A sour yellow fruit', r: 0, c: 5, across: false, n: 1 }",
+  "notes": "\nEvery sudoku has exactly one solution (`easy`, `medium` and `hard` aim for 42, 34 and 28 clues). Words are reduced to the letters A–Z; those that do not fit or cross nothing are listed in `skipped`.\n"
+ },
+ "kartu-memori": {
+  "title": "Memory Card Game",
+  "intro": "A memory matching game for any website: one `<script>` tag, one element. Boards from 4×3 to 6×6, one player against the clock or two taking turns, with built-in pictures or the visitor's own photos, which stay on the device.",
+  "code": "import { SIZES, pairsOf, buildDeck, isBetter } from '@chalidade/kartu-memori'\n\nconst size = SIZES[1]              // { cols: 4, rows: 4 }\npairsOf(size)                      // 8\nbuildDeck(36, pairsOf(size))       // 16 shuffled picture indexes, each one twice\n\nisBetter({ moves: 10, seconds: 40 }, { moves: 12, seconds: 30 }) // true: fewer moves win",
+  "notes": "\n`buildDeck` takes an optional random function, so a deck can be reproduced. If there are fewer pictures than pairs, pictures repeat. Best scores are kept in the visitor's `localStorage`; photos are not stored.\n"
+ }
+}

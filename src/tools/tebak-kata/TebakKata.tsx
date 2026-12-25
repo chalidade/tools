@@ -4,6 +4,7 @@ import { Stage, StageButton, useStage } from '@/components/tool/Stage'
 import { Segmented } from '@/components/tool/Segmented'
 import { useT, useLang } from '@/lib/i18n'
 import { randomInt } from '../undian/draw'
+import { faceUp } from './tilt'
 import { CATEGORIES } from './words'
 
 const KEY = 'toowl:tebak-kata:v1'
@@ -17,9 +18,6 @@ function shuffle<T>(a: T[]): T[] {
   }
   return r
 }
-
-/** Up-component of the screen's normal from beta/gamma: +1 screen to the ceiling, −1 screen to the floor. */
-export const faceUp = (beta: number, gamma: number) => Math.cos((beta * Math.PI) / 180) * Math.cos((gamma * Math.PI) / 180)
 
 type Phase = 'setup' | 'play' | 'recap'
 type Mark = { word: string; ok: boolean }
@@ -94,10 +92,12 @@ export default function TebakKata() {
   )
 
   async function start() {
-    // iOS asks for the sensor from a tap.
+    // iOS asks for the sensor from a tap. The event does not exist on http pages.
     let ok = typeof DeviceOrientationEvent !== 'undefined'
-    const D = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> }
-    if (ok && D.requestPermission) ok = (await D.requestPermission().catch(() => 'denied')) === 'granted'
+    if (ok) {
+      const D = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> }
+      if (D.requestPermission) ok = (await D.requestPermission().catch(() => 'denied')) === 'granted'
+    }
     setTilt(ok ? 'on' : 'off')
     queue.current = []
     armed.current = false

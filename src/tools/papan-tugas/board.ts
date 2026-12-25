@@ -2,8 +2,7 @@
 // one record per board (name, code prefix, columns, labels) and one per card,
 // so two devices editing different cards never overwrite each other. Card
 // order inside a column is a fractional `rank`, so a move rewrites one card.
-
-import { collection } from '@/lib/sync'
+// Pure functions; the collections are in store.ts.
 
 export type Priority = 'highest' | 'high' | 'medium' | 'low'
 export type CardType = 'task' | 'bug' | 'story'
@@ -57,9 +56,6 @@ export interface Card {
   createdAt: number
   updatedAt: number
 }
-
-export const boards = collection<Board>('papan-tugas:board')
-export const cards = collection<Card>('papan-tugas:card')
 
 export const newId = () => {
   const b = crypto.getRandomValues(new Uint8Array(9))
