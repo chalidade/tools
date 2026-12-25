@@ -3056,6 +3056,60 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Run & HP → Pipe & extra charge',
     keywords: ['ac pipe size', 'refrigerant charge per meter', 'split ac piping'],
   },
+  'kalkulator-kawat-las': {
+    title: 'Welding Electrode Calculator',
+    description: 'Joint type (fillet, V groove, square butt), plate thickness and weld length → weld metal weight, electrodes per diameter, boxes, recommended current, arc time and cost.',
+    formats: 'Joint & thickness → Electrodes',
+    keywords: ['welding rod calculator', 'electrode consumption', 'smaw amperage'],
+  },
+  'kecepatan-potong-dan-rpm-bubut': {
+    title: 'Cutting Speed & Lathe RPM',
+    description: 'Workpiece material, HSS or carbide tool and diameter → RPM for turning, drilling or milling, the nearest machine speed, feed and cutting time.',
+    formats: 'Diameter & material → RPM & feed',
+    keywords: ['lathe rpm calculator', 'cutting speed', 'drill rpm'],
+  },
+  'ukuran-mur-baut-dan-ulir': {
+    title: 'Bolt & Thread Sizes',
+    description: 'Metric coarse and fine and UNC/UNF thread tables: pitch, tap drill, clearance hole, spanner size (ISO and DIN) and Allen key, searchable by size.',
+    formats: 'Metric/inch → Tap drill & spanner',
+    keywords: ['tap drill chart', 'metric thread pitch', 'bolt spanner size'],
+  },
+  'konversi-kekerasan-material': {
+    title: 'Hardness Conversion',
+    description: 'A Rockwell C, Vickers or Brinell value → the other two scales, approximate tensile strength and typical use, with a steel hardness table.',
+    formats: 'HRC ⇄ HV ⇄ HB',
+    keywords: ['hardness conversion', 'hrc to hv', 'rockwell to brinell'],
+  },
+  'nota-dan-penawaran-bengkel-las': {
+    title: 'Welding Shop Quote & Invoice',
+    description: 'Materials, labour and other costs with a material margin → a quote (with validity) or an invoice (with deposit and balance), amount in words, A4 print or WhatsApp.',
+    formats: 'Materials & labour → Quote/invoice',
+    keywords: ['welding quote', 'fabrication invoice', 'metal work quotation'],
+  },
+  'kalkulator-lemari-dan-rak': {
+    title: 'Cabinet & Shelf Calculator',
+    description: 'Outside size, board thickness, shelves, doors and drawers → cut list, board and back panel sheets, edge banding, hinges, drawer runners, handles, screws and material cost.',
+    formats: 'Cabinet size → Boards & hardware',
+    keywords: ['cabinet cut list', 'plywood sheets calculator', 'hinges per door'],
+  },
+  'kalkulator-finishing-kayu': {
+    title: 'Wood Finish Calculator',
+    description: 'Surface area or cabinet size and a finishing system (melamine, NC/duco, shellac, PU, water-based, enamel) → litres and cans per coat, thinner, sandpaper and cost.',
+    formats: 'Area → Lacquer, duco, shellac',
+    keywords: ['wood finish calculator', 'lacquer coverage', 'how much varnish'],
+  },
+  'katalog-dan-penawaran-furnitur': {
+    title: 'Furniture Catalogue Maker',
+    description: 'Product photos with name, size, material and price → an A4 PDF catalogue with a cover, 2 or 4 products a page and a price list with order terms.',
+    formats: 'Photos & prices → PDF catalogue',
+    keywords: ['furniture catalogue', 'product catalog pdf', 'price list maker'],
+  },
+  'kalkulator-pipa-air': {
+    title: 'Water Pipe Calculator',
+    description: 'Number of water points or flow, pipe material (PVC, PPR, galvanised), length and height → recommended pipe size, velocity, friction loss and pump head.',
+    formats: 'Flow & length → Size & head',
+    keywords: ['water pipe size calculator', 'pipe friction loss', 'pump head calculator'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.

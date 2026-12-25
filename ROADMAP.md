@@ -1986,18 +1986,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Pengingat Servis Pelanggan** (`#/pengingat-servis-pelanggan`): Daftar pelanggan dan jadwal cuci AC berikutnya. _Untuk: Teknisi AC & kulkas._
 - [x] **Kalkulator Pipa AC** (`#/kalkulator-pipa-ac`): Jarak indoor-outdoor → panjang pipa, tambahan freon. _Untuk: Teknisi AC & kulkas._
 
-## Profesi 021 · Fase 2 · Konstruksi & Teknik: Teknisi AC & kulkas, Tukang las & bengkel bubut, Tukang kayu & furnitur +1
+## Profesi 021 · 2026-12-26 · Fase 2 · Konstruksi & Teknik: Teknisi AC & kulkas, Tukang las & bengkel bubut, Tukang kayu & furnitur +1
 
 - [ ] **Kode Error AC** (`#/kode-error-ac`): Cari arti kode error per merek AC. _Untuk: Teknisi AC & kulkas._
-- [ ] **Kalkulator Kawat Las** (`#/kalkulator-kawat-las`): Panjang sambungan & tebal → kebutuhan elektroda. _Untuk: Tukang las & bengkel bubut._
-- [ ] **Kecepatan Potong & RPM Bubut** (`#/kecepatan-potong-dan-rpm-bubut`): Diameter & material → RPM dan feeding. _Untuk: Tukang las & bengkel bubut._
-- [ ] **Ukuran Mur Baut & Ulir** (`#/ukuran-mur-baut-dan-ulir`): Tabel metrik/inci, mata bor tap. _Untuk: Tukang las & bengkel bubut._
-- [ ] **Konversi Kekerasan Material** (`#/konversi-kekerasan-material`): HRC, HB, HV. _Untuk: Tukang las & bengkel bubut._
-- [ ] **Nota & Penawaran Bengkel Las** (`#/nota-dan-penawaran-bengkel-las`): Jenis pekerjaan, bahan, ongkos → nota. _Untuk: Tukang las & bengkel bubut._
-- [ ] **Kalkulator Lemari & Rak** (`#/kalkulator-lemari-dan-rak`): Ukuran lemari → kebutuhan papan, engsel, rel. _Untuk: Tukang kayu & furnitur._
-- [ ] **Kalkulator Finishing Kayu** (`#/kalkulator-finishing-kayu`): Luas → plitur/cat duco/melamin. _Untuk: Tukang kayu & furnitur._
-- [ ] **Katalog & Penawaran Furnitur** (`#/katalog-dan-penawaran-furnitur`): Foto produk + ukuran + harga → katalog PDF. _Untuk: Tukang kayu & furnitur._
-- [ ] **Kalkulator Pipa Air** (`#/kalkulator-pipa-air`): Debit & panjang → diameter pipa, kehilangan tekanan. _Untuk: Tukang ledeng & sanitasi._
+- [x] **Kalkulator Kawat Las** (`#/kalkulator-kawat-las`): Panjang sambungan & tebal → kebutuhan elektroda. _Untuk: Tukang las & bengkel bubut._
+- [x] **Kecepatan Potong & RPM Bubut** (`#/kecepatan-potong-dan-rpm-bubut`): Diameter & material → RPM dan feeding. _Untuk: Tukang las & bengkel bubut._
+- [x] **Ukuran Mur Baut & Ulir** (`#/ukuran-mur-baut-dan-ulir`): Tabel metrik/inci, mata bor tap. _Untuk: Tukang las & bengkel bubut._
+- [x] **Konversi Kekerasan Material** (`#/konversi-kekerasan-material`): HRC, HB, HV. _Untuk: Tukang las & bengkel bubut._
+- [x] **Nota & Penawaran Bengkel Las** (`#/nota-dan-penawaran-bengkel-las`): Jenis pekerjaan, bahan, ongkos → nota. _Untuk: Tukang las & bengkel bubut._
+- [x] **Kalkulator Lemari & Rak** (`#/kalkulator-lemari-dan-rak`): Ukuran lemari → kebutuhan papan, engsel, rel. _Untuk: Tukang kayu & furnitur._
+- [x] **Kalkulator Finishing Kayu** (`#/kalkulator-finishing-kayu`): Luas → plitur/cat duco/melamin. _Untuk: Tukang kayu & furnitur._
+- [x] **Katalog & Penawaran Furnitur** (`#/katalog-dan-penawaran-furnitur`): Foto produk + ukuran + harga → katalog PDF. _Untuk: Tukang kayu & furnitur._
+- [x] **Kalkulator Pipa Air** (`#/kalkulator-pipa-air`): Debit & panjang → diameter pipa, kehilangan tekanan. _Untuk: Tukang ledeng & sanitasi._
 
 ## Profesi 022 · Fase 2 · Konstruksi & Teknik / K3 & Industri: Tukang ledeng & sanitasi, Desainer interior, Safety officer / Ahli K3
 
