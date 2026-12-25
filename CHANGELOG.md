@@ -3,6 +3,19 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-25 — Profesi 016: koperasi, olahraga, e-sport & rumah tangga
+
+Delapan tool baru dari roadmap "Tool per profesi" (total 418 tool):
+
+- **Simpan Pinjam Koperasi** — anggota, simpanan pokok/wajib/sukarela, penarikan, pinjaman flat/menurun/anuitas dengan jadwal angsuran yang dicentang, rekap kas, Excel dan cadangan.
+- **Hitung SHU Koperasi** — alokasi SHU sesuai AD/ART, lalu jasa modal dan jasa usaha per anggota menurut simpanan dan transaksi; tempel dari Excel, cetak.
+- **Timer Interval HIIT & Tabata** — kerja/istirahat, ronde dan set, bunyi tiap pergantian, preset Tabata/HIIT/EMOM/tinju, layar penuh berwarna.
+- **Kalkulator Pace Lari** — jarak, waktu dan pace saling menghitung, kecepatan treadmill, split per km/mil, prediksi 5K sampai maraton (Riegel).
+- **Bagan Turnamen** — sistem gugur dengan unggulan dan bye, atau setengah kompetisi dengan skor dan klasemen otomatis; undian acak dan cetak.
+- **Sensitivitas Mouse Antar Game** — konversi sens antar CS2, Valorant, Apex, Overwatch 2, Call of Duty dan lainnya, cm/360°, eDPI, ganti DPI.
+- **Menu Mingguan Keluarga** — menu 7 hari (isi acak atau pilih), jumlah orang, daftar belanja otomatis, masakan sendiri, cetak dan salin.
+- **Catatan Menyusui & Tidur Bayi** — timer menyusui kiri/kanan, botol, tidur, popok; total harian, sisi berikutnya, riwayat dan Excel.
+
 ## 2026-12-25 — Profesi 015: freelancer, bank, RT/RW, satpam & masjid
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 410 tool):
