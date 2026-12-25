@@ -3,10 +3,17 @@
   "version": "0.1.0",
   "description": "Check the WCAG 2.2 contrast of two colours (AA/AAA, normal and large text) and get the nearest passing text colour: a drop-in <contrast-checker> element plus a headless API.",
   "keywords": [
+    "color contrast",
+    "contrast checker",
+    "wcag",
+    "accessibility",
+    "a11y",
+    "contrast ratio",
+    "color",
     "web component",
     "custom element"
   ],
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "author": "Chalid Ade Rahman",
   "homepage": "https://lab.covatom.com/kontras-warna/",
   "repository": {

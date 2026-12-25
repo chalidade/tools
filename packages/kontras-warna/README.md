@@ -67,5 +67,5 @@ The ratio is truncated, never rounded up, so 4.496 never shows as a passing 4.5.
 
 ## License
 
-AGPL-3.0-only © Chalid Ade Rahman (a commercial licence is available, see the [main repository](https://github.com/chalidade/tools#license)). The element bundles third-party libraries, see
+MIT © Chalid Ade Rahman. The element bundles third-party libraries, see
 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).

@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "description": "Voice recorder for any website: record the microphone, pause, play back, download as MP3, M4A or WAV. A <audio-recorder> element plus a headless API. Nothing is uploaded.",
   "keywords": [
+    "audio recorder",
+    "voice recorder",
+    "microphone",
+    "mp3",
+    "mediarecorder",
+    "rekam suara",
     "web component",
     "custom element"
   ],

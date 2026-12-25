@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "description": "Split a PDF in the browser: take certain pages, split by range, or every N pages. Nothing is uploaded.",
   "keywords": [
+    "split pdf",
+    "pdf",
+    "extract pages",
+    "pdf pages",
     "web component",
     "custom element"
   ],

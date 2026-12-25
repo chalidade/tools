@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "description": "Number to words in Indonesian (terbilang) and English, with rupiah currency and letter-case options: a drop-in <terbilang-converter> element plus a headless API.",
   "keywords": [
+    "terbilang",
+    "number to words",
+    "angka ke huruf",
+    "rupiah",
+    "indonesian",
+    "indonesia",
     "web component",
     "custom element"
   ],

@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "description": "Islamic prayer times computed on-device with the Kemenag (Indonesian Ministry of Religious Affairs) method, daily and monthly: a drop-in <prayer-times> element plus a headless API.",
   "keywords": [
+    "jadwal sholat",
+    "prayer times",
+    "salat",
+    "salah",
+    "adhan",
+    "kemenag",
+    "islam",
+    "muslim",
+    "indonesia",
     "web component",
     "custom element"
   ],

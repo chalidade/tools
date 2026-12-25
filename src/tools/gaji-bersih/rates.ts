@@ -2,7 +2,7 @@
 // regulation change is a one-file edit. Check these against the latest rules.
 
 /** Date these figures were last reviewed (shown to the user). */
-export const RATES_AS_OF = '2025-03-01'
+export const RATES_AS_OF = '2026-12-22'
 
 /** PTKP, annual non-taxable income (PMK 101/2016), rupiah. */
 export const PTKP_SELF = 54_000_000
@@ -28,10 +28,10 @@ export const BPJS_KES_CAP = 12_000_000
 export const BPJS_KES_EMPLOYEE = 0.01
 export const BPJS_KES_EMPLOYER = 0.04
 
-/** BPJS Ketenagakerjaan. JP ceiling follows the yearly update (Mar 2025). */
+/** BPJS Ketenagakerjaan. JP ceiling follows the yearly update (Mar 2026). */
 export const JHT_EMPLOYEE = 0.02
 export const JP_EMPLOYEE = 0.01
-export const JP_CAP = 10_547_400
+export const JP_CAP = 11_086_300
 /** Employer-paid, counted as taxable benefit: JKK (lowest risk class) and JKM. */
 export const JKK_EMPLOYER = 0.0024
 export const JKM_EMPLOYER = 0.003

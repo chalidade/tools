@@ -3,10 +3,18 @@
   "version": "0.1.0",
   "description": "Indonesian THR (religious holiday allowance) and overtime pay calculator under Permenaker 6/2016 and PP 35/2021, step by step: a drop-in <thr-overtime-calculator> element plus a headless API.",
   "keywords": [
+    "thr",
+    "lembur",
+    "upah lembur",
+    "overtime",
+    "overtime pay",
+    "holiday allowance",
+    "payroll",
+    "indonesia",
     "web component",
     "custom element"
   ],
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "author": "Chalid Ade Rahman",
   "homepage": "https://lab.covatom.com/thr-lembur/",
   "repository": {

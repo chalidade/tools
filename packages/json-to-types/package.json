@@ -3,10 +3,18 @@
   "version": "0.1.0",
   "description": "JSON to code types: infer TypeScript interfaces, Zod schemas, Go structs, Python dataclasses/Pydantic models, Kotlin data classes or C# classes from a JSON sample, with optional and nullable keys: a drop-in <json-to-types> element plus a headless API.",
   "keywords": [
+    "json to typescript",
+    "json to zod",
+    "json to go",
+    "json to python",
+    "pydantic",
+    "typescript",
+    "codegen",
+    "json",
     "web component",
     "custom element"
   ],
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "author": "Chalid Ade Rahman",
   "homepage": "https://lab.covatom.com/json-to-types/",
   "repository": {

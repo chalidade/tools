@@ -3,10 +3,17 @@
   "version": "0.1.0",
   "description": "Explain a cron expression in plain words and list its next run times: a drop-in <cron-explainer> element plus a headless parser.",
   "keywords": [
+    "cron",
+    "crontab",
+    "cron parser",
+    "cron expression",
+    "cron explainer",
+    "cron to text",
+    "schedule",
     "web component",
     "custom element"
   ],
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "author": "Chalid Ade Rahman",
   "homepage": "https://lab.covatom.com/cron/",
   "repository": {

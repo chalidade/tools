@@ -3,10 +3,18 @@
   "version": "0.1.0",
   "description": "Javanese calendar: weton (day + pasaran), neptu, wuku and Javanese date of any date, and the next dates of a weton: a drop-in <weton-calculator> element plus a headless API.",
   "keywords": [
+    "weton",
+    "pasaran",
+    "neptu",
+    "wuku",
+    "kalender jawa",
+    "javanese calendar",
+    "primbon",
+    "indonesia",
     "web component",
     "custom element"
   ],
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "author": "Chalid Ade Rahman",
   "homepage": "https://lab.covatom.com/weton/",
   "repository": {

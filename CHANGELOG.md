@@ -128,6 +128,12 @@ Sepuluh tool baru untuk admin kantor, akuntan, HRD, konsultan pajak dan usaha sa
 
 - Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Generator Meta Tag, Playground HTML/CSS/JS, Palet Warna dari Foto, Mesh Gradient & Pola, Ukuran Gambar Sosmed, Tulisan Keren, Kalkulator Engagement Rate. Contoh kode awal di Playground kini ikut bahasa (bahasa Inggris saat situs berbahasa Inggris). Optimasi SVG belum dikemas karena soal lisensi salah satu library-nya.
 
+## 2026-12-22 — 12 paket siap terbit di npm
+
+- Dua belas paket disiapkan untuk npm dengan lisensi MIT dan kata kunci pencarian yang spesifik: Cek NIK, Gaji Bersih, THR & Lembur, Pajak UMKM, Kalkulator Waris, Weton, cURL, JSON ke Tipe, Cron, Subnet, Kontras Warna, Meta Tag. Kata kunci 20 paket yang sudah terbit ikut diperbaiki (tampil di npm setelah versi baru diterbitkan).
+- **Gaji Bersih**: batas upah Jaminan Pensiun naik jadi Rp11.086.300 (berlaku Maret 2026).
+- **THR & Lembur**: ditinjau terhadap UU 27/2026 tentang Pelindungan Ketenagakerjaan; tarif dan batas lembur tetap.
+
 ## 2026-12-22 — Profesi 011: agen properti & travel, WO, hotel, dapur, emas, RT-RW net, pasar & parkir
 
 Sepuluh tool baru dari daftar "Tool per profesi" (total 370 tool).
