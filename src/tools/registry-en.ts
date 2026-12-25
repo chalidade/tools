@@ -2588,6 +2588,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Logo + details → Letterhead DOCX/PDF',
     keywords: ['letterhead maker', 'letterhead word', 'company letterhead'],
   },
+  'kalkulator-komisi-sales': {
+    title: 'Sales Commission Calculator',
+    description: 'Target, sales and a scheme (flat with a minimum, slab, or progressive tiers, plus a bonus) → commission, effective rate, and how much more to reach the next tier; team table and Excel.',
+    formats: 'Target + sales → Commission',
+    keywords: ['sales commission calculator', 'commission tiers', 'sales incentive'],
+  },
+  'penawaran-harga-quotation': {
+    title: 'Price Quotation',
+    description: 'Make a quotation: letterhead and logo, items with their own discounts, an overall discount, Indonesian VAT 12% (11/12 base or full), validity and terms, then download a PDF.',
+    formats: 'Items + discount + VAT → Quotation PDF',
+    keywords: ['quotation maker', 'price quote pdf', 'sales quote'],
+  },
+  'utm-builder': {
+    title: 'UTM Builder',
+    description: 'Add utm_source, utm_medium, utm_campaign and more to a link, with channel presets, many channels at once, a QR code, and tagged links read back into their fields.',
+    formats: 'Link + campaign → UTM link & QR',
+    keywords: ['utm builder', 'campaign url builder', 'tracking link'],
+  },
+  'hitung-masa-daluwarsa-dan-tenggat': {
+    title: 'Legal Deadlines (Indonesia)',
+    description: 'From the judgment or service date: deadlines for appeal, cassation, briefs, opposition, case review and administrative claims by case type (incl. the new criminal procedure code), labour court working days, and limitation periods; save to a calendar.',
+    formats: 'Judgment date → Court deadlines',
+    keywords: ['legal deadline calculator', 'appeal deadline', 'limitation period'],
+  },
+  'template-balasan-cs': {
+    title: 'Customer Service Replies',
+    description: 'A customer-service reply library: search or type a /shortcut, fill placeholders like {name} and {tracking}, copy or open in WhatsApp. Starter replies included; edit, export and import.',
+    formats: 'Template + {placeholders} → Ready reply',
+    keywords: ['canned responses', 'customer service templates', 'quick replies'],
+  },
+  'mock-data-generator': {
+    title: 'Mock Data Generator',
+    description: 'Fake Indonesian test data: names, dummy NIKs, birth dates, e-mail, phone numbers, addresses with real district/city/province names, jobs and companies, as seeded JSON, CSV or SQL INSERTs.',
+    formats: 'Fields → JSON / CSV / SQL',
+    keywords: ['mock data generator', 'fake data', 'test data'],
+  },
+  'font-pairing': {
+    title: 'Font Pairing',
+    description: 'Heading and body font pairs from Google Fonts, with why they work, previewed on your own text (installed font, a similar one, or your font file); copy the CSS.',
+    formats: 'Font pair → Preview & CSS',
+    keywords: ['font pairing', 'font combinations', 'google fonts pairs'],
+  },
+  'kalkulator-dpi-dan-ukuran-cetak': {
+    title: 'DPI & Print Size Calculator',
+    description: 'Pixels ⇄ cm at a DPI, the pixels needed for A4, 4R or ID photos, and a photo check: the DPI at each paper size and whether it is sharp enough; reads the DPI stored in JPG/PNG.',
+    formats: 'Pixels ⇄ cm at a DPI',
+    keywords: ['dpi calculator', 'print size calculator', 'pixels to cm'],
+  },
+  'kamus-kbbi-offline-ringkas': {
+    title: 'Indonesian Standard Spelling Checker',
+    description: 'Common non-standard Indonesian spellings and their standard forms, searchable offline; paste a text to mark every non-standard word, fix them all, and copy.',
+    formats: 'Text → Non-standard words marked',
+    keywords: ['indonesian spelling', 'kata baku', 'kbbi'],
+  },
+  'kalkulator-exposure': {
+    title: 'Exposure Calculator',
+    description: 'From a correct exposure (aperture, shutter, ISO) or a scene guide: EV, the equivalent setting when one changes, the shutter for every aperture, and long exposures behind an ND filter.',
+    formats: 'Aperture, shutter, ISO → Equivalents',
+    keywords: ['exposure calculator', 'exposure triangle', 'nd filter calculator'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.

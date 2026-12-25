@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-24 — Profesi 013: sales, legal, CS, developer & desainer
+
+Sepuluh tool baru untuk sales dan marketing, pengacara, customer service, programmer, desainer, penulis dan fotografer. Semua berjalan di browser.
+
+- **Kalkulator Komisi Sales**: skema flat, tier, atau tier progresif plus bonus; tarif efektif, sisa penjualan ke tier berikutnya, tabel tim dan Excel.
+- **Penawaran Harga (Quotation)**: kop dan logo, diskon per item dan total, PPN 12% (DPP 11/12 atau penuh), masa berlaku, PDF, riwayat penawaran.
+- **UTM Builder**: preset saluran, banyak saluran sekaligus, QR code, baca kembali link ber-UTM.
+- **Hitung Masa Daluwarsa & Tenggat**: batas banding, kasasi, memori, verzet, PK dan gugatan TUN (termasuk KUHAP baru), hari kerja PHI, daluwarsa penuntutan KUHP baru dan lama, simpan ke kalender.
+- **Template Balasan CS**: pustaka balasan dengan /pintasan dan variabel {nama}, salin atau WhatsApp, ekspor/impor.
+- **Mock Data Generator**: nama, NIK dummy, alamat dengan wilayah asli, email, HP, sebagai JSON, CSV atau SQL dengan seed.
+- **Font Pairing**: 20 pasangan Google Fonts dengan alasannya, pratinjau tanpa memuat font dari luar, salin CSS.
+- **Kalkulator DPI & Ukuran Cetak**: piksel ⇄ cm, piksel untuk A4/4R/pasfoto, cek foto di tiap ukuran kertas.
+- **Cek Kata Baku (KBBI Ringkas)**: 220+ kata tidak baku, tandai di teks dan perbaiki sekaligus, offline.
+- **Kalkulator Exposure**: EV, setelan setara, shutter tiap bukaan, filter ND.
+
 ## 2026-12-23 — Profesi 012: kantor, keuangan & HR
 
 Sepuluh tool baru untuk admin kantor, akuntan, HRD, konsultan pajak dan usaha sablon. Semua berjalan di browser.
