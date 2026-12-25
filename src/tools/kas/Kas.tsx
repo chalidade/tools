@@ -7,6 +7,7 @@ import { Field, inputCls, num, rp } from '@/components/tool/Form'
 import { downloadBlob } from '@/lib/download'
 import { escapeHtml, htmlTable, printHtml, saveXlsx, todayIso } from '@/lib/ledger'
 import { locale, useT } from '@/lib/i18n'
+import { PACKAGED } from '@/lib/packaged'
 import { cn } from '@/lib/utils'
 import { currentRound, eligible, parseNames, pick, uniqueNames } from '@/tools/undian/draw'
 import { deleteGroup, listGroups, newId, periodKey, periodLabel, report, saveGroup, shiftPeriod, totals, type Group, type Kind, type Period } from './kas'
@@ -133,7 +134,7 @@ function NewGroup({ onCancel, onSave }: { onCancel: () => void; onSave: (g: Grou
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={t('Nama', 'Name')} value={name} onChange={setName} numeric={false} placeholder={kind === 'arisan' ? 'Arisan Ibu-ibu RT 05' : 'Kas Kelas XI IPA 2'} />
+        <Field label={t('Nama', 'Name')} value={name} onChange={setName} numeric={false} placeholder={kind === 'arisan' ? t('Arisan Ibu-ibu RT 05', 'Family arisan') : t('Kas Kelas XI IPA 2', 'Class 11B fund')} />
         <Field label={t('Iuran per orang (Rp)', 'Dues per person (Rp)')} value={dues} onChange={setDues} placeholder="50.000" />
       </div>
       <label className="block space-y-1 text-xs font-medium text-muted-foreground">
@@ -186,9 +187,11 @@ function reportImage(text: string): Promise<Blob> {
     ctx.fillStyle = '#111111'
     ctx.fillText(l.s, pad, pad + 20 + i * lineH)
   })
-  ctx.font = '22px system-ui, sans-serif'
-  ctx.fillStyle = '#888888'
-  ctx.fillText('lab.covatom.com', pad, c.height - 36)
+  if (!PACKAGED) {
+    ctx.font = '22px system-ui, sans-serif'
+    ctx.fillStyle = '#888888'
+    ctx.fillText('lab.covatom.com', pad, c.height - 36)
+  }
   return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('encode'))), 'image/png'))
 }
 

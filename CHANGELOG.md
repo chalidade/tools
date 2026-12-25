@@ -3,6 +3,38 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-25 — Profesi 018: kontraktor & arsitek
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 438 tool):
+
+- **Jadwal Proyek & Kurva S** — nilai, minggu mulai dan durasi → bobot, bagan per minggu, kurva S rencana vs realisasi dan deviasi; bisa dari RAB tersimpan, cetak atau Excel.
+- **Kalkulator Keramik Kamar Mandi** — dinding dan lantai dengan ukuran keramik sendiri, sisa potong per pola, adukan atau perekat, nat dan biaya.
+- **Opname Pekerjaan** — progres lalu vs kini per item → progres kumulatif, nilai periode ini, potongan uang muka dan retensi, tagihan termin; berita acara cetak/Excel.
+- **Surat Penawaran Harga Borongan** — borongan penuh atau jasa, rincian (atau dari RAB), tahap pembayaran 100%, waktu, garansi → surat dengan terbilang, cetak atau Word.
+- **Hitung KDB & KLB** — kavling, KDB, KLB, KDH dan sempadan → lantai dasar/total maksimal, ruang hijau, tapak terbangun dan cek rancangan.
+- **Program Kebutuhan Ruang** — penghuni dan keinginan → daftar ruang dengan luas yang bisa diubah, sirkulasi, total luas, cek 9 m²/orang dan perkiraan tanah.
+- **Kop & Etiket Gambar** — bingkai A4–A0 dengan etiket kanan bawah dan catatan → PDF vektor ukuran asli atau SVG milimeter.
+- **Kalkulator Pencahayaan Ruang** — metode lumen: jumlah titik lampu, susunan dan jarak, lux tercapai, W/m², biaya listrik per bulan.
+- **Arah Matahari & Bayangan** — posisi matahari per jam (algoritma NOAA), terbit/tengah hari/terbenam, diagram lintasan, panjang dan arah bayangan, fasad terkena sinar.
+- **Hitung Luas Bangunan Bertingkat** — per lantai tertutup 100%, terbuka beratap 50%, void dikurangi, input ukuran 8x10 → total luas, KDB/KLB dan biaya.
+
+Tiga tool proyek (kurva S, opname, penawaran) bisa mengambil item dari RAB Sederhana yang tersimpan di perangkat (`opname-pekerjaan/rab.ts`).
+
+## 2026-12-25 — Profesi 017: tukang bangunan & mandor
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 428 tool):
+
+- **Kalkulator Tangga** — tinggi lantai → jumlah anak tangga, optrede/antrede (2R + G), kemiringan, bordes, gambar samping, volume beton.
+- **Kalkulator Atap & Genteng** — pelana/limasan/sandar: tinggi kuda-kuda, panjang kaso, luas atap miring, genteng per jenis, bubungan, kaso, reng, lisplang.
+- **Galian & Urugan** — volume parit trapesium dan lubang, faktor mengembang atau pemadatan, jumlah rit dan biaya angkut.
+- **Laporan Harian Proyek** — cuaca, tenaga kerja, bahan masuk, pekerjaan, kendala dan foto → laporan cetak/PDF bertanda tangan.
+- **Kalkulator Pondasi** — batu kali dengan koefisien SNI 2836:2008 atau footplat dengan pedestal → batu, semen, pasir, kerikil.
+- **Kalkulator Plafon** — gypsum/GRC/PVC, rangka hollow, penggantung, sekrup, list dan kompon.
+- **Kalkulator Pagar & Teralis** — profil hollow per bagian, batang 6 m, berat besi, cat dan perkiraan biaya.
+- **Kalkulator Paving & Batako** — paving per jenis, pasir alas, kanstin; dinding batako/roster dengan perkiraan adukan.
+- **Kalkulator Rangka Baja Ringan** — kuda-kuda, kanal C, reng, sekrup, angkur dan perkiraan harga.
+- **Kalkulator Kusen & Pintu** — panjang/volume kusen kayu atau batang aluminium, kaca, engsel, kunci, hak angin, grendel.
+
 ## 2026-12-25 — Profesi 016: koperasi, olahraga, e-sport & rumah tangga
 
 Delapan tool baru dari roadmap "Tool per profesi" (total 418 tool):
@@ -30,6 +62,17 @@ Sepuluh tool baru dari roadmap "Tool per profesi" (total 410 tool):
 - **Jadwal Imam & Khatib** — giliran petugas Jumat atau imam lima waktu, sel bisa ditukar, cetak, Excel, teks WhatsApp.
 - **Laporan Kas Masjid Mingguan** — saldo awal, pemasukan, pengeluaran → poster PNG 1080×1350, lembar cetak dan teks; saldo terbawa ke pekan berikutnya.
 - **Jam Masjid Digital** — layar TV: jam besar, tanggal Masehi & Hijriah, jadwal salat, hitung mundur, iqamah, layar salat dan teks berjalan; jalan tanpa internet.
+
+## 2026-12-24 — Paket batch 16: catatan dan keuangan
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Catatan Keuangan, Utang Piutang, Kas & Arisan, Daftar Hadir, Kebiasaan & Target Khatam, Buku Resep, Imsakiyah, Papan Tugas. Di paket, Catatan Keuangan hanya melampirkan foto nota; membaca isinya otomatis tetap khusus di situs.
+- Perbaikan: ekspor Excel Utang Piutang dalam bahasa Inggris tidak lagi gagal, dua papan bernama sama di Papan Tugas bisa diekspor, satuan resep ditampilkan seperti yang ditulis (tbsp, sendok makan), kategori awal Catatan Keuangan ikut bahasa Inggris, dan perkiraan khatam muncul walau bacaan dicatat sebelum rencana dimulai.
+- Perbaikan paket: mencetak dari Kalender, menyeret kartu di Papan Tugas, dan menggeser jari di Piano dan Gitar kini jalan saat tool dipasang di situs lain.
+
+## 2026-12-24 — Paket batch 15: waktu dan produktivitas
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Jam & Alarm, Stopwatch & Timer, Pomodoro, Hitung Mundur, To-Do List, Acak, Papan Klip, Timer Latihan & Repetisi.
+- Perbaikan: tombol matikan alarm kini muncul juga saat Jam atau Stopwatch layar penuh, tugas To-Do bulanan dari tanggal 31 tidak lagi melompati bulan yang lebih pendek, dan Papan Klip bisa dipakai di halaman http.
 
 ## 2026-12-24 — Profesi 014: kreator, data analyst & perencana keuangan
 
@@ -76,15 +119,20 @@ Sepuluh tool baru untuk admin kantor, akuntan, HRD, konsultan pajak dan usaha sa
 - **Surat Keputusan & Kontrak Kerja**: draf PKWT, PKWTT, SK pengangkatan dan SP-1 sampai SP-3 (Word atau cetak).
 - **Mockup Kaos & Merchandise**: desain di kaos, mug melengkung atau totebag, warna produk, unduh PNG.
 
+## 2026-12-23 — Paket batch 14: permainan
+
+- Delapan tool permainan kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Jujur atau Tantangan, Tebak Kata, Bagi Peran, Dadu & Koin, Kuis, Bingo, Teka-Teki, Kartu Memori.
+- Perbaikan: PDF Bingo tidak lagi bertumpuk (dua kartu kini muat di satu halaman A4), Tebak Kata bisa dimulai di halaman http tanpa sensor gerak, nama tim awal di Kuis dan contoh isian di Teka-Teki ikut bahasa Inggris.
+
+## 2026-12-22 — Paket batch 13: developer dan desain
+
+- Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Generator Meta Tag, Playground HTML/CSS/JS, Palet Warna dari Foto, Mesh Gradient & Pola, Ukuran Gambar Sosmed, Tulisan Keren, Kalkulator Engagement Rate. Contoh kode awal di Playground kini ikut bahasa (bahasa Inggris saat situs berbahasa Inggris). Optimasi SVG belum dikemas karena soal lisensi salah satu library-nya.
+
 ## 2026-12-22 — 12 paket siap terbit di npm
 
 - Dua belas paket disiapkan untuk npm dengan lisensi MIT dan kata kunci pencarian yang spesifik: Cek NIK, Gaji Bersih, THR & Lembur, Pajak UMKM, Kalkulator Waris, Weton, cURL, JSON ke Tipe, Cron, Subnet, Kontras Warna, Meta Tag. Kata kunci 20 paket yang sudah terbit ikut diperbaiki (tampil di npm setelah versi baru diterbitkan).
 - **Gaji Bersih**: batas upah Jaminan Pensiun naik jadi Rp11.086.300 (berlaku Maret 2026).
 - **THR & Lembur**: ditinjau terhadap UU 27/2026 tentang Pelindungan Ketenagakerjaan; tarif dan batas lembur tetap.
-
-## 2026-12-22 — Paket batch 13: developer dan desain
-
-- Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Generator Meta Tag, Playground HTML/CSS/JS, Palet Warna dari Foto, Mesh Gradient & Pola, Ukuran Gambar Sosmed, Tulisan Keren, Kalkulator Engagement Rate. Contoh kode awal di Playground kini ikut bahasa (bahasa Inggris saat situs berbahasa Inggris). Optimasi SVG belum dikemas karena soal lisensi salah satu library-nya.
 
 ## 2026-12-22 — Profesi 011: agen properti & travel, WO, hotel, dapur, emas, RT-RW net, pasar & parkir
 
