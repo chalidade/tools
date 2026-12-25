@@ -5,15 +5,9 @@ import { Stage, StageButton, useStage } from '@/components/tool/Stage'
 import { askNotify, backgroundNote, fmtDuration, notify, playTone, TONES, unlockAudio, useNow, useWakeLock, type Tone } from '@/lib/alarm'
 import { locale, useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
+import { DEFAULT_LENGTHS, lengthOf, nextPhase, type Lengths, type Phase } from './cycle'
 
-type Phase = 'focus' | 'short' | 'long'
-
-interface Settings {
-  focus: number
-  short: number
-  long: number
-  /** Focus sessions before a long break. */
-  every: number
+interface Settings extends Lengths {
   autoStart: boolean
   tone: Tone
 }
@@ -31,7 +25,7 @@ interface State {
 }
 
 const KEY = 'pomodoro:v1'
-const DEFAULTS: Settings = { focus: 25, short: 5, long: 15, every: 4, autoStart: true, tone: 'chime' }
+const DEFAULTS: Settings = { ...DEFAULT_LENGTHS, autoStart: true, tone: 'chime' }
 const today = () => new Date().toLocaleDateString('sv')
 
 function load(): { settings: Settings; state: State } {
@@ -43,8 +37,6 @@ function load(): { settings: Settings; state: State } {
   }
   return { settings: DEFAULTS, state: { phase: 'focus', done: 0, endsAt: null, left: DEFAULTS.focus * 60_000, task: '', log: {} } }
 }
-
-const lengthOf = (p: Phase, s: Settings) => (p === 'focus' ? s.focus : p === 'short' ? s.short : s.long) * 60_000
 
 export default function Pomodoro() {
   const t = useT()
@@ -64,8 +56,7 @@ export default function Pomodoro() {
   useEffect(() => {
     if (!running || left > 0) return
     const finishedFocus = state.phase === 'focus'
-    const done = finishedFocus ? state.done + 1 : state.done
-    const next: Phase = finishedFocus ? (done % settings.every === 0 ? 'long' : 'short') : 'focus'
+    const { phase: next, done } = nextPhase(state.phase, state.done, settings.every)
     const len = lengthOf(next, settings)
     playTone(settings.tone, 0.7)
     navigator.vibrate?.([300, 150, 300])
@@ -76,7 +67,7 @@ export default function Pomodoro() {
     setState((s) => ({
       ...s,
       phase: next,
-      done: next === 'focus' && s.phase === 'long' ? 0 : done,
+      done,
       endsAt: settings.autoStart ? Date.now() + len : null,
       left: len,
       log: finishedFocus ? { ...s.log, [today()]: (s.log[today()] ?? 0) + 1 } : s.log,

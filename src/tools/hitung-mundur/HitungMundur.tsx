@@ -43,8 +43,11 @@ function drawImage(name: string, r: ReturnType<typeof remaining>, t: (id: string
   ctx.globalAlpha = 0.6
   ctx.font = sans(500, 44)
   ctx.fillText(`${pad(r.hours)} : ${pad(r.minutes)} : ${pad(r.seconds)}`, W / 2, 920)
-  ctx.font = sans(500, 30)
-  ctx.fillText('lab.covatom.com', W / 2, H - 90)
+  // A packaged tool (BASE_URL is the site's full address) puts no credit on another site's image.
+  if (!import.meta.env.BASE_URL.startsWith('http')) {
+    ctx.font = sans(500, 30)
+    ctx.fillText('lab.covatom.com', W / 2, H - 90)
+  }
   ctx.globalAlpha = 1
   return c
 }
@@ -116,7 +119,10 @@ export default function HitungMundur() {
 
   async function copyLink() {
     if (!current) return
-    const url = `${location.origin}${location.pathname}?${shareQuery(current)}`
+    // Keep the page's own query (e.g. WordPress ?page_id=…) when the tool sits on another site.
+    const q = new URLSearchParams(location.search)
+    new URLSearchParams(shareQuery(current)).forEach((v, k) => q.set(k, v))
+    const url = `${location.origin}${location.pathname}?${q}`
     try {
       await navigator.clipboard.writeText(url)
       setNote(t('Link disalin. Data acara ada di alamat, tidak dikirim ke server.', 'Link copied. The event is in the address; nothing goes to a server.'))

@@ -31,7 +31,7 @@ export interface Task {
 }
 
 export const COL = 'todo'
-export const newId = () => (crypto.randomUUID?.() ?? `${Date.now()}${Math.random()}`).replace(/-/g, '').slice(0, 16)
+export const newId = () => crypto.randomUUID?.().replace(/-/g, '').slice(0, 16) ?? Date.now().toString(36) + Math.random().toString(36).slice(2, 10)
 export const todayIso = (d = new Date()) => d.toLocaleDateString('sv')
 
 export function blankTask(list = ''): Task {
@@ -84,7 +84,13 @@ export function nextOccurrence(task: Task): Task | null {
   const d = new Date(base)
   if (task.repeat === 'daily') d.setDate(d.getDate() + 1)
   if (task.repeat === 'weekly') d.setDate(d.getDate() + 7)
-  if (task.repeat === 'monthly') d.setMonth(d.getMonth() + 1)
+  if (task.repeat === 'monthly') {
+    // 31 Jan → 28/29 Feb, not 3 March.
+    const day = d.getDate()
+    d.setDate(1)
+    d.setMonth(d.getMonth() + 1)
+    d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()))
+  }
   if (task.repeat === 'weekdays') {
     do d.setDate(d.getDate() + 1)
     while (d.getDay() === 0 || d.getDay() === 6)

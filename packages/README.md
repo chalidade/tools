@@ -1,10 +1,11 @@
 # Paket: tools yang bisa dipasang di situs lain
 
 Setiap folder di sini adalah satu tool yang dikemas sebagai paket npm, supaya
-orang lain bisa memasangnya di website mereka. Semua 184 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
+orang lain bisa memasangnya di website mereka. Semua 192 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
 
 | Paket | Elemen | Status |
 | --- | --- | --- |
+| [`@chalidade/acak`](./acak) | `<random-picker>` | siap terbit (0.1.0) |
 | [`@chalidade/add-music`](./add-music) | `<add-music-to-video>` | siap terbit (0.1.0) |
 | [`@chalidade/arah-kiblat`](./arah-kiblat) | `<qibla-direction>` | siap terbit (0.1.0) |
 | [`@chalidade/arw-to-jpg`](./arw-to-jpg) | `<raw-to-jpg>` | siap terbit (0.1.0) |
@@ -71,6 +72,7 @@ orang lain bisa memasangnya di website mereka. Semua 184 tool di bawah sudah pun
 | [`@chalidade/harga-jual`](./harga-jual) | `<selling-price-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/hash`](./hash) | `<hash-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/hijriah`](./hijriah) | `<hijri-calendar>` | terbit (0.1.0) |
+| [`@chalidade/hitung-mundur`](./hitung-mundur) | `<event-countdown>` | siap terbit (0.1.0) |
 | [`@chalidade/http-status`](./http-status) | `<http-status-codes>` | siap terbit (0.1.0) |
 | [`@chalidade/image-to-base64`](./image-to-base64) | `<image-to-base64>` | siap terbit (0.1.0) |
 | [`@chalidade/image-to-dng`](./image-to-dng) | `<image-to-dng>` | siap terbit (0.1.0) |
@@ -78,6 +80,7 @@ orang lain bisa memasangnya di website mereka. Semua 184 tool di bawah sudah pun
 | [`@chalidade/image-to-svg`](./image-to-svg) | `<image-to-svg>` | kit saja |
 | [`@chalidade/ipk`](./ipk) | `<gpa-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/jadwal-sholat`](./jadwal-sholat) | `<prayer-times>` | terbit (0.1.0) |
+| [`@chalidade/jam`](./jam) | `<alarm-clock>` | siap terbit (0.1.0) |
 | [`@chalidade/json-beautify`](./json-beautify) | `<json-beautify>` | siap terbit (0.1.0) |
 | [`@chalidade/json-minify`](./json-minify) | `<json-minify>` | siap terbit (0.1.0) |
 | [`@chalidade/json-to-types`](./json-to-types) | `<json-to-types>` | siap terbit (0.1.0) |
@@ -111,6 +114,7 @@ orang lain bisa memasangnya di website mereka. Semua 184 tool di bawah sudah pun
 | [`@chalidade/page-numbers`](./page-numbers) | `<page-numbers>` | siap terbit (0.1.0) |
 | [`@chalidade/pajak-umkm`](./pajak-umkm) | `<small-business-tax-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/palet-warna`](./palet-warna) | `<image-color-palette>` | siap terbit (0.1.0) |
+| [`@chalidade/papan-klip`](./papan-klip) | `<snippet-board>` | siap terbit (0.1.0) |
 | [`@chalidade/papan-skor`](./papan-skor) | `<game-scoreboard>` | siap terbit (0.1.0) |
 | [`@chalidade/pas-foto`](./pas-foto) | `<pas-foto>` | siap terbit (0.1.0) |
 | [`@chalidade/password-generator`](./password-generator) | `<password-generator>` | siap terbit (0.1.0) |
@@ -129,6 +133,7 @@ orang lain bisa memasangnya di website mereka. Semua 184 tool di bawah sudah pun
 | [`@chalidade/pesangon`](./pesangon) | `<severance-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/piano`](./piano) | `<piano-keyboard>` | siap terbit (0.1.0) |
 | [`@chalidade/playground`](./playground) | `<code-playground>` | siap terbit (0.1.0) |
+| [`@chalidade/pomodoro`](./pomodoro) | `<pomodoro-timer>` | siap terbit (0.1.0) |
 | [`@chalidade/ppt-reader`](./ppt-reader) | `<ppt-reader>` | siap terbit (0.1.0) |
 | [`@chalidade/ppt-to-pdf`](./ppt-to-pdf) | `<ppt-to-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/practice-recorder`](./practice-recorder) | `<practice-recorder>` | siap terbit (0.1.0) |
@@ -148,6 +153,7 @@ orang lain bisa memasangnya di website mereka. Semua 184 tool di bawah sudah pun
 | [`@chalidade/split-pdf`](./split-pdf) | `<split-pdf>` | terbit (0.1.0) |
 | [`@chalidade/sql-formatter`](./sql-formatter) | `<sql-formatter>` | siap terbit (0.1.0) |
 | [`@chalidade/status-wa`](./status-wa) | `<whatsapp-status-splitter>` | siap terbit (0.1.0) |
+| [`@chalidade/stopwatch`](./stopwatch) | `<stopwatch-timer>` | siap terbit (0.1.0) |
 | [`@chalidade/strip-exif`](./strip-exif) | `<strip-exif>` | terbit (0.1.0) |
 | [`@chalidade/strip-metadata`](./strip-metadata) | `<strip-metadata>` | siap terbit (0.1.0) |
 | [`@chalidade/subnet`](./subnet) | `<subnet-calculator>` | siap terbit (0.1.0) |
@@ -162,7 +168,9 @@ orang lain bisa memasangnya di website mereka. Semua 184 tool di bawah sudah pun
 | [`@chalidade/tes-mengetik`](./tes-mengetik) | `<typing-test>` | siap terbit (0.1.0) |
 | [`@chalidade/text-diff`](./text-diff) | `<text-diff>` | siap terbit (0.1.0) |
 | [`@chalidade/thr-lembur`](./thr-lembur) | `<thr-overtime-calculator>` | siap terbit (0.1.0) |
+| [`@chalidade/timer-latihan-repetisi`](./timer-latihan-repetisi) | `<rep-timer>` | siap terbit (0.1.0) |
 | [`@chalidade/timestamp`](./timestamp) | `<unix-timestamp>` | siap terbit (0.1.0) |
+| [`@chalidade/todo`](./todo) | `<todo-list>` | siap terbit (0.1.0) |
 | [`@chalidade/token-listrik`](./token-listrik) | `<pln-token-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/transkrip`](./transkrip) | `<speech-to-text>` | kit saja |
 | [`@chalidade/trim-media`](./trim-media) | `<trim-media>` | siap terbit (0.1.0) |
