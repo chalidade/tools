@@ -1871,94 +1871,94 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Timbangan Hitung Harga** (`#/timbangan-hitung-harga`): Berat × harga per kg cepat dengan ons/kg. _Untuk: Pedagang pasar sayur, buah & daging._
 - [x] **Karcis Parkir** (`#/karcis-parkir`): Karcis bernomor, jam masuk, tarif per jam. _Untuk: Juru parkir & pengelola parkir._
 
-## Profesi 012 · Fase 1 · Usaha & Dagang / Kantor & Profesional: Pengusaha percetakan sablon & merchandise, HRD & personalia, Akuntan & finance +2
+## Profesi 012 · 2026-12-23 · Fase 1 · Usaha & Dagang / Kantor & Profesional: Pengusaha percetakan sablon & merchandise, HRD & personalia, Akuntan & finance +2
 
-- [ ] **Mockup Kaos & Merchandise** (`#/mockup-kaos-dan-merchandise`): Desain → mockup kaos, mug, totebag. _Untuk: Pengusaha percetakan sablon & merchandise._
-- [ ] **Sisa Cuti** (`#/sisa-cuti`): Jatah, terpakai, cuti bersama → sisa. _Untuk: HRD & personalia._
-- [ ] **Surat Keputusan & Kontrak Kerja** (`#/surat-keputusan-dan-kontrak-kerja`): PKWT, PKWTT, SK pengangkatan, surat peringatan. _Untuk: HRD & personalia._
-- [ ] **Jurnal Umum & Buku Besar** (`#/jurnal-umum-dan-buku-besar`): Jurnal → buku besar → neraca saldo. _Untuk: Akuntan & finance._
-- [ ] **Penyusutan Aset** (`#/penyusutan-aset`): Garis lurus, saldo menurun, per kelompok pajak. _Untuk: Akuntan & finance._
-- [ ] **Kalkulator NPV, IRR & Payback** (`#/kalkulator-npv-irr-dan-payback`): Kelayakan investasi. _Untuk: Akuntan & finance._
-- [ ] **Kalkulator BEP** (`#/kalkulator-bep`): Biaya tetap, variabel, harga → titik impas. _Untuk: Akuntan & finance._
-- [ ] **Kalkulator PPh Badan** (`#/kalkulator-pph-badan`): Laba fiskal → PPh terutang, fasilitas pasal 31E. _Untuk: Konsultan & staf pajak._
-- [ ] **Agenda Surat Masuk & Keluar** (`#/agenda-surat-masuk-dan-keluar`): Nomor surat otomatis, arsip. _Untuk: Admin & sekretaris._
-- [ ] **Kop Surat Maker** (`#/kop-surat-maker`): Logo + identitas → kop surat DOCX/PDF. _Untuk: Admin & sekretaris._
+- [x] **Mockup Kaos & Merchandise** (`#/mockup-kaos-dan-merchandise`): Desain → mockup kaos, mug, totebag. _Untuk: Pengusaha percetakan sablon & merchandise._
+- [x] **Sisa Cuti** (`#/sisa-cuti`): Jatah, terpakai, cuti bersama → sisa. _Untuk: HRD & personalia._
+- [x] **Surat Keputusan & Kontrak Kerja** (`#/surat-keputusan-dan-kontrak-kerja`): PKWT, PKWTT, SK pengangkatan, surat peringatan. _Untuk: HRD & personalia._
+- [x] **Jurnal Umum & Buku Besar** (`#/jurnal-umum-dan-buku-besar`): Jurnal → buku besar → neraca saldo. _Untuk: Akuntan & finance._
+- [x] **Penyusutan Aset** (`#/penyusutan-aset`): Garis lurus, saldo menurun, per kelompok pajak. _Untuk: Akuntan & finance._
+- [x] **Kalkulator NPV, IRR & Payback** (`#/kalkulator-npv-irr-dan-payback`): Kelayakan investasi. _Untuk: Akuntan & finance._
+- [x] **Kalkulator BEP** (`#/kalkulator-bep`): Biaya tetap, variabel, harga → titik impas. _Untuk: Akuntan & finance._
+- [x] **Kalkulator PPh Badan** (`#/kalkulator-pph-badan`): Laba fiskal → PPh terutang, fasilitas pasal 31E. _Untuk: Konsultan & staf pajak._
+- [x] **Agenda Surat Masuk & Keluar** (`#/agenda-surat-masuk-dan-keluar`): Nomor surat otomatis, arsip. _Untuk: Admin & sekretaris._
+- [x] **Kop Surat Maker** (`#/kop-surat-maker`): Logo + identitas → kop surat DOCX/PDF. _Untuk: Admin & sekretaris._
 
-## Profesi 013 · Fase 1 · Kantor & Profesional: Sales & marketing, Notaris, pengacara & legal, Customer service +4
+## Profesi 013 · 2026-12-24 · Fase 1 · Kantor & Profesional: Sales & marketing, Notaris, pengacara & legal, Customer service +4
 
-- [ ] **Kalkulator Komisi Sales** (`#/kalkulator-komisi-sales`): Target, pencapaian, tier → komisi. _Untuk: Sales & marketing._
-- [ ] **Penawaran Harga (Quotation)** (`#/penawaran-harga-quotation`): Produk, diskon, PPN → quotation PDF. _Untuk: Sales & marketing._
-- [ ] **UTM Builder** (`#/utm-builder`): Link dengan parameter UTM. _Untuk: Sales & marketing._
-- [ ] **Hitung Masa Daluwarsa & Tenggat** (`#/hitung-masa-daluwarsa-dan-tenggat`): Tanggal putusan → batas banding/kasasi. _Untuk: Notaris, pengacara & legal._
-- [ ] **Template Balasan CS** (`#/template-balasan-cs`): Library balasan dengan variabel nama/nomor. _Untuk: Customer service._
-- [ ] **Mock Data Generator** (`#/mock-data-generator`): Nama, NIK palsu, alamat Indonesia → JSON/CSV. _Untuk: Programmer & IT._
-- [ ] **Font Pairing** (`#/font-pairing`): Kombinasi font Google dengan pratinjau. _Untuk: Desainer grafis._
-- [ ] **Kalkulator DPI & Ukuran Cetak** (`#/kalkulator-dpi-dan-ukuran-cetak`): Piksel ⇄ cm pada DPI tertentu. _Untuk: Desainer grafis._
-- [ ] **Kamus KBBI Offline Ringkas** (`#/kamus-kbbi-offline-ringkas`): Ejaan baku vs tidak baku. _Untuk: Penulis, jurnalis & penerjemah._
-- [ ] **Kalkulator Exposure** (`#/kalkulator-exposure`): Aperture, shutter, ISO setara. _Untuk: Fotografer & videografer._
+- [x] **Kalkulator Komisi Sales** (`#/kalkulator-komisi-sales`): Target, pencapaian, tier → komisi. _Untuk: Sales & marketing._
+- [x] **Penawaran Harga (Quotation)** (`#/penawaran-harga-quotation`): Produk, diskon, PPN → quotation PDF. _Untuk: Sales & marketing._
+- [x] **UTM Builder** (`#/utm-builder`): Link dengan parameter UTM. _Untuk: Sales & marketing._
+- [x] **Hitung Masa Daluwarsa & Tenggat** (`#/hitung-masa-daluwarsa-dan-tenggat`): Tanggal putusan → batas banding/kasasi. _Untuk: Notaris, pengacara & legal._
+- [x] **Template Balasan CS** (`#/template-balasan-cs`): Library balasan dengan variabel nama/nomor. _Untuk: Customer service._
+- [x] **Mock Data Generator** (`#/mock-data-generator`): Nama, NIK palsu, alamat Indonesia → JSON/CSV. _Untuk: Programmer & IT._
+- [x] **Font Pairing** (`#/font-pairing`): Kombinasi font Google dengan pratinjau. _Untuk: Desainer grafis._
+- [x] **Kalkulator DPI & Ukuran Cetak** (`#/kalkulator-dpi-dan-ukuran-cetak`): Piksel ⇄ cm pada DPI tertentu. _Untuk: Desainer grafis._
+- [x] **Kamus KBBI Offline Ringkas** (`#/kamus-kbbi-offline-ringkas`): Ejaan baku vs tidak baku. _Untuk: Penulis, jurnalis & penerjemah._
+- [x] **Kalkulator Exposure** (`#/kalkulator-exposure`): Aperture, shutter, ISO setara. _Untuk: Fotografer & videografer._
 
-## Profesi 014 · Fase 1 · Kantor & Profesional: Fotografer & videografer, Konten kreator, Musisi & guru musik +5
+## Profesi 014 · 2026-12-24 · Fase 1 · Kantor & Profesional: Fotografer & videografer, Konten kreator, Musisi & guru musik +5
 
-- [ ] **Golden Hour & Blue Hour** (`#/golden-hour-dan-blue-hour`): Waktu cahaya terbaik di lokasi. _Untuk: Fotografer & videografer._
-- [ ] **Kalkulator Pendapatan YouTube** (`#/kalkulator-pendapatan-youtube`): Views, RPM → perkiraan pendapatan. _Untuk: Konten kreator._
-- [ ] **Lirik & Chord Sheet** (`#/lirik-dan-chord-sheet`): Tulis lirik + chord → cetak rapi. _Untuk: Musisi & guru musik._
-- [ ] **Timer Pembicara** (`#/timer-pembicara`): Lampu hijau/kuning/merah sisa waktu. _Untuk: MC, penyiar & pembicara._
-- [ ] **Pivot Table di Browser** (`#/pivot-table-di-browser`): CSV/Excel → pivot dan grafik. _Untuk: Data analyst._
-- [ ] **Pembuat Grafik dari CSV** (`#/pembuat-grafik-dari-csv`): Bar, line, pie dari data tempel. _Untuk: Data analyst._
-- [ ] **Kalkulator Uang Pertanggungan** (`#/kalkulator-uang-pertanggungan`): Penghasilan, utang, tanggungan → UP jiwa ideal. _Untuk: Agen asuransi & perencana keuangan._
-- [ ] **Kalkulator Dana Pendidikan Anak** (`#/kalkulator-dana-pendidikan-anak`): Biaya sekarang, inflasi pendidikan → target & setoran. _Untuk: Agen asuransi & perencana keuangan._
-- [ ] **Kalkulator Lot & Fee Saham** (`#/kalkulator-lot-dan-fee-saham`): Lot, harga, fee beli/jual → untung bersih. _Untuk: Investor & trader ritel._
-- [ ] **Kalkulator Tarif Freelance** (`#/kalkulator-tarif-freelance`): Target pendapatan & jam → tarif per jam/proyek. _Untuk: Freelancer & pekerja lepas._
+- [x] **Golden Hour & Blue Hour** (`#/golden-hour-dan-blue-hour`): Waktu cahaya terbaik di lokasi. _Untuk: Fotografer & videografer._
+- [x] **Kalkulator Pendapatan YouTube** (`#/kalkulator-pendapatan-youtube`): Views, RPM → perkiraan pendapatan. _Untuk: Konten kreator._
+- [x] **Lirik & Chord Sheet** (`#/lirik-dan-chord-sheet`): Tulis lirik + chord → cetak rapi. _Untuk: Musisi & guru musik._
+- [x] **Timer Pembicara** (`#/timer-pembicara`): Lampu hijau/kuning/merah sisa waktu. _Untuk: MC, penyiar & pembicara._
+- [x] **Pivot Table di Browser** (`#/pivot-table-di-browser`): CSV/Excel → pivot dan grafik. _Untuk: Data analyst._
+- [x] **Pembuat Grafik dari CSV** (`#/pembuat-grafik-dari-csv`): Bar, line, pie dari data tempel. _Untuk: Data analyst._
+- [x] **Kalkulator Uang Pertanggungan** (`#/kalkulator-uang-pertanggungan`): Penghasilan, utang, tanggungan → UP jiwa ideal. _Untuk: Agen asuransi & perencana keuangan._
+- [x] **Kalkulator Dana Pendidikan Anak** (`#/kalkulator-dana-pendidikan-anak`): Biaya sekarang, inflasi pendidikan → target & setoran. _Untuk: Agen asuransi & perencana keuangan._
+- [x] **Kalkulator Lot & Fee Saham** (`#/kalkulator-lot-dan-fee-saham`): Lot, harga, fee beli/jual → untung bersih. _Untuk: Investor & trader ritel._
+- [x] **Kalkulator Tarif Freelance** (`#/kalkulator-tarif-freelance`): Target pendapatan & jam → tarif per jam/proyek. _Untuk: Freelancer & pekerja lepas._
 
-## Profesi 015 · Fase 1 · Kantor & Profesional / Pemerintahan & Sosial: Freelancer & pekerja lepas, Teller & pegawai bank, Perangkat desa, RT & RW +2
+## Profesi 015 · 2026-12-25 · Fase 1 · Kantor & Profesional / Pemerintahan & Sosial: Freelancer & pekerja lepas, Teller & pegawai bank, Perangkat desa, RT & RW +2
 
-- [ ] **Time Tracker per Klien** (`#/time-tracker-per-klien`): Stopwatch per proyek → rekap jam & tagihan. _Untuk: Freelancer & pekerja lepas._
-- [ ] **Hitung Pecahan Uang** (`#/hitung-pecahan-uang`): Jumlah lembar per pecahan → total & terbilang. _Untuk: Teller & pegawai bank._
-- [ ] **Simulasi Deposito** (`#/simulasi-deposito`): Nominal, bunga, tenor, pajak 20% → bunga bersih. _Untuk: Teller & pegawai bank._
-- [ ] **Surat Pengantar RT/RW** (`#/surat-pengantar-rt-rw`): Templat surat pengantar, domisili, keterangan usaha. _Untuk: Perangkat desa, RT & RW._
-- [ ] **Data Warga per KK** (`#/data-warga-per-kk`): Daftar KK, anggota, rekap usia & jenis kelamin. _Untuk: Perangkat desa, RT & RW._
-- [ ] **Buku Tamu Digital** (`#/buku-tamu-digital`): Tamu, keperluan, jam masuk/keluar, foto, rekap Excel. _Untuk: Satpam._
-- [ ] **Patroli QR** (`#/patroli-qr`): QR per titik jaga, scan saat patroli, log jam. _Untuk: Satpam._
-- [ ] **Jadwal Imam & Khatib** (`#/jadwal-imam-dan-khatib`): Rotasi imam, khatib, muadzin per pekan. _Untuk: Pengurus masjid & DKM._
-- [ ] **Laporan Kas Masjid Mingguan** (`#/laporan-kas-masjid-mingguan`): Pemasukan/pengeluaran → poster laporan Jumat. _Untuk: Pengurus masjid & DKM._
-- [ ] **Jam Masjid Digital** (`#/jam-masjid-digital`): Layar TV jadwal sholat + iqamah countdown. _Untuk: Pengurus masjid & DKM._
+- [x] **Time Tracker per Klien** (`#/time-tracker-per-klien`): Stopwatch per proyek → rekap jam & tagihan. _Untuk: Freelancer & pekerja lepas._
+- [x] **Hitung Pecahan Uang** (`#/hitung-pecahan-uang`): Jumlah lembar per pecahan → total & terbilang. _Untuk: Teller & pegawai bank._
+- [x] **Simulasi Deposito** (`#/simulasi-deposito`): Nominal, bunga, tenor, pajak 20% → bunga bersih. _Untuk: Teller & pegawai bank._
+- [x] **Surat Pengantar RT/RW** (`#/surat-pengantar-rt-rw`): Templat surat pengantar, domisili, keterangan usaha. _Untuk: Perangkat desa, RT & RW._
+- [x] **Data Warga per KK** (`#/data-warga-per-kk`): Daftar KK, anggota, rekap usia & jenis kelamin. _Untuk: Perangkat desa, RT & RW._
+- [x] **Buku Tamu Digital** (`#/buku-tamu-digital`): Tamu, keperluan, jam masuk/keluar, foto, rekap Excel. _Untuk: Satpam._
+- [x] **Patroli QR** (`#/patroli-qr`): QR per titik jaga, scan saat patroli, log jam. _Untuk: Satpam._
+- [x] **Jadwal Imam & Khatib** (`#/jadwal-imam-dan-khatib`): Rotasi imam, khatib, muadzin per pekan. _Untuk: Pengurus masjid & DKM._
+- [x] **Laporan Kas Masjid Mingguan** (`#/laporan-kas-masjid-mingguan`): Pemasukan/pengeluaran → poster laporan Jumat. _Untuk: Pengurus masjid & DKM._
+- [x] **Jam Masjid Digital** (`#/jam-masjid-digital`): Layar TV jadwal sholat + iqamah countdown. _Untuk: Pengurus masjid & DKM._
 
-## Profesi 016 · Fase 1 · Pemerintahan & Sosial / Rumah Tangga: Pengurus koperasi & arisan, Pelatih olahraga & personal trainer, Atlet & pemain e-sport +1
+## Profesi 016 · 2026-12-25 · Fase 1 · Pemerintahan & Sosial / Rumah Tangga: Pengurus koperasi & arisan, Pelatih olahraga & personal trainer, Atlet & pemain e-sport +1
 
-- [ ] **Simpan Pinjam Koperasi** (`#/simpan-pinjam-koperasi`): Simpanan pokok/wajib, pinjaman, angsuran. _Untuk: Pengurus koperasi & arisan._
-- [ ] **Hitung SHU** (`#/hitung-shu`): Jasa modal & jasa usaha per anggota. _Untuk: Pengurus koperasi & arisan._
-- [ ] **Timer Interval HIIT & Tabata** (`#/timer-interval-hiit-dan-tabata`): Kerja/istirahat, ronde, suara. _Untuk: Pelatih olahraga & personal trainer._
-- [ ] **Kalkulator Pace Lari** (`#/kalkulator-pace-lari`): Jarak & waktu → pace, prediksi waktu. _Untuk: Pelatih olahraga & personal trainer._
-- [ ] **Bagan Turnamen** (`#/bagan-turnamen`): Sistem gugur & setengah kompetisi. _Untuk: Pelatih olahraga & personal trainer._
-- [ ] **Sensitivitas Mouse Antar Game** (`#/sensitivitas-mouse-antar-game`): Konversi sens & eDPI. _Untuk: Atlet & pemain e-sport._
-- [ ] **Menu Mingguan Keluarga** (`#/menu-mingguan-keluarga`): Rencana menu + daftar belanja otomatis. _Untuk: ART, pengasuh & ibu rumah tangga._
-- [ ] **Jadwal Menyusui & Tidur Bayi** (`#/jadwal-menyusui-dan-tidur-bayi`): Catat sisi, durasi, popok. _Untuk: ART, pengasuh & ibu rumah tangga._
+- [x] **Simpan Pinjam Koperasi** (`#/simpan-pinjam-koperasi`): Simpanan pokok/wajib, pinjaman, angsuran. _Untuk: Pengurus koperasi & arisan._
+- [x] **Hitung SHU** (`#/hitung-shu`): Jasa modal & jasa usaha per anggota. _Untuk: Pengurus koperasi & arisan._
+- [x] **Timer Interval HIIT & Tabata** (`#/timer-interval-hiit-dan-tabata`): Kerja/istirahat, ronde, suara. _Untuk: Pelatih olahraga & personal trainer._
+- [x] **Kalkulator Pace Lari** (`#/kalkulator-pace-lari`): Jarak & waktu → pace, prediksi waktu. _Untuk: Pelatih olahraga & personal trainer._
+- [x] **Bagan Turnamen** (`#/bagan-turnamen`): Sistem gugur & setengah kompetisi. _Untuk: Pelatih olahraga & personal trainer._
+- [x] **Sensitivitas Mouse Antar Game** (`#/sensitivitas-mouse-antar-game`): Konversi sens & eDPI. _Untuk: Atlet & pemain e-sport._
+- [x] **Menu Mingguan Keluarga** (`#/menu-mingguan-keluarga`): Rencana menu + daftar belanja otomatis. _Untuk: ART, pengasuh & ibu rumah tangga._
+- [x] **Jadwal Menyusui & Tidur Bayi** (`#/jadwal-menyusui-dan-tidur-bayi`): Catat sisi, durasi, popok. _Untuk: ART, pengasuh & ibu rumah tangga._
 
-## Profesi 017 · Fase 2 · Konstruksi & Teknik: Tukang bangunan & mandor
+## Profesi 017 · 2026-12-25 · Fase 2 · Konstruksi & Teknik: Tukang bangunan & mandor
 
-- [ ] **Kalkulator Tangga** (`#/kalkulator-tangga`): Tinggi lantai → jumlah anak tangga, optrede/antrede (2R+G). _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Atap & Genteng** (`#/kalkulator-atap-dan-genteng`): Sudut atap → panjang kaso, luas atap, jumlah genteng per jenis. _Untuk: Tukang bangunan & mandor._
-- [ ] **Galian & Urugan** (`#/galian-dan-urugan`): Volume tanah galian/urugan dan jumlah rit truk. _Untuk: Tukang bangunan & mandor._
-- [ ] **Laporan Harian Proyek** (`#/laporan-harian-proyek`): Foto progres + cuaca + tenaga kerja → PDF harian. _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Pondasi** (`#/kalkulator-pondasi`): Pondasi batu kali/footplat → volume batu, semen, pasir. _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Plafon** (`#/kalkulator-plafon`): Luas plafon → gypsum/PVC, rangka hollow, sekrup. _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Pagar & Teralis** (`#/kalkulator-pagar-dan-teralis`): Panjang pagar → besi hollow, cat, ongkos. _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Paving & Batako** (`#/kalkulator-paving-dan-batako`): Luas → jumlah paving per jenis, pasir alas. _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Rangka Baja Ringan** (`#/kalkulator-rangka-baja-ringan`): Luas atap → batang kanal C, reng, sekrup. _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Kusen & Pintu** (`#/kalkulator-kusen-dan-pintu`): Jumlah bukaan → kayu/aluminium, kaca, engsel. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Tangga** (`#/kalkulator-tangga`): Tinggi lantai → jumlah anak tangga, optrede/antrede (2R+G). _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Atap & Genteng** (`#/kalkulator-atap-dan-genteng`): Sudut atap → panjang kaso, luas atap, jumlah genteng per jenis. _Untuk: Tukang bangunan & mandor._
+- [x] **Galian & Urugan** (`#/galian-dan-urugan`): Volume tanah galian/urugan dan jumlah rit truk. _Untuk: Tukang bangunan & mandor._
+- [x] **Laporan Harian Proyek** (`#/laporan-harian-proyek`): Foto progres + cuaca + tenaga kerja → PDF harian. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Pondasi** (`#/kalkulator-pondasi`): Pondasi batu kali/footplat → volume batu, semen, pasir. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Plafon** (`#/kalkulator-plafon`): Luas plafon → gypsum/PVC, rangka hollow, sekrup. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Pagar & Teralis** (`#/kalkulator-pagar-dan-teralis`): Panjang pagar → besi hollow, cat, ongkos. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Paving & Batako** (`#/kalkulator-paving-dan-batako`): Luas → jumlah paving per jenis, pasir alas. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Rangka Baja Ringan** (`#/kalkulator-rangka-baja-ringan`): Luas atap → batang kanal C, reng, sekrup. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Kusen & Pintu** (`#/kalkulator-kusen-dan-pintu`): Jumlah bukaan → kayu/aluminium, kaca, engsel. _Untuk: Tukang bangunan & mandor._
 
-## Profesi 018 · Fase 2 · Konstruksi & Teknik: Tukang bangunan & mandor, Arsitek & drafter
+## Profesi 018 · 2026-12-25 · Fase 2 · Konstruksi & Teknik: Tukang bangunan & mandor, Arsitek & drafter
 
-- [ ] **Jadwal Proyek Kurva S** (`#/jadwal-proyek-kurva-s`): Bobot pekerjaan per minggu → kurva S rencana vs realisasi. _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Keramik Dinding Kamar Mandi** (`#/kalkulator-keramik-dinding-kamar-mandi`): Dinding + lantai, pola, nat, sisa potong. _Untuk: Tukang bangunan & mandor._
-- [ ] **Opname Pekerjaan** (`#/opname-pekerjaan`): Progres per item (%) → nilai tagihan termin. _Untuk: Tukang bangunan & mandor._
-- [ ] **Penawaran Harga Borongan** (`#/penawaran-harga-borongan`): Surat penawaran jasa renovasi dari RAB. _Untuk: Tukang bangunan & mandor._
-- [ ] **Hitung KDB & KLB** (`#/hitung-kdb-dan-klb`): Luas lahan → luas lantai dasar dan total bangunan yang diizinkan. _Untuk: Arsitek & drafter._
-- [ ] **Kebutuhan Ruang** (`#/kebutuhan-ruang`): Jumlah penghuni/aktivitas → luas ruang standar (Neufert-ish). _Untuk: Arsitek & drafter._
-- [ ] **Kop & Etiket Gambar** (`#/kop-dan-etiket-gambar`): Etiket gambar kerja (proyek, skala, nomor lembar) siap tempel. _Untuk: Arsitek & drafter._
-- [ ] **Kalkulator Pencahayaan Ruang** (`#/kalkulator-pencahayaan-ruang`): Luas & fungsi ruang → lux, jumlah lampu. _Untuk: Arsitek & drafter._
-- [ ] **Arah Matahari & Bayangan** (`#/arah-matahari-dan-bayangan`): Posisi matahari per jam di lokasi untuk orientasi bangunan. _Untuk: Arsitek & drafter._
-- [ ] **Hitung Luas Bangunan Bertingkat** (`#/hitung-luas-bangunan-bertingkat`): Luas per lantai, teras setengah, total untuk IMB/PBG. _Untuk: Arsitek & drafter._
+- [x] **Jadwal Proyek Kurva S** (`#/jadwal-proyek-kurva-s`): Bobot pekerjaan per minggu → kurva S rencana vs realisasi. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Keramik Dinding Kamar Mandi** (`#/kalkulator-keramik-dinding-kamar-mandi`): Dinding + lantai, pola, nat, sisa potong. _Untuk: Tukang bangunan & mandor._
+- [x] **Opname Pekerjaan** (`#/opname-pekerjaan`): Progres per item (%) → nilai tagihan termin. _Untuk: Tukang bangunan & mandor._
+- [x] **Penawaran Harga Borongan** (`#/penawaran-harga-borongan`): Surat penawaran jasa renovasi dari RAB. _Untuk: Tukang bangunan & mandor._
+- [x] **Hitung KDB & KLB** (`#/hitung-kdb-dan-klb`): Luas lahan → luas lantai dasar dan total bangunan yang diizinkan. _Untuk: Arsitek & drafter._
+- [x] **Kebutuhan Ruang** (`#/kebutuhan-ruang`): Jumlah penghuni/aktivitas → luas ruang standar (Neufert-ish). _Untuk: Arsitek & drafter._
+- [x] **Kop & Etiket Gambar** (`#/kop-dan-etiket-gambar`): Etiket gambar kerja (proyek, skala, nomor lembar) siap tempel. _Untuk: Arsitek & drafter._
+- [x] **Kalkulator Pencahayaan Ruang** (`#/kalkulator-pencahayaan-ruang`): Luas & fungsi ruang → lux, jumlah lampu. _Untuk: Arsitek & drafter._
+- [x] **Arah Matahari & Bayangan** (`#/arah-matahari-dan-bayangan`): Posisi matahari per jam di lokasi untuk orientasi bangunan. _Untuk: Arsitek & drafter._
+- [x] **Hitung Luas Bangunan Bertingkat** (`#/hitung-luas-bangunan-bertingkat`): Luas per lantai, teras setengah, total untuk IMB/PBG. _Untuk: Arsitek & drafter._
 
 ## Profesi 019 · Fase 2 · Konstruksi & Teknik: Arsitek & drafter, Insinyur sipil & surveyor
 

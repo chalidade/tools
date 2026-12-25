@@ -1,0 +1,52 @@
+{
+ "jam": {
+  "title": "Clock & Alarm",
+  "intro": "A clock with alarms and world time for any website: one `<script>` tag, one element. Digital or analog face, 12 or 24 hours, a dim night mode and full screen, alarms that repeat on chosen days with a five-minute snooze, and the local time of any city.",
+  "code": "import { isDue, minutesUntil, zoneOffset, cityOf } from '@chalidade/jam'\n\nconst alarm = { id: 'a', time: '07:00', label: 'Wake up', days: [1, 2, 3, 4, 5], on: true }\nisDue(alarm, new Date(2027, 0, 4, 7, 0))         // true: Monday, 07:00\nisDue(alarm, new Date(2027, 0, 3, 7, 0))         // false: Sunday\nminutesUntil(alarm, new Date(2027, 0, 1, 22, 0)) // 3420: Friday 22:00 to Monday 07:00\n\nzoneOffset('Asia/Tokyo', new Date())             // 540 minutes ahead of UTC\ncityOf('Asia/Kuala_Lumpur')                      // 'Kuala Lumpur'",
+  "notes": "\nDays are numbers, 0 = Sunday; an empty list means the alarm rings once. Sounds and notifications only work while the page is open. Alarms and cities are kept in the visitor's `localStorage`.\n"
+ },
+ "stopwatch": {
+  "title": "Stopwatch & Timer",
+  "intro": "A stopwatch and countdown timers for any website: one `<script>` tag, one element. Laps with the fastest and slowest marked, several named timers at once, and full screen. Time is measured against the clock, so a reload or a background tab loses nothing.",
+  "code": "import { NEW_WATCH, startWatch, lapWatch, pauseWatch, elapsed, splits, parseDuration } from '@chalidade/stopwatch'\n\nlet watch = startWatch(NEW_WATCH, 0) // times are Date.now() values; small numbers here\nfor (const at of [12000, 22000, 37000]) watch = lapWatch(watch, at)\nwatch = pauseWatch(watch, 40000)\nelapsed(watch, 99999) // 40000: paused, so later times don't count\nsplits(watch.laps)    // { s: [12000, 10000, 15000], best: 1, worst: 2 }\n\nparseDuration('1:30') // 90000 ms\nparseDuration('90')   // 5400000 ms: a single number is minutes",
+  "notes": "\nThe state is plain JSON and every function returns a new one. `newCountdown`, `runCountdown`, `pauseCountdown`, `resetCountdown`, `addTime` and `remaining` do the same for a timer. Sounds and notifications only work while the page is open.\n"
+ },
+ "pomodoro": {
+  "title": "Pomodoro Timer",
+  "intro": "A Pomodoro timer for any website: one `<script>` tag, one element. Focus sessions with short and long breaks, your own lengths, the next session started automatically if you like, the task you are working on, and a chart of the last seven days.",
+  "code": "import { DEFAULT_LENGTHS, lengthOf, nextPhase } from '@chalidade/pomodoro'\n\nDEFAULT_LENGTHS                    // { focus: 25, short: 5, long: 15, every: 4 }\nlengthOf('long', DEFAULT_LENGTHS)  // 900000 ms\n\nnextPhase('focus', 0, 4) // { phase: 'short', done: 1 }\nnextPhase('focus', 3, 4) // { phase: 'long', done: 4 }\nnextPhase('long', 4, 4)  // { phase: 'focus', done: 0 }",
+  "notes": "\n`done` counts the focus sessions finished in the cycle; pass it back in each time. Sounds and notifications only work while the page is open. Settings and history are kept in the visitor's `localStorage`.\n"
+ },
+ "hitung-mundur": {
+  "title": "Event Countdown",
+  "intro": "An event countdown for any website: one `<script>` tag, one element. Count down to your own dates or ready-made ones (New Year, Ramadan, Eid, Christmas), show it full screen, copy a link that opens the same event, or save it as a PNG image.",
+  "code": "import { parseAt, remaining, nextIslamic, formatAt, shareQuery } from '@chalidade/hitung-mundur'\n\nconst now = new Date(2027, 0, 1, 12, 0)\nremaining(parseAt('2027-01-03T18:30'), now)\n// { past: false, ms: 196200000, days: 2, hours: 6, minutes: 30, seconds: 0 }\nparseAt('2027-02-31T00:00')          // null: no such date\n\nformatAt(nextIslamic(10, 1, now))    // '2027-03-09T00:00', Eid al-Fitr\nshareQuery({ name: 'Launch day', at: '2027-03-01T09:00' })\n// 'n=Launch+day&at=2027-03-01T09%3A00'",
+  "notes": "\nThe element opens an event from the page's own address (`?n=<name>&at=<YYYY-MM-DDTHH:mm>`), which is what its Copy link button makes. Times are local. Islamic dates use the Umm al-Qura calendar; official dates can differ by a day. Events are kept in the visitor's `localStorage`.\n"
+ },
+ "todo": {
+  "title": "To-Do List",
+  "intro": "A to-do list for any website: one `<script>` tag, one element. Type a task in plain words (\"Pay the bill tomorrow 09:00 #home !!\"), then add reminders, repeats, subtasks, lists, tags and notes. Views for today, the next seven days, everything and done, plus backup to a file.",
+  "privacy": "**Everything runs in the visitor's browser** and stays there, unless the visitor turns on sync between their own devices: then the data goes, encrypted on the device first, through the relay that lab.covatom.com runs. Nothing is sent before that.",
+  "code": "import { quickParse, blankTask, nextOccurrence, inView, asText } from '@chalidade/todo'\n\nconst parsed = quickParse('Pay the bill tomorrow 09:00 #home !!', new Date(2027, 0, 1))\n// { title: 'Pay the bill', tags: ['home'], priority: 2, time: '09:00', due: '2027-01-02' }\n\nconst task = { ...blankTask('Work'), ...parsed, repeat: 'monthly' }\nnextOccurrence(task).due                              // '2027-02-02'\nnextOccurrence({ ...task, due: '2027-01-31' }).due    // '2027-02-28'\ninView(task, 'week', '2027-01-01')                    // true\nasText([task])                                        // '⬜ Pay the bill (2027-01-02 09:00)'",
+  "notes": "\n`quickParse` understands English and Indonesian day words (today, tomorrow, hari ini, besok, lusa). Tasks are kept in the visitor's IndexedDB. Sync needs an https page. Sounds and notifications only work while the page is open.\n"
+ },
+ "acak": {
+  "title": "Random Picker",
+  "intro": "A random picker for any website: one `<script>` tag, one element. Numbers in a range (with or without repeats), picks from a list, a shuffled order, yes or no, a coin and up to ten dice, with a history of results.",
+  "code": "import { between, numbers, pickFrom, shuffle } from '@chalidade/acak'\n\nbetween(1, 6)                         // e.g. 2, both ends included\nnumbers(1, 49, 6, true)               // six different numbers, e.g. [39, 30, 38, 35, 34, 47]\nnumbers(1, 3, 5, true)                // null: not enough numbers without repeats\npickFrom(['a', 'b', 'c'], 2, true)    // two different items\nshuffle([1, 2, 3])                    // a new array in random order",
+  "notes": "\nEverything draws from `crypto.getRandomValues` with rejection sampling, so there is no modulo bias.\n"
+ },
+ "papan-klip": {
+  "title": "Clipboard Snippets",
+  "intro": "A board of text snippets for any website: one `<script>` tag, one element. Save replies, addresses and message templates, group, pin and search them, and copy with one tap. Blanks such as `{{name}}` are asked for while copying; `{{date}}`, `{{time}}` and `{{day}}` fill themselves.",
+  "privacy": "**Everything runs in the visitor's browser** and stays there, unless the visitor turns on sync between their own devices: then the data goes, encrypted on the device first, through the relay that lab.covatom.com runs. Nothing is sent before that.",
+  "code": "import { placeholders, fill, looksSecret } from '@chalidade/papan-klip'\n\nconst text = 'Hi {{name}}, your {{item}} shipped on {{date}}.'\nplaceholders(text)                          // ['name', 'item']: date fills itself\nfill(text, { name: 'Ana', item: 'mug' })    // 'Hi Ana, your mug shipped on December 23, 2026.'\n\nlooksSecret('password: hunter2')            // true\nlooksSecret('4111 1111 1111 1111')          // true: a valid card number\nlooksSecret('See you at 9')                 // false",
+  "notes": "\nThe element warns when a snippet looks like a password, PIN or card number, because snippets are not encrypted on the device. They are kept in the visitor's IndexedDB, with backup to a file. Sync needs an https page.\n"
+ },
+ "timer-latihan-repetisi": {
+  "title": "Exercise Rep Timer",
+  "intro": "An exercise rep timer for any website: one `<script>` tag, one element. Set the sets, reps, hold time and rests, press start and follow the colors and sounds: one tone to work, another to rest, short beeps for the last three seconds. Made for physiotherapy, planks and strength training.",
+  "code": "import { plan, totalSeconds } from '@chalidade/timer-latihan-repetisi'\n\n// 3 sets of 10 reps, 5 s hold, 3 s between reps, 60 s between sets\nconst phases = plan(3, 10, 5, 3, 60)\nphases.length        // 61\nphases[1]            // { kind: 'hold', set: 1, rep: 1, len: 5 }\ntotalSeconds(phases) // 356",
+  "notes": "\nThe first phase is five seconds to get ready. The screen stays on while the timer runs, where the browser allows it.\n"
+ }
+}

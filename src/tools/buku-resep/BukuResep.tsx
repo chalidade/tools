@@ -7,6 +7,7 @@ import { canvasBlob } from '@/lib/image'
 import { escapeHtml, printHtml } from '@/lib/ledger'
 import { useT, useLang, locale } from '@/lib/i18n'
 import { pageUrl } from '@/lib/route'
+import { PACKAGED } from '@/lib/packaged'
 import { cn } from '@/lib/utils'
 import { clock, detectTimers, mergeShopping, parseIngredients, scaleIngredient, shoppingText, type Timer } from './recipe'
 import { deleteRecipe, listRecipes, newId, saveRecipe, type Recipe } from './store'
@@ -101,9 +102,11 @@ async function recipeImage(r: Recipe, servings: number, t: T) {
     g.fillText(b.text, pad, y + b.lh * 0.72)
     y += b.lh + b.gap
   }
-  g.font = sans(22)
-  g.fillStyle = '#999'
-  g.fillText('lab.covatom.com', pad, c.height - 36)
+  if (!PACKAGED) {
+    g.font = sans(22)
+    g.fillStyle = '#999'
+    g.fillText('lab.covatom.com', pad, c.height - 36)
+  }
   return canvasBlob(c, 'image/png')
 }
 
@@ -233,7 +236,7 @@ function Editor({ recipe, onCancel, onSave }: { recipe?: Recipe; onCancel: () =>
       </div>
       <label className="block space-y-1 text-sm">
         <span className="font-medium">{t('Bahan (satu per baris, tempel saja)', 'Ingredients (one per line, paste freely)')}</span>
-        <textarea rows={8} value={ingredients} onChange={(e) => setIngredients(e.target.value)} placeholder={'250 gr tepung terigu\n2 butir telur\n1½ sdt garam\n1/2 liter susu'} className={cn(inputCls, 'font-mono text-sm')} />
+        <textarea rows={8} value={ingredients} onChange={(e) => setIngredients(e.target.value)} placeholder={t('250 gr tepung terigu\n2 butir telur\n1½ sdt garam\n1/2 liter susu', '250 g flour\n2 eggs\n1½ tsp salt\n1/2 liter milk')} className={cn(inputCls, 'font-mono text-sm')} />
       </label>
       {parsed.length > 0 && (
         <p className="text-xs text-muted-foreground">
@@ -522,6 +525,15 @@ function Shopping({ recipes, onBack }: { recipes: Recipe[]; onBack: () => void }
     [recipes, picked],
   )
   const text = shoppingText(merged, t('Daftar belanja', 'Shopping list'), decimal())
+  // On an http page there is no navigator.clipboard at all, so the call itself can throw.
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text)
+      setMsg(t('Daftar disalin.', 'List copied.'))
+    } catch {
+      setMsg(t('Tidak bisa menyalin di browser ini.', 'Copy is not available in this browser.'))
+    }
+  }
   return (
     <div className="space-y-6">
       <button type="button" onClick={onBack} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
@@ -573,27 +585,24 @@ function Shopping({ recipes, onBack }: { recipes: Recipe[]; onBack: () => void }
             <a href={waLink(text)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2 text-sm font-medium text-white">
               <MessageCircle className="size-4" /> {t('Kirim ke WhatsApp', 'Send on WhatsApp')}
             </a>
-            <a
-              href={pageUrl('daftar-belanja', lang)}
-              onClick={() => {
-                try {
-                  localStorage.setItem('tools:daftar-belanja:incoming', JSON.stringify(merged.map((l) => ({ name: l.name, qty: l.qty ?? 1, unit: l.unit }))))
-                } catch {
-                  /* storage blocked: the shopping list opens empty */
-                }
-              }}
-              className="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium hover:bg-muted"
-            >
-              <ShoppingBasket className="size-4" /> {t('Kirim ke Daftar Belanja', 'Send to Shopping List')}
-            </a>
+            {!PACKAGED && (
+              <a
+                href={pageUrl('daftar-belanja', lang)}
+                onClick={() => {
+                  try {
+                    localStorage.setItem('tools:daftar-belanja:incoming', JSON.stringify(merged.map((l) => ({ name: l.name, qty: l.qty ?? 1, unit: l.unit }))))
+                  } catch {
+                    /* storage blocked: the shopping list opens empty */
+                  }
+                }}
+                className="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium hover:bg-muted"
+              >
+                <ShoppingBasket className="size-4" /> {t('Kirim ke Daftar Belanja', 'Send to Shopping List')}
+              </a>
+            )}
             <button
               type="button"
-              onClick={() =>
-                navigator.clipboard.writeText(text).then(
-                  () => setMsg(t('Daftar disalin.', 'List copied.')),
-                  () => setMsg(t('Tidak bisa menyalin di browser ini.', 'Copy is not available in this browser.')),
-                )
-              }
+              onClick={() => void copy()}
               className="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm hover:bg-muted"
             >
               <Copy className="size-4" /> {t('Salin', 'Copy')}

@@ -4,6 +4,7 @@
 // because clearing browser data deletes everything kept on the device.
 
 import { downloadBlob } from '@/lib/download'
+import { PACKAGED } from '@/lib/packaged'
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
 export { esc as escapeHtml }
@@ -96,11 +97,21 @@ export interface Sheet {
   money?: number[]
 }
 
+/** A name Excel accepts: no reserved characters, at most 31 long, unlike the others in the file. */
+function sheetName(name: string, used: Set<string>) {
+  const base = name.replace(/[\\/?*[\]:]/g, ' ').replace(/^'+|'+$/g, '').trim() || 'Sheet'
+  let out = base.slice(0, 31)
+  for (let i = 2; used.has(out.toLowerCase()); i++) out = `${base.slice(0, 26)} (${i})`
+  used.add(out.toLowerCase())
+  return out
+}
+
 export async function saveXlsx(fileName: string, sheets: Sheet[]) {
   const { default: ExcelJS } = await import('exceljs')
   const wb = new ExcelJS.Workbook()
+  const used = new Set(['history']) // reserved by Excel
   for (const s of sheets) {
-    const ws = wb.addWorksheet(s.name.slice(0, 31))
+    const ws = wb.addWorksheet(sheetName(s.name, used))
     for (const r of s.rows) ws.addRow(r)
     ws.getRow(1).font = { bold: true }
     for (const c of s.money ?? []) ws.getColumn(c + 1).numFmt = '#,##0'
@@ -124,7 +135,7 @@ export function printHtml(title: string, body: string) {
   const doc = frame.contentDocument!
   doc.open()
   doc.write(
-    `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:A4;margin:14mm}body{font:12px system-ui,sans-serif;color:#000}h1{font-size:18px;margin:0 0 4px}h2{font-size:14px;margin:16px 0 6px}p{margin:0 0 8px;color:#444}table{width:100%;border-collapse:collapse;margin-bottom:8px}th,td{border-bottom:1px solid #ddd;padding:4px 6px;text-align:left}th{background:#f3f3f3}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}tfoot td{font-weight:600;border-top:2px solid #999}.foot{margin-top:16px;font-size:10px;color:#888}</style></head><body>${body}<p class="foot">lab.covatom.com</p></body></html>`,
+    `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:A4;margin:14mm}body{font:12px system-ui,sans-serif;color:#000}h1{font-size:18px;margin:0 0 4px}h2{font-size:14px;margin:16px 0 6px}p{margin:0 0 8px;color:#444}table{width:100%;border-collapse:collapse;margin-bottom:8px}th,td{border-bottom:1px solid #ddd;padding:4px 6px;text-align:left}th{background:#f3f3f3}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}tfoot td{font-weight:600;border-top:2px solid #999}.foot{margin-top:16px;font-size:10px;color:#888}</style></head><body>${body}${PACKAGED ? '' : '<p class="foot">lab.covatom.com</p>'}</body></html>`,
   )
   doc.close()
   frame.contentWindow!.onafterprint = () => frame.remove()

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { ArrowDown, ArrowUp } from 'lucide-react'
+import { elementAt } from '@/lib/element-at'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Segmented } from '@/components/tool/Segmented'
@@ -129,7 +130,7 @@ export default function Biola() {
   }, [])
 
   const cellAt = (x: number, y: number) => {
-    const el = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-midi]')
+    const el = elementAt(x, y)?.closest<HTMLElement>('[data-midi]')
     return el ? { midi: Number(el.dataset.midi), id: el.dataset.id! } : null
   }
   const onHoldDown = (e: ReactPointerEvent, voice: 'violin' | 'suling') => {

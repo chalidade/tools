@@ -86,7 +86,9 @@ export async function askNotify() {
 export function notify(title: string, body = '') {
   if (!canNotify() || Notification.permission !== 'granted') return
   try {
-    const n = new Notification(title, { body, icon: `${import.meta.env.BASE_URL}icon-192.png`, tag: 'toowl-alarm' })
+    // No icon in a packaged tool on someone else's site: BASE_URL is then this site's full address.
+    const base = import.meta.env.BASE_URL
+    const n = new Notification(title, { body, icon: base.startsWith('http') ? undefined : `${base}icon-192.png`, tag: 'toowl-alarm' })
     n.onclick = () => {
       window.focus()
       n.close()

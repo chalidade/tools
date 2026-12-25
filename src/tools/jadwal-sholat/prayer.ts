@@ -142,3 +142,22 @@ export function qibla(lat: number, lng: number) {
   const km = 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(a)))
   return { bearing, km }
 }
+
+/**
+ * When the sun crosses `altitude` degrees on a day (local clock minutes, null
+ * if it never does), plus solar noon and the sunrise/sunset azimuths —
+ * the light planner (golden hour) uses these.
+ */
+export function sunDay(y: number, m: number, d: number, p: Place) {
+  const noonUtc = Date.UTC(y, m - 1, d, 12) - p.tz * 3600000
+  const { decl, eqt } = sunPosition(julian(noonUtc))
+  const noon = 12 + p.tz - p.lng / 15 - eqt
+  const cross = (alt: number) => {
+    const h = hourAngle(p.lat, decl, alt)
+    return Number.isNaN(h) ? { rise: null, set: null } : { rise: (noon - h) * 60, set: (noon + h) * 60 }
+  }
+  // Azimuth of the rising sun from true north; the setting sun mirrors it.
+  const c = Math.sin(decl) / Math.cos(rad(p.lat))
+  const riseAz = c >= -1 && c <= 1 ? deg(Math.acos(c)) : null
+  return { noon: noon * 60, cross, riseAz, setAz: riseAz === null ? null : 360 - riseAz, decl: deg(decl) }
+}
