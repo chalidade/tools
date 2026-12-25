@@ -1897,18 +1897,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Kamus KBBI Offline Ringkas** (`#/kamus-kbbi-offline-ringkas`): Ejaan baku vs tidak baku. _Untuk: Penulis, jurnalis & penerjemah._
 - [x] **Kalkulator Exposure** (`#/kalkulator-exposure`): Aperture, shutter, ISO setara. _Untuk: Fotografer & videografer._
 
-## Profesi 014 · Fase 1 · Kantor & Profesional: Fotografer & videografer, Konten kreator, Musisi & guru musik +5
+## Profesi 014 · 2026-12-24 · Fase 1 · Kantor & Profesional: Fotografer & videografer, Konten kreator, Musisi & guru musik +5
 
-- [ ] **Golden Hour & Blue Hour** (`#/golden-hour-dan-blue-hour`): Waktu cahaya terbaik di lokasi. _Untuk: Fotografer & videografer._
-- [ ] **Kalkulator Pendapatan YouTube** (`#/kalkulator-pendapatan-youtube`): Views, RPM → perkiraan pendapatan. _Untuk: Konten kreator._
-- [ ] **Lirik & Chord Sheet** (`#/lirik-dan-chord-sheet`): Tulis lirik + chord → cetak rapi. _Untuk: Musisi & guru musik._
-- [ ] **Timer Pembicara** (`#/timer-pembicara`): Lampu hijau/kuning/merah sisa waktu. _Untuk: MC, penyiar & pembicara._
-- [ ] **Pivot Table di Browser** (`#/pivot-table-di-browser`): CSV/Excel → pivot dan grafik. _Untuk: Data analyst._
-- [ ] **Pembuat Grafik dari CSV** (`#/pembuat-grafik-dari-csv`): Bar, line, pie dari data tempel. _Untuk: Data analyst._
-- [ ] **Kalkulator Uang Pertanggungan** (`#/kalkulator-uang-pertanggungan`): Penghasilan, utang, tanggungan → UP jiwa ideal. _Untuk: Agen asuransi & perencana keuangan._
-- [ ] **Kalkulator Dana Pendidikan Anak** (`#/kalkulator-dana-pendidikan-anak`): Biaya sekarang, inflasi pendidikan → target & setoran. _Untuk: Agen asuransi & perencana keuangan._
-- [ ] **Kalkulator Lot & Fee Saham** (`#/kalkulator-lot-dan-fee-saham`): Lot, harga, fee beli/jual → untung bersih. _Untuk: Investor & trader ritel._
-- [ ] **Kalkulator Tarif Freelance** (`#/kalkulator-tarif-freelance`): Target pendapatan & jam → tarif per jam/proyek. _Untuk: Freelancer & pekerja lepas._
+- [x] **Golden Hour & Blue Hour** (`#/golden-hour-dan-blue-hour`): Waktu cahaya terbaik di lokasi. _Untuk: Fotografer & videografer._
+- [x] **Kalkulator Pendapatan YouTube** (`#/kalkulator-pendapatan-youtube`): Views, RPM → perkiraan pendapatan. _Untuk: Konten kreator._
+- [x] **Lirik & Chord Sheet** (`#/lirik-dan-chord-sheet`): Tulis lirik + chord → cetak rapi. _Untuk: Musisi & guru musik._
+- [x] **Timer Pembicara** (`#/timer-pembicara`): Lampu hijau/kuning/merah sisa waktu. _Untuk: MC, penyiar & pembicara._
+- [x] **Pivot Table di Browser** (`#/pivot-table-di-browser`): CSV/Excel → pivot dan grafik. _Untuk: Data analyst._
+- [x] **Pembuat Grafik dari CSV** (`#/pembuat-grafik-dari-csv`): Bar, line, pie dari data tempel. _Untuk: Data analyst._
+- [x] **Kalkulator Uang Pertanggungan** (`#/kalkulator-uang-pertanggungan`): Penghasilan, utang, tanggungan → UP jiwa ideal. _Untuk: Agen asuransi & perencana keuangan._
+- [x] **Kalkulator Dana Pendidikan Anak** (`#/kalkulator-dana-pendidikan-anak`): Biaya sekarang, inflasi pendidikan → target & setoran. _Untuk: Agen asuransi & perencana keuangan._
+- [x] **Kalkulator Lot & Fee Saham** (`#/kalkulator-lot-dan-fee-saham`): Lot, harga, fee beli/jual → untung bersih. _Untuk: Investor & trader ritel._
+- [x] **Kalkulator Tarif Freelance** (`#/kalkulator-tarif-freelance`): Target pendapatan & jam → tarif per jam/proyek. _Untuk: Freelancer & pekerja lepas._
 
 ## Profesi 015 · Fase 1 · Kantor & Profesional / Pemerintahan & Sosial: Freelancer & pekerja lepas, Teller & pegawai bank, Perangkat desa, RT & RW +2
 

@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-24 — Profesi 014: kreator, data analyst & perencana keuangan
+
+Sepuluh tool baru untuk fotografer, konten kreator, musisi, pembicara, data analyst, agen asuransi, investor dan freelancer. Semua berjalan di browser.
+
+- **Golden Hour & Blue Hour**: jam cahaya terbaik pagi dan sore, terbit/terbenam beserta arahnya, garis waktu, tujuh hari ke depan.
+- **Kalkulator Pendapatan YouTube**: views × RPM (atau CPM), video panjang dan Shorts, views untuk target penghasilan.
+- **Lirik & Chord Sheet**: chord [di dalam kurung] atau di atas lirik, transpose, cetak 1–2 kolom, ChordPro, buku lagu.
+- **Timer Pembicara**: lampu hijau/kuning/merah, hitungan lebih waktu, layar penuh, bunyi.
+- **Pivot Table di Browser**: CSV/Excel → pivot (jumlah, hitung, rata-rata, min, max), total, grafik, Excel.
+- **Pembuat Grafik dari CSV**: batang, garis, area, pie, donut; PNG atau SVG.
+- **Kalkulator Uang Pertanggungan**: analisis kebutuhan UP jiwa atau cara cepat 10× penghasilan.
+- **Kalkulator Dana Pendidikan Anak**: biaya TK–kuliah nanti dan setoran bulanan per jenjang, Excel.
+- **Kalkulator Lot & Fee Saham**: untung bersih, harga impas dan target sesuai fraksi BEI, modal → lot, harga rata-rata.
+- **Kalkulator Tarif Freelance**: tarif per jam, per hari dan harga proyek dari target pendapatan.
+
 ## 2026-12-24 — Profesi 013: sales, legal, CS, developer & desainer
 
 Sepuluh tool baru untuk sales dan marketing, pengacara, customer service, programmer, desainer, penulis dan fotografer. Semua berjalan di browser.
