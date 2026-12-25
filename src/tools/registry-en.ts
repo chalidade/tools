@@ -2647,6 +2647,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Entry → Ticket → Exit fee',
     keywords: ['parking ticket', 'parking fee calculator', 'parking lot'],
   },
+  'mockup-kaos-dan-merchandise': {
+    title: 'T-shirt & Merch Mockup',
+    description: 'Place a design on a t-shirt, a mug (wrapped around its body) or a tote bag, pick the product colour, size and position it, and save a PNG to show customers before production.',
+    formats: 'Design → T-shirt, mug, tote mockup',
+    keywords: ['t-shirt mockup', 'mug mockup', 'merch mockup'],
+  },
+  'sisa-cuti': {
+    title: 'Leave Balance',
+    description: 'Annual leave per employee (eligible after 12 months), carry-over, collective leave days taken from the allowance, and leave taken in working days: each balance and an Excel summary.',
+    formats: 'Allowance − taken → Balance',
+    keywords: ['leave balance', 'annual leave tracker', 'pto calculator'],
+  },
+  'surat-keputusan-dan-kontrak-kerja': {
+    title: 'Employment Contracts & Letters',
+    description: 'Fill in company and employee details and download a draft fixed-term (PKWT) or permanent (PKWTT) contract, an appointment decree, or a first to third warning letter, as Word or a printable PDF.',
+    formats: 'Employee data → Contract, decree, warning',
+    keywords: ['employment contract', 'warning letter', 'appointment letter'],
+  },
+  'jurnal-umum-dan-buku-besar': {
+    title: 'Journal & General Ledger',
+    description: 'Post balanced debit-credit journal entries, see each account ledger with running balances, the trial balance and current profit, and export everything to Excel.',
+    formats: 'Journal → Ledger → Trial balance',
+    keywords: ['general journal', 'general ledger', 'trial balance'],
+  },
+  'penyusutan-aset': {
+    title: 'Asset Depreciation',
+    description: 'Straight-line, declining-balance or double-declining schedules; Indonesian tax asset groups 1–4 and buildings, from the month acquired; book value per year and Excel.',
+    formats: 'Cost + life → Depreciation schedule',
+    keywords: ['depreciation calculator', 'straight line', 'declining balance'],
+  },
+  'kalkulator-npv-irr-dan-payback': {
+    title: 'NPV, IRR & Payback Calculator',
+    description: 'Initial investment and yearly or monthly cash flows: NPV at a discount rate, IRR, profitability index, payback and discounted payback, with a cumulative present value table.',
+    formats: 'Cash flows → NPV, IRR, payback',
+    keywords: ['npv calculator', 'irr calculator', 'payback period'],
+  },
+  'kalkulator-bep': {
+    title: 'Break-even Calculator',
+    description: 'Fixed costs, variable cost per unit and price: break-even units and sales, units for a target profit, profit and margin of safety at planned sales, with a chart.',
+    formats: 'Costs & price → Break-even',
+    keywords: ['break even calculator', 'contribution margin', 'margin of safety'],
+  },
+  'kalkulator-pph-badan': {
+    title: 'Corporate Income Tax (Indonesia)',
+    description: 'Book profit and fiscal adjustments → taxable income, 22% corporate tax with the art. 31E facility, PPh 22/23/24/25 credits, balance due or overpaid, and next year monthly instalment.',
+    formats: 'Fiscal profit → Tax due',
+    keywords: ['corporate income tax', 'pph badan', 'tax calculator indonesia'],
+  },
+  'agenda-surat-masuk-dan-keluar': {
+    title: 'Letter Register',
+    description: 'Office letter register: outgoing numbers from a pattern (number/code/unit/Roman month/year) that restarts each year, incoming letters with routing notes, search and Excel.',
+    formats: 'Letters → Auto numbers & archive',
+    keywords: ['letter register', 'document numbering', 'correspondence log'],
+  },
+  'kop-surat-maker': {
+    title: 'Letterhead Maker',
+    description: 'Logo and organisation details become a letterhead with a double or single rule: download Word (in the page header, on every page) or PDF.',
+    formats: 'Logo + details → Letterhead DOCX/PDF',
+    keywords: ['letterhead maker', 'letterhead word', 'company letterhead'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.

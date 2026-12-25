@@ -1872,18 +1872,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Timbangan Hitung Harga** (`#/timbangan-hitung-harga`): Berat × harga per kg cepat dengan ons/kg. _Untuk: Pedagang pasar sayur, buah & daging._
 - [x] **Karcis Parkir** (`#/karcis-parkir`): Karcis bernomor, jam masuk, tarif per jam. _Untuk: Juru parkir & pengelola parkir._
 
-## Profesi 012 · Fase 1 · Usaha & Dagang / Kantor & Profesional: Pengusaha percetakan sablon & merchandise, HRD & personalia, Akuntan & finance +2
+## Profesi 012 · 2026-12-23 · Fase 1 · Usaha & Dagang / Kantor & Profesional: Pengusaha percetakan sablon & merchandise, HRD & personalia, Akuntan & finance +2
 
-- [ ] **Mockup Kaos & Merchandise** (`#/mockup-kaos-dan-merchandise`): Desain → mockup kaos, mug, totebag. _Untuk: Pengusaha percetakan sablon & merchandise._
-- [ ] **Sisa Cuti** (`#/sisa-cuti`): Jatah, terpakai, cuti bersama → sisa. _Untuk: HRD & personalia._
-- [ ] **Surat Keputusan & Kontrak Kerja** (`#/surat-keputusan-dan-kontrak-kerja`): PKWT, PKWTT, SK pengangkatan, surat peringatan. _Untuk: HRD & personalia._
-- [ ] **Jurnal Umum & Buku Besar** (`#/jurnal-umum-dan-buku-besar`): Jurnal → buku besar → neraca saldo. _Untuk: Akuntan & finance._
-- [ ] **Penyusutan Aset** (`#/penyusutan-aset`): Garis lurus, saldo menurun, per kelompok pajak. _Untuk: Akuntan & finance._
-- [ ] **Kalkulator NPV, IRR & Payback** (`#/kalkulator-npv-irr-dan-payback`): Kelayakan investasi. _Untuk: Akuntan & finance._
-- [ ] **Kalkulator BEP** (`#/kalkulator-bep`): Biaya tetap, variabel, harga → titik impas. _Untuk: Akuntan & finance._
-- [ ] **Kalkulator PPh Badan** (`#/kalkulator-pph-badan`): Laba fiskal → PPh terutang, fasilitas pasal 31E. _Untuk: Konsultan & staf pajak._
-- [ ] **Agenda Surat Masuk & Keluar** (`#/agenda-surat-masuk-dan-keluar`): Nomor surat otomatis, arsip. _Untuk: Admin & sekretaris._
-- [ ] **Kop Surat Maker** (`#/kop-surat-maker`): Logo + identitas → kop surat DOCX/PDF. _Untuk: Admin & sekretaris._
+- [x] **Mockup Kaos & Merchandise** (`#/mockup-kaos-dan-merchandise`): Desain → mockup kaos, mug, totebag. _Untuk: Pengusaha percetakan sablon & merchandise._
+- [x] **Sisa Cuti** (`#/sisa-cuti`): Jatah, terpakai, cuti bersama → sisa. _Untuk: HRD & personalia._
+- [x] **Surat Keputusan & Kontrak Kerja** (`#/surat-keputusan-dan-kontrak-kerja`): PKWT, PKWTT, SK pengangkatan, surat peringatan. _Untuk: HRD & personalia._
+- [x] **Jurnal Umum & Buku Besar** (`#/jurnal-umum-dan-buku-besar`): Jurnal → buku besar → neraca saldo. _Untuk: Akuntan & finance._
+- [x] **Penyusutan Aset** (`#/penyusutan-aset`): Garis lurus, saldo menurun, per kelompok pajak. _Untuk: Akuntan & finance._
+- [x] **Kalkulator NPV, IRR & Payback** (`#/kalkulator-npv-irr-dan-payback`): Kelayakan investasi. _Untuk: Akuntan & finance._
+- [x] **Kalkulator BEP** (`#/kalkulator-bep`): Biaya tetap, variabel, harga → titik impas. _Untuk: Akuntan & finance._
+- [x] **Kalkulator PPh Badan** (`#/kalkulator-pph-badan`): Laba fiskal → PPh terutang, fasilitas pasal 31E. _Untuk: Konsultan & staf pajak._
+- [x] **Agenda Surat Masuk & Keluar** (`#/agenda-surat-masuk-dan-keluar`): Nomor surat otomatis, arsip. _Untuk: Admin & sekretaris._
+- [x] **Kop Surat Maker** (`#/kop-surat-maker`): Logo + identitas → kop surat DOCX/PDF. _Untuk: Admin & sekretaris._
 
 ## Profesi 013 · Fase 1 · Kantor & Profesional: Sales & marketing, Notaris, pengacara & legal, Customer service +4
 

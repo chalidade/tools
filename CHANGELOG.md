@@ -5,11 +5,26 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 ## 2026-12-23 — Aksesibilitas: Braille
 
-Satu tool baru di kategori Produktivitas; total sekarang **399 tools**.
+Satu tool baru di kategori Produktivitas; total sekarang **409 tools**.
 
 - **Penerjemah Braille** (`/braille/`): teks Indonesia/Inggris ⇄ Braille Unicode tanpa singkatan (Grade 1), dengan tanda angka ⠼, tanda kapital ⠠ (⠠⠠ untuk satu kata kapital), desimal dan tanda baca umum. Ada pratinjau titik besar untuk belajar, salin, unduh BRF untuk embosser, PDF titik timbul (jarak titik 2,5 mm, jarak sel 6 mm), dan arah sebaliknya: Braille → teks atau ketik pola titik dengan 6 tombol S-D-F-J-K-L ala Perkins (juga tombol layar untuk sentuh). Tanda baca memakai tabel Grade 1 umum dan belum dicocokkan dengan pedoman resmi Braille Indonesia; Grade 2 (liblouis) belum ada.
 - **Bahasa Isyarat BISINDO & SIBI** belum dikerjakan: ilustrasi abjad jari harus akurat dan ditinjau komunitas Tuli sebelum rilis, jadi dibiarkan di ROADMAP.
 - Tanpa dependensi baru (pdf-lib yang sudah ada, dimuat lazy). Logika dicek di Node; tampilan belum dicoba di peramban.
+
+## 2026-12-23 — Profesi 012: kantor, keuangan & HR
+
+Sepuluh tool baru untuk admin kantor, akuntan, HRD, konsultan pajak dan usaha sablon. Semua berjalan di browser.
+
+- **Kalkulator BEP**: titik impas unit dan rupiah, unit untuk target laba, margin of safety, grafik.
+- **Kalkulator NPV, IRR & Payback**: arus kas tahunan atau bulanan, NPV, IRR, profitability index, payback dan discounted payback.
+- **Penyusutan Aset**: garis lurus, saldo menurun, saldo menurun ganda; kelompok harta pajak 1–4 dan bangunan; Excel.
+- **Kalkulator PPh Badan**: tarif 22% dengan fasilitas Pasal 31E, kredit PPh 22/23/24/25, PPh 29 dan angsuran PPh 25, pembanding PP 55/2022.
+- **Sisa Cuti**: jatah tahunan setelah 12 bulan, cuti bersama, cuti terpakai dalam hari kerja, rekap Excel.
+- **Jurnal Umum & Buku Besar**: jurnal seimbang, buku besar dengan saldo berjalan, neraca saldo, Excel.
+- **Agenda Surat Masuk & Keluar**: nomor surat otomatis dengan bulan romawi, mulai ulang tiap tahun, disposisi, Excel.
+- **Kop Surat Maker**: logo dan identitas jadi kop surat di header Word, atau PDF.
+- **Surat Keputusan & Kontrak Kerja**: draf PKWT, PKWTT, SK pengangkatan dan SP-1 sampai SP-3 (Word atau cetak).
+- **Mockup Kaos & Merchandise**: desain di kaos, mug melengkung atau totebag, warna produk, unduh PNG.
 
 ## 2026-12-22 — Paket batch 13: developer dan desain
 
