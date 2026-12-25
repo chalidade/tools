@@ -27,19 +27,23 @@ export default function Bingo() {
       const all = cards(count, kind === 'words' ? words : null)
       all.forEach((card, n) => {
         if (n % 2 === 0 && n > 0) doc.addPage()
-        const y0 = n % 2 === 0 ? 14 : 156
-        const cell = 34
+        // Two cards must fit in 297 mm: 12 mm header + 5 cells + 5 mm number each.
+        const y0 = n % 2 === 0 ? 8 : 153
+        const cell = 24
         const x0 = (210 - cell * 5) / 2
         doc.setFont('helvetica', 'bold')
         doc.setFontSize(24)
         if (kind === 'num') 'BINGO'.split('').forEach((l, c) => doc.text(l, x0 + cell * c + cell / 2, y0 + 8, { align: 'center' }))
-        doc.setFontSize(kind === 'num' ? 20 : 10)
+        doc.setFontSize(kind === 'num' ? 20 : 9)
         card.forEach((row, r) => row.forEach((v, c) => {
           const x = x0 + c * cell
           const y = y0 + 12 + r * cell
           doc.rect(x, y, cell, cell)
           const label = v === FREE ? 'FREE' : v
-          doc.text(doc.splitTextToSize(label, cell - 4), x + cell / 2, y + cell / 2, { align: 'center', baseline: 'middle' })
+          const lines: string[] = doc.splitTextToSize(label, cell - 4)
+          // The baseline option centres the first line only: move the block up by half its extra lines.
+          const up = ((lines.length - 1) * doc.getLineHeight()) / doc.internal.scaleFactor / 2
+          doc.text(lines, x + cell / 2, y + cell / 2 - up, { align: 'center', baseline: 'middle' })
         }))
         doc.setFontSize(8)
         doc.setFont('helvetica', 'normal')
