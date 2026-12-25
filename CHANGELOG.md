@@ -3,6 +3,23 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-25 — Profesi 018: kontraktor & arsitek
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 438 tool):
+
+- **Jadwal Proyek & Kurva S** — nilai, minggu mulai dan durasi → bobot, bagan per minggu, kurva S rencana vs realisasi dan deviasi; bisa dari RAB tersimpan, cetak atau Excel.
+- **Kalkulator Keramik Kamar Mandi** — dinding dan lantai dengan ukuran keramik sendiri, sisa potong per pola, adukan atau perekat, nat dan biaya.
+- **Opname Pekerjaan** — progres lalu vs kini per item → progres kumulatif, nilai periode ini, potongan uang muka dan retensi, tagihan termin; berita acara cetak/Excel.
+- **Surat Penawaran Harga Borongan** — borongan penuh atau jasa, rincian (atau dari RAB), tahap pembayaran 100%, waktu, garansi → surat dengan terbilang, cetak atau Word.
+- **Hitung KDB & KLB** — kavling, KDB, KLB, KDH dan sempadan → lantai dasar/total maksimal, ruang hijau, tapak terbangun dan cek rancangan.
+- **Program Kebutuhan Ruang** — penghuni dan keinginan → daftar ruang dengan luas yang bisa diubah, sirkulasi, total luas, cek 9 m²/orang dan perkiraan tanah.
+- **Kop & Etiket Gambar** — bingkai A4–A0 dengan etiket kanan bawah dan catatan → PDF vektor ukuran asli atau SVG milimeter.
+- **Kalkulator Pencahayaan Ruang** — metode lumen: jumlah titik lampu, susunan dan jarak, lux tercapai, W/m², biaya listrik per bulan.
+- **Arah Matahari & Bayangan** — posisi matahari per jam (algoritma NOAA), terbit/tengah hari/terbenam, diagram lintasan, panjang dan arah bayangan, fasad terkena sinar.
+- **Hitung Luas Bangunan Bertingkat** — per lantai tertutup 100%, terbuka beratap 50%, void dikurangi, input ukuran 8x10 → total luas, KDB/KLB dan biaya.
+
+Tiga tool proyek (kurva S, opname, penawaran) bisa mengambil item dari RAB Sederhana yang tersimpan di perangkat (`opname-pekerjaan/rab.ts`).
+
 ## 2026-12-25 — Profesi 017: tukang bangunan & mandor
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 428 tool):
