@@ -1910,18 +1910,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Kalkulator Lot & Fee Saham** (`#/kalkulator-lot-dan-fee-saham`): Lot, harga, fee beli/jual → untung bersih. _Untuk: Investor & trader ritel._
 - [x] **Kalkulator Tarif Freelance** (`#/kalkulator-tarif-freelance`): Target pendapatan & jam → tarif per jam/proyek. _Untuk: Freelancer & pekerja lepas._
 
-## Profesi 015 · Fase 1 · Kantor & Profesional / Pemerintahan & Sosial: Freelancer & pekerja lepas, Teller & pegawai bank, Perangkat desa, RT & RW +2
+## Profesi 015 · 2026-12-25 · Fase 1 · Kantor & Profesional / Pemerintahan & Sosial: Freelancer & pekerja lepas, Teller & pegawai bank, Perangkat desa, RT & RW +2
 
-- [ ] **Time Tracker per Klien** (`#/time-tracker-per-klien`): Stopwatch per proyek → rekap jam & tagihan. _Untuk: Freelancer & pekerja lepas._
-- [ ] **Hitung Pecahan Uang** (`#/hitung-pecahan-uang`): Jumlah lembar per pecahan → total & terbilang. _Untuk: Teller & pegawai bank._
-- [ ] **Simulasi Deposito** (`#/simulasi-deposito`): Nominal, bunga, tenor, pajak 20% → bunga bersih. _Untuk: Teller & pegawai bank._
-- [ ] **Surat Pengantar RT/RW** (`#/surat-pengantar-rt-rw`): Templat surat pengantar, domisili, keterangan usaha. _Untuk: Perangkat desa, RT & RW._
-- [ ] **Data Warga per KK** (`#/data-warga-per-kk`): Daftar KK, anggota, rekap usia & jenis kelamin. _Untuk: Perangkat desa, RT & RW._
-- [ ] **Buku Tamu Digital** (`#/buku-tamu-digital`): Tamu, keperluan, jam masuk/keluar, foto, rekap Excel. _Untuk: Satpam._
-- [ ] **Patroli QR** (`#/patroli-qr`): QR per titik jaga, scan saat patroli, log jam. _Untuk: Satpam._
-- [ ] **Jadwal Imam & Khatib** (`#/jadwal-imam-dan-khatib`): Rotasi imam, khatib, muadzin per pekan. _Untuk: Pengurus masjid & DKM._
-- [ ] **Laporan Kas Masjid Mingguan** (`#/laporan-kas-masjid-mingguan`): Pemasukan/pengeluaran → poster laporan Jumat. _Untuk: Pengurus masjid & DKM._
-- [ ] **Jam Masjid Digital** (`#/jam-masjid-digital`): Layar TV jadwal sholat + iqamah countdown. _Untuk: Pengurus masjid & DKM._
+- [x] **Time Tracker per Klien** (`#/time-tracker-per-klien`): Stopwatch per proyek → rekap jam & tagihan. _Untuk: Freelancer & pekerja lepas._
+- [x] **Hitung Pecahan Uang** (`#/hitung-pecahan-uang`): Jumlah lembar per pecahan → total & terbilang. _Untuk: Teller & pegawai bank._
+- [x] **Simulasi Deposito** (`#/simulasi-deposito`): Nominal, bunga, tenor, pajak 20% → bunga bersih. _Untuk: Teller & pegawai bank._
+- [x] **Surat Pengantar RT/RW** (`#/surat-pengantar-rt-rw`): Templat surat pengantar, domisili, keterangan usaha. _Untuk: Perangkat desa, RT & RW._
+- [x] **Data Warga per KK** (`#/data-warga-per-kk`): Daftar KK, anggota, rekap usia & jenis kelamin. _Untuk: Perangkat desa, RT & RW._
+- [x] **Buku Tamu Digital** (`#/buku-tamu-digital`): Tamu, keperluan, jam masuk/keluar, foto, rekap Excel. _Untuk: Satpam._
+- [x] **Patroli QR** (`#/patroli-qr`): QR per titik jaga, scan saat patroli, log jam. _Untuk: Satpam._
+- [x] **Jadwal Imam & Khatib** (`#/jadwal-imam-dan-khatib`): Rotasi imam, khatib, muadzin per pekan. _Untuk: Pengurus masjid & DKM._
+- [x] **Laporan Kas Masjid Mingguan** (`#/laporan-kas-masjid-mingguan`): Pemasukan/pengeluaran → poster laporan Jumat. _Untuk: Pengurus masjid & DKM._
+- [x] **Jam Masjid Digital** (`#/jam-masjid-digital`): Layar TV jadwal sholat + iqamah countdown. _Untuk: Pengurus masjid & DKM._
 
 ## Profesi 016 · Fase 1 · Pemerintahan & Sosial / Rumah Tangga: Pengurus koperasi & arisan, Pelatih olahraga & personal trainer, Atlet & pemain e-sport +1
 

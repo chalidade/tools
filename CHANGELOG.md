@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-25 — Profesi 015: freelancer, bank, RT/RW, satpam & masjid
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 410 tool):
+
+- **Time Tracker per Klien** — timer per klien/proyek yang tetap jalan walau halaman ditutup, catatan manual, rekap jam & tagihan per rentang tanggal, teks tagihan dan Excel.
+- **Hitung Pecahan Uang** — lembar/keping per pecahan rupiah → total dan terbilang dengan slip cetak; nominal → pecahan paling sedikit.
+- **Simulasi Deposito** — bunga harian (hari ÷ 365), pajak final 20% (bebas sampai Rp7,5 juta), bunga bersih, dan ARO beberapa periode.
+- **Surat Pengantar RT/RW** — pengantar umum, domisili, keterangan usaha, SKTM; nomor surat otomatis, cetak/PDF atau Word.
+- **Data Warga per KK** — anggota per kartu keluarga, rekap jiwa, L/P dan kelompok umur, cek NIK ganda, Excel dan cadangan.
+- **Buku Tamu Digital** — tamu masuk/keluar dengan foto kecil opsional, daftar per tanggal, cetak dan Excel.
+- **Patroli QR Satpam** — cetak QR titik patroli, pindai saat keliling, kemajuan putaran, riwayat dan Excel.
+- **Jadwal Imam & Khatib** — giliran petugas Jumat atau imam lima waktu, sel bisa ditukar, cetak, Excel, teks WhatsApp.
+- **Laporan Kas Masjid Mingguan** — saldo awal, pemasukan, pengeluaran → poster PNG 1080×1350, lembar cetak dan teks; saldo terbawa ke pekan berikutnya.
+- **Jam Masjid Digital** — layar TV: jam besar, tanggal Masehi & Hijriah, jadwal salat, hitung mundur, iqamah, layar salat dan teks berjalan; jalan tanpa internet.
+
 ## 2026-12-24 — Profesi 014: kreator, data analyst & perencana keuangan
 
 Sepuluh tool baru untuk fotografer, konten kreator, musisi, pembicara, data analyst, agen asuransi, investor dan freelancer. Semua berjalan di browser.
