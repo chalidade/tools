@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Download, Link2, Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Stage, StageButton, useStage } from '@/components/tool/Stage'
+import { PACKAGED } from '@/lib/packaged'
 import { canvasBlob, newCanvas } from '@/lib/image'
 import { downloadBlob } from '@/lib/download'
 import { locale, useT } from '@/lib/i18n'
@@ -43,8 +44,11 @@ function drawImage(name: string, r: ReturnType<typeof remaining>, t: (id: string
   ctx.globalAlpha = 0.6
   ctx.font = sans(500, 44)
   ctx.fillText(`${pad(r.hours)} : ${pad(r.minutes)} : ${pad(r.seconds)}`, W / 2, 920)
-  ctx.font = sans(500, 30)
-  ctx.fillText('lab.covatom.com', W / 2, H - 90)
+  // A packaged tool (BASE_URL is the site's full address) puts no credit on another site's image.
+  if (!PACKAGED) {
+    ctx.font = sans(500, 30)
+    ctx.fillText('lab.covatom.com', W / 2, H - 90)
+  }
   ctx.globalAlpha = 1
   return c
 }
@@ -116,7 +120,10 @@ export default function HitungMundur() {
 
   async function copyLink() {
     if (!current) return
-    const url = `${location.origin}${location.pathname}?${shareQuery(current)}`
+    // Keep the page's own query (e.g. WordPress ?page_id=…) when the tool sits on another site.
+    const q = new URLSearchParams(location.search)
+    new URLSearchParams(shareQuery(current)).forEach((v, k) => q.set(k, v))
+    const url = `${location.origin}${location.pathname}?${q}`
     try {
       await navigator.clipboard.writeText(url)
       setNote(t('Link disalin. Data acara ada di alamat, tidak dikirim ke server.', 'Link copied. The event is in the address; nothing goes to a server.'))

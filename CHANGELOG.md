@@ -18,6 +18,11 @@ Sepuluh tool baru dari roadmap "Tool per profesi" (total 458 tool):
 - **Pengingat Servis Pelanggan** — jatuh tempo berurutan, yang terlewat, pengingat WhatsApp, ekspor CSV dan kalender .ics.
 - **Kalkulator Pipa AC** — ukuran dan panjang pipa, tambahan freon per gram, kabel, selang, oil trap, batas umum, biaya.
 
+## 2026-12-26 — Paket batch 17: tes dan psikotes
+
+- Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Tes Waktu Reaksi & Daya Ingat, Tes Kecepatan Membaca, Tes Gaya Belajar, Latihan Tes Kraepelin / Pauli, Latihan Soal Psikotes, Tes Kepribadian Big Five, Angket Minat Bakat (RIASEC).
+- Perbaikan: setelah menekan "Lihat hasil" di Tes Gaya Belajar dan Angket Minat Bakat, halaman kembali ke atas hasil. Di situs lain, ketiga kuesioner panjang (termasuk Big Five) kembali ke awal tool, bukan ke puncak halaman situs itu.
+
 ## 2026-12-25 — Profesi 019: arsitek & insinyur sipil
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 448 tool):
@@ -95,6 +100,17 @@ Sepuluh tool baru dari roadmap "Tool per profesi" (total 410 tool):
 - **Laporan Kas Masjid Mingguan** — saldo awal, pemasukan, pengeluaran → poster PNG 1080×1350, lembar cetak dan teks; saldo terbawa ke pekan berikutnya.
 - **Jam Masjid Digital** — layar TV: jam besar, tanggal Masehi & Hijriah, jadwal salat, hitung mundur, iqamah, layar salat dan teks berjalan; jalan tanpa internet.
 
+## 2026-12-24 — Paket batch 16: catatan dan keuangan
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Catatan Keuangan, Utang Piutang, Kas & Arisan, Daftar Hadir, Kebiasaan & Target Khatam, Buku Resep, Imsakiyah, Papan Tugas. Di paket, Catatan Keuangan hanya melampirkan foto nota; membaca isinya otomatis tetap khusus di situs.
+- Perbaikan: ekspor Excel Utang Piutang dalam bahasa Inggris tidak lagi gagal, dua papan bernama sama di Papan Tugas bisa diekspor, satuan resep ditampilkan seperti yang ditulis (tbsp, sendok makan), kategori awal Catatan Keuangan ikut bahasa Inggris, dan perkiraan khatam muncul walau bacaan dicatat sebelum rencana dimulai.
+- Perbaikan paket: mencetak dari Kalender, menyeret kartu di Papan Tugas, dan menggeser jari di Piano dan Gitar kini jalan saat tool dipasang di situs lain.
+
+## 2026-12-24 — Paket batch 15: waktu dan produktivitas
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Jam & Alarm, Stopwatch & Timer, Pomodoro, Hitung Mundur, To-Do List, Acak, Papan Klip, Timer Latihan & Repetisi.
+- Perbaikan: tombol matikan alarm kini muncul juga saat Jam atau Stopwatch layar penuh, tugas To-Do bulanan dari tanggal 31 tidak lagi melompati bulan yang lebih pendek, dan Papan Klip bisa dipakai di halaman http.
+
 ## 2026-12-24 — Profesi 014: kreator, data analyst & perencana keuangan
 
 Sepuluh tool baru untuk fotografer, konten kreator, musisi, pembicara, data analyst, agen asuransi, investor dan freelancer. Semua berjalan di browser.
@@ -139,6 +155,11 @@ Sepuluh tool baru untuk admin kantor, akuntan, HRD, konsultan pajak dan usaha sa
 - **Kop Surat Maker**: logo dan identitas jadi kop surat di header Word, atau PDF.
 - **Surat Keputusan & Kontrak Kerja**: draf PKWT, PKWTT, SK pengangkatan dan SP-1 sampai SP-3 (Word atau cetak).
 - **Mockup Kaos & Merchandise**: desain di kaos, mug melengkung atau totebag, warna produk, unduh PNG.
+
+## 2026-12-23 — Paket batch 14: permainan
+
+- Delapan tool permainan kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Jujur atau Tantangan, Tebak Kata, Bagi Peran, Dadu & Koin, Kuis, Bingo, Teka-Teki, Kartu Memori.
+- Perbaikan: PDF Bingo tidak lagi bertumpuk (dua kartu kini muat di satu halaman A4), Tebak Kata bisa dimulai di halaman http tanpa sensor gerak, nama tim awal di Kuis dan contoh isian di Teka-Teki ikut bahasa Inggris.
 
 ## 2026-12-22 — Paket batch 13: developer dan desain
 

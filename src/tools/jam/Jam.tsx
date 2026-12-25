@@ -119,23 +119,23 @@ export default function Jam() {
 
   return (
     <div className="space-y-5">
-      {ringing && (
-        <div className="fixed inset-0 z-[120] flex flex-col items-center justify-center gap-6 bg-background/95 p-6 text-center">
-          <AlarmClock className="size-16 animate-bounce text-brand-2" />
-          <p className="font-mono text-6xl font-semibold">{ringing.time}</p>
-          {ringing.label && <p className="text-xl">{ringing.label}</p>}
-          <div className="flex gap-3">
-            <Button size="lg" onClick={() => dismiss(false)}>
-              <BellOff /> {t('Matikan', 'Stop')}
-            </Button>
-            <Button size="lg" variant="outline" onClick={() => dismiss(true)}>
-              {t('Tunda 5 menit', 'Snooze 5 min')}
-            </Button>
-          </div>
-        </div>
-      )}
-
       <Stage stage={stage} title={t('Jam', 'Clock')} className="space-y-3">
+        {/* Inside the Stage: native full screen shows nothing outside it. */}
+        {ringing && (
+          <div className="fixed inset-0 z-[120] flex flex-col items-center justify-center gap-6 bg-background/95 p-6 text-center">
+            <AlarmClock className="size-16 animate-bounce text-brand-2" />
+            <p className="font-mono text-6xl font-semibold">{ringing.time}</p>
+            {ringing.label && <p className="text-xl">{ringing.label}</p>}
+            <div className="flex gap-3">
+              <Button size="lg" onClick={() => dismiss(false)}>
+                <BellOff /> {t('Matikan', 'Stop')}
+              </Button>
+              <Button size="lg" variant="outline" onClick={() => dismiss(true)}>
+                {t('Tunda 5 menit', 'Snooze 5 min')}
+              </Button>
+            </div>
+          </div>
+        )}
         <div className={cn('flex flex-col items-center justify-center gap-2 rounded-2xl py-6', stage.full && 'flex-1', cfg.dim && 'bg-black text-red-500/70 [&_.text-brand-2]:text-red-500/70 [&_.fill-brand-2]:fill-red-500/70')}>
           {cfg.face === 'digital' ? (
             <p className={cn('font-mono font-semibold leading-none tracking-tight tabular-nums', stage.full ? 'text-[min(20vw,45vh)]' : 'text-6xl sm:text-8xl')}>{fmt.format(d)}</p>

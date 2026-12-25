@@ -852,6 +852,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Kota → Jadwal Ramadan',
     badge: 'Baru',
     component: lazy(() => import('./imsakiyah/Imsakiyah')),
+    package: { name: '@chalidade/imsakiyah', element: 'ramadan-timetable', dir: 'imsakiyah', published: false },
   },
   {
     slug: 'kalender',
@@ -1128,6 +1129,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Transaksi & foto nota → Laporan',
     badge: 'Baru',
     component: lazy(() => import('./catatan-keuangan/CatatanKeuangan')),
+    package: { name: '@chalidade/catatan-keuangan', element: 'money-diary', dir: 'catatan-keuangan', published: false },
     faq: [
       { q: 'Apakah data keuangan saya dikirim ke server?', a: 'Tidak. Semua transaksi dan foto nota tersimpan di browser perangkatmu (IndexedDB), dan foto nota dibaca dengan OCR yang jalan di browser. Simpan cadangan secara berkala karena menghapus data browser akan menghapus catatanmu.' },
       { q: 'Bagaimana cara mencatat dari foto struk?', a: 'Tekan Foto nota, potret struk atau pilih fotonya. Struk diluruskan, dibaca, lalu nama toko, tanggal, dan total diisikan ke formulir. Periksa dan koreksi sebelum menyimpan; foto struk ikut tersimpan bersama transaksinya.' },
@@ -1143,6 +1145,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Pinjaman → Sisa & tagihan',
     badge: 'Baru',
     component: lazy(() => import('./utang-piutang/UtangPiutang')),
+    package: { name: '@chalidade/utang-piutang', element: 'debt-tracker', dir: 'utang-piutang', published: false },
     faq: [
       { q: 'Bagaimana cara menagih utang dengan sopan?', a: 'Mulai dengan salam, sebut jumlah sisa dan tanggal jatuh tempo dengan jelas, tawarkan pilihan dicicil bila perlu, dan tutup dengan terima kasih. Halaman ini punya beberapa templat pesan yang bisa diubah lalu dikirim lewat WhatsApp.' },
     ],
@@ -1157,6 +1160,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Resep → Porsi & belanja',
     badge: 'Baru',
     component: lazy(() => import('./buku-resep/BukuResep')),
+    package: { name: '@chalidade/buku-resep', element: 'recipe-book', dir: 'buku-resep', published: false },
     faq: [
       { q: 'Bagaimana cara mengubah resep untuk lebih banyak porsi?', a: 'Tempel bahan satu per baris (misalnya "250 gr tepung", "1/2 sdt garam", "2 butir telur"), lalu ubah jumlah porsi di halaman resep. Jumlah dan satuan dihitung ulang, pecahan dirapikan jadi ½ atau ¼, dan gram atau ml besar berganti jadi kg atau liter.' },
       { q: 'Apakah resep saya diunggah ke server?', a: 'Tidak. Resep dan foto tersimpan di browser perangkat ini saja. Gunakan tombol cadangan untuk menyimpan satu file dan memulihkannya di perangkat lain.' },
@@ -1172,6 +1176,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Kebiasaan → Streak & khatam',
     badge: 'Baru',
     component: lazy(() => import('./kebiasaan/Kebiasaan')),
+    package: { name: '@chalidade/kebiasaan', element: 'habit-tracker', dir: 'kebiasaan', published: false },
     faq: [
       { q: 'Berapa halaman sehari agar khatam Al-Qur’an saat Ramadan?', a: 'Mushaf standar 604 halaman. Khatam sekali dalam 30 hari berarti sekitar 20 halaman (1 juz) sehari, atau 4 halaman setiap selesai salat lima waktu. Pilih preset Ramadan di halaman ini, atau isi tanggal target sendiri dan halaman yang sudah dibaca.' },
       { q: 'Apakah pengingat jalan saat halaman tertutup?', a: 'Tidak. Situs ini tidak punya server, jadi notifikasi hanya muncul selama halaman terbuka di tab atau aplikasi terpasang.' },
@@ -1186,7 +1191,8 @@ const ALL_TOOLS: Tool[] = [
     icon: UsersRound,
     formats: 'Iuran & kas → Laporan grup',
     badge: 'Baru',
-    component: lazy(() => import('./kas/Kas')),
+    component: lazy(() => import('./kas/Kas.tsx')),
+    package: { name: '@chalidade/kas', element: 'group-cash-book', dir: 'kas', published: false },
     faq: [
       { q: 'Bagaimana cara membuat laporan kas RT?', a: 'Buat kas, isi nama anggota dan iuran, lalu centang anggota yang sudah bayar setiap periode dan catat pengeluaran. Laporan berisi siapa yang sudah dan belum bayar, kas masuk dan keluar, serta saldo, siap dikirim ke grup WhatsApp.' },
       { q: 'Bagaimana kocok arisan online yang adil?', a: 'Pemenang diundi dari anggota yang belum dapat di putaran itu dengan angka acak kriptografis browser, jadi tiap orang punya peluang sama. Riwayat putaran tersimpan, dan putaran baru dimulai setelah semua anggota dapat.' },
@@ -1202,6 +1208,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Tugas → Papan kanban',
     badge: 'Baru',
     component: lazy(() => import('./papan-tugas/PapanTugas')),
+    package: { name: '@chalidade/papan-tugas', element: 'task-board', dir: 'papan-tugas', published: false },
     faq: [
       { q: 'Apakah data papan tugas di-upload?', a: 'Tidak. Papan dan kartu disimpan di browser perangkatmu (IndexedDB) dan bisa dipakai offline. Kalau kamu menyalakan sinkron antar perangkat, data dienkripsi di perangkatmu dulu; server hanya menyimpan data acak yang tidak bisa dibaca, dan kuncinya cuma ada di link pasangan.' },
       { q: 'Bagaimana memindahkan kartu di HP?', a: 'Tekan dan tahan kartu sebentar sampai terangkat, lalu geser ke kolom tujuan. Bisa juga buka kartu dan pilih kolomnya.' },
@@ -1278,6 +1285,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Kartu → Giliran main',
     badge: 'Baru',
     component: lazy(() => import('./truth-or-dare/TruthOrDare')),
+    package: { name: '@chalidade/truth-or-dare', element: 'truth-or-dare', dir: 'truth-or-dare', published: false },
   },
   {
     slug: 'tebak-kata',
@@ -1289,6 +1297,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Kategori → Ronde tebak',
     badge: 'Baru',
     component: lazy(() => import('./tebak-kata/TebakKata')),
+    package: { name: '@chalidade/tebak-kata', element: 'word-guess-game', dir: 'tebak-kata', published: false },
   },
   {
     slug: 'bagi-peran',
@@ -1300,6 +1309,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Pemain → Peran rahasia',
     badge: 'Baru',
     component: lazy(() => import('./bagi-peran/BagiPeran')),
+    package: { name: '@chalidade/bagi-peran', element: 'werewolf-role-dealer', dir: 'bagi-peran', published: false },
   },
   {
     slug: 'dadu',
@@ -1311,6 +1321,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Acak → Hasil',
     badge: 'Baru',
     component: lazy(() => import('./dadu/Dadu')),
+    package: { name: '@chalidade/dadu', element: 'dice-roller', dir: 'dadu', published: false },
   },
   {
     slug: 'kuis',
@@ -1322,6 +1333,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Soal → Kuis tim',
     badge: 'Baru',
     component: lazy(() => import('./kuis/Kuis')),
+    package: { name: '@chalidade/kuis', element: 'quiz-maker', dir: 'kuis', published: false },
   },
   {
     slug: 'bingo',
@@ -1333,6 +1345,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Daftar → PDF kartu bingo',
     badge: 'Baru',
     component: lazy(() => import('./bingo/Bingo')),
+    package: { name: '@chalidade/bingo', element: 'bingo-card-generator', dir: 'bingo', published: false },
   },
   {
     slug: 'teka-teki',
@@ -1344,6 +1357,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Daftar kata → PDF teka-teki',
     badge: 'Baru',
     component: lazy(() => import('./teka-teki/TekaTeki')),
+    package: { name: '@chalidade/teka-teki', element: 'puzzle-generator', dir: 'teka-teki', published: false },
   },
   {
     slug: 'photobooth',
@@ -1388,6 +1402,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Kartu → Pasangan',
     badge: 'Baru',
     component: lazy(() => import('./kartu-memori/KartuMemori')),
+    package: { name: '@chalidade/kartu-memori', element: 'memory-card-game', dir: 'kartu-memori', published: false },
   },
   {
     slug: 'undian',
@@ -2987,6 +3002,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Ketukan → ms & rekor',
     badge: 'Baru',
     component: lazy(() => import('./tes-reaksi/TesReaksi')),
+    package: { name: '@chalidade/tes-reaksi', element: 'reaction-test', dir: 'tes-reaksi', published: false },
     faq: [
       { q: 'Berapa waktu reaksi yang normal?', a: 'Untuk isyarat visual kebanyakan orang sehat berada di kisaran 200–300 ms. Layar dengan jeda tampilan, sentuhan versus mouse, dan rasa kantuk ikut memengaruhi, jadi bandingkan hanya di perangkat yang sama.' },
       { q: 'Apakah tes daya ingat ini tes IQ?', a: 'Bukan. Ini permainan latihan sederhana (digit span dan ingatan visual) untuk melihat perkembanganmu sendiri, bukan penilaian klinis.' },
@@ -3017,6 +3033,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Bacaan → Kata/menit',
     badge: 'Baru',
     component: lazy(() => import('./tes-membaca/TesMembaca')),
+    package: { name: '@chalidade/tes-membaca', element: 'reading-speed-test', dir: 'tes-membaca', published: false },
     faq: [
       { q: 'Berapa kecepatan membaca yang normal?', a: 'Orang dewasa membaca teks nonfiksi sekitar 200–250 kata per menit dengan pemahaman baik. Angka yang jauh lebih tinggi biasanya berarti teks hanya dipindai, karena itu tool ini memakai kecepatan efektif: kata per menit dikali persen jawaban benar.' },
       { q: 'Apakah bacaannya diambil dari internet?', a: 'Tidak. Semua bacaan dan soalnya ditulis untuk tool ini dan sudah ada di dalam halaman; tidak ada yang dikirim atau diunduh saat tes.' },
@@ -3032,6 +3049,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Kuesioner → Persen gaya',
     badge: 'Baru',
     component: lazy(() => import('./gaya-belajar/GayaBelajar')),
+    package: { name: '@chalidade/gaya-belajar', element: 'learning-style-quiz', dir: 'gaya-belajar', published: false },
     faq: [
       { q: 'Apakah gaya belajar itu terbukti secara ilmiah?', a: 'Orang memang punya preferensi, tetapi bukti bahwa mengajar sesuai gaya membuat hasil belajar lebih baik masih terbatas. Pakai hasil ini sebagai ide untuk mencoba cara belajar baru, bukan label permanen.' },
       { q: 'Apakah ini tes VARK?', a: 'Bukan. VARK punya hak cipta; kuesioner di sini disusun sendiri dengan tiga pilihan per soal.' },
@@ -3520,6 +3538,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Nama → PDF / Excel',
     badge: 'Baru',
     component: lazy(() => import('./daftar-hadir/DaftarHadir')),
+    package: { name: '@chalidade/daftar-hadir', element: 'attendance-sheet', dir: 'daftar-hadir', published: false },
     faq: [
       { q: 'Bagaimana membuat daftar hadir rapat atau pengajian?', a: 'Tempel nama peserta satu per baris, isi judul dan keterangan acara, pilih bentuk "Tanda tangan", lalu unduh PDF untuk dicetak. Tambah baris kosong untuk tamu yang tidak terdaftar.' },
       { q: 'Bisa membagi jadwal piket secara acak?', a: 'Bisa. Pilih "Jadwal piket", pilih hari, lalu "Rata, acak". Setiap hari dapat jumlah orang yang hampir sama; tekan "Acak ulang" untuk susunan lain.' },
@@ -3535,6 +3554,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Latihan → Grafik',
     badge: 'Baru',
     component: lazy(() => import('./kraepelin/Kraepelin')),
+    package: { name: '@chalidade/kraepelin', element: 'kraepelin-test', dir: 'kraepelin', published: false },
     faq: [
       { q: 'Apa beda tes Kraepelin dan Pauli?', a: 'Sama-sama menjumlahkan dua angka bersebelahan. Kraepelin dikerjakan dari bawah ke atas dengan kolom pendek dan pindah kolom tiap belasan detik; Pauli dari atas ke bawah dan biasanya lebih lama.' },
       { q: 'Apa itu panker, tianker, janker, dan hanker?', a: 'Kecepatan (rata-rata jawaban per kolom), ketelitian (jumlah salah), keajegan (seberapa rata grafiknya), dan ketahanan (apakah grafik turun menjelang akhir).' },
@@ -3551,6 +3571,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Soal → Skor & pembahasan',
     badge: 'Baru',
     component: lazy(() => import('./latihan-psikotes/LatihanPsikotes')),
+    package: { name: '@chalidade/latihan-psikotes', element: 'aptitude-practice', dir: 'latihan-psikotes', published: false },
     faq: [
       { q: 'Apakah soalnya sama dengan psikotes sungguhan?', a: 'Jenisnya sama (deret, padanan kata, analogi, silogisme, hitung, pola gambar), tapi semua soal buatan sendiri dan dibuat ulang tiap sesi, jadi bisa latihan berkali-kali.' },
       { q: 'Kenapa tidak ada skor IQ?', a: 'Skor IQ butuh tes baku dan norma populasi. Di sini kamu mendapat jumlah benar, waktu, dan pembahasan, yang lebih berguna untuk latihan.' },
@@ -3566,6 +3587,7 @@ const ALL_TOOLS: Tool[] = [
     formats: '50 pertanyaan → Profil',
     badge: 'Baru',
     component: lazy(() => import('./big-five/BigFive')),
+    package: { name: '@chalidade/big-five', element: 'big-five-test', dir: 'big-five', published: false },
     faq: [
       { q: 'Apa itu Big Five?', a: 'Model kepribadian lima dimensi yang paling banyak dipakai dalam penelitian psikologi: keterbukaan, kehati-hatian, ekstraversi, keramahan, dan stabilitas emosi.' },
       { q: 'Dari mana butir pertanyaannya?', a: 'Dari 50 butir IPIP Big-Five Factor Markers (Goldberg, 1992) di ipip.ori.org, yang berstatus domain publik. Terjemahan Indonesia dibuat sendiri.' },
@@ -3726,6 +3748,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Tanggal → Hitung mundur',
     badge: 'Baru',
     component: lazy(() => import('./hitung-mundur/HitungMundur')),
+    package: { name: '@chalidade/hitung-mundur', element: 'event-countdown', dir: 'hitung-mundur', published: false },
   },
   {
     slug: 'kartu-ucapan',
@@ -3833,6 +3856,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Jam · Alarm · Kota dunia',
     badge: 'Baru',
     component: lazy(() => import('./jam/Jam')),
+    package: { name: '@chalidade/jam', element: 'alarm-clock', dir: 'jam', published: false },
     faq: [
       { q: 'Apakah alarm tetap bunyi kalau tab ditutup?', a: 'Tidak. Alarm di browser hanya jalan selama halaman terbuka. Biarkan tab terbuka dan HP tersambung daya, atau pakai alarm bawaan HP untuk hal penting.' },
     ],
@@ -3847,6 +3871,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Stopwatch · Timer',
     badge: 'Baru',
     component: lazy(() => import('./stopwatch/Stopwatch')),
+    package: { name: '@chalidade/stopwatch', element: 'stopwatch-timer', dir: 'stopwatch', published: false },
   },
   {
     slug: 'pomodoro',
@@ -3858,6 +3883,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Fokus · Istirahat',
     badge: 'Baru',
     component: lazy(() => import('./pomodoro/Pomodoro')),
+    package: { name: '@chalidade/pomodoro', element: 'pomodoro-timer', dir: 'pomodoro', published: false },
   },
   {
     slug: 'todo',
@@ -3869,6 +3895,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Tugas · Pengingat',
     badge: 'Baru',
     component: lazy(() => import('./todo/Todo')),
+    package: { name: '@chalidade/todo', element: 'todo-list', dir: 'todo', published: false },
   },
   {
     slug: 'penggaris',
@@ -3952,6 +3979,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Rentang/daftar → Hasil acak',
     badge: 'Baru',
     component: lazy(() => import('./acak/Acak')),
+    package: { name: '@chalidade/acak', element: 'random-picker', dir: 'acak', published: false },
     faq: [
       { q: 'Apakah hasilnya benar-benar acak?', a: 'Ya. Semua hasil memakai crypto.getRandomValues dari browser tanpa bias modulo, sama seperti yang dipakai untuk membuat kata sandi.' },
       { q: 'Bisa mengacak angka tanpa ada yang sama?', a: 'Bisa. Centang Tanpa pengulangan, misalnya 10 angka dari 1 sampai 50 yang semuanya berbeda.' },
@@ -3967,6 +3995,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Teks → Salin sekali ketuk',
     badge: 'Baru',
     component: lazy(() => import('./papan-klip/PapanKlip')),
+    package: { name: '@chalidade/papan-klip', element: 'snippet-board', dir: 'papan-klip', published: false },
     faq: [
       { q: 'Apakah aman menyimpan kata sandi di sini?', a: 'Jangan. Papan Klip untuk teks biasa. Kata sandi, PIN, dan nomor kartu simpan di Brankas Dokumen yang terenkripsi.' },
       { q: 'Bagaimana cara memakai isian {{nama}}?', a: 'Tulis misalnya Halo kak {{nama}}. Saat menyalin, kamu diminta mengisi nama dulu. {{tanggal}}, {{jam}}, dan {{hari}} terisi otomatis.' },
@@ -4412,6 +4441,7 @@ const ALL_TOOLS: Tool[] = [
     formats: '42 pertanyaan → Kode RIASEC + jurusan',
     badge: 'Baru',
     component: lazy(() => import('./angket-minat-bakat-riasec/AngketRiasec')),
+    package: { name: '@chalidade/angket-minat-bakat-riasec', element: 'career-interest-quiz', dir: 'angket-minat-bakat-riasec', published: false },
     faq: [
       { q: 'Apa itu tes RIASEC?', a: 'RIASEC adalah enam tipe minat dari John Holland: Realistic, Investigative, Artistic, Social, Enterprising dan Conventional. Tiga tipe tertinggi membentuk kode minat yang dipakai untuk mencocokkan jurusan dan pekerjaan.' },
     ],
@@ -4762,6 +4792,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Set × repetisi → Timer berbunyi',
     badge: 'Baru',
     component: lazy(() => import('./timer-latihan-repetisi/TimerRepetisi')),
+    package: { name: '@chalidade/timer-latihan-repetisi', element: 'rep-timer', dir: 'timer-latihan-repetisi', published: false },
   },
   {
     slug: 'odontogram',

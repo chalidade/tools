@@ -13,7 +13,8 @@ export type Snippet = {
   updated: number
 }
 
-export const newId = () => crypto.randomUUID()
+// randomUUID needs https; a packaged tool may sit on an http page.
+export const newId = () => crypto.randomUUID?.().replace(/-/g, '').slice(0, 16) ?? Date.now().toString(36) + Math.random().toString(36).slice(2, 10)
 
 const AUTO: Record<string, () => string> = {
   tanggal: () => new Date().toLocaleDateString(locale(), { dateStyle: 'long' }),

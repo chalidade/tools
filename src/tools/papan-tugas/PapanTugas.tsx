@@ -23,14 +23,13 @@ import {
 import { BackupBar } from '@/components/tool/BackupBar'
 import { SyncPanel } from '@/components/tool/SyncPanel'
 import { inputCls } from '@/components/tool/Form'
+import { elementAt } from '@/lib/element-at'
 import { saveXlsx, todayIso } from '@/lib/ledger'
 import { useCollection } from '@/lib/sync'
 import { locale, useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import {
-  boards as boardStore,
   byRank,
-  cards as cardStore,
   cleanPrefix,
   code,
   duplicateFixes,
@@ -55,17 +54,26 @@ import {
   type Filter,
   type Priority,
 } from './board'
+import { boards as boardStore, cards as cardStore } from './store'
 
 const TOOL = 'papan-tugas'
 const LAST_BOARD = 'papan-tugas:last-board'
 
 type T = (id: string, en: string) => string
 
+function lastBoard() {
+  try {
+    return localStorage.getItem(LAST_BOARD)
+  } catch {
+    return null
+  }
+}
+
 export default function PapanTugas() {
   const t = useT()
   const [boards, boardsLoaded] = useCollection<Board>('papan-tugas:board')
   const [cards, cardsLoaded] = useCollection<Card>('papan-tugas:card')
-  const [boardId, setBoardId] = useState<string | null>(() => localStorage.getItem(LAST_BOARD))
+  const [boardId, setBoardId] = useState<string | null>(lastBoard)
   const [creating, setCreating] = useState(false)
   const [settings, setSettings] = useState(false)
   const [openCard, setOpenCard] = useState<string | null>(null)
@@ -78,7 +86,11 @@ export default function PapanTugas() {
   const today = todayIso()
 
   useEffect(() => {
-    if (board) localStorage.setItem(LAST_BOARD, board.id)
+    try {
+      if (board) localStorage.setItem(LAST_BOARD, board.id)
+    } catch {
+      // storage blocked
+    }
   }, [board])
 
   // Same number created on two devices while offline: renumber the later one.
@@ -440,7 +452,7 @@ function BoardView({
   }, [allCards])
 
   function locate(x: number, y: number, dragId: string) {
-    const colEl = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-col]')
+    const colEl = elementAt(x, y)?.closest<HTMLElement>('[data-col]')
     if (!colEl) return null
     const nodes = [...colEl.querySelectorAll<HTMLElement>('[data-card]')].filter((n) => n.dataset.card !== dragId)
     let index = nodes.findIndex((n) => {

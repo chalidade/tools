@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { ArrowDown, ArrowUp, Hand, Pause, Play, Plus, Repeat, X } from 'lucide-react'
+import { elementAt } from '@/lib/element-at'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Segmented } from '@/components/tool/Segmented'
@@ -259,7 +260,7 @@ export default function Guitar() {
   /* ---- Touch / mouse on the neck ---- */
 
   const hit = (x: number, y: number) => {
-    const el = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-s]')
+    const el = elementAt(x, y)?.closest<HTMLElement>('[data-s]')
     if (!el) return null
     return { string: Number(el.dataset.s), fret: el.dataset.f === undefined ? null : Number(el.dataset.f) }
   }

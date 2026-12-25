@@ -2,6 +2,7 @@
 // with categories, wallets and monthly budgets in localStorage.
 
 import { localStore, newId } from '@/lib/local-store'
+import { tr } from '@/lib/i18n'
 
 export type TxType = 'in' | 'out'
 
@@ -25,13 +26,28 @@ export interface Settings {
   budgets: Record<string, number>
 }
 
-export const DEFAULT_SETTINGS: Settings = {
-  categories: {
-    out: ['Makan & minum', 'Belanja harian', 'Transportasi', 'Tagihan & pulsa', 'Rumah', 'Kesehatan', 'Pendidikan', 'Hiburan', 'Sedekah & zakat', 'Cicilan', 'Lainnya'],
-    in: ['Gaji', 'Usaha', 'Bonus/THR', 'Hadiah', 'Lainnya'],
-  },
-  wallets: ['Tunai', 'Rekening bank', 'E-wallet'],
-  budgets: {},
+/** Starting categories and wallets, in the current language. */
+export function defaultSettings(): Settings {
+  return {
+    categories: {
+      out: [
+        tr('Makan & minum', 'Food & drinks'),
+        tr('Belanja harian', 'Groceries'),
+        tr('Transportasi', 'Transport'),
+        tr('Tagihan & pulsa', 'Bills & phone'),
+        tr('Rumah', 'Home'),
+        tr('Kesehatan', 'Health'),
+        tr('Pendidikan', 'Education'),
+        tr('Hiburan', 'Entertainment'),
+        tr('Sedekah & zakat', 'Charity'),
+        tr('Cicilan', 'Loan payments'),
+        tr('Lainnya', 'Other'),
+      ],
+      in: [tr('Gaji', 'Salary'), tr('Usaha', 'Business'), tr('Bonus/THR', 'Bonus'), tr('Hadiah', 'Gifts'), tr('Lainnya', 'Other')],
+    },
+    wallets: [tr('Tunai', 'Cash'), tr('Rekening bank', 'Bank account'), tr('E-wallet', 'E-wallet')],
+    budgets: {},
+  }
 }
 
 const store = localStore<Tx>('tools-catatan-keuangan')
@@ -45,11 +61,20 @@ const KEY = 'catatan-keuangan:settings'
 export function loadSettings(): Settings {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Settings | null
-    if (v?.categories?.in && v.categories.out && Array.isArray(v.wallets)) return { ...DEFAULT_SETTINGS, ...v, budgets: v.budgets ?? {} }
+    if (v?.categories?.in && v.categories.out && Array.isArray(v.wallets)) return { ...v, budgets: v.budgets ?? {} }
   } catch {
     // ignore
   }
-  return DEFAULT_SETTINGS
+  return defaultSettings()
+}
+
+/** Stores the starting categories with the first entry, so a later language switch does not rename them. */
+export function keepSettings(s: Settings) {
+  try {
+    if (!localStorage.getItem(KEY)) saveSettings(s)
+  } catch {
+    // storage blocked
+  }
 }
 
 export function saveSettings(s: Settings) {
