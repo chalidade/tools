@@ -1947,18 +1947,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Kalkulator Rangka Baja Ringan** (`#/kalkulator-rangka-baja-ringan`): Luas atap → batang kanal C, reng, sekrup. _Untuk: Tukang bangunan & mandor._
 - [x] **Kalkulator Kusen & Pintu** (`#/kalkulator-kusen-dan-pintu`): Jumlah bukaan → kayu/aluminium, kaca, engsel. _Untuk: Tukang bangunan & mandor._
 
-## Profesi 018 · Fase 2 · Konstruksi & Teknik: Tukang bangunan & mandor, Arsitek & drafter
+## Profesi 018 · 2026-12-25 · Fase 2 · Konstruksi & Teknik: Tukang bangunan & mandor, Arsitek & drafter
 
-- [ ] **Jadwal Proyek Kurva S** (`#/jadwal-proyek-kurva-s`): Bobot pekerjaan per minggu → kurva S rencana vs realisasi. _Untuk: Tukang bangunan & mandor._
-- [ ] **Kalkulator Keramik Dinding Kamar Mandi** (`#/kalkulator-keramik-dinding-kamar-mandi`): Dinding + lantai, pola, nat, sisa potong. _Untuk: Tukang bangunan & mandor._
-- [ ] **Opname Pekerjaan** (`#/opname-pekerjaan`): Progres per item (%) → nilai tagihan termin. _Untuk: Tukang bangunan & mandor._
-- [ ] **Penawaran Harga Borongan** (`#/penawaran-harga-borongan`): Surat penawaran jasa renovasi dari RAB. _Untuk: Tukang bangunan & mandor._
-- [ ] **Hitung KDB & KLB** (`#/hitung-kdb-dan-klb`): Luas lahan → luas lantai dasar dan total bangunan yang diizinkan. _Untuk: Arsitek & drafter._
-- [ ] **Kebutuhan Ruang** (`#/kebutuhan-ruang`): Jumlah penghuni/aktivitas → luas ruang standar (Neufert-ish). _Untuk: Arsitek & drafter._
-- [ ] **Kop & Etiket Gambar** (`#/kop-dan-etiket-gambar`): Etiket gambar kerja (proyek, skala, nomor lembar) siap tempel. _Untuk: Arsitek & drafter._
-- [ ] **Kalkulator Pencahayaan Ruang** (`#/kalkulator-pencahayaan-ruang`): Luas & fungsi ruang → lux, jumlah lampu. _Untuk: Arsitek & drafter._
-- [ ] **Arah Matahari & Bayangan** (`#/arah-matahari-dan-bayangan`): Posisi matahari per jam di lokasi untuk orientasi bangunan. _Untuk: Arsitek & drafter._
-- [ ] **Hitung Luas Bangunan Bertingkat** (`#/hitung-luas-bangunan-bertingkat`): Luas per lantai, teras setengah, total untuk IMB/PBG. _Untuk: Arsitek & drafter._
+- [x] **Jadwal Proyek Kurva S** (`#/jadwal-proyek-kurva-s`): Bobot pekerjaan per minggu → kurva S rencana vs realisasi. _Untuk: Tukang bangunan & mandor._
+- [x] **Kalkulator Keramik Dinding Kamar Mandi** (`#/kalkulator-keramik-dinding-kamar-mandi`): Dinding + lantai, pola, nat, sisa potong. _Untuk: Tukang bangunan & mandor._
+- [x] **Opname Pekerjaan** (`#/opname-pekerjaan`): Progres per item (%) → nilai tagihan termin. _Untuk: Tukang bangunan & mandor._
+- [x] **Penawaran Harga Borongan** (`#/penawaran-harga-borongan`): Surat penawaran jasa renovasi dari RAB. _Untuk: Tukang bangunan & mandor._
+- [x] **Hitung KDB & KLB** (`#/hitung-kdb-dan-klb`): Luas lahan → luas lantai dasar dan total bangunan yang diizinkan. _Untuk: Arsitek & drafter._
+- [x] **Kebutuhan Ruang** (`#/kebutuhan-ruang`): Jumlah penghuni/aktivitas → luas ruang standar (Neufert-ish). _Untuk: Arsitek & drafter._
+- [x] **Kop & Etiket Gambar** (`#/kop-dan-etiket-gambar`): Etiket gambar kerja (proyek, skala, nomor lembar) siap tempel. _Untuk: Arsitek & drafter._
+- [x] **Kalkulator Pencahayaan Ruang** (`#/kalkulator-pencahayaan-ruang`): Luas & fungsi ruang → lux, jumlah lampu. _Untuk: Arsitek & drafter._
+- [x] **Arah Matahari & Bayangan** (`#/arah-matahari-dan-bayangan`): Posisi matahari per jam di lokasi untuk orientasi bangunan. _Untuk: Arsitek & drafter._
+- [x] **Hitung Luas Bangunan Bertingkat** (`#/hitung-luas-bangunan-bertingkat`): Luas per lantai, teras setengah, total untuk IMB/PBG. _Untuk: Arsitek & drafter._
 
 ## Profesi 019 · Fase 2 · Konstruksi & Teknik: Arsitek & drafter, Insinyur sipil & surveyor
 

@@ -2876,6 +2876,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Openings → Frames, glass, hinges',
     keywords: ['door frame calculator', 'window frame materials', 'hinges per door'],
   },
+  'jadwal-proyek-kurva-s': {
+    title: 'Project Schedule & S-Curve',
+    description: 'Work items with value, start week and duration → weights, a weekly bar chart, planned weekly and cumulative progress, planned vs actual S-curve and the deviation; load from a saved bill, print or Excel.',
+    formats: 'Items & weeks → S-curve',
+    keywords: ['s curve', 'construction schedule', 'planned vs actual progress'],
+  },
+  'kalkulator-keramik-dinding-kamar-mandi': {
+    title: 'Bathroom Tile Calculator',
+    description: 'Bathroom size, wall tiling height, door and window → wall and floor tiles per box by laying pattern, mortar or adhesive, kilograms of grout and cost.',
+    formats: 'Bathroom size → Tile boxes & grout',
+    keywords: ['bathroom tile calculator', 'wall tiles needed', 'grout calculator'],
+  },
+  'opname-pekerjaan': {
+    title: 'Progress Valuation (Opname)',
+    description: 'Each item value and previous vs current progress → weights, overall progress, value of work this period, down-payment return and retention, VAT and the claim; a printable certificate or Excel, items from a saved bill.',
+    formats: 'Progress % → Claim amount',
+    keywords: ['progress claim', 'interim valuation', 'retention calculator'],
+  },
+  'penawaran-harga-borongan': {
+    title: 'Contractor Quote Letter',
+    description: 'Work items (or from a saved bill), full or labour-only contract, overhead, VAT, payment stages, duration, validity and warranty → a quote letter with the amount in words, printable or Word.',
+    formats: 'Items & stages → Quote letter',
+    keywords: ['contractor quote letter', 'renovation quotation', 'payment stages'],
+  },
+  'hitung-kdb-dan-klb': {
+    title: 'Coverage & Floor Area Ratio (KDB/KLB)',
+    description: 'Plot size, coverage ratio, floor area ratio, green ratio and setbacks → largest ground floor, largest total floor area, floors, minimum green area, buildable footprint and a design check.',
+    formats: 'Land → Max floor area & green',
+    keywords: ['floor area ratio calculator', 'building coverage ratio', 'setback'],
+  },
+  'kebutuhan-ruang': {
+    title: 'House Space Programme',
+    description: 'Household size, cars and wishes (guest room, office, prayer room) → an editable room list with counts and areas, circulation, gross floor area, a 9 m² per person check and the land needed.',
+    formats: 'Household → Rooms & areas',
+    keywords: ['space programme', 'room sizes house', 'house area per person'],
+  },
+  'kop-dan-etiket-gambar': {
+    title: 'Drawing Title Block',
+    description: 'Firm, project, owner, location, drawing title, scale, sheet number, revision and initials → an A4 to A0 sheet frame with the title block bottom right, as a true-size vector PDF or SVG.',
+    formats: 'Drawing data → Title block PDF',
+    keywords: ['title block', 'drawing sheet frame', 'architectural title block'],
+  },
+  'kalkulator-pencahayaan-ruang': {
+    title: 'Room Lighting Calculator',
+    description: 'Room use and size, lamp height and lamp type → number of fittings by the lumen method, layout and spacing, lux achieved, watts per m², and monthly energy and cost.',
+    formats: 'Room & lamp → Fittings & lux',
+    keywords: ['lighting calculator', 'lumen method', 'how many lights per room'],
+  },
+  'arah-matahari-dan-bayangan': {
+    title: 'Sun Path & Shadow',
+    description: 'Place and date → sunrise, solar noon and sunset, hourly sun altitude and azimuth, a sun-path diagram, the length and direction of an object shadow, and when a facade gets direct sun.',
+    formats: 'Place & date → Sun & shadow',
+    keywords: ['sun path', 'shadow length calculator', 'sun position'],
+  },
+  'hitung-luas-bangunan-bertingkat': {
+    title: 'Multi-Storey Floor Area',
+    description: 'Per floor: enclosed space at 100%, roofed terraces, balconies and carports at 50%, voids deducted, typed as sizes like 8x10 → total floor area, coverage and FAR on the land, and a cost estimate.',
+    formats: 'Area per floor → Total for approval',
+    keywords: ['floor area calculator', 'gross floor area', 'terrace 50 percent'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
