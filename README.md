@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-261 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+466 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -151,6 +151,16 @@ Each reader opens the other three formats too.
 - [Word Guess (Heads Up)](https://lab.covatom.com/tebak-kata/): phone on the forehead, tilt down for correct and up to skip (motion sensor, iOS asks permission), 60/90 s timer, categories and own list, full screen with Wake Lock
 - [Werewolf / Mafia Role Dealer](https://lab.covatom.com/bagi-peran/): secret roles on one passed-around phone, narrator guide per night with optional device voice, discussion timer
 - [Dice, Coin & Who Pays?](https://lab.covatom.com/dadu/): d4–d20 dice, coin flip, rock-paper-scissors against the phone, fingers-on-screen and name wheel; unbiased `crypto.getRandomValues`
+- [Colouring Book](https://lab.covatom.com/mewarnai/): our own line drawings coloured by tap-to-fill or brush, undo, save PNG, print blank; or turn your own photo into lines (edge detection)
+- [Photo Puzzle](https://lab.covatom.com/puzzle-foto/): your photo as a 3×3–8×8 jigsaw (generated piece shapes, drag and snap) or a sliding puzzle, timer and move count
+- [Quick Maths & Learn to Read](https://lab.covatom.com/hitung-cepat/): + − × ÷ drills by level with a timer and stars, times tables, spoken letters, numbers and syllables; records on the device
+- [Indonesia Quiz](https://lab.covatom.com/kuis-indonesia/): capitals and island groups of 38 provinces, flags, national heroes and folk songs; study mode and timed quiz
+- [Pixel Art Maker](https://lab.covatom.com/pixel-art/): 8×8–128×128 canvas with pencil, eraser, bucket, line, mirror, palettes, layers and animation frames; PNG scaled up without blur and animated GIF (gifenc)
+- [Avatar Maker](https://lab.covatom.com/avatar/): cartoon avatar from our own SVG parts (face, hair, eyes, hijab, peci, glasses, clothes), one-button randomise, PNG/SVG, square or round
+- [Name Generator](https://lab.covatom.com/generator-nama/): baby names with meaning and origin (filter by letter, syllables, origin), 2–3 word combinations, team names, usernames and business names; favourites
+- [Solitaire, Minesweeper & Snake](https://lab.covatom.com/game-klasik/): Klondike solitaire, minesweeper (first tap is safe) and snake with touch controls, built-in sounds and records on the device
+- [Word Scramble & Anagram](https://lab.covatom.com/susun-kata/): timed game making Indonesian words from scrambled letters, plus an anagram solver over our own word list
+- [Virtual Playing Cards & Spin the Bottle](https://lab.covatom.com/kartu-remi/): shuffle and deal cards to 2–12 players (hands viewed in turn), draw a card with or without jokers, spin a bottle over player names
 - [Make Your Own Quiz](https://lab.covatom.com/kuis/): multiple choice, true/false or short answer (CSV/Excel import, share as a JSON file), big-screen timer, team scores, leaderboard
 - [Bingo Cards & Caller](https://lab.covatom.com/bingo/): 75-ball or own-word bingo cards as a print-ready PDF, plus a non-repeating caller
 - [Sudoku, Crossword & Word Search](https://lab.covatom.com/teka-teki/): sudoku with a unique solution (3 levels), crossword from words and clues, word search; PDF with solutions
@@ -194,6 +204,12 @@ Each reader opens the other three formats too.
 - [Zakat Calculator](https://lab.covatom.com/zakat/): income, wealth, gold/silver and fitrah zakat; nisab from a gold price you enter (nothing fetched), formulas shown
 - [Used Phone/Laptop Check](https://lab.covatom.com/cek-perangkat/): tick through screen (dead pixels), touch, speaker, mic, camera, vibration, sensor and keyboard tests, then copy a summary
 - [Digital Tasbih](https://lab.covatom.com/tasbih/): big tap counter with 33/99/free/custom targets, vibration at the target, keyboard shortcuts, history in localStorage
+- [Daily Dhikr & Duas](https://lab.covatom.com/dzikir/): morning/evening dhikr, dhikr after prayer and everyday duas with Arabic, transliteration, meaning, hadith source and a per-day counter
+- [Flashcards](https://lab.covatom.com/flashcard/): decks with spaced repetition (simple SM-2), flip or multiple choice, CSV import, CSV/Excel export, file backup
+- [Class & Lecture Timetable](https://lab.covatom.com/jadwal-pelajaran/): weekly colour timetable with clash warnings, themes, phone-sized PNG and print/PDF
+- [Locked Daily Journal](https://lab.covatom.com/jurnal/): entries per date with mood, photos and tags, encrypted with your password (AES-256), calendar, "on this day", PDF export, encrypted backup
+- [Daily Calorie Counter](https://lab.covatom.com/kalori/): log Indonesian foods with household portions, calories and macros per day, BMR-based target, weekly summary
+- [Shopping List](https://lab.covatom.com/daftar-belanja/): list by store with prices and total, shopping mode, share by link or WhatsApp, receives lists from Recipe Book
 - [Number to Words](https://lab.covatom.com/terbilang/): numbers to Indonesian or English words with rupiah/sen suffix and letter-case options
 - [QRIS Amount](https://lab.covatom.com/qris/): read your shop's static QRIS (image or camera) and add an amount (tag 54, dynamic flag, CRC-16 recomputed) for a ready-to-scan QR; PNG/SVG
 - [Letter Generator](https://lab.covatom.com/surat/): job application, absence, power of attorney, statement and resignation letters as PDF (pdf-lib) or Word (docx), last entry kept on the device
@@ -224,6 +240,18 @@ Each reader opens the other three formats too.
 - [Bulk Photo Watermark](https://lab.covatom.com/watermark-foto/): logo or text on many product photos at once (position or repeating pattern, size, opacity), processed in a Web Worker, metadata dropped, downloaded as ZIP
 - [Barcode Generator](https://lab.covatom.com/barcode/): EAN-13, EAN-8, UPC-A, Code 128 and Code 39 with automatic check digit, PNG/SVG download and a print-ready A4 label sheet (pdf-lib), in-house encoders
 - [Receipt & Invoice](https://lab.covatom.com/kwitansi/): PDF receipt or invoice with items, discount and tax, amount in words from Terbilang, last entry kept on the device (pdf-lib)
+- [Bulk Certificates & Letters](https://lab.covatom.com/mail-merge/): certificates or letters for every row of an Excel/CSV list, text boxes on your own background, optional verification QR, ZIP of PDFs or one PDF (pdf-lib)
+- [Bulk Payslips](https://lab.covatom.com/slip-gaji/): one PDF payslip per employee from an Excel sheet, BPJS and PPh 21 from Take-home Pay, amount in words, optional PDF password per slip (pdf-lib, qpdf)
+- [Bulk ID Cards & Business Cards](https://lab.covatom.com/id-card/): ID cards or business cards from Excel, photos matched by file name, QR or Code 128 from a column, A4 sheet with crop marks (pdf-lib)
+- [Clean & Process Excel Data](https://lab.covatom.com/olah-excel/): remove duplicates, tidy spaces and case, phone formats, ID numbers as text, split/join columns, fill, filter and VLOOKUP-style table join, with undo (ExcelJS)
+- [Compare Documents](https://lab.covatom.com/bandingkan-dokumen/): two DOCX/PDF/text versions side by side or merged, word or paragraph highlights, change counts, PDF report (pdf.js, pdf-lib)
+- [PDF Stamp](https://lab.covatom.com/cap-pdf/): text or image stamps (PAID, DRAFT, APPROVED + date…) with frame, tilt, page selection and sequential numbering per page or file, batch to ZIP (pdf-lib)
+- [Expense Claim & Business Trip Form](https://lab.covatom.com/reimburse/): expense list with receipt photos (optional OCR), daily allowance, advance and balance, one PDF with summary, receipts and signature boxes (pdf-lib, Tesseract)
+- [Meeting Minutes](https://lab.covatom.com/notulen/): minutes from a template (attendees, agenda, discussion, decisions, action items with owner and due date) as PDF or DOCX, follow-up list copied for WhatsApp (pdf-lib, docx)
+- [Staff Shift Scheduler](https://lab.covatom.com/jadwal-shift/): monthly shift roster with staff needed per day, weekly days off, rest between shifts and requested days off; hours shared evenly, hand edits checked against the rules, print or Excel
+- [Org Chart & Flowchart Maker](https://lab.covatom.com/bagan/): org chart from indented text or Excel (name, title, boss) with optional photos, flowchart from written steps, own automatic layout, PNG, SVG or PDF
+- [Gantt Chart](https://lab.covatom.com/gantt/): tasks with start, duration, owner, progress, dependencies and milestones; working days skip weekends and public holidays, drag bars, Excel import/export, PNG or PDF
+- [Time Zones & Meeting Planner](https://lab.covatom.com/zona-waktu/): cities side by side from the browser's own time zone data, shared working hours, text invitation and .ics file, full-screen agenda timer
 - [Loan Instalment Calculator](https://lab.covatom.com/cicilan/): flat or annuity interest, month-by-month schedule, total interest, CSV export
 - [True Loan Interest Calculator](https://lab.covatom.com/bunga-pinjaman/): flat rate and upfront fees as a real APR, compare two offers, OJK daily-cap warning
 - [Fuel Cost & Vehicle Tax Calculator](https://lab.covatom.com/bbm-kendaraan/): trip fuel cost split between people, yearly STNK tax and 5-yearly plate renewal estimate
