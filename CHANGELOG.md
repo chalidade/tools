@@ -63,6 +63,12 @@ Sepuluh tool baru dari roadmap "Tool per profesi" (total 410 tool):
 - **Laporan Kas Masjid Mingguan** — saldo awal, pemasukan, pengeluaran → poster PNG 1080×1350, lembar cetak dan teks; saldo terbawa ke pekan berikutnya.
 - **Jam Masjid Digital** — layar TV: jam besar, tanggal Masehi & Hijriah, jadwal salat, hitung mundur, iqamah, layar salat dan teks berjalan; jalan tanpa internet.
 
+## 2026-12-24 — Paket batch 16: catatan dan keuangan
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Catatan Keuangan, Utang Piutang, Kas & Arisan, Daftar Hadir, Kebiasaan & Target Khatam, Buku Resep, Imsakiyah, Papan Tugas. Di paket, Catatan Keuangan hanya melampirkan foto nota; membaca isinya otomatis tetap khusus di situs.
+- Perbaikan: ekspor Excel Utang Piutang dalam bahasa Inggris tidak lagi gagal, dua papan bernama sama di Papan Tugas bisa diekspor, satuan resep ditampilkan seperti yang ditulis (tbsp, sendok makan), kategori awal Catatan Keuangan ikut bahasa Inggris, dan perkiraan khatam muncul walau bacaan dicatat sebelum rencana dimulai.
+- Perbaikan paket: mencetak dari Kalender, menyeret kartu di Papan Tugas, dan menggeser jari di Piano dan Gitar kini jalan saat tool dipasang di situs lain.
+
 ## 2026-12-24 — Paket batch 15: waktu dan produktivitas
 
 - Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Jam & Alarm, Stopwatch & Timer, Pomodoro, Hitung Mundur, To-Do List, Acak, Papan Klip, Timer Latihan & Repetisi.

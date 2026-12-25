@@ -4,7 +4,8 @@ import { BackupBar } from '@/components/tool/BackupBar'
 import { Segmented } from '@/components/tool/Segmented'
 import { Field, inputCls, num, rp } from '@/components/tool/Form'
 import { saveXlsx, todayIso } from '@/lib/ledger'
-import { locale, useT } from '@/lib/i18n'
+import { locale, useLang, useT } from '@/lib/i18n'
+import { PACKAGED } from '@/lib/packaged'
 import { cn } from '@/lib/utils'
 import { buildWhatsApp, internationalPhone } from '@/tools/qr/payload'
 import { balance, deletePerson, listPeople, newId, savePerson, templates, totals, type Entry, type Person, type Side } from './debts'
@@ -54,7 +55,7 @@ export default function UtangPiutang() {
         money: [2, 3, 4],
       },
       {
-        name: t('Riwayat', 'History'),
+        name: t('Riwayat', 'All entries'),
         rows: [[t('Nama', 'Name'), t('Tanggal', 'Date'), t('Jenis', 'Type'), t('Jumlah', 'Amount'), t('Catatan', 'Note')], ...people.flatMap((p) => p.entries.map((e) => [p.name, e.date, e.type === 'pinjam' ? t('Pinjam', 'Borrowed') : t('Bayar', 'Paid'), e.amount, e.note]))],
         money: [3],
       },
@@ -214,7 +215,8 @@ function Detail({ person, onBack, onChange, onDelete }: { person: Person; onBack
   const [note, setNote] = useState('')
   const [photo, setPhoto] = useState<Blob | undefined>()
   const [tpl, setTpl] = useState(0)
-  const tpls = templates(person)
+  const en = useLang() === 'en'
+  const tpls = templates(person, en, en && PACKAGED)
   const [msg, setMsg] = useState(tpls[0]?.[1] ?? '')
   const [viewing, setViewing] = useState<Blob | null>(null)
   const viewUrl = useMemo(() => (viewing ? URL.createObjectURL(viewing) : ''), [viewing])

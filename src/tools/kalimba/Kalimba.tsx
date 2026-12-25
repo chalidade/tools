@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { Pause, Play, RotateCcw, SlidersHorizontal } from 'lucide-react'
+import { elementAt } from '@/lib/element-at'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Stage, StageButton, useStage } from '@/components/tool/Stage'
@@ -129,7 +130,7 @@ export default function Kalimba() {
 
   // Pointer: down plucks; sliding across tines plucks each one passed (a glissando).
   const stepAt = (x: number, y: number) => {
-    const el = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-step]')
+    const el = elementAt(x, y)?.closest<HTMLElement>('[data-step]')
     return el ? Number(el.dataset.step) : -1
   }
   const onDown = (e: ReactPointerEvent) => {

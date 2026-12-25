@@ -843,6 +843,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Kota → Jadwal Ramadan',
     badge: 'Baru',
     component: lazy(() => import('./imsakiyah/Imsakiyah')),
+    package: { name: '@chalidade/imsakiyah', element: 'ramadan-timetable', dir: 'imsakiyah', published: false },
   },
   {
     slug: 'kalender',
@@ -1119,6 +1120,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Transaksi & foto nota → Laporan',
     badge: 'Baru',
     component: lazy(() => import('./catatan-keuangan/CatatanKeuangan')),
+    package: { name: '@chalidade/catatan-keuangan', element: 'money-diary', dir: 'catatan-keuangan', published: false },
     faq: [
       { q: 'Apakah data keuangan saya dikirim ke server?', a: 'Tidak. Semua transaksi dan foto nota tersimpan di browser perangkatmu (IndexedDB), dan foto nota dibaca dengan OCR yang jalan di browser. Simpan cadangan secara berkala karena menghapus data browser akan menghapus catatanmu.' },
       { q: 'Bagaimana cara mencatat dari foto struk?', a: 'Tekan Foto nota, potret struk atau pilih fotonya. Struk diluruskan, dibaca, lalu nama toko, tanggal, dan total diisikan ke formulir. Periksa dan koreksi sebelum menyimpan; foto struk ikut tersimpan bersama transaksinya.' },
@@ -1134,6 +1136,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Pinjaman → Sisa & tagihan',
     badge: 'Baru',
     component: lazy(() => import('./utang-piutang/UtangPiutang')),
+    package: { name: '@chalidade/utang-piutang', element: 'debt-tracker', dir: 'utang-piutang', published: false },
     faq: [
       { q: 'Bagaimana cara menagih utang dengan sopan?', a: 'Mulai dengan salam, sebut jumlah sisa dan tanggal jatuh tempo dengan jelas, tawarkan pilihan dicicil bila perlu, dan tutup dengan terima kasih. Halaman ini punya beberapa templat pesan yang bisa diubah lalu dikirim lewat WhatsApp.' },
     ],
@@ -1148,6 +1151,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Resep → Porsi & belanja',
     badge: 'Baru',
     component: lazy(() => import('./buku-resep/BukuResep')),
+    package: { name: '@chalidade/buku-resep', element: 'recipe-book', dir: 'buku-resep', published: false },
     faq: [
       { q: 'Bagaimana cara mengubah resep untuk lebih banyak porsi?', a: 'Tempel bahan satu per baris (misalnya "250 gr tepung", "1/2 sdt garam", "2 butir telur"), lalu ubah jumlah porsi di halaman resep. Jumlah dan satuan dihitung ulang, pecahan dirapikan jadi ½ atau ¼, dan gram atau ml besar berganti jadi kg atau liter.' },
       { q: 'Apakah resep saya diunggah ke server?', a: 'Tidak. Resep dan foto tersimpan di browser perangkat ini saja. Gunakan tombol cadangan untuk menyimpan satu file dan memulihkannya di perangkat lain.' },
@@ -1163,6 +1167,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Kebiasaan → Streak & khatam',
     badge: 'Baru',
     component: lazy(() => import('./kebiasaan/Kebiasaan')),
+    package: { name: '@chalidade/kebiasaan', element: 'habit-tracker', dir: 'kebiasaan', published: false },
     faq: [
       { q: 'Berapa halaman sehari agar khatam Al-Qur’an saat Ramadan?', a: 'Mushaf standar 604 halaman. Khatam sekali dalam 30 hari berarti sekitar 20 halaman (1 juz) sehari, atau 4 halaman setiap selesai salat lima waktu. Pilih preset Ramadan di halaman ini, atau isi tanggal target sendiri dan halaman yang sudah dibaca.' },
       { q: 'Apakah pengingat jalan saat halaman tertutup?', a: 'Tidak. Situs ini tidak punya server, jadi notifikasi hanya muncul selama halaman terbuka di tab atau aplikasi terpasang.' },
@@ -1177,7 +1182,8 @@ const ALL_TOOLS: Tool[] = [
     icon: UsersRound,
     formats: 'Iuran & kas → Laporan grup',
     badge: 'Baru',
-    component: lazy(() => import('./kas/Kas')),
+    component: lazy(() => import('./kas/Kas.tsx')),
+    package: { name: '@chalidade/kas', element: 'group-cash-book', dir: 'kas', published: false },
     faq: [
       { q: 'Bagaimana cara membuat laporan kas RT?', a: 'Buat kas, isi nama anggota dan iuran, lalu centang anggota yang sudah bayar setiap periode dan catat pengeluaran. Laporan berisi siapa yang sudah dan belum bayar, kas masuk dan keluar, serta saldo, siap dikirim ke grup WhatsApp.' },
       { q: 'Bagaimana kocok arisan online yang adil?', a: 'Pemenang diundi dari anggota yang belum dapat di putaran itu dengan angka acak kriptografis browser, jadi tiap orang punya peluang sama. Riwayat putaran tersimpan, dan putaran baru dimulai setelah semua anggota dapat.' },
@@ -1193,6 +1199,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Tugas → Papan kanban',
     badge: 'Baru',
     component: lazy(() => import('./papan-tugas/PapanTugas')),
+    package: { name: '@chalidade/papan-tugas', element: 'task-board', dir: 'papan-tugas', published: false },
     faq: [
       { q: 'Apakah data papan tugas di-upload?', a: 'Tidak. Papan dan kartu disimpan di browser perangkatmu (IndexedDB) dan bisa dipakai offline. Kalau kamu menyalakan sinkron antar perangkat, data dienkripsi di perangkatmu dulu; server hanya menyimpan data acak yang tidak bisa dibaca, dan kuncinya cuma ada di link pasangan.' },
       { q: 'Bagaimana memindahkan kartu di HP?', a: 'Tekan dan tahan kartu sebentar sampai terangkat, lalu geser ke kolom tujuan. Bisa juga buka kartu dan pilih kolomnya.' },
@@ -3519,6 +3526,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Nama → PDF / Excel',
     badge: 'Baru',
     component: lazy(() => import('./daftar-hadir/DaftarHadir')),
+    package: { name: '@chalidade/daftar-hadir', element: 'attendance-sheet', dir: 'daftar-hadir', published: false },
     faq: [
       { q: 'Bagaimana membuat daftar hadir rapat atau pengajian?', a: 'Tempel nama peserta satu per baris, isi judul dan keterangan acara, pilih bentuk "Tanda tangan", lalu unduh PDF untuk dicetak. Tambah baris kosong untuk tamu yang tidak terdaftar.' },
       { q: 'Bisa membagi jadwal piket secara acak?', a: 'Bisa. Pilih "Jadwal piket", pilih hari, lalu "Rata, acak". Setiap hari dapat jumlah orang yang hampir sama; tekan "Acak ulang" untuk susunan lain.' },
