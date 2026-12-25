@@ -1099,67 +1099,67 @@ Data dari Excel/CSV dibaca dengan `merge-excel/io.ts` (`readFile`); kolom
 dipetakan ke isian templat; hasil banyak file diunduh sebagai ZIP atau satu
 PDF gabungan.
 
-- [ ] **Sertifikat & Surat Massal** (`#/mail-merge`): desain sertifikat
+- [x] **Sertifikat & Surat Massal** (`#/mail-merge`): desain sertifikat
   (gambar/PDF latar sendiri atau templat buatan sendiri) dengan kotak teks
   yang ditaruh di posisinya (nama, peran, nomor, tanggal, QR verifikasi
   opsional berisi teks) + daftar dari Excel → satu PDF per baris. Mode surat:
   templat teks/DOCX dengan `{{kolom}}`. Pratinjau per baris, nama file dari
   kolom, font disematkan (pdf-lib). Halaman varian `sertifikat-massal`.
-- [ ] **Slip Gaji Massal** (`#/slip-gaji`): Excel gaji (templat bisa
+- [x] **Slip Gaji Massal** (`#/slip-gaji`): Excel gaji (templat bisa
   diunduh) → slip PDF per karyawan dengan logo dan data perusahaan,
   pendapatan dan potongan (BPJS, PPh 21 dihitung dengan `gaji-bersih/
   payroll.ts` atau diisi dari Excel), terbilang, dan tanda tangan; ZIP atau
   satu PDF. Opsi kata sandi per slip (qpdf) dari kolom, mis. tanggal lahir.
-- [ ] **ID Card & Kartu Nama Massal** (`#/id-card`): templat depan/belakang
+- [x] **ID Card & Kartu Nama Massal** (`#/id-card`): templat depan/belakang
   (CR80 dan kartu nama 9×5,5 cm), foto dicocokkan dari nama file di kolom,
   QR/barcode dari kolom (pakai `qr`/`barcode`), disusun di A4 dengan garis
   potong, atau satu kartu per halaman untuk percetakan.
 
 ## Hari 45w — 2026-12-23 · Kantor: data & dokumen
 
-- [ ] **Bersihkan & Olah Data Excel** (`#/olah-excel`): hapus duplikat
+- [x] **Bersihkan & Olah Data Excel** (`#/olah-excel`): hapus duplikat
   (per kolom pilihan), rapikan spasi dan huruf besar/kecil, format nomor HP
   (08… ⇄ +62…), NIK/angka panjang tetap teks, pecah/gabung kolom, isi sel
   kosong, saring baris, dan "VLOOKUP tanpa rumus": gabung dua tabel dari
   kolom kunci (kiri/dalam, laporan baris yang tidak cocok). Tiap langkah
   berpratinjau dan bisa dibatalkan; unduh XLSX/CSV.
-- [ ] **Bandingkan Dokumen** (`#/bandingkan-dokumen`): dua versi DOCX, PDF,
+- [x] **Bandingkan Dokumen** (`#/bandingkan-dokumen`): dua versi DOCX, PDF,
   atau teks → perbedaan disorot berdampingan atau menyatu (per kata, per
   paragraf), ringkasan jumlah perubahan, ekspor laporan PDF. Teks PDF dari
   `src/lib/pdf-text.ts`, DOCX lewat pembaca `doc-to-pdf`; algoritme diff dari
   Bandingkan Teks. PDF hasil scan diarahkan ke OCR dulu.
-- [ ] **Cap PDF** (`#/cap-pdf`): stempel teks (LUNAS, RAHASIA, COPY, DRAFT,
+- [x] **Cap PDF** (`#/cap-pdf`): stempel teks (LUNAS, RAHASIA, COPY, DRAFT,
   DISETUJUI + tanggal/nama) dengan bingkai, warna, kemiringan; stempel gambar
   milik sendiri; penomoran dokumen berurutan (awalan + nomor per halaman
   atau per file). Lewat `src/lib/pdf-doc.ts`. Tidak menyediakan templat cap
   instansi atau meterai.
-- [ ] **Form Reimburse & Perjalanan Dinas** (`#/reimburse`): daftar biaya
+- [x] **Form Reimburse & Perjalanan Dinas** (`#/reimburse`): daftar biaya
   (tanggal, kategori, keterangan, jumlah) dengan foto nota dan OCR dari
   Catatan Keuangan, uang harian dan transport perjalanan dinas, → satu PDF
   rekap + lampiran nota, kolom tanda tangan pemohon/atasan/keuangan.
 
 ## Hari 45x — 2026-12-24 · Kantor: rapat & perencanaan
 
-- [ ] **Notulen Rapat** (`#/notulen`): templat (judul, waktu, tempat,
+- [x] **Notulen Rapat** (`#/notulen`): templat (judul, waktu, tempat,
   peserta, agenda, pembahasan, keputusan, tindak lanjut dengan PIC dan
   tenggat) → PDF/DOCX; rekam rapat dan transkrip lewat `transkrip` sebagai
   bahan (ditaruh di samping untuk disalin; tanpa ringkasan otomatis). Daftar
   tindak lanjut bisa disalin ke WA.
-- [ ] **Jadwal Shift Karyawan** (`#/jadwal-shift`): karyawan, jenis shift
+- [x] **Jadwal Shift Karyawan** (`#/jadwal-shift`): karyawan, jenis shift
   dan kebutuhan per hari, aturan (libur per minggu, tidak malam lalu pagi,
   permintaan libur) → jadwal bulanan yang dibagi rata (pemecah sederhana
   dengan perbaikan lokal), bisa disunting manual dengan peringatan pelanggaran
   aturan, rekap jam per orang, cetak dan ekspor Excel.
-- [ ] **Bagan Organisasi & Flowchart** (`#/bagan`): bagan organisasi dari
+- [x] **Bagan Organisasi & Flowchart** (`#/bagan`): bagan organisasi dari
   teks berindentasi atau Excel (nama, jabatan, atasan) dengan tata letak
   pohon otomatis dan foto opsional; flowchart sederhana dari teks (langkah,
   keputusan ya/tidak) dengan tata letak otomatis. Ekspor PNG/SVG/PDF.
   Tata letak ditulis sendiri atau pakai library MIT (dagre).
-- [ ] **Gantt Chart** (`#/gantt`): tugas dengan mulai, durasi/selesai,
+- [x] **Gantt Chart** (`#/gantt`): tugas dengan mulai, durasi/selesai,
   penanggung jawab, progres, ketergantungan, dan milestone → diagram Gantt
   (skala hari/minggu/bulan, hari libur dari `holidays.json` dilewati), seret
   untuk menggeser, impor/ekspor Excel, ekspor PNG/PDF.
-- [ ] **Zona Waktu & Jadwal Rapat** (`#/zona-waktu`): beberapa kota
+- [x] **Zona Waktu & Jadwal Rapat** (`#/zona-waktu`): beberapa kota
   berdampingan (basis data `Intl`, tanpa library zona waktu), geser jam untuk
   mencari waktu yang masuk jam kerja semua pihak, salin undangan teks dan
   file `.ics`; WIB/WITA/WIT cepat. Timer agenda rapat (per mata acara, layar
@@ -1226,19 +1226,19 @@ Masuk kategori Hiburan & Permainan. Semua gambar, soal, dan data buatan
 sendiri atau domain publik; tanpa iklan dan tanpa tautan keluar di layar
 bermain anak.
 
-- [ ] **Buku Mewarnai** (`#/mewarnai`): gambar garis SVG buatan sendiri
+- [x] **Buku Mewarnai** (`#/mewarnai`): gambar garis SVG buatan sendiri
   (hewan, kendaraan, buah, huruf, angka, motif batik sederhana), isi warna
   dengan ketukan (flood fill per bidang) atau kuas, palet besar, batalkan,
   simpan PNG dan cetak halaman kosongnya. Bisa juga dari foto sendiri yang
   dijadikan garis (deteksi tepi).
-- [ ] **Puzzle dari Foto Sendiri** (`#/puzzle-foto`): foto → jigsaw (bentuk
+- [x] **Puzzle dari Foto Sendiri** (`#/puzzle-foto`): foto → jigsaw (bentuk
   potongan dibangkitkan sendiri, 3×3–8×8, seret dan menempel) atau puzzle
   geser; gambar contoh bawaan buatan sendiri, timer, dan jumlah langkah.
-- [ ] **Hitung Cepat & Belajar Baca** (`#/hitung-cepat`): latihan + − × ÷
+- [x] **Hitung Cepat & Belajar Baca** (`#/hitung-cepat`): latihan + − × ÷
   per tingkat dengan waktu dan bintang, tabel perkalian; kenal huruf, angka,
   dan suku kata dengan suara (Teks ke Suara) untuk TK/SD awal. Rekor di
   perangkat.
-- [ ] **Kuis Indonesia** (`#/kuis-indonesia`): tebak provinsi dari peta
+- [x] **Kuis Indonesia** (`#/kuis-indonesia`): tebak provinsi dari peta
   (peta digambar dari data batas wilayah berlisensi terbuka; sebut sumbernya),
   ibu kota, bendera negara (SVG domain publik), pahlawan nasional, dan lagu
   daerah (judul ⇄ asal). Data di satu file dengan sumber; mode belajar dan
@@ -1246,33 +1246,33 @@ bermain anak.
 
 ## Hari 45ab — 2026-12-28 · Hiburan: kreatif & klasik
 
-- [ ] **Pixel Art Maker** (`#/pixel-art`): kanvas 8×8–128×128, pensil,
+- [x] **Pixel Art Maker** (`#/pixel-art`): kanvas 8×8–128×128, pensil,
   penghapus, ember, garis, cermin, palet (bawaan dan sendiri), lapisan
   sederhana dan frame animasi; ekspor PNG diperbesar tanpa blur dan GIF
   (gifenc).
-- [ ] **Avatar Maker** (`#/avatar`): wajah kartun dari bagian SVG buatan
+- [x] **Avatar Maker** (`#/avatar`): wajah kartun dari bagian SVG buatan
   sendiri (bentuk wajah, kulit, rambut, mata, alis, mulut, kacamata, hijab,
   peci, baju, latar), acak dengan satu tombol, unduh PNG/SVG persegi atau
   bulat.
-- [ ] **Generator Nama** (`#/generator-nama`): nama bayi dengan arti dan
+- [x] **Generator Nama** (`#/generator-nama`): nama bayi dengan arti dan
   asal bahasa (data disusun sendiri di satu file, saring huruf awal/jumlah
   suku kata/asal), rangkai dua–tiga kata; nama tim/grup, username, dan nama
   usaha dari kata kunci dan pola. Simpan favorit.
-- [ ] **Solitaire, Ranjau & Ular** (`#/game-klasik`): Klondike solitaire,
+- [x] **Solitaire, Ranjau & Ular** (`#/game-klasik`): Klondike solitaire,
   ranjau (ukuran dan jumlah ranjau, ketukan pertama aman), dan ular; kartu,
   papan, dan suara buatan sendiri, kontrol sentuh, rekor di perangkat.
-- [ ] **Susun Kata & Anagram** (`#/susun-kata`): huruf acak → sebanyak
+- [x] **Susun Kata & Anagram** (`#/susun-kata`): huruf acak → sebanyak
   mungkin kata bahasa Indonesia; daftar kata dari sumber berlisensi terbuka
   (cek lisensi, sebut sumber) yang disaring dari kata kasar; mode berwaktu
   dan pemecah anagram.
-- [ ] **Kartu Remi Virtual & Putar Botol** (`#/kartu-remi`): kocok dan bagi
+- [x] **Kartu Remi Virtual & Putar Botol** (`#/kartu-remi`): kocok dan bagi
   kartu ke N pemain (tiap pemain melihat tangannya bergantian), tarik kartu
   acak, dek dengan/ tanpa joker; botol putar dengan nama pemain. Kartu
   digambar sendiri.
 
 ## Hari 45ac — 2026-12-29 · Harian: ibadah & belajar
 
-- [ ] **Al-Qur'an & Dzikir Harian** (`#/quran`, `#/dzikir`): mushaf offline
+- [ ] **Al-Qur'an & Dzikir Harian** (`#/quran`, `#/dzikir`; 2026-12-21: dzikir sudah ada, mushaf belum — sumber teks tidak terjangkau dan lisensi perlu dipastikan): mushaf offline
   (teks Arab Uthmani dari sumber yang lisensinya membolehkan, mis. Tanzil:
   patuhi syarat atribusi dan larangan mengubah teks; font Arab berlisensi OFL
   dari situs sendiri), per surah/juz/halaman, penanda terakhir baca dan
@@ -1287,34 +1287,34 @@ bermain anak.
   logo dan nama masjid/usaha, beberapa desain; unduh PDF A4 dan gambar untuk
   WA/IG. Harus rilis paling lambat akhir Januari 2027 (Ramadan sekitar
   pertengahan Februari 2027).
-- [ ] **Flashcard Hafalan** (`#/flashcard`): dek kartu tanya–jawab (teks,
+- [x] **Flashcard Hafalan** (`#/flashcard`): dek kartu tanya–jawab (teks,
   gambar), pengulangan berjarak (algoritme SM-2 sederhana), impor/ekspor
   Excel/CSV, mode balik kartu dan pilihan ganda, statistik harian dan streak;
   di perangkat dengan backup file. Dek contoh buatan sendiri (kosakata
   Inggris dasar, tabel perkalian).
-- [ ] **Jadwal Pelajaran & Kuliah** (`#/jadwal-pelajaran`): jadwal mingguan
+- [x] **Jadwal Pelajaran & Kuliah** (`#/jadwal-pelajaran`): jadwal mingguan
   berwarna (mata pelajaran, jam, ruang, guru/dosen), beberapa tema, ekspor
   gambar ukuran wallpaper HP dan PDF cetak, tersimpan di perangkat.
 
 ## Hari 45ad — 2026-12-30 · Harian: catatan pribadi
 
-- [ ] **Jurnal Harian Terkunci** (`#/jurnal`): catatan per tanggal dengan
+- [x] **Jurnal Harian Terkunci** (`#/jurnal`): catatan per tanggal dengan
   mood, foto, dan tag; terenkripsi dengan kata sandi lewat mesin `brankas`
   (tanpa kata sandi = data tidak bisa dipulihkan, tulis jelas); kalender dan
   "hari ini tahun lalu", ekspor PDF dan backup terenkripsi.
-- [ ] **Hitung Kalori Harian** (`#/kalori`): catat makanan dari tabel
+- [x] **Hitung Kalori Harian** (`#/kalori`): catat makanan dari tabel
   makanan Indonesia (TKPI Kemenkes; cek izin pakai datanya, sebut sumber dan
   tahun) dengan ukuran rumah tangga (centong, potong, mangkuk), target kalori
   dari BMR di `bmi`, ringkasan harian/mingguan, makanan favorit. Bukan
   nasihat medis; tandai `webOnly`.
-- [ ] **Daftar Belanja** (`#/daftar-belanja`): daftar per toko/kategori,
+- [x] **Daftar Belanja** (`#/daftar-belanja`): daftar per toko/kategori,
   jumlah dan perkiraan harga dengan total, centang saat belanja (layar tetap
   menyala), barang yang sering dibeli, bagikan lewat link (data di `#`
   alamat) atau teks WA. Menerima daftar dari Buku Resep.
 
 ## Hari 45ae — 2026-12-31 · Aksesibilitas: Braille & bahasa isyarat
 
-- [ ] **Penerjemah Braille** (`#/braille`): teks Indonesia/Inggris ⇄ Braille
+- [x] **Penerjemah Braille** (`#/braille`): teks Indonesia/Inggris ⇄ Braille
   dalam karakter Unicode (⠁⠃⠉), mengikuti aturan huruf, angka (tanda angka
   ⠼), huruf kapital, dan tanda baca. Untuk Indonesia, Braille Indonesia
   Kemendikbud (sebut sumbernya). Untuk Inggris, Grade 1, dan Grade 2
@@ -1323,6 +1323,7 @@ bermain anak.
   untuk embosser, dan cetak PDF "titik timbul" berukuran standar (2,5 mm
   antartitik) untuk kertas tebal. Arah sebaliknya: ketik pola titik dengan
   6 tombol (S-D-F-J-K-L, seperti Perkins) → teks.
+  _Dirilis: Grade 1 Indonesia/Inggris saja; Grade 2 (liblouis) belum._
 - [ ] **Bahasa Isyarat BISINDO & SIBI** (`#/bahasa-isyarat`): kamus abjad
   jari A–Z, angka, dan ±100 kata dasar sehari-hari (salam, keluarga, angka,
   waktu, kebutuhan darurat) dengan ilustrasi/animasi SVG buatan sendiri (tanpa

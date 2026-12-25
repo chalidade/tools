@@ -5,7 +5,8 @@ import { Field, inputCls, num } from '@/components/tool/Form'
 import { downloadBlob } from '@/lib/download'
 import { canvasBlob } from '@/lib/image'
 import { escapeHtml, printHtml } from '@/lib/ledger'
-import { useT, locale } from '@/lib/i18n'
+import { useT, useLang, locale } from '@/lib/i18n'
+import { pageUrl } from '@/lib/route'
 import { PACKAGED } from '@/lib/packaged'
 import { cn } from '@/lib/utils'
 import { clock, detectTimers, mergeShopping, parseIngredients, scaleIngredient, shoppingText, type Timer } from './recipe'
@@ -515,6 +516,7 @@ function CookMode({ title, ings, steps, onClose }: { title: string; ings: string
 
 function Shopping({ recipes, onBack }: { recipes: Recipe[]; onBack: () => void }) {
   const t = useT()
+  const lang = useLang()
   const [picked, setPicked] = useState<Record<string, number>>({})
   const [checked, setChecked] = useState<Record<string, boolean>>({})
   const [msg, setMsg] = useState('')
@@ -582,6 +584,19 @@ function Shopping({ recipes, onBack }: { recipes: Recipe[]; onBack: () => void }
           <div className="flex flex-wrap gap-2">
             <a href={waLink(text)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2 text-sm font-medium text-white">
               <MessageCircle className="size-4" /> {t('Kirim ke WhatsApp', 'Send on WhatsApp')}
+            </a>
+            <a
+              href={pageUrl('daftar-belanja', lang)}
+              onClick={() => {
+                try {
+                  localStorage.setItem('tools:daftar-belanja:incoming', JSON.stringify(merged.map((l) => ({ name: l.name, qty: l.qty ?? 1, unit: l.unit }))))
+                } catch {
+                  /* storage blocked: the shopping list opens empty */
+                }
+              }}
+              className="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium hover:bg-muted"
+            >
+              <ShoppingBasket className="size-4" /> {t('Kirim ke Daftar Belanja', 'Send to Shopping List')}
             </a>
             <button
               type="button"

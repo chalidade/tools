@@ -8,6 +8,14 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 - Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Tes Waktu Reaksi & Daya Ingat, Tes Kecepatan Membaca, Tes Gaya Belajar, Latihan Tes Kraepelin / Pauli, Latihan Soal Psikotes, Tes Kepribadian Big Five, Angket Minat Bakat (RIASEC).
 - Perbaikan: setelah menekan "Lihat hasil" di Tes Gaya Belajar dan Angket Minat Bakat, halaman kembali ke atas hasil. Di situs lain, ketiga kuesioner panjang (termasuk Big Five) kembali ke awal tool, bukan ke puncak halaman situs itu.
 
+## 2026-12-23 — Aksesibilitas: Braille
+
+Satu tool baru di kategori Produktivitas; total sekarang **467 tools**.
+
+- **Penerjemah Braille** (`/braille/`): teks Indonesia/Inggris ⇄ Braille Unicode tanpa singkatan (Grade 1), dengan tanda angka ⠼, tanda kapital ⠠ (⠠⠠ untuk satu kata kapital), desimal dan tanda baca umum. Ada pratinjau titik besar untuk belajar, salin, unduh BRF untuk embosser, PDF titik timbul (jarak titik 2,5 mm, jarak sel 6 mm), dan arah sebaliknya: Braille → teks atau ketik pola titik dengan 6 tombol S-D-F-J-K-L ala Perkins (juga tombol layar untuk sentuh). Tanda baca memakai tabel Grade 1 umum dan belum dicocokkan dengan pedoman resmi Braille Indonesia; Grade 2 (liblouis) belum ada.
+- **Bahasa Isyarat BISINDO & SIBI** belum dikerjakan: ilustrasi abjad jari harus akurat dan ditinjau komunitas Tuli sebelum rilis, jadi dibiarkan di ROADMAP.
+- Tanpa dependensi baru (pdf-lib yang sudah ada, dimuat lazy). Logika dicek di Node; tampilan belum dicoba di peramban.
+
 ## 2026-12-25 — Profesi 018: kontraktor & arsitek
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 438 tool):
@@ -148,6 +156,76 @@ Sepuluh tool baru dari daftar "Tool per profesi" (total 370 tool).
 - **Timbangan Hitung Harga**: harga per kg × kg/ons/gram, pembulatan, keranjang belanja dan kembalian.
 - **Karcis Parkir**: karcis bernomor dengan QR, tarif per jam dengan batas harian atau sekali bayar, pendapatan hari ini.
 
+## 2026-12-22 — Harian: catatan pribadi
+
+Tiga tool baru di kategori Produktivitas; total sekarang **398 tools**.
+
+- **Jurnal Harian Terkunci** (`/jurnal/`): catatan per tanggal dengan suasana hati (5 tingkat), sampai 6 foto (diperkecil ke 1280 px), dan tag. Semuanya dienkripsi AES-256-GCM dengan kunci dari kata sandi (PBKDF2, memakai mesin `brankas/vault.ts`) dan disimpan di IndexedDB; jurnal terkunci lagi saat tab disembunyikan. Ada kalender bulan dengan titik di hari yang berisi, pencarian teks dan tag, "hari ini di tahun lalu", hitungan hari beruntun, ekspor PDF (cetak), ekspor teks (tidak terenkripsi, ada peringatan), serta cadangan terenkripsi `.twljurnal`. Lupa kata sandi = catatan tidak bisa dipulihkan, dan ini ditulis jelas sebelum jurnal dibuat.
+- **Hitung Kalori Harian** (`/kalori/`, `webOnly`): ±85 makanan dan minuman sehari-hari dengan ukuran rumah tangga (centong, piring, potong, mangkuk, gelas), catatan per waktu makan, kalori dan protein-karbo-lemak per hari, target dari BMR Mifflin-St Jeor × aktivitas (−500/+300 kkal, tidak di bawah 1.500/1.200), grafik 7 hari, makanan favorit, dan makanan buatan sendiri dari label kemasan. **Data TKPI Kemenkes tidak dipakai**: lisensi dan sumbernya tidak bisa dipastikan dari lingkungan pembuat, jadi angka di `foods.ts` adalah perkiraan bulat yang disusun sendiri dan halaman menyebut TKPI hanya sebagai pembanding. Perlu ditinjau ahli gizi sebelum dipromosikan; bukan nasihat medis.
+- **Daftar Belanja** (`/daftar-belanja/`): ketik "2 kg beras" atau "telur 10" dan jumlah, satuan serta nama terpisah otomatis; daftar per toko/kategori, harga satuan dan total, centang, mode belanja (layar tetap menyala lewat Wake Lock), barang yang sering dibeli, teks WhatsApp dan link bagikan yang menyimpan seluruh daftar di bagian `#` alamat (deflate-raw + base64url, tanpa server; daftar masuk menunggu persetujuan sebelum digabung). **Buku Resep** kini punya tombol "Kirim ke Daftar Belanja" untuk daftar belanja gabungannya.
+- Tanpa dependensi baru. Logika (tag, kalender, hari ini tahun lalu, beruntun, total kalori, target, pengurai baris belanja, kode link) dicek di Node; enkripsi dipakai ulang dari Brankas. Tampilan belum dicoba di peramban.
+
+## 2026-12-21 — Harian: ibadah & belajar
+
+Tiga tool baru di kategori Produktivitas; total sekarang **385 tools**.
+
+- **Dzikir Pagi Petang & Doa Harian** (`/dzikir/`): dzikir pagi/petang (Ayat Kursi, tiga Qul, Sayyidul Istighfar, dan lainnya), dzikir setelah salat, dan doa sehari-hari dengan teks Arab, Latin, arti, dan sumber hadis. Tiap bacaan punya penghitung yang kembali nol keesokan harinya; ukuran huruf Arab bisa diatur, pagi/petang dipilih dari jam perangkat. Teks diketik sendiri dari kumpulan doa umum dan perlu dibaca ulang oleh orang yang paham sebelum rilis.
+- **Flashcard Hafalan** (`/flashcard/`): dek kartu tanya–jawab, penjadwal SM-2 sederhana (`sm2.ts`: Lagi/Sulit/Bagus/Mudah, ease minimal 1,3), mode balik kartu atau pilihan ganda (butuh 4 kartu), balik arah, hitungan kartu jatuh tempo dan hari beruntun. Impor CSV, ekspor CSV dan Excel, cadangan JSON seluruh dek; dua dek contoh (kosakata Inggris, tabel perkalian). Kartu bergambar belum ada.
+- **Jadwal Pelajaran & Kuliah** (`/jadwal-pelajaran/`): jadwal mingguan berwarna (mapel, jam, ruang, guru/dosen), peringatan jam bertabrakan, empat tema, simpan PNG selebar 1080 px untuk layar HP, cetak/PDF, dan cadangan JSON.
+- **Al-Qur'an offline belum dibuat**: sumber teks (Tanzil) tidak bisa diakses dari lingkungan pembuat dan lisensi/keaslian teks harus dipastikan dulu, jadi bagian ini tetap di ROADMAP.
+- Tanpa dependensi baru. Logika SM-2, pilihan ganda, impor CSV, streak, deteksi bentrok jadwal, dan pemilihan warna dicek di Node; tampilan belum dicoba di peramban.
+
+## 2026-12-20 — Hiburan: kreatif & klasik
+
+Enam tool baru di kategori Hiburan & Permainan; total sekarang **372 tools**.
+
+- **Pixel Art Maker** (`/pixel-art/`): kanvas 8×8 sampai 128×128, pensil, penghapus, ember (flood fill), garis (Bresenham), cermin horizontal/vertikal/keduanya, tiga palet bawaan plus warna sendiri, sampai 4 lapisan, frame animasi dengan pratinjau fps, batalkan/ulangi 50 langkah. Ekspor PNG diperbesar 1–32× tanpa blur dan GIF animasi (gifenc, dimuat saat dipakai; piksel transparan tetap transparan).
+- **Avatar Maker** (`/avatar/`): wajah kartun dari bagian SVG yang digambar sendiri (4 bentuk wajah, 6 warna kulit, 6 gaya rambut, mata, alis, mulut, kacamata, hijab/peci/topi, baju, latar), acak dengan satu tombol, unduh PNG 1024 px atau SVG, persegi atau bulat.
+- **Generator Nama** (`/generator-nama/`): ±100 nama bayi dengan arti dan asal bahasa (data disusun sendiri di `names.ts`), saring jenis/huruf awal/jumlah suku kata/asal, rangkai dua–tiga kata; nama tim, username, dan nama usaha dari kata kunci dan pola. Favorit disimpan di perangkat.
+- **Solitaire, Ranjau & Ular** (`/game-klasik/`): Klondike solitaire (ketuk kartu lalu tujuannya, ketuk dua kali ke tumpukan atas, batalkan), ranjau 9×9/16×16/24×16 dengan jumlah ranjau bebas dan ketukan pertama selalu aman (tekan lama atau klik kanan untuk bendera), ular dengan panah/WASD/geser/tombol arah. Kartu, papan, dan bunyi (Web Audio) dibuat sendiri; rekor di perangkat.
+- **Susun Kata & Anagram** (`/susun-kata/`): huruf acak (6 atau 7) yang selalu punya jawaban penuh, mode berwaktu 60/90/120 detik dengan skor menurut panjang kata, dan pemecah anagram untuk huruf buatan sendiri. Daftar ±600 kata disusun sendiri dari kosakata sehari-hari dan bebas kata kasar.
+- **Kartu Remi Virtual & Putar Botol** (`/kartu-remi/`): kocok (Fisher–Yates dengan `crypto.getRandomValues`) dan bagi 52/54 kartu ke 2–12 pemain yang membuka tangannya bergantian, tarik kartu dari dek, dan botol putar dengan nama pemain. Kartu digambar sendiri dengan CSS.
+- Satu-satunya dependensi adalah `gifenc` yang sudah ada (dipakai Kompres GIF). Logika (piksel, flood fill, solitaire, ranjau, ular, anagram, kocokan) dicek di Node; semua halaman dibuka di Chromium tanpa galat konsol, tetapi tata letak di HP sungguhan belum dicoba.
+
+## 2026-12-19 — Hiburan: anak & keluarga
+
+Empat tool baru di kategori Hiburan & Permainan; total sekarang **336 tools**.
+
+- **Buku Mewarnai** (`/mewarnai/`): 14 gambar garis buatan sendiri (ikan, rumah, bunga, mobil, apel, kucing, pesawat, matahari, motif batik, huruf, angka) yang semua bidangnya tertutup. `fill.ts` mengisi satu bidang dengan flood fill scanline terhadap topeng garis; lapisan warna dan garis dipisah supaya tepi garis tidak kotor. Palet besar, kuas, batalkan (30 langkah), simpan PNG, cetak halaman kosong. Foto sendiri bisa dijadikan garis lewat deteksi tepi Sobel di perangkat.
+- **Puzzle dari Foto Sendiri** (`/puzzle-foto/`): jigsaw 3×3–8×8 dengan bentuk potongan dibangkitkan sendiri (`puzzle.ts`: tab dan lekuk bersisian saling cocok), diseret dan menempel di tempatnya; puzzle geser 3–5 yang diacak lewat langkah sah sehingga selalu bisa diselesaikan. Timer, jumlah langkah, dan tiga gambar contoh buatan sendiri.
+- **Hitung Cepat & Belajar Baca** (`/hitung-cepat/`): soal + − × ÷ dan campuran dalam tiga tingkat, 10 soal per ronde dengan batas 60 detik, bintang 0–3 dan rekor per tingkat di perangkat; tabel perkalian 1–12; huruf, angka 0–20, suku kata, dan kata dasar yang diucapkan suara bawaan perangkat.
+- **Kuis Indonesia** (`/kuis-indonesia/`): ibu kota dan kelompok pulau 38 provinsi, 27 bendera (digambar dari bentuk sederhana), pahlawan nasional, dan asal lagu daerah; mode belajar (tabel) dan kuis 15 soal dengan 20 detik per soal. Data di satu file (`data.ts`) dengan sumbernya. Peta provinsi belum ada: tidak ada data batas wilayah berlisensi terbuka yang bisa dibundel saat ini, jadi provinsi ditanyakan lewat ibu kota dan pulau.
+- Tanpa dependensi baru. Logika (flood fill dan deteksi tepi, bentuk potongan jigsaw dan keterselesaian puzzle geser, pembuat soal hitung, pembuat pilihan kuis) dicek di Node; tampilan belum dicoba di peramban sungguhan.
+
+## 2026-12-18 — Kantor: rapat & perencanaan
+
+Lima tool baru di kategori Produktivitas; total sekarang **332 tools**.
+
+- **Notulen Rapat** (`/notulen/`): templat judul, waktu, tempat, pimpinan, notulis, peserta, agenda, pembahasan, keputusan, dan tindak lanjut (tugas, PIC, tenggat) jadi PDF (pdf-lib) atau DOCX (docx); bagian kosong tidak dicetak. Kolom bahan untuk tempelan hasil Transkrip (tanpa ringkasan otomatis) dan daftar tindak lanjut siap salin untuk WhatsApp.
+- **Jadwal Shift Karyawan** (`/jadwal-shift/`): shift dengan jam dan kebutuhan orang per hari, libur minimal per minggu, istirahat minimal antar shift (shift malam tidak disusul pagi), dan permintaan libur per orang. `shift.ts` mengisi hari demi hari dengan orang yang jamnya paling sedikit lalu menyeimbangkan jam lewat perbaikan lokal; tiap sel bisa diganti manual dan pelanggaran aturan (kurang orang, istirahat, libur mingguan, libur diminta) langsung diberi peringatan. Rekap jam dan libur per orang, cetak lanskap, ekspor Excel.
+- **Bagan Organisasi & Flowchart** (`/bagan/`): bagan organisasi dari teks berindentasi ("Nama - Jabatan") atau Excel (kolom nama, jabatan, atasan; siklus diputus) dengan foto opsional yang dicocokkan dari nama file; flowchart dari langkah bertulis (baris berakhiran "?" jadi keputusan dengan cabang "Ya:"/"Tidak:", "-> langkah" untuk kembali). Tata letak ditulis sendiri (pohon rapi; graf berlapis dengan simpul bantu dan jalur kembali di sisi kanan), digambar sebagai satu SVG yang dipakai layar, PNG, SVG, dan PDF.
+- **Gantt Chart** (`/gantt/`): tugas dengan mulai, durasi (0 = milestone), PJ, progres, dan "Setelah #" (selesai-lalu-mulai; siklus diabaikan). Hari kerja melewati akhir pekan dan libur nasional/cuti bersama dari `holidays.json`; skala hari, minggu, bulan; garis hari ini, panah ketergantungan, seret batang untuk menggeser mulai; impor/ekspor Excel, PNG dan PDF lewat ekspor SVG bersama Bagan.
+- **Zona Waktu & Jadwal Rapat** (`/zona-waktu/`): kota berdampingan dari basis data `Intl` peramban (tanpa library zona waktu, jam musim panas ikut), geser jam, rentang yang masuk jam kerja semua kota, WIB/WITA/WIT cepat, undangan teks dan file `.ics` (UTC). Tab timer agenda rapat: mata acara berdurasi, layar penuh, bunyi tiap pindah mata acara dan saat habis, dihitung dari `Date.now()`.
+- Tanpa dependensi baru. Logika (susunan notulen dan teks WhatsApp, penjadwal shift dan pemeriksa aturan, parser dan tata letak bagan, penjadwalan Gantt dengan hari libur, zona waktu, jendela bersama, `.ics`) dicek di Node; tampilan dicoba sekilas di Chromium headless, belum di perangkat sungguhan.
+
+## 2026-12-17 — Kantor: data & dokumen
+
+Empat tool baru di kategori Produktivitas; total sekarang **268 tools**.
+
+- **Bersihkan & Olah Data Excel** (`/olah-excel/`): langkah demi langkah di atas tabel dari Excel/CSV (`merge-excel/io.ts`): hapus duplikat per kolom pilihan, rapikan spasi, huruf besar/kecil, format nomor HP (08… ⇄ 62… ⇄ +62…), NIK/angka panjang jadi teks, pecah dan gabung kolom, isi sel kosong (nilai tetap atau dari atasnya), saring baris, dan gabung dua tabel ala VLOOKUP (kiri/dalam, kunci tak peduli huruf besar dan spasi ganda, baris yang tidak cocok dilaporkan dan bisa diunduh). Tiap langkah punya pratinjau, catatan jumlah perubahan, dan bisa dibatalkan; unduh XLSX atau CSV.
+- **Bandingkan Dokumen** (`/bandingkan-dokumen/`): dua versi DOCX, PDF, atau teks dibaca jadi paragraf (teks PDF dari `pdf-text.ts`, DOCX dari `word/document.xml`) lalu dibandingkan dengan diff Bandingkan Teks; sorotan per kata atau per paragraf, tampilan menyatu atau berdampingan, ringkasan paragraf diubah/ditambah/dihapus dan jumlah kata, lalu laporan PDF. PDF hasil scan diarahkan ke OCR.
+- **Cap PDF** (`/cap-pdf/`): cap teks (LUNAS, RAHASIA, COPY, DRAFT, DISETUJUI + tanggal, atau teks sendiri dengan `{tanggal} {no} {halaman} {total} {berkas}`) atau gambar sendiri; bingkai tunggal/ganda, warna, kemiringan, ketebalan, sembilan posisi, halaman pilihan, penomoran berurutan (awalan, nomor awal, digit; naik per halaman atau per file), banyak PDF sekaligus jadi ZIP. Lewat `pdf-doc.ts`; ini bukan tanda tangan digital, cap instansi, atau meterai.
+- **Form Reimburse & Perjalanan Dinas** (`/reimburse/`): daftar biaya (tanggal, kategori, keterangan, jumlah) dengan foto nota dan isi otomatis tanggal/toko/total lewat OCR Catatan Keuangan, uang harian dari tanggal berangkat–pulang, uang muka dan selisih, terbilang; satu PDF berisi rekap per kategori, kolom tanda tangan pemohon/atasan/keuangan, lalu satu halaman per nota. Isian (tanpa foto) diingat di peramban.
+- Tanpa dependensi baru. Logika (operasi tabel, paragraf DOCX/PDF, diff dan tata letak laporan, placeholder/nomor/rentang halaman cap, hitungan hari dan selisih biaya) dicek di Node; tampilan belum dicoba di peramban.
+
+## 2026-12-16 — Kantor: dokumen massal
+
+Tiga tool baru di kategori Produktivitas, plus satu halaman pendaratan; total sekarang **264 tools**. Ketiganya membaca daftar dari Excel/CSV (`merge-excel/io.ts`), menggambar PDF dengan pdf-lib, dan menyimpan hasil sebagai ZIP (satu PDF per baris) atau satu PDF gabungan; helper bersama ada di `src/lib/bulk.ts` dan `src/components/tool/Bulk.tsx`.
+
+- **Sertifikat & Surat Massal** (`/mail-merge/`, halaman varian `/sertifikat-massal/`): mode sertifikat dengan latar gambar/PDF sendiri atau bingkai bawaan, kotak teks `{{kolom}}` (posisi, ukuran, warna, rata, satu baris yang mengecil atau membungkus) dan QR verifikasi opsional; mode surat dengan templat teks (bisa diambil dari .docx, formatnya tidak ikut), kop surat, dan pindah halaman otomatis. Pratinjau per baris, nama file dari kolom. Font bawaan PDF (Latin).
+- **Slip Gaji Massal** (`/slip-gaji/`): Excel gaji (templat bisa diunduh) → slip PDF per karyawan dengan logo dan data perusahaan, pendapatan dan potongan, BPJS dan PPh 21 dihitung dengan `gaji-bersih/payroll.ts` (atau PPh diisi dari kolom), terbilang, tanda tangan, dan kata sandi AES-256 per slip dari kolom (qpdf). Kolom dipasangkan otomatis dari judulnya dan bisa diubah.
+- **ID Card & Kartu Nama Massal** (`/id-card/`): CR80 atau kartu nama 90×55 mm, mendatar atau tegak, depan dan belakang, foto dicocokkan dari nama file dengan isi kolom, QR atau barcode Code 128 dari kolom, disusun di A4 dengan garis potong (belakang dicerminkan untuk cetak bolak-balik) atau satu kartu per halaman.
+- Tanpa dependensi baru. Logika (pemetaan kolom, hitungan slip, pengisian templat, nama file, PDF) dicek di Node; tampilan belum dicoba di peramban.
 ## 2026-12-21 — Profesi 010: penjahit, salon, laundry, bengkel, percetakan, kos & properti
 
 Sepuluh tool baru dari daftar "Tool per profesi" (total 360 tool).
