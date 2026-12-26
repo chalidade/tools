@@ -46,7 +46,7 @@ export default function KabelMcb() {
             <Stat label={t('Arus beban', 'Load current')} value={`${fmt(r.ib, 1)} A`} sub={t(`dengan cadangan ${fmt(r.design, 1)} A`, `${fmt(r.design, 1)} A with margin`)} />
             <Stat label="MCB" value={r.breaker ? `${r.breaker} A` : '—'} sub={r.breaker ? t('kurva C untuk umum', 'curve C for general use') : t('di atas 125 A: pakai MCCB', 'above 125 A: use an MCCB')} />
             <Stat label={t('Kabel', 'Cable')} value={r.cable ? `${fmt(r.cable, 1)} mm²` : '—'} sub={r.cable && r.byAmp && r.cable > r.byAmp ? t(`dinaikkan dari ${fmt(r.byAmp, 1)} mm² karena susut tegangan`, `up from ${fmt(r.byAmp, 1)} mm² for voltage drop`) : r.cable ? t(`KHA ${fmt(ampacity(metal, r.cable, phase, ambient) ?? 0, 1)} A`, `rated ${fmt(ampacity(metal, r.cable, phase, ambient) ?? 0, 1)} A`) : t('terlalu jauh/besar: bagi beban', 'too far/large: split the load')} tone={r.cable ? undefined : 'bad'} />
-            <Stat label={t('Susut tegangan', 'Voltage drop')} value={`${fmt(r.drop, 2)}%`} sub={`${fmt((r.drop / 100) * input.volts, 1)} V`} tone={r.drop > input.maxDrop ? 'bad' : 'good'} />
+            <Stat label={t('Susut tegangan', 'Voltage drop')} value={r.byAmp ? `${fmt(r.drop, 2)}%` : '—'} sub={r.byAmp ? `${fmt((r.drop / 100) * input.volts, 1)} V` : undefined} tone={!r.byAmp ? undefined : r.drop > input.maxDrop ? 'bad' : 'good'} />
           </Stats>
 
           <section className="space-y-2">

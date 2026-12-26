@@ -4127,6 +4127,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'V, I, R, P · 1/3 fasa',
     badge: 'Baru',
     component: lazy(() => import('./hukum-ohm-dan-daya/HukumOhm')),
+    package: { name: '@chalidade/hukum-ohm-dan-daya', element: 'ohms-law-calculator', dir: 'hukum-ohm-dan-daya', published: false },
     faq: [
       { q: 'Berapa ampere untuk 1000 watt?', a: 'Pada 220 V beban resistif (setrika, pemanas) 1000 W ≈ 4,5 A. Dengan cos φ 0,8 (motor) arusnya 1000 / (220 × 0,8) ≈ 5,7 A.' },
       { q: 'Apa beda watt dan VA?', a: 'Watt adalah daya nyata yang dipakai alat; VA adalah daya semu = tegangan × arus. Watt = VA × cos φ. Daya langganan PLN dihitung dalam VA.' },
@@ -4142,6 +4143,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Beban & panjang → mm² & MCB',
     badge: 'Baru',
     component: lazy(() => import('./ukuran-kabel-dan-mcb/KabelMcb')),
+    package: { name: '@chalidade/ukuran-kabel-dan-mcb', element: 'cable-size-calculator', dir: 'ukuran-kabel-dan-mcb', published: false },
     faq: [
       { q: 'Kabel ukuran berapa untuk MCB 16 A?', a: 'Minimal tembaga 2,5 mm² (KHA ±24 A dalam pipa). Kabel 1,5 mm² cukup untuk MCB 10 A, misalnya jalur lampu.' },
       { q: 'Kapan kabel perlu dibesarkan?', a: 'Bila jalurnya panjang. Susut tegangan sebaiknya tidak lebih dari 5%; beban 2.200 W sejauh 70 m sudah butuh 4 mm² walau arusnya hanya sekitar 12 A.' },
@@ -4157,6 +4159,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Warna gelang ⇄ Ohm',
     badge: 'Baru',
     component: lazy(() => import('./kode-warna-resistor/KodeWarnaResistor')),
+    package: { name: '@chalidade/kode-warna-resistor', element: 'resistor-color-code', dir: 'kode-warna-resistor', published: false },
     faq: [
       { q: 'Kuning ungu merah emas berapa ohm?', a: 'Kuning 4, ungu 7, merah ×100, emas ±5%: 4.700 Ω atau 4,7 kΩ.' },
       { q: 'Bagaimana tahu arah membaca resistor?', a: 'Gelang toleransi (emas, perak, atau cokelat pada resistor 1%) biasanya sedikit terpisah dan berada di kanan. Mulai baca dari ujung yang lain.' },
@@ -4172,6 +4175,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Suhu ⇄ psig · R32, R410A, R22…',
     badge: 'Baru',
     component: lazy(() => import('./tabel-tekanan-freon/TekananFreon')),
+    package: { name: '@chalidade/tabel-tekanan-freon', element: 'refrigerant-pt-chart', dir: 'tabel-tekanan-freon', published: false },
     faq: [
       { q: 'Berapa tekanan freon R32 yang normal?', a: 'Untuk AC split R32 yang menyala, tekanan hisap biasanya sekitar 115–135 psig (suhu evaporasi 3–8 °C). Pastikan dengan superheat 5–12 K, karena tekanan berubah dengan suhu ruang dan luar.' },
       { q: 'Berapa tekanan R22 normal?', a: 'Tekanan hisap AC R22 umumnya 65–78 psig, yaitu suhu evaporasi sekitar 3–8 °C.' },
@@ -4187,6 +4191,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Ukuran → kg per batang/lembar',
     badge: 'Baru',
     component: lazy(() => import('./kalkulator-berat-plat-dan-pipa-besi/BeratBesi')),
+    package: { name: '@chalidade/kalkulator-berat-plat-dan-pipa-besi', element: 'metal-weight-calculator', dir: 'kalkulator-berat-plat-dan-pipa-besi', published: false },
     faq: [
       { q: 'Berapa berat hollow 40x40 tebal 1,6 mm?', a: 'Sekitar 1,93 kg per meter, jadi satu batang 6 m kira-kira 11,6 kg (dihitung sudut tajam; tabel pabrik sedikit lebih ringan).' },
       { q: 'Berapa berat plat besi 4x8 tebal 2 mm?', a: 'Plat 1,2 × 2,4 m tebal 2 mm beratnya 1,2 × 2,4 × 0,002 × 7.850 = 45,2 kg.' },
@@ -4217,6 +4222,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Daftar potongan → Pola per lembar',
     badge: 'Baru',
     component: lazy(() => import('./optimasi-potong-plywood/PotongPlywood')),
+    package: { name: '@chalidade/optimasi-potong-plywood', element: 'cut-list-optimizer', dir: 'optimasi-potong-plywood', published: false },
     faq: [
       { q: 'Ukuran plywood standar berapa?', a: 'Plywood, multiplek, MDF dan HPL umumnya 1220 × 2440 mm (4 × 8 kaki). Tebal bervariasi 3–18 mm.' },
     ],
@@ -4350,6 +4356,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Ukuran karton → Muat berapa',
     badge: 'Baru',
     component: lazy(() => import('./kalkulator-kapasitas-kontainer/KapasitasKontainer')),
+    package: { name: '@chalidade/kalkulator-kapasitas-kontainer', element: 'container-load-calculator', dir: 'kalkulator-kapasitas-kontainer', published: false },
     faq: [
       { q: 'Berapa ukuran dalam kontainer 20 feet?', a: 'Kontainer 20GP kira-kira 5,90 × 2,35 × 2,39 m bagian dalam, sekitar 33 m³, muatan maksimal sekitar 28 ton. 40GP 12,03 × 2,35 × 2,39 m (67 m³), 40HC tingginya 2,69 m (76 m³).' },
     ],
@@ -4815,6 +4822,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'C₁V₁ = C₂V₂ · serial dilution',
     badge: 'Baru',
     component: lazy(() => import('./kalkulator-pengenceran-larutan/Pengenceran')),
+    package: { name: '@chalidade/kalkulator-pengenceran-larutan', element: 'dilution-calculator', dir: 'kalkulator-pengenceran-larutan', published: false },
     faq: [
       { q: 'Bagaimana membuat alkohol 70% dari alkohol 96%?', a: 'V₁ = 70 × 100 ÷ 96 ≈ 72,9 mL alkohol 96%, tambahkan air sampai 100 mL.' },
     ],
