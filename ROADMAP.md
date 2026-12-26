@@ -2038,18 +2038,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Kalkulator Cp & Cpk** (`#/kalkulator-cp-dan-cpk`): Data ukur & batas spesifikasi → kapabilitas proses. _Untuk: Operator produksi & QC._
 - [x] **Kalkulator OEE** (`#/kalkulator-oee`): Availability × performance × quality. _Untuk: Operator produksi & QC._
 
-## Profesi 025 · Fase 2 · K3 & Industri: Operator produksi & QC, Teknisi maintenance
+## Profesi 025 · 2026-12-27 · Fase 2 · K3 & Industri: Operator produksi & QC, Teknisi maintenance
 
-- [ ] **Takt Time & Cycle Time** (`#/takt-time-dan-cycle-time`): Permintaan & waktu kerja → takt time, jumlah operator. _Untuk: Operator produksi & QC._
-- [ ] **Kalkulator Sampling AQL** (`#/kalkulator-sampling-aql`): Ukuran lot & level → jumlah sampel dan batas terima. _Untuk: Operator produksi & QC._
-- [ ] **Laporan Produksi Shift** (`#/laporan-produksi-shift`): Target vs aktual, downtime, reject → laporan harian. _Untuk: Operator produksi & QC._
-- [ ] **Papan Andon / Target Produksi** (`#/papan-andon-target-produksi`): Layar TV target vs aktual per jam. _Untuk: Operator produksi & QC._
-- [ ] **Kartu Kanban** (`#/kartu-kanban`): Buat dan cetak kartu kanban. _Untuk: Operator produksi & QC._
-- [ ] **Checklist 5S / 5R** (`#/checklist-5s-5r`): Audit 5R dengan skor dan foto. _Untuk: Operator produksi & QC._
-- [ ] **Kalkulator MTBF & MTTR** (`#/kalkulator-mtbf-dan-mttr`): Data kerusakan → keandalan mesin. _Untuk: Teknisi maintenance._
-- [ ] **Work Order Perbaikan** (`#/work-order-perbaikan`): Laporan kerusakan → WO, sparepart, waktu, tanda tangan. _Untuk: Teknisi maintenance._
-- [ ] **Kalkulator Belt & Pulley** (`#/kalkulator-belt-dan-pulley`): Diameter pulley → rasio, RPM, panjang belt. _Untuk: Teknisi maintenance._
-- [ ] **Kalkulator Bearing** (`#/kalkulator-bearing`): Kode bearing → ukuran, umur L10. _Untuk: Teknisi maintenance._
+- [x] **Takt Time & Cycle Time** (`#/takt-time-dan-cycle-time`): Permintaan & waktu kerja → takt time, jumlah operator. _Untuk: Operator produksi & QC._
+- [x] **Kalkulator Sampling AQL** (`#/kalkulator-sampling-aql`): Ukuran lot & level → jumlah sampel dan batas terima. _Untuk: Operator produksi & QC._
+- [x] **Laporan Produksi Shift** (`#/laporan-produksi-shift`): Target vs aktual, downtime, reject → laporan harian. _Untuk: Operator produksi & QC._
+- [x] **Papan Andon / Target Produksi** (`#/papan-andon-target-produksi`): Layar TV target vs aktual per jam. _Untuk: Operator produksi & QC._
+- [x] **Kartu Kanban** (`#/kartu-kanban`): Buat dan cetak kartu kanban. _Untuk: Operator produksi & QC._
+- [x] **Checklist 5S / 5R** (`#/checklist-5s-5r`): Audit 5R dengan skor dan foto. _Untuk: Operator produksi & QC._
+- [x] **Kalkulator MTBF & MTTR** (`#/kalkulator-mtbf-dan-mttr`): Data kerusakan → keandalan mesin. _Untuk: Teknisi maintenance._
+- [x] **Work Order Perbaikan** (`#/work-order-perbaikan`): Laporan kerusakan → WO, sparepart, waktu, tanda tangan. _Untuk: Teknisi maintenance._
+- [x] **Kalkulator Belt & Pulley** (`#/kalkulator-belt-dan-pulley`): Diameter pulley → rasio, RPM, panjang belt. _Untuk: Teknisi maintenance._
+- [x] **Kalkulator Bearing** (`#/kalkulator-bearing`): Kode bearing → ukuran, umur L10. _Untuk: Teknisi maintenance._
 
 ## Profesi 026 · Fase 2 · K3 & Industri: Teknisi maintenance, Operator alat berat & tambang, Petugas gudang & logistik
 
