@@ -67,7 +67,7 @@ dengan ZIP yang dijual.
 - [x] **Batch 15** (2026-12-24, waktu dan produktivitas): jam, stopwatch, pomodoro, hitung-mundur, todo, acak, papan-klip, timer-latihan-repetisi
 - [x] **Batch 16** (2026-12-24, catatan dan keuangan; Catatan Keuangan tanpa pembaca nota otomatis karena OCR-nya 12 MB): catatan-keuangan, utang-piutang, kas, daftar-hadir, kebiasaan, buku-resep, imsakiyah, papan-tugas
 - [x] **Batch 17** (2026-12-26, tes dan psikotes): tes-reaksi, tes-membaca, gaya-belajar, kraepelin, latihan-psikotes, big-five, angket-minat-bakat-riasec
-- [ ] **Batch 18** (konstruksi): rab-sederhana, kalkulator-besi-beton, kalkulator-cor-beton, absen-dan-upah-tukang, skala-gambar, denah-sederhana, konversi-koordinat-utm-lat-long, kalkulator-kubikasi-kayu
+- [x] **Batch 18** (2026-12-27, konstruksi): rab-sederhana, kalkulator-besi-beton, kalkulator-cor-beton, absen-dan-upah-tukang, skala-gambar, denah-sederhana, konversi-koordinat-utm-lat-long, kalkulator-kubikasi-kayu
 - [ ] **Batch 19** (teknik): hukum-ohm-dan-daya, ukuran-kabel-dan-mcb, kode-warna-resistor, tabel-tekanan-freon, kalkulator-berat-plat-dan-pipa-besi, optimasi-potong-plywood, kalkulator-kapasitas-kontainer, kalkulator-pengenceran-larutan
 - [ ] **Batch 20** (K3 dan mutu): hiradc-jsa-builder, checklist-inspeksi-k3, statistik-kecelakaan-kerja, kalkulator-apar, rambu-dan-poster-k3, lembar-periksa-check-sheet, diagram-pareto, jadwal-perawatan-preventif
 - [ ] **Batch 21** (guru): lembar-menebalkan-huruf, pembuat-soal-dan-paket-acak, analisis-butir-soal, deskripsi-rapor-otomatis, modul-ajar-rpp, lembar-kerja-matematika-acak, pre-test-dan-post-test, jadwal-dan-absen-murid-les

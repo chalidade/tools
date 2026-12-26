@@ -1,7 +1,7 @@
 import { Plus, Trash2 } from 'lucide-react'
 import { Field, Note, Stat, Stats, fmt, inputCls, num } from '@/components/tool/Form'
 import { Segmented } from '@/components/tool/Segmented'
-import { useT } from '@/lib/i18n'
+import { tr, useT } from '@/lib/i18n'
 import { rowId, useSaved } from '@/lib/use-saved'
 import { MIXES, materials, volume, type Member, type Shape } from './mix'
 
@@ -14,9 +14,9 @@ interface State {
 
 const blank = (): State => ({
   members: [
-    { id: rowId(), shape: 'kolom', name: 'K1', a: '15', b: '15', c: '3.5', count: '12' },
-    { id: rowId(), shape: 'balok', name: 'Ring balok', a: '15', b: '20', c: '40', count: '1' },
-    { id: rowId(), shape: 'plat', name: 'Dak teras', a: '3', b: '2', c: '12', count: '1' },
+    { id: rowId(), shape: 'kolom', name: 'K1', a: '15', b: '15', c: tr('3,5', '3.5'), count: '12' },
+    { id: rowId(), shape: 'balok', name: tr('Ring balok', 'Ring beam'), a: '15', b: '20', c: '40', count: '1' },
+    { id: rowId(), shape: 'plat', name: tr('Dak teras', 'Porch slab'), a: '3', b: '2', c: '12', count: '1' },
   ],
   grade: 'K-225',
   bag: 50,

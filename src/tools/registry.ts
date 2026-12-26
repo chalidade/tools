@@ -4017,6 +4017,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Item × volume × harga → RAB Excel/PDF',
     badge: 'Baru',
     component: lazy(() => import('./rab-sederhana/RabSederhana')),
+    package: { name: '@chalidade/rab-sederhana', element: 'bill-of-quantities', dir: 'rab-sederhana', published: false },
     faq: [
       { q: 'Bagaimana cara membuat RAB rumah?', a: 'Bagi pekerjaan per kelompok (persiapan, pondasi, struktur, pasangan, atap, finishing), hitung volume tiap item dari gambar, kalikan dengan harga satuan (bahan + upah) di daerahmu, lalu jumlahkan dan tambahkan jasa kontraktor 10–15% bila diborongkan.' },
       { q: 'Apakah RAB perlu pakai PPN?', a: 'Hanya bila kontraktornya Pengusaha Kena Pajak dan menagih PPN (11–12%). Tukang borongan perorangan biasanya tidak menagih PPN, jadi isi 0.' },
@@ -4032,6 +4033,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Daftar potongan → Batang 12 m & kg',
     badge: 'Baru',
     component: lazy(() => import('./kalkulator-besi-beton/BesiBeton')),
+    package: { name: '@chalidade/kalkulator-besi-beton', element: 'rebar-calculator', dir: 'kalkulator-besi-beton', published: false },
     faq: [
       { q: 'Berapa berat besi 10 mm per batang?', a: 'Besi Ø10 beratnya 0,617 kg per meter, jadi satu batang 12 m = 7,4 kg. Rumusnya d² × 0,00617 kg per meter (d dalam mm).' },
       { q: 'Berapa berat besi 12 mm per batang?', a: 'Ø12 = 0,888 kg/m, satu batang 12 m = 10,65 kg. Ø8 = 4,74 kg dan Ø16 = 18,94 kg per batang.' },
@@ -4047,6 +4049,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Ukuran cor → Semen, pasir, split',
     badge: 'Baru',
     component: lazy(() => import('./kalkulator-cor-beton/CorBeton')),
+    package: { name: '@chalidade/kalkulator-cor-beton', element: 'concrete-calculator', dir: 'kalkulator-cor-beton', published: false },
     faq: [
       { q: 'Berapa sak semen untuk 1 m³ beton K-225?', a: 'Menurut SNI 7394:2008, beton K-225 butuh 371 kg semen per m³, yaitu 7,4 sak 50 kg atau 9,3 sak 40 kg, ditambah 698 kg pasir, 1.047 kg kerikil dan 215 liter air.' },
       { q: 'Bagaimana menghitung volume cor kolom?', a: 'Lebar × tebal penampang (dalam meter) × tinggi × jumlah kolom. Kolom 15×15 cm setinggi 3,5 m: 0,15 × 0,15 × 3,5 = 0,079 m³ per kolom.' },
@@ -4062,6 +4065,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Absen harian → Rekap gajian',
     badge: 'Baru',
     component: lazy(() => import('./absen-dan-upah-tukang/AbsenTukang')),
+    package: { name: '@chalidade/absen-dan-upah-tukang', element: 'crew-pay-sheet', dir: 'absen-dan-upah-tukang', published: false },
     faq: [
       { q: 'Bagaimana menghitung upah tukang harian?', a: 'Jumlah hari masuk × upah per hari, ditambah jam lembur × upah lembur per jam, dikurangi kasbon yang sudah diambil. Setengah hari dihitung 0,5 hari.' },
     ],
@@ -4076,6 +4080,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Ukuran nyata ⇄ Di kertas',
     badge: 'Baru',
     component: lazy(() => import('./skala-gambar/SkalaGambar')),
+    package: { name: '@chalidade/skala-gambar', element: 'drawing-scale', dir: 'skala-gambar', published: false },
     faq: [
       { q: 'Skala 1:100 artinya apa?', a: '1 cm di gambar sama dengan 100 cm atau 1 m di lapangan. Dinding 4,5 m digambar sepanjang 4,5 cm.' },
       { q: 'Bagaimana menghitung jarak sebenarnya dari peta?', a: 'Kalikan jarak di peta dengan angka skalanya. 3 cm di peta 1:25.000 = 75.000 cm = 750 m.' },
@@ -4091,6 +4096,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Gambar ruang → Denah PNG/PDF',
     badge: 'Baru',
     component: lazy(() => import('./denah-sederhana/DenahSederhana')),
+    package: { name: '@chalidade/denah-sederhana', element: 'floor-plan-maker', dir: 'denah-sederhana', published: false },
     faq: [
       { q: 'Bagaimana membuat denah rumah sendiri?', a: 'Isi lebar dan panjang lahan, lalu seret di grid untuk tiap ruang. Ukuran dan luas tertulis otomatis; ubah angkanya di kotak bawah bila perlu presisi, lalu simpan PDF untuk dibawa ke tukang.' },
     ],
@@ -4105,6 +4111,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Lat/Long ⇄ UTM',
     badge: 'Baru',
     component: lazy(() => import('./konversi-koordinat-utm-lat-long/KonversiUtm')),
+    package: { name: '@chalidade/konversi-koordinat-utm-lat-long', element: 'utm-converter', dir: 'konversi-koordinat-utm-lat-long', published: false },
     faq: [
       { q: 'Jakarta masuk zona UTM berapa?', a: 'Zona 48 Selatan (48M). Indonesia terbagi dari zona 46 di Aceh sampai 54 di Papua; Jawa Tengah dan Jawa Timur ada di zona 49.' },
       { q: 'Kenapa northing di selatan khatulistiwa angkanya besar?', a: 'Di belahan selatan UTM menambahkan 10.000.000 m (false northing) supaya angkanya tidak negatif, jadi titik di Jawa punya northing sekitar 9,1–9,3 juta.' },
@@ -4195,6 +4202,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'P × L × T → m³ & harga',
     badge: 'Baru',
     component: lazy(() => import('./kalkulator-kubikasi-kayu/KubikasiKayu')),
+    package: { name: '@chalidade/kalkulator-kubikasi-kayu', element: 'timber-calculator', dir: 'kalkulator-kubikasi-kayu', published: false },
     faq: [
       { q: '1 kubik kayu 5/7 panjang 4 m berapa batang?', a: 'Satu batang 5/7 × 4 m = 0,05 × 0,07 × 4 = 0,014 m³, jadi 1 m³ berisi sekitar 71 batang.' },
     ],

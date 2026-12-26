@@ -1,7 +1,8 @@
 import { Plus, Trash2 } from 'lucide-react'
 import { Field, Note, Stat, Stats, fmt, num, rp } from '@/components/tool/Form'
-import { useT } from '@/lib/i18n'
+import { tr as translate, useT } from '@/lib/i18n'
 import { rowId, useSaved } from '@/lib/use-saved'
+import { pieceM3, timberTotal } from './timber'
 
 interface Row {
   id: string
@@ -23,24 +24,23 @@ interface State {
 
 const blank = (): State => ({
   rows: [
-    { id: rowId(), name: 'Usuk 5/7', t: '5', w: '7', len: '4', count: '40' },
-    { id: rowId(), name: 'Reng 2/3', t: '2', w: '3', len: '4', count: '80' },
-    { id: rowId(), name: 'Balok 6/12', t: '6', w: '12', len: '4', count: '10' },
+    { id: rowId(), name: translate('Usuk 5/7', 'Rafter 5/7'), t: '5', w: '7', len: '4', count: '40' },
+    { id: rowId(), name: translate('Reng 2/3', 'Batten 2/3'), t: '2', w: '3', len: '4', count: '80' },
+    { id: rowId(), name: translate('Balok 6/12', 'Beam 6/12'), t: '6', w: '12', len: '4', count: '10' },
   ],
   price: '4500000',
   waste: '5',
 })
 
-/** m³ of one piece: thickness and width in cm, length in m. */
-export const pieceM3 = (t: number, w: number, len: number) => (t / 100) * (w / 100) * len
-
 export default function KubikasiKayu() {
   const tr = useT()
   const [s, setS] = useSaved<State>('kalkulator-kubikasi-kayu', blank)
   const setRow = (id: string, p: Partial<Row>) => setS({ ...s, rows: s.rows.map((r) => (r.id === id ? { ...r, ...p } : r)) })
-  const vols = s.rows.map((r) => pieceM3(num(r.t), num(r.w), num(r.len)) * Math.floor(num(r.count)))
-  const net = vols.reduce((a, b) => a + b, 0)
-  const gross = net * (1 + num(s.waste) / 100)
+  const { volumes: vols, net, gross, cost } = timberTotal(
+    s.rows.map((r) => ({ thickness: num(r.t), width: num(r.w), length: num(r.len), count: num(r.count) })),
+    num(s.waste),
+    num(s.price),
+  )
 
   return (
     <div className="space-y-6">
@@ -70,13 +70,13 @@ export default function KubikasiKayu() {
         </button>
       </section>
       <div className="grid max-w-md grid-cols-2 gap-3">
-        <Field label={tr('Harga per m³ (Rp)', 'Price per m³')} value={s.price} onChange={(v) => setS({ ...s, price: v })} />
+        <Field label={tr('Harga per m³ (Rp)', 'Price per m³ (Rp)')} value={s.price} onChange={(v) => setS({ ...s, price: v })} />
         <Field label={tr('Cadangan (%)', 'Waste (%)')} value={s.waste} onChange={(v) => setS({ ...s, waste: v })} />
       </div>
       <Stats cols={3}>
         <Stat label={tr('Volume bersih', 'Net volume')} value={`${fmt(net, 3)} m³`} />
         <Stat label={tr('Dengan cadangan', 'With waste')} value={`${fmt(gross, 3)} m³`} />
-        <Stat label={tr('Perkiraan harga', 'Estimated cost')} value={rp(gross * num(s.price))} />
+        <Stat label={tr('Perkiraan harga', 'Estimated cost')} value={rp(cost)} />
       </Stats>
       <Note>
         {tr(
