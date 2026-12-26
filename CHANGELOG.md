@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-26 — Profesi 022: tukang ledeng, desainer interior & ahli K3
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 477 tool):
+
+- **Kapasitas Toren & Pompa** — jenis bangunan dan penghuni → kebutuhan air harian, toren atas dan tandon bawah ukuran pasaran, debit, head dan daya pompa.
+- **Kalkulator Septic Tank** — penghuni, air limbah, jadwal kuras → volume cair dan lumpur, ukuran tangki dua ruang, galian, bidang atau sumur resapan (cara SNI 2398:2017).
+- **Kalkulator Talang Air** — luas dan kemiringan atap, intensitas hujan → debit, ukuran talang setengah lingkaran/kotak dan pipa tegak.
+- **Kalkulator Wallpaper** — lebar dinding, tinggi, bukaan, ukuran roll, motif lurus atau half-drop → panjang lembar, lembar per roll, jumlah roll, biaya.
+- **Kalkulator Gorden** — tiap jendela, model smokering/lipit/wave, kain 280 atau 150 cm, vitrase → meter kain, rel, ring/hook, ongkos jahit.
+- **Kalkulator Karpet & Vinyl** — ruang-ruang, vinyl/SPC/laminate per box, karpet tile atau roll (arah bentang paling hemat) → jumlah beli, plint, biaya.
+- **Penawaran Desain Interior** — item per ruang dengan spesifikasi, jasa desain persen atau per m², diskon, PPN, termin → cetak/PDF dan ringkasan WhatsApp.
+- **Papan Hari Tanpa Kecelakaan** — layar penuh untuk TV pabrik: hari aman yang bertambah sendiri, jam kerja aman, rekor dan target.
+- **Dosis Kebisingan** — paparan dBA × lama → batas waktu, dosis, TWA 8 jam vs NAB 85 dBA (Permenaker 5/2018).
+- **Heat Stress ISBB/WBGT** — suhu basah alami, bola, kering → ISBB dan pengaturan waktu kerja-istirahat per beban kerja (Permenaker 5/2018).
+
 ## 2026-12-26 — Profesi 021: tukang las, bubut, kayu & ledeng
 
 Sembilan tool baru dari roadmap "Tool per profesi" (total 467 tool):
