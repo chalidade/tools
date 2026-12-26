@@ -2025,18 +2025,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Jalur Evakuasi** (`#/jalur-evakuasi`): Denah sederhana + titik kumpul + jalur, cetak poster. _Untuk: Safety officer / Ahli K3._
 - [x] **Simulasi Drill Timer** (`#/simulasi-drill-timer`): Timer evakuasi dengan catatan waktu per regu. _Untuk: Safety officer / Ahli K3._
 
-## Profesi 024 · Fase 2 · K3 & Industri: Safety officer / Ahli K3, Operator produksi & QC
+## Profesi 024 · 2026-12-27 · Fase 2 · K3 & Industri: Safety officer / Ahli K3, Operator produksi & QC
 
-- [ ] **Lembar Data Bahan (SDS) Ringkas** (`#/lembar-data-bahan-sds-ringkas`): Ringkasan SDS jadi label tempel GHS. _Untuk: Safety officer / Ahli K3._
-- [ ] **Label GHS Bahan Kimia** (`#/label-ghs-bahan-kimia`): Piktogram GHS, kata sinyal, frasa H/P → label cetak. _Untuk: Safety officer / Ahli K3._
-- [ ] **Inspeksi Scaffolding Tag** (`#/inspeksi-scaffolding-tag`): Tag hijau/kuning/merah siap cetak dengan tanggal. _Untuk: Safety officer / Ahli K3._
-- [ ] **Kalkulator Ventilasi Ruang Terbatas** (`#/kalkulator-ventilasi-ruang-terbatas`): Volume ruang → laju udara dan waktu purging. _Untuk: Safety officer / Ahli K3._
-- [ ] **Rekap Medical Check Up** (`#/rekap-medical-check-up`): Data MCU karyawan → rekap per kategori. _Untuk: Safety officer / Ahli K3._
-- [ ] **Program Kerja K3 Tahunan** (`#/program-kerja-k3-tahunan`): Kegiatan K3 per bulan → kalender & persentase realisasi. _Untuk: Safety officer / Ahli K3._
+- [x] **Lembar Data Bahan (SDS) Ringkas** (`#/lembar-data-bahan-sds-ringkas`): Ringkasan SDS jadi label tempel GHS. _Untuk: Safety officer / Ahli K3._
+- [x] **Label GHS Bahan Kimia** (`#/label-ghs-bahan-kimia`): Piktogram GHS, kata sinyal, frasa H/P → label cetak. _Untuk: Safety officer / Ahli K3._
+- [x] **Inspeksi Scaffolding Tag** (`#/inspeksi-scaffolding-tag`): Tag hijau/kuning/merah siap cetak dengan tanggal. _Untuk: Safety officer / Ahli K3._
+- [x] **Kalkulator Ventilasi Ruang Terbatas** (`#/kalkulator-ventilasi-ruang-terbatas`): Volume ruang → laju udara dan waktu purging. _Untuk: Safety officer / Ahli K3._
+- [x] **Rekap Medical Check Up** (`#/rekap-medical-check-up`): Data MCU karyawan → rekap per kategori. _Untuk: Safety officer / Ahli K3._
+- [x] **Program Kerja K3 Tahunan** (`#/program-kerja-k3-tahunan`): Kegiatan K3 per bulan → kalender & persentase realisasi. _Untuk: Safety officer / Ahli K3._
 - [ ] **Penilaian SMK3 Mandiri** (`#/penilaian-smk3-mandiri`): Checklist kriteria PP 50/2012 → skor capaian. _Untuk: Safety officer / Ahli K3._
-- [ ] **Peta Kendali (Control Chart)** (`#/peta-kendali-control-chart`): X̄-R, p-chart dari data ukur. _Untuk: Operator produksi & QC._
-- [ ] **Kalkulator Cp & Cpk** (`#/kalkulator-cp-dan-cpk`): Data ukur & batas spesifikasi → kapabilitas proses. _Untuk: Operator produksi & QC._
-- [ ] **Kalkulator OEE** (`#/kalkulator-oee`): Availability × performance × quality. _Untuk: Operator produksi & QC._
+- [x] **Peta Kendali (Control Chart)** (`#/peta-kendali-control-chart`): X̄-R, p-chart dari data ukur. _Untuk: Operator produksi & QC._
+- [x] **Kalkulator Cp & Cpk** (`#/kalkulator-cp-dan-cpk`): Data ukur & batas spesifikasi → kapabilitas proses. _Untuk: Operator produksi & QC._
+- [x] **Kalkulator OEE** (`#/kalkulator-oee`): Availability × performance × quality. _Untuk: Operator produksi & QC._
 
 ## Profesi 025 · Fase 2 · K3 & Industri: Operator produksi & QC, Teknisi maintenance
 

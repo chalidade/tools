@@ -28,6 +28,22 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 - Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Tes Waktu Reaksi & Daya Ingat, Tes Kecepatan Membaca, Tes Gaya Belajar, Latihan Tes Kraepelin / Pauli, Latihan Soal Psikotes, Tes Kepribadian Big Five, Angket Minat Bakat (RIASEC).
 - Perbaikan: setelah menekan "Lihat hasil" di Tes Gaya Belajar dan Angket Minat Bakat, halaman kembali ke atas hasil. Di situs lain, ketiga kuesioner panjang (termasuk Big Five) kembali ke awal tool, bukan ke puncak halaman situs itu.
+## 2026-12-27 — Profesi 024: K3 & QC produksi
+
+Sembilan tool baru dari roadmap "Tool per profesi" (total 496 tool):
+
+- **Label GHS Bahan Kimia** — cari frasa H dan P dari daftar, piktogram dan kata sinyal terpilih otomatis; cetak 1/2/4/8 label per A4.
+- **Lembar Data Bahan (SDS) Ringkas** — isi pokok SDS → ringkasan satu halaman untuk ditempel, lengkap dengan label GHS.
+- **Inspeksi Scaffolding Tag** — tag hijau/kuning/merah dengan daftar periksa dan catatan inspeksi, 2 atau 4 per A4.
+- **Kalkulator Ventilasi Ruang Terbatas** — volume kotak/tangki dan blower → pertukaran udara per jam, waktu purging, blower yang dibutuhkan.
+- **Rekap Medical Check Up** — tempel atau buka data MCU → rekap kesimpulan, per bagian, temuan IMT/tensi/gula/kolesterol, daftar tindak lanjut; data tidak disimpan. Hanya di web.
+- **Program Kerja K3 Tahunan** — kegiatan per bulan, ketuk untuk rencana/terlaksana → realisasi per kegiatan, bulan dan tahun; cetak A4 mendatar atau Excel.
+- **Peta Kendali (Control Chart)** — X̄-R, I-MR dan p-chart dengan batas 3 sigma; titik di luar batas dan 7 berturut di satu sisi ditandai.
+- **Kalkulator Cp & Cpk** — Cp, Cpk, Pp, Ppk, perkiraan ppm di luar spek, histogram dengan kurva normal.
+- **Kalkulator OEE** — ketersediaan × performa × kualitas, dan menit yang hilang di tiap kerugian.
+
+Dilewati: **Penilaian SMK3 Mandiri**, karena butuh 166 kriteria PP 50/2012 Lampiran II yang belum ada di repo.
+
 ## 2026-12-27 — Profesi 023: safety officer / ahli K3
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 487 tool):
