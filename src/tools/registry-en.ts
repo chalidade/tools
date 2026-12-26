@@ -3110,6 +3110,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Flow & length → Size & head',
     keywords: ['water pipe size calculator', 'pipe friction loss', 'pump head calculator'],
   },
+  'kapasitas-toren-dan-pompa': {
+    title: 'Water Tank & Pump Size',
+    description: 'Building type and occupants → daily water demand, roof and ground tank sizes as sold, pump flow, head and power.',
+    formats: 'Occupants → Tank & pump',
+    keywords: ['water tank size', 'pump size calculator', 'water demand per person'],
+  },
+  'kalkulator-septic-tank': {
+    title: 'Septic Tank Calculator',
+    description: 'Occupants, wastewater and desludging interval → liquid and sludge volume, two-chamber inside size, excavation, and soakaway area or pit by soil type.',
+    formats: 'Occupants → Septic tank size',
+    keywords: ['septic tank size', 'soakaway area', 'septic tank calculator'],
+  },
+  'kalkulator-talang-air': {
+    title: 'Gutter & Downpipe Calculator',
+    description: 'Roof area and pitch, rainfall intensity and number of downpipes → runoff, half-round or box gutter size and downpipe size.',
+    formats: 'Roof & rain → Gutter & pipe',
+    keywords: ['gutter size calculator', 'downpipe size', 'roof runoff'],
+  },
+  'kalkulator-wallpaper': {
+    title: 'Wallpaper Calculator',
+    description: 'Wall widths, height, openings, roll size and pattern repeat (straight or half-drop) → drop length, drops per roll, rolls, paste and cost.',
+    formats: 'Walls & repeat → Rolls',
+    keywords: ['wallpaper calculator', 'how many rolls of wallpaper', 'pattern repeat'],
+  },
+  'kalkulator-gorden': {
+    title: 'Curtain Calculator',
+    description: 'Each window, heading (eyelet, pinch pleat, wave), fabric width and sheer → fabric metres, rail length, rings or hooks, sewing and total cost.',
+    formats: 'Windows → Fabric, rail, rings',
+    keywords: ['curtain fabric calculator', 'how much fabric for curtains', 'curtain rail length'],
+  },
+  'kalkulator-karpet-dan-vinyl': {
+    title: 'Carpet & Vinyl Floor Calculator',
+    description: 'Room sizes and material (vinyl/SPC/laminate boxes, carpet tiles, carpet or vinyl roll) → area, boxes or roll metres, skirting, underlay and cost.',
+    formats: 'Floor area → Boxes/roll',
+    keywords: ['flooring calculator', 'spc boxes', 'carpet roll calculator'],
+  },
+  'penawaran-desain-interior': {
+    title: 'Interior Design Quotation',
+    description: 'Furniture and fit-out items by room with specifications → design fee (percent or per m²), discount, VAT, payment stages, amount in words, print/PDF and a WhatsApp summary.',
+    formats: 'Items & fee → Quotation PDF',
+    keywords: ['interior design quotation', 'interior quote template', 'design fee'],
+  },
+  'papan-hari-tanpa-kecelakaan': {
+    title: 'Days Without Accident Board',
+    description: 'Last accident date → days without a lost-time accident that count up by themselves, safe man-hours, record and target, full screen for a factory TV.',
+    formats: 'Full screen for factory TVs',
+    keywords: ['days without accident', 'safety board', 'zero accident counter'],
+  },
+  'dosis-kebisingan': {
+    title: 'Noise Dose Calculator',
+    description: 'Exposures in a shift (dBA and time) → allowed time per level, partial and total dose, 8-hour TWA and hearing protection, per Indonesian limits (85 dBA, 3 dB exchange).',
+    formats: 'dB × time → Dose vs limit',
+    keywords: ['noise dose calculator', 'noise twa', '85 dba 8 hours'],
+  },
+  'heat-stress-isbb-wbgt': {
+    title: 'Heat Stress WBGT',
+    description: 'Natural wet bulb, globe and dry bulb, indoors or outdoors → WBGT and the work–rest pattern for the workload under Indonesian limits (Permenaker 5/2018).',
+    formats: 'Temperatures → WBGT & work–rest',
+    keywords: ['wbgt calculator', 'heat stress index', 'work rest cycle'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
