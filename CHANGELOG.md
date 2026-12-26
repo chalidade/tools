@@ -28,6 +28,21 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 - Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Tes Waktu Reaksi & Daya Ingat, Tes Kecepatan Membaca, Tes Gaya Belajar, Latihan Tes Kraepelin / Pauli, Latihan Soal Psikotes, Tes Kepribadian Big Five, Angket Minat Bakat (RIASEC).
 - Perbaikan: setelah menekan "Lihat hasil" di Tes Gaya Belajar dan Angket Minat Bakat, halaman kembali ke atas hasil. Di situs lain, ketiga kuesioner panjang (termasuk Big Five) kembali ke awal tool, bukan ke puncak halaman situs itu.
+## 2026-12-27 — Profesi 023: safety officer / ahli K3
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 487 tool):
+
+- **Beban Angkat NIOSH** — posisi tangan awal dan akhir, frekuensi, lama kerja, pegangan → enam pengali, batas beban aman (RWL) dan indeks angkat (LI).
+- **Izin Kerja (Permit to Work)** — kerja panas, ketinggian, ruang terbatas, listrik/LOTO, galian, pengangkatan → daftar periksa, uji gas, APD, kolom persetujuan; cetak atau PDF.
+- **Safety Talk / Toolbox Meeting** — topik, pokok bahasan, peserta tanda tangan langsung di layar, foto → satu catatan PDF.
+- **Pengingat Masa Berlaku** — APAR, SIO, SILO/SIA, kalibrasi, P3K, sertifikat → status kedaluwarsa, tombol sudah diperbarui, cetak, CSV, kalender .ics.
+- **Laporan Kecelakaan / Nearmiss** — kronologi, foto, 5 Why, akar masalah, tindakan perbaikan dengan PIC → laporan PDF.
+- **Investigasi Insiden Fishbone** — diagram tulang ikan 6M yang langsung tergambar, 5 Why untuk penyebab terpilih; PNG, SVG atau cetak.
+- **Matriks APD per Pekerjaan** — pekerjaan × APD dengan contoh umum → matriks A4 atau poster "Wajib memakai APD".
+- **Kalkulator Pencahayaan Tempat Kerja** — standar lux Permenaker 5/2018, titik ukur SNI 7062:2019, hasil lux meter → rata-rata, minimum, keseragaman.
+- **Jalur Evakuasi** — denah ruang, pintu darurat, titik kumpul, APAR, P3K, alarm dan jalur berpanah → poster A4 atau PNG.
+- **Simulasi Drill Timer** — alarm mulai, catat tiba dan jumlah hadir per regu → waktu terhadap target, yang belum terhitung, laporan dan CSV.
+
 ## 2026-12-26 — Profesi 022: tukang ledeng, desainer interior & ahli K3
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 477 tool):
