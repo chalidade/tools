@@ -2051,18 +2051,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Kalkulator Belt & Pulley** (`#/kalkulator-belt-dan-pulley`): Diameter pulley → rasio, RPM, panjang belt. _Untuk: Teknisi maintenance._
 - [x] **Kalkulator Bearing** (`#/kalkulator-bearing`): Kode bearing → ukuran, umur L10. _Untuk: Teknisi maintenance._
 
-## Profesi 026 · Fase 2 · K3 & Industri: Teknisi maintenance, Operator alat berat & tambang, Petugas gudang & logistik
+## Profesi 026 · 2026-12-28 · Fase 2 · K3 & Industri: Teknisi maintenance, Operator alat berat & tambang, Petugas gudang & logistik
 
-- [ ] **Kalkulator Pelumas** (`#/kalkulator-pelumas`): Kapasitas & interval → jadwal ganti oli/grease. _Untuk: Teknisi maintenance._
-- [ ] **Kalkulator Pompa & Head** (`#/kalkulator-pompa-dan-head`): Debit & head → daya pompa. _Untuk: Teknisi maintenance._
-- [ ] **Kalkulator Produktivitas Excavator** (`#/kalkulator-produktivitas-excavator`): Kapasitas bucket, cycle time → m³/jam. _Untuk: Operator alat berat & tambang._
-- [ ] **Kalkulator Kebutuhan Dump Truck** (`#/kalkulator-kebutuhan-dump-truck`): Produksi excavator & jarak → jumlah truk. _Untuk: Operator alat berat & tambang._
-- [ ] **Konsumsi BBM Alat Berat** (`#/konsumsi-bbm-alat-berat`): HM & konsumsi/jam → solar per hari/bulan. _Untuk: Operator alat berat & tambang._
-- [ ] **Logbook Hour Meter** (`#/logbook-hour-meter`): Catat HM harian, jadwal servis per jam operasi. _Untuk: Operator alat berat & tambang._
-- [ ] **Kalkulator Stripping Ratio** (`#/kalkulator-stripping-ratio`): Volume OB : tonase batubara. _Untuk: Operator alat berat & tambang._
-- [ ] **Checklist P2H Unit** (`#/checklist-p2h-unit`): Pemeriksaan harian unit sebelum operasi → PDF. _Untuk: Operator alat berat & tambang._
-- [ ] **Kalkulator Palet** (`#/kalkulator-palet`): Ukuran kardus → susunan per palet dan per layer. _Untuk: Petugas gudang & logistik._
-- [ ] **Stock Opname** (`#/stock-opname`): Scan barcode, hitung fisik vs sistem, selisih. _Untuk: Petugas gudang & logistik._
+- [x] **Kalkulator Pelumas** (`#/kalkulator-pelumas`): Kapasitas & interval → jadwal ganti oli/grease. _Untuk: Teknisi maintenance._
+- [x] **Kalkulator Pompa & Head** (`#/kalkulator-pompa-dan-head`): Debit & head → daya pompa. _Untuk: Teknisi maintenance._
+- [x] **Kalkulator Produktivitas Excavator** (`#/kalkulator-produktivitas-excavator`): Kapasitas bucket, cycle time → m³/jam. _Untuk: Operator alat berat & tambang._
+- [x] **Kalkulator Kebutuhan Dump Truck** (`#/kalkulator-kebutuhan-dump-truck`): Produksi excavator & jarak → jumlah truk. _Untuk: Operator alat berat & tambang._
+- [x] **Konsumsi BBM Alat Berat** (`#/konsumsi-bbm-alat-berat`): HM & konsumsi/jam → solar per hari/bulan. _Untuk: Operator alat berat & tambang._
+- [x] **Logbook Hour Meter** (`#/logbook-hour-meter`): Catat HM harian, jadwal servis per jam operasi. _Untuk: Operator alat berat & tambang._
+- [x] **Kalkulator Stripping Ratio** (`#/kalkulator-stripping-ratio`): Volume OB : tonase batubara. _Untuk: Operator alat berat & tambang._
+- [x] **Checklist P2H Unit** (`#/checklist-p2h-unit`): Pemeriksaan harian unit sebelum operasi → PDF. _Untuk: Operator alat berat & tambang._
+- [x] **Kalkulator Palet** (`#/kalkulator-palet`): Ukuran kardus → susunan per palet dan per layer. _Untuk: Petugas gudang & logistik._
+- [x] **Stock Opname** (`#/stock-opname`): Scan barcode, hitung fisik vs sistem, selisih. _Untuk: Petugas gudang & logistik._
 
 ## Profesi 027 · Fase 2 · K3 & Industri / Pendidikan: Petugas gudang & logistik, Guru TK & PAUD
 

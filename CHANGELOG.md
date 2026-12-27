@@ -28,6 +28,21 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 - Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Tes Waktu Reaksi & Daya Ingat, Tes Kecepatan Membaca, Tes Gaya Belajar, Latihan Tes Kraepelin / Pauli, Latihan Soal Psikotes, Tes Kepribadian Big Five, Angket Minat Bakat (RIASEC).
 - Perbaikan: setelah menekan "Lihat hasil" di Tes Gaya Belajar dan Angket Minat Bakat, halaman kembali ke atas hasil. Di situs lain, ketiga kuesioner panjang (termasuk Big Five) kembali ke awal tool, bukan ke puncak halaman situs itu.
+## 2026-12-28 — Profesi 026: maintenance, alat berat & gudang
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 516 tool):
+
+- **Kalkulator Pelumas** — titik pelumasan dengan interval jam dan HM terakhir → yang lewat jadwal, sisa jam, perkiraan tanggal, pelumas yang disiapkan; takaran grease bearing.
+- **Kalkulator Pompa & Head** — debit, tinggi hisap/buang, pipa (Hazen–Williams) → head total, kecepatan aliran, daya hidrolik dan poros, ukuran motor.
+- **Kalkulator Produktivitas Excavator** — bucket, faktor isi, waktu siklus, efisiensi, faktor pengembangan → LCM/BCM per jam, hari, bulan dan jam alat untuk target.
+- **Kalkulator Kebutuhan Dump Truck** — siklus excavator dan truk → bucket per truk, jumlah truk, match factor, produksi armada.
+- **Konsumsi BBM Alat Berat** — jam kerja dan L/jam per unit (atau perkiraan dari HP) → solar dan biaya per hari/bulan, cek pemakaian nyata.
+- **Logbook Hour Meter** — HM harian → jam per hari, rata-rata, servis berkala berikutnya dengan perkiraan tanggal; Excel.
+- **Kalkulator Stripping Ratio** — OB (BCM) : batubara (ton) → SR, biaya dan margin per ton, SR impas.
+- **Checklist P2H Unit** — LV, dump truck, excavator, dozer: OK/rusak/N/A, butir kritis menentukan layak operasi, tanda tangan, cetak A4.
+- **Kalkulator Palet** — ukuran palet dan kardus → pola susun terbaik (satu arah atau campuran), lapis, kardus per palet, tampak atas.
+- **Stock Opname** — stok sistem dari Excel/CSV, hitung dengan scanner barcode, kamera HP atau ketik → selisih dan nilainya, kode di luar sistem, berita acara dan Excel.
+
 ## 2026-12-27 — Profesi 025: operator produksi, QC & teknisi maintenance
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 506 tool):
