@@ -2012,18 +2012,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Dosis Kebisingan** (`#/dosis-kebisingan`): Paparan dB × durasi → dosis vs NAB 85 dBA (Permenaker 5/2018). _Untuk: Safety officer / Ahli K3._
 - [x] **Heat Stress ISBB/WBGT** (`#/heat-stress-isbb-wbgt`): Suhu basah, kering, radiasi → ISBB dan rasio kerja-istirahat. _Untuk: Safety officer / Ahli K3._
 
-## Profesi 023 · Fase 2 · K3 & Industri: Safety officer / Ahli K3
+## Profesi 023 · 2026-12-27 · Fase 2 · K3 & Industri: Safety officer / Ahli K3
 
-- [ ] **Beban Angkat NIOSH** (`#/beban-angkat-niosh`): Rumus NIOSH → batas beban angkat yang aman. _Untuk: Safety officer / Ahli K3._
-- [ ] **Izin Kerja (Permit to Work)** (`#/izin-kerja-permit-to-work`): Kerja panas, ketinggian, ruang terbatas → formulir PDF. _Untuk: Safety officer / Ahli K3._
-- [ ] **Safety Talk / Toolbox Meeting** (`#/safety-talk-toolbox-meeting`): Topik, hadir, foto, tanda tangan → satu PDF. _Untuk: Safety officer / Ahli K3._
-- [ ] **Pengingat Masa Berlaku** (`#/pengingat-masa-berlaku`): APAR, sertifikat, SIO/SILO alat, dengan status kedaluwarsa. _Untuk: Safety officer / Ahli K3._
-- [ ] **Laporan Kecelakaan / Nearmiss** (`#/laporan-kecelakaan-nearmiss`): Kronologi, foto, 5 Why, tindakan perbaikan → PDF. _Untuk: Safety officer / Ahli K3._
-- [ ] **Investigasi Insiden Fishbone** (`#/investigasi-insiden-fishbone`): Diagram tulang ikan dan 5 Why interaktif. _Untuk: Safety officer / Ahli K3._
-- [ ] **Matriks APD per Pekerjaan** (`#/matriks-apd-per-pekerjaan`): Pekerjaan → APD wajib, cetak poster. _Untuk: Safety officer / Ahli K3._
-- [ ] **Kalkulator Pencahayaan Tempat Kerja** (`#/kalkulator-pencahayaan-tempat-kerja`): Jenis pekerjaan → standar lux vs hasil ukur. _Untuk: Safety officer / Ahli K3._
-- [ ] **Jalur Evakuasi** (`#/jalur-evakuasi`): Denah sederhana + titik kumpul + jalur, cetak poster. _Untuk: Safety officer / Ahli K3._
-- [ ] **Simulasi Drill Timer** (`#/simulasi-drill-timer`): Timer evakuasi dengan catatan waktu per regu. _Untuk: Safety officer / Ahli K3._
+- [x] **Beban Angkat NIOSH** (`#/beban-angkat-niosh`): Rumus NIOSH → batas beban angkat yang aman. _Untuk: Safety officer / Ahli K3._
+- [x] **Izin Kerja (Permit to Work)** (`#/izin-kerja-permit-to-work`): Kerja panas, ketinggian, ruang terbatas → formulir PDF. _Untuk: Safety officer / Ahli K3._
+- [x] **Safety Talk / Toolbox Meeting** (`#/safety-talk-toolbox-meeting`): Topik, hadir, foto, tanda tangan → satu PDF. _Untuk: Safety officer / Ahli K3._
+- [x] **Pengingat Masa Berlaku** (`#/pengingat-masa-berlaku`): APAR, sertifikat, SIO/SILO alat, dengan status kedaluwarsa. _Untuk: Safety officer / Ahli K3._
+- [x] **Laporan Kecelakaan / Nearmiss** (`#/laporan-kecelakaan-nearmiss`): Kronologi, foto, 5 Why, tindakan perbaikan → PDF. _Untuk: Safety officer / Ahli K3._
+- [x] **Investigasi Insiden Fishbone** (`#/investigasi-insiden-fishbone`): Diagram tulang ikan dan 5 Why interaktif. _Untuk: Safety officer / Ahli K3._
+- [x] **Matriks APD per Pekerjaan** (`#/matriks-apd-per-pekerjaan`): Pekerjaan → APD wajib, cetak poster. _Untuk: Safety officer / Ahli K3._
+- [x] **Kalkulator Pencahayaan Tempat Kerja** (`#/kalkulator-pencahayaan-tempat-kerja`): Jenis pekerjaan → standar lux vs hasil ukur. _Untuk: Safety officer / Ahli K3._
+- [x] **Jalur Evakuasi** (`#/jalur-evakuasi`): Denah sederhana + titik kumpul + jalur, cetak poster. _Untuk: Safety officer / Ahli K3._
+- [x] **Simulasi Drill Timer** (`#/simulasi-drill-timer`): Timer evakuasi dengan catatan waktu per regu. _Untuk: Safety officer / Ahli K3._
 
 ## Profesi 024 · Fase 2 · K3 & Industri: Safety officer / Ahli K3, Operator produksi & QC
 

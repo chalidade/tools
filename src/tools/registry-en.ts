@@ -3170,6 +3170,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Temperatures → WBGT & work–rest',
     keywords: ['wbgt calculator', 'heat stress index', 'work rest cycle'],
   },
+  'beban-angkat-niosh': {
+    title: 'NIOSH Lifting Calculator',
+    description: 'Load, hand positions at origin and destination (reach, height, twist), frequency, duration and grip → the six multipliers, recommended weight limit (RWL) and lifting index (LI).',
+    formats: 'NIOSH → Safe lifting limit',
+    keywords: ['niosh lifting equation', 'recommended weight limit', 'lifting index'],
+  },
+  'izin-kerja-permit-to-work': {
+    title: 'Permit to Work',
+    description: 'Hot work, height, confined space, electrical/LOTO, excavation or lifting → checklist, gas test, required PPE, workers and approval blocks on a printable A4 form or PDF.',
+    formats: 'Work type → Permit form PDF',
+    keywords: ['permit to work form', 'hot work permit', 'confined space permit'],
+  },
+  'safety-talk-toolbox-meeting': {
+    title: 'Safety Talk / Toolbox Meeting',
+    description: 'Topic, time, speaker, key points, attendees signing on the screen and photos → one A4 record to print or save as PDF.',
+    formats: 'Topic, attendance, photos → PDF',
+    keywords: ['toolbox talk form', 'safety meeting attendance', 'safety briefing record'],
+  },
+  'pengingat-masa-berlaku': {
+    title: 'Expiry Reminder',
+    description: 'Extinguishers, operator licences, equipment certificates, calibrations, first-aid kits, permits and training → expiry status, due soon, a renewed button, print, CSV and calendar (.ics).',
+    formats: 'Equipment & licences → Expiry status',
+    keywords: ['fire extinguisher expiry', 'certificate expiry tracker', 'calibration due dates'],
+  },
+  'laporan-kecelakaan-nearmiss': {
+    title: 'Accident / Near-Miss Report',
+    description: 'Incident type, time, place, person, injury, chronology, photos, 5 Why, root cause and corrective actions with owners → an A4 report to print or save as PDF.',
+    formats: 'Chronology, photos, 5 Why → PDF',
+    keywords: ['incident report form', 'near miss report', 'accident report template'],
+  },
+  'investigasi-insiden-fishbone': {
+    title: 'Fishbone Incident Investigation',
+    description: 'Problem and causes in 6M categories → a fishbone diagram drawn as you type, 5 Why for a chosen cause, root cause and actions; PNG/SVG or print.',
+    formats: 'Fishbone & 5 Why',
+    keywords: ['fishbone diagram maker', 'ishikawa diagram', 'root cause analysis'],
+  },
+  'matriks-apd-per-pekerjaan': {
+    title: 'PPE Matrix by Job',
+    description: 'Jobs and the protective equipment each needs (with common presets) → an A4 matrix for the notice board or a "PPE required" poster per job.',
+    formats: 'Job → Required PPE & poster',
+    keywords: ['ppe matrix', 'ppe poster', 'personal protective equipment by task'],
+  },
+  'kalkulator-pencahayaan-tempat-kerja': {
+    title: 'Workplace Lighting Check',
+    description: 'Kind of work → minimum lux under Indonesian rules (Permenaker 5/2018), measuring points for the room (SNI 7062:2019), and lux meter readings → average, minimum, uniformity and low points.',
+    formats: 'Work type → Standard vs measured',
+    keywords: ['workplace lighting standard', 'lux measurement', 'illuminance check'],
+  },
+  'jalur-evakuasi': {
+    title: 'Evacuation Route Map',
+    description: 'A simple room plan, exits, assembly point, extinguishers, first aid, alarm, you-are-here and arrowed routes drawn by tapping → an A4 poster with a legend or a PNG.',
+    formats: 'Plan & route → Evacuation poster',
+    keywords: ['evacuation map maker', 'fire escape plan', 'assembly point map'],
+  },
+  'simulasi-drill-timer': {
+    title: 'Evacuation Drill Timer',
+    description: 'Teams and headcounts, a start that sounds the alarm, arrival and people present per team → each team against the target, the unaccounted, a printed report and CSV.',
+    formats: 'Evacuation timer per team',
+    keywords: ['fire drill timer', 'evacuation drill', 'headcount'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
