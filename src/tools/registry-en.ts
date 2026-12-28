@@ -3284,6 +3284,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Availability × performance × quality',
     keywords: ['oee calculator', 'overall equipment effectiveness', 'tpm'],
   },
+  'takt-time-dan-cycle-time': {
+    title: 'Takt Time & Cycle Time',
+    description: 'Working time, shifts and daily demand → takt time; cycle time per step → bottleneck, minimum operators, line balance efficiency and daily capacity.',
+    formats: 'Demand → Takt & operators',
+    keywords: ['takt time calculator', 'line balancing', 'cycle time'],
+  },
+  'kalkulator-sampling-aql': {
+    title: 'AQL Sampling Calculator',
+    description: 'Lot size, inspection level and AQL for critical, major and minor defects → code letter, sample size, accept and reject numbers, then the verdict from the defects found.',
+    formats: 'Lot & AQL → Sample, Ac/Re',
+    keywords: ['aql calculator', 'iso 2859-1', 'ansi z1.4 sampling'],
+  },
+  'laporan-produksi-shift': {
+    title: 'Shift Production Report',
+    description: 'Target, actual and rejects per product, downtime with reasons, and notes → achievement, reject rate, total downtime; print A4, Excel or WhatsApp text.',
+    formats: 'Target vs actual → Daily report',
+    keywords: ['production report template', 'shift report', 'daily production report'],
+  },
+  'papan-andon-target-produksi': {
+    title: 'Andon / Production Target Board',
+    description: 'Shift times, break and target → plan up to now, the actual count with a big +1 button, the gap, an hourly table and a status light, full screen for the line TV.',
+    formats: 'TV board, target vs actual',
+    keywords: ['andon board', 'production board', 'hourly target tracker'],
+  },
+  'kartu-kanban': {
+    title: 'Kanban Cards',
+    description: 'Part number and name, quantity per container, from, to, rack location and number of cards → numbered kanban cards (1/N) with a QR code, 4 or 8 per A4.',
+    formats: 'Part data → Printable kanban cards',
+    keywords: ['kanban card maker', 'kanban card template', 'pull system'],
+  },
+  'checklist-5s-5r': {
+    title: '5S Audit Checklist',
+    description: 'Five items per pillar (Sort, Set in order, Shine, Standardize, Sustain) scored 0–4 with notes and photos → pillar and total scores, a radar chart, findings and an A4 report.',
+    formats: '5S audit → Scores, radar, report',
+    keywords: ['5s audit checklist', '5s scoring', 'workplace organisation'],
+  },
+  'kalkulator-mtbf-dan-mttr': {
+    title: 'MTBF & MTTR Calculator',
+    description: 'Period, running hours and a breakdown log (date, repair time, cause) → MTBF, MTTR, availability, failure rate, reliability R(t) and the costliest causes.',
+    formats: 'Breakdown log → Machine reliability',
+    keywords: ['mtbf calculator', 'mttr', 'machine reliability'],
+  },
+  'work-order-perbaikan': {
+    title: 'Maintenance Work Order',
+    description: 'A breakdown report → a numbered work order with technician, stop, start and finish times, work done, spare parts and cost, technician and requester signatures; print A4 or PDF.',
+    formats: 'Breakdown → WO, parts, signatures',
+    keywords: ['maintenance work order form', 'repair work order', 'cmms work order'],
+  },
+  'kalkulator-belt-dan-pulley': {
+    title: 'Belt & Pulley Calculator',
+    description: 'Driver and driven pulley diameters, RPM and centre distance → ratio, output RPM, belt speed, belt length, wrap angle, or the pulley needed for a target RPM.',
+    formats: 'Pulley sizes → RPM & belt length',
+    keywords: ['pulley calculator', 'belt length calculator', 'pulley rpm'],
+  },
+  'kalkulator-bearing': {
+    title: 'Bearing Calculator',
+    description: 'A bearing code (e.g. 6205-2RS C3) → bore, outer diameter, width and what the suffix means; bearings for a shaft size; L10 life from load and RPM.',
+    formats: 'Bearing code → Size & L10 life',
+    keywords: ['bearing size chart', 'bearing code meaning', 'bearing life l10'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.

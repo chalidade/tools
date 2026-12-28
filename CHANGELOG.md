@@ -28,6 +28,21 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 - Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Tes Waktu Reaksi & Daya Ingat, Tes Kecepatan Membaca, Tes Gaya Belajar, Latihan Tes Kraepelin / Pauli, Latihan Soal Psikotes, Tes Kepribadian Big Five, Angket Minat Bakat (RIASEC).
 - Perbaikan: setelah menekan "Lihat hasil" di Tes Gaya Belajar dan Angket Minat Bakat, halaman kembali ke atas hasil. Di situs lain, ketiga kuesioner panjang (termasuk Big Five) kembali ke awal tool, bukan ke puncak halaman situs itu.
+## 2026-12-27 — Profesi 025: operator produksi, QC & teknisi maintenance
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 506 tool):
+
+- **Takt Time & Cycle Time** — waktu kerja dan permintaan → takt time; waktu siklus per proses → bottleneck, operator minimum, efisiensi lini, kapasitas harian.
+- **Kalkulator Sampling AQL** — ukuran lot, level inspeksi, AQL kritis/mayor/minor → huruf kode, jumlah sampel, Ac/Re (tabel ISO 2859-1 inspeksi normal) dan hasil diterima/ditolak.
+- **Laporan Produksi Shift** — target, aktual, reject per produk dan downtime → capaian dan persen reject; cetak A4, Excel atau teks WhatsApp.
+- **Papan Andon / Target Produksi** — layar penuh untuk TV line: target, rencana saat ini, aktual dengan tombol +1 besar (atau spasi), selisih, tabel per jam, lampu status.
+- **Kartu Kanban** — data part → kartu pengambilan/produksi bernomor 1/N dengan QR, 4 atau 8 per A4.
+- **Checklist 5S / 5R** — 25 butir skor 0–4, catatan dan foto per R → skor, grafik radar, temuan, laporan A4.
+- **Kalkulator MTBF & MTTR** — catatan kerusakan → MTBF, MTTR, ketersediaan, laju kerusakan, keandalan R(t), penyebab terbesar.
+- **Work Order Perbaikan** — WO bernomor: waktu berhenti/mulai/selesai, tindakan, sparepart dan biaya, tanda tangan teknisi dan peminta; cetak atau PDF.
+- **Kalkulator Belt & Pulley** — rasio, RPM, kecepatan belt, panjang belt atau jarak sumbu, sudut lilit, pulley untuk RPM target.
+- **Kalkulator Bearing** — kode seperti 6205-2RS C3 → ukuran (seri 60/62/63/68/69, ISO 15) dan arti akhiran, bearing untuk ukuran as, umur L10.
+
 ## 2026-12-27 — Profesi 024: K3 & QC produksi
 
 Sembilan tool baru dari roadmap "Tool per profesi" (total 496 tool):
