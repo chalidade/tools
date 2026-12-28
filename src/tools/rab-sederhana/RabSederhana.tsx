@@ -1,6 +1,6 @@
 import { FileSpreadsheet, Plus, Printer, RotateCcw, Trash2 } from 'lucide-react'
 import { Field, Note, inputCls, num, rp } from '@/components/tool/Form'
-import { useT } from '@/lib/i18n'
+import { tr, useT } from '@/lib/i18n'
 import { exportXlsx, itemTotal, printDoc, roman, sectionTotal, totals, type LineItem, type Section } from '@/lib/line-items'
 import { rowId, useSaved } from '@/lib/use-saved'
 import { todayIso } from '@/lib/ledger'
@@ -19,7 +19,7 @@ interface Rab {
 const blankItem = (): LineItem => ({ id: rowId(), name: '', unit: 'm²', qty: '', price: '' })
 const blank = (): Rab => ({ project: '', place: '', owner: '', date: todayIso(), overhead: '10', vat: '0', sections: example() })
 
-const UNITS = ['m²', 'm³', "m'", 'm', 'bh', 'unit', 'titik', 'ls', 'kg', 'zak', 'hari', 'OH']
+const units = () => ['m²', 'm³', "m'", 'm', tr('bh', 'pcs'), 'unit', tr('titik', 'point'), 'ls', 'kg', tr('zak', 'bag'), tr('hari', 'day'), tr('OH', 'man-day')]
 
 export default function RabSederhana() {
   const t = useT()
@@ -32,9 +32,9 @@ export default function RabSederhana() {
     setSection(sid, (s) => ({ ...s, items: s.items.map((it) => (it.id === iid ? { ...it, ...patch } : it)) }))
 
   const info = () => ({
-    title: d.project ? `RAB ${d.project}` : t('Rencana Anggaran Biaya', 'Bill of Quantities'),
+    title: d.project ? `${t('RAB', 'Bill of Quantities:')} ${d.project}` : t('Rencana Anggaran Biaya', 'Bill of Quantities'),
     lines: [d.place && `${t('Lokasi', 'Location')}: ${d.place}`, d.owner && `${t('Pemilik', 'Owner')}: ${d.owner}`, d.date && `${t('Tanggal', 'Date')}: ${d.date}`].filter(Boolean) as string[],
-    fileBase: `rab-${(d.project || 'proyek').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`,
+    fileBase: `${t('rab', 'boq')}-${(d.project || t('proyek', 'project')).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`,
   })
 
   return (
@@ -87,7 +87,7 @@ export default function RabSederhana() {
         </section>
       ))}
       <datalist id="rab-units">
-        {UNITS.map((u) => (
+        {units().map((u) => (
           <option key={u} value={u} />
         ))}
       </datalist>

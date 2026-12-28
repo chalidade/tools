@@ -1,6 +1,6 @@
 import { Plus, Trash2 } from 'lucide-react'
 import { Field, Note, Stat, Stats, fmt, inputCls, num, rp } from '@/components/tool/Form'
-import { useT } from '@/lib/i18n'
+import { tr, useT } from '@/lib/i18n'
 import { rowId, useSaved } from '@/lib/use-saved'
 import { DIAMETERS, STOCK_LENGTH, cutPlan, kgPerM, type CutRow } from './rebar'
 
@@ -13,7 +13,7 @@ interface State {
 const blank = (): State => ({
   rows: [
     { id: rowId(), d: 10, len: '4', count: '16' },
-    { id: rowId(), d: 8, len: '0,9', count: '60' },
+    { id: rowId(), d: 8, len: tr('0,9', '0.9'), count: '60' },
   ],
   price: '15000',
   kerf: '0',
@@ -64,7 +64,7 @@ export default function BesiBeton() {
           <Plus className="size-4" /> {t('Baris', 'Row')}
         </button>
         <div className="grid max-w-md grid-cols-2 gap-3 pt-2">
-          <Field label={t('Harga per kg (Rp)', 'Price per kg')} value={s.price} onChange={(v) => setS({ ...s, price: v })} />
+          <Field label={t('Harga per kg (Rp)', 'Price per kg (Rp)')} value={s.price} onChange={(v) => setS({ ...s, price: v })} />
           <Field label={t('Tebal potong (mm)', 'Saw cut (mm)')} value={s.kerf} onChange={(v) => setS({ ...s, kerf: v })} hint={t('0 bila dipotong bar cutter', '0 for a bar cutter')} />
         </div>
       </section>

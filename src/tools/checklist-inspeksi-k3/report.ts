@@ -1,4 +1,5 @@
 import { tr } from '@/lib/i18n'
+import { PACKAGED } from '@/lib/packaged'
 
 export type Answer = 'ok' | 'no' | 'na' | ''
 
@@ -33,6 +34,7 @@ export async function photoData(file: File): Promise<string> {
   return c.toDataURL('image/jpeg', 0.72)
 }
 
+/** The report as an A4 PDF, with photos and signature. */
 export async function reportPdf(r: Report): Promise<Blob> {
   const { jsPDF } = await import('jspdf')
   const pdf = new jsPDF({ unit: 'mm', format: 'a4' })
@@ -87,6 +89,6 @@ export async function reportPdf(r: Report): Promise<Blob> {
   pdf.setFontSize(9).text(tr('Pemeriksa,', 'Inspector,'), M + W - 60, y)
   if (r.signature) pdf.addImage(r.signature, 'PNG', M + W - 60, y + 2, 50, 20)
   pdf.text(r.inspector || '(.....................)', M + W - 60, y + 28)
-  pdf.setFontSize(7).setTextColor(150).text('lab.covatom.com', M, 297 - 8)
+  if (!PACKAGED) pdf.setFontSize(7).setTextColor(150).text('lab.covatom.com', M, 297 - 8)
   return pdf.output('blob')
 }

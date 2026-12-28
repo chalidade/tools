@@ -1,0 +1,51 @@
+{
+ "rab-sederhana": {
+  "title": "Simple Bill of Quantities",
+  "intro": "A construction cost estimate for any website: one `<script>` tag, one element. Work items in groups, quantity times unit price, overhead and VAT, then an Excel file or a printed page.",
+  "code": "import { itemTotal, sectionTotal, totals, roman } from '@chalidade/rab-sederhana'\n\nconst masonry = {\n  id: 'a',\n  name: 'Masonry',\n  items: [\n    { id: '1', name: 'Half-brick wall', unit: 'm²', qty: '85', price: '165000' },\n    { id: '2', name: 'Plaster', unit: 'm²', qty: '170,5', price: '75.000' },\n  ],\n}\nitemTotal(masonry.items[1]) // 12787500\nsectionTotal(masonry)       // 26812500\ntotals([masonry], { overhead: 10, vat: 11 })\n// { subtotal: 26812500, overhead: 2681250, vat: 3244312.5, total: 32738062.5, rounded: 32739000 }\nroman(4)                    // 'IV'",
+  "notes": "\n`qty` and `price` are strings as typed: `1,5`, `1.5` and `75.000` are all understood, and an empty or invalid one counts as 0. `overhead` and `vat` are percentages; `rounded` goes up to the next thousand. The element shows amounts in rupiah and keeps the estimate in the visitor's `localStorage`. The starting prices are only an illustration.\n"
+ },
+ "kalkulator-besi-beton": {
+  "title": "Rebar Calculator",
+  "intro": "A rebar calculator for any website: one `<script>` tag, one element. From a cut list it works out how many 12 m bars to buy, the cutting pattern of every bar, the weight and the cost.",
+  "code": "import { DIAMETERS, STOCK_LENGTH, kgPerM, cutPlan } from '@chalidade/kalkulator-besi-beton'\n\nDIAMETERS                 // [6, 8, 10, 12, 13, 16, 19, 22, 25, 29, 32]\nkgPerM(10)                // 0.6165…\nkgPerM(10) * STOCK_LENGTH // 7.398…: one 12 m bar of 10 mm\n\n// Pieces in metres\ncutPlan([4, 4, 4, 4, 0.9, 0.9, 13])\n// {\n//   bars: [{ pieces: [4, 4, 4], waste: 0 }, { pieces: [4, 0.9, 0.9], waste: 6.2 }], // waste rounded here\n//   tooLong: 1, // longer than a bar: left out\n// }\ncutPlan([4, 4, 4], 12, 0.003).bars.length // 2: a 3 mm saw cut per piece",
+  "notes": "\nBars are filled longest piece first, which is close to the best plan but not always the best. Weights are nominal (steel at 7,850 kg/m³); lap splices are not included. The element shows costs in rupiah and keeps the list in the visitor's `localStorage`.\n"
+ },
+ "kalkulator-cor-beton": {
+  "title": "Concrete Calculator",
+  "intro": "A concrete calculator for any website: one `<script>` tag, one element. Columns, beams, slabs, pad footings and bored piles become a volume, then bags of cement, sand, gravel and water for grades K-100 to K-300.",
+  "code": "import { MIXES, volume, materials } from '@chalidade/kalkulator-cor-beton'\n\nvolume('plat', 3, 2, 12)   // 0.72 m³: a 3 × 2 m slab, 12 cm thick\nvolume('kolom', 15, 15, 3.5) * 12 // 0.945 m³: twelve 15 × 15 cm columns, 3.5 m tall\n\nconst mix = MIXES.find((m) => m.grade === 'K-225')\n// { grade: 'K-225', fc: 19.3, cement: 371, sand: 698, gravel: 1047, water: 215 } per m³\nmaterials(0.945, mix, 50, 5) // 50 kg bags, 5% waste\n// { volume: 0.99225, cementKg: 368.12, bags: 8, sandM3: 0.4947, gravelM3: 0.7695, waterL: 213.33 } (rounded)",
+  "notes": "\nShapes: `kolom` (column) and `balok` (beam) take a section in cm and a length in m; `plat` (slab) and `footplat` (pad footing) take metres and a thickness in cm; `silinder` (bored pile) takes a diameter in cm and a depth in m as the third number. Mixes come from the Indonesian standard SNI 7394:2008. A shopping estimate, not a structural design. The element keeps its inputs in the visitor's `localStorage`.\n"
+ },
+ "absen-dan-upah-tukang": {
+  "title": "Crew Attendance & Pay",
+  "intro": "Attendance and pay for a building crew on any website: one `<script>` tag, one element. Tap full or half days, add overtime and cash advances, and get a pay sheet to save as Excel or print.",
+  "code": "import { pay, addDays, mondayOf } from '@chalidade/absen-dan-upah-tukang'\n\npay({\n  marks: [1, 1, 0.5, 1, 0, 1],  // 1 full day, 0.5 half day, 0 absent\n  overtime: [0, 2, 0, 0, 0, 1.5], // hours\n  dayRate: 150000,\n  overtimeRate: 20000,\n  advance: 100000,\n})\n// { days: 4.5, overtimeHours: 3.5, gross: 745000, net: 645000 }\n\nmondayOf(new Date(2026, 11, 27)) // '2026-12-21'\naddDays('2026-12-28', 7)         // '2027-01-04'",
+  "notes": "\nThe element shows pay in rupiah and keeps the crew and their attendance in the visitor's `localStorage`. \"New week\" clears attendance, so save the Excel file first. Overtime is a flat rate per hour, not a statutory formula.\n"
+ },
+ "skala-gambar": {
+  "title": "Drawing Scale Calculator",
+  "intro": "A drawing scale calculator for any website: one `<script>` tag, one element. Real size to paper size and back, the scale from two lengths, and the largest standard scale that fits A4 to A0.",
+  "code": "import { PAPERS, UNITS, toPaper, toReal, nearestScale, fitScale } from '@chalidade/skala-gambar'\n\n// Lengths are in millimetres\ntoPaper(4500, 100)             // 45: a 4.5 m wall at 1:100\ntoReal(30, 25000) / UNITS.m    // 750: 3 cm on a 1:25,000 map, in metres\nnearestScale(90)               // 100\n\nPAPERS[0]                      // { name: 'A4', width: 210, height: 297 }\nfitScale(12000, PAPERS[0])     // 50: 12 m fits A4 at 1:50, with a 10 mm margin",
+  "notes": "\n`fitScale(length, paper, margin)` looks at the long side of the sheet and returns `null` when nothing up to 1:10,000 fits. Nothing is stored.\n"
+ },
+ "denah-sederhana": {
+  "title": "Simple Floor Plan Maker",
+  "intro": "A floor plan maker for any website: one `<script>` tag, one element. Drag on a grid to draw rooms, see their sizes and areas, and save a PNG or an A4 PDF at a true standard scale such as 1:100.",
+  "code": "import { area, snap, planSvg } from '@chalidade/denah-sederhana'\n\n// Metres, from the top left corner of the plot\nconst plan = {\n  title: 'Studio', width: 6, height: 4, grid: 0.5, wall: 0.15,\n  rooms: [\n    { id: 'a', name: 'Living room', x: 0, y: 0, w: 4, h: 4 },\n    { id: 'b', name: 'Bath', x: 4, y: 0, w: 2, h: 2 },\n  ],\n}\narea(plan.rooms[0]) // 16\nsnap(2.63, 0.5)     // 2.5\nconst { svg, W, H } = planSvg(plan, 60, { area: 'Room area', scaleNote: 'sketch' })\n// W: 504, H: 438 pixels at 60 px per metre; svg: '<svg xmlns=\"http://www.w3.org/2000/svg\" …'",
+  "notes": "\n`planPdf(plan, { area: 'Room area' })` returns the scaled A4 landscape PDF as a `Blob`; it needs a browser (it draws on a canvas), `planSvg` does not. Rooms are rectangles; there are no doors or windows. For sketches, not construction or permit drawings. The element keeps the plan in the visitor's `localStorage`.\n"
+ },
+ "konversi-koordinat-utm-lat-long": {
+  "title": "UTM ⇄ Lat/Long Converter",
+  "intro": "A UTM and latitude/longitude converter for any website: one `<script>` tag, one element. Decimal degrees or degrees-minutes-seconds on WGS84, one point or a whole list with CSV output.",
+  "code": "import { toUtm, fromUtm, bandOf, parseAngle, toDms, convertLine } from '@chalidade/konversi-koordinat-utm-lat-long'\n\nconst p = toUtm(-6.175392, 106.827153)\n// { zone: 48, hemi: 'S', easting: 702178.12, northing: 9317060.29 } (rounded)\nbandOf(-6.175392)             // 'M'\nfromUtm(p)                    // { lat: -6.175392, lon: 106.827153 } (rounded)\nparseAngle(`6°10'31\"S`)       // -6.17527…\ntoDms(-6.175392, 'N', 'S')    // '6°10′31.41″S'\n\n// One line of a list; the zone and hemisphere are for lines that have none\nconvertLine('-7.25, 112.75', 'toUtm', 48, 'S')\n// '-7.2500000,112.7500000,49S,693213.88,9198241.89'\nconvertLine('49M 612345 9212345', 'toGeo', 48, 'S')\n// '49S,612345.00,9212345.00,-7.1246749,112.0173679'",
+  "notes": "\nIn a list, `S` after the zone number means the southern hemisphere, not latitude band S. `convertLine` returns `null` for a line it can't read. The special zones around Norway and Svalbard are not applied; pass a zone as the third argument of `toUtm` for those. The element's \"Show on a map\" link opens openstreetmap.org with the point, only when clicked. Nothing is stored.\n",
+  "privacy": "**Everything is converted in the visitor's browser**; nothing is sent anywhere, unless the visitor clicks the map link."
+ },
+ "kalkulator-kubikasi-kayu": {
+  "title": "Timber Volume Calculator",
+  "intro": "A timber volume calculator for any website: one `<script>` tag, one element. Thickness, width, length and number of pieces become cubic metres, pieces per cubic metre, waste and cost.",
+  "code": "import { pieceM3, timberTotal } from '@chalidade/kalkulator-kubikasi-kayu'\n\n// Thickness and width in cm, length in m\npieceM3(5, 7, 4)     // 0.014\n1 / pieceM3(5, 7, 4) // 71.4 pieces per m³\n\ntimberTotal([\n  { thickness: 5, width: 7, length: 4, count: 40 },\n  { thickness: 2, width: 3, length: 4, count: 80 },\n], 5, 4500000) // 5% waste, price per m³\n// { volumes: [0.56, 0.192], net: 0.752, gross: 0.7896, cost: 3553200 } (rounded)",
+  "notes": "\nSizes are nominal; planed timber is slightly smaller. The element shows the cost in rupiah and keeps the list in the visitor's `localStorage`.\n"
+ }
+}

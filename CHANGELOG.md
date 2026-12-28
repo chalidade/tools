@@ -3,14 +3,66 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-28 — Paket batch 20: K3 dan mutu
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: HIRADC / JSA Builder, Checklist Inspeksi K3, Statistik Kecelakaan Kerja, Kalkulator APAR, Rambu & Poster K3, Lembar Periksa (Check Sheet), Diagram Pareto, Jadwal Perawatan Preventif.
+- Diagram Pareto: tombol simpan Excel yang dijanjikan di deskripsi kini ada, "1.200" dibaca seribu dua ratus (bukan 1,2), dan angka sumbu tepat untuk jumlah kecil.
+- Perbaikan Checklist Inspeksi K3: jawaban yang diisi saat foto masih diproses tidak lagi hilang, tanda tangan tetap tersimpan walau jari keluar kotak, dan muncul lagi setelah halaman dibuka ulang.
+- Perbaikan Lembar Periksa: hitungan di kolom jam yang dihapus tidak muncul lagi saat kolom baru ditambah.
+- Contoh isian delapan tool ini berbahasa Inggris di halaman Inggris.
+
+## 2026-12-27 — Paket batch 19: teknik
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Hukum Ohm & Daya, Ukuran Kabel & MCB, Kode Warna Resistor, Tabel Tekanan Freon, Kalkulator Berat Plat & Pipa Besi, Optimasi Potong Plywood, Kalkulator Kapasitas Kontainer, Kalkulator Pengenceran Larutan.
+- Perbaikan Pengenceran Larutan: angka nol tidak lagi menghasilkan "∞", petunjuk "ambil … mL" tidak muncul bila larutan justru harus dipekatkan, dan faktor seperti 2,5 tidak dibulatkan di tabel.
+- Perbaikan kecil: resistor 0 Ω tidak menampilkan "NaN", Ukuran Kabel tidak menulis susut 0% untuk beban di atas 125 A, dan contoh potongan plywood berbahasa Inggris di halaman Inggris.
+
+## 2026-12-27 — Paket batch 18: konstruksi
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: RAB Sederhana, Kalkulator Besi Beton, Kalkulator Cor Beton, Absen & Upah Tukang, Skala Gambar, Denah Sederhana, Konversi Koordinat UTM ⇄ Lat/Long, Kalkulator Kubikasi Kayu.
+- Perbaikan Denah Sederhana: ukuran desimal seperti 4,5 kini bisa diketik di kotak ukuran, lahan sangat besar tidak lagi terpotong di PDF (skala 1:1000), dan PDF jauh lebih kecil.
+- Perbaikan Konversi UTM: "48S" di daftar titik dibaca sebagai zona 48 belahan selatan, sama dengan yang ditulis tool ini.
+- Contoh isian tool konstruksi ikut berbahasa Inggris di halaman Inggris, begitu juga format angka di laporan cetak.
+
 ## 2026-12-26 — Paket batch 17: tes dan psikotes
 
 - Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Tes Waktu Reaksi & Daya Ingat, Tes Kecepatan Membaca, Tes Gaya Belajar, Latihan Tes Kraepelin / Pauli, Latihan Soal Psikotes, Tes Kepribadian Big Five, Angket Minat Bakat (RIASEC).
 - Perbaikan: setelah menekan "Lihat hasil" di Tes Gaya Belajar dan Angket Minat Bakat, halaman kembali ke atas hasil. Di situs lain, ketiga kuesioner panjang (termasuk Big Five) kembali ke awal tool, bukan ke puncak halaman situs itu.
+## 2026-12-26 — Profesi 020: teknisi listrik & teknisi AC
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 458 tool):
+
+- **RAB Instalasi Listrik** — titik lampu, sakelar, stop kontak, AC → kabel NYM, pipa, dus, MCB dan box, grounding, jasa per titik; cetak atau Excel.
+- **Kalkulator Panel Surya** — beban harian → jumlah panel, kWp, baterai Ah, MPPT, inverter, luas atap, produksi, biaya dan balik modal.
+- **Kalkulator Genset & UPS** — daya jalan dan lonjakan start motor → kVA genset, BBM per jam, VA UPS, lama backup aki.
+- **Kalkulator Kapasitor (cos φ)** — kVAR, µF per fasa, bank bertahap, arus sebelum-sesudah, hemat denda kVARh.
+- **Kalkulator Grounding** — resistivitas tanah, batang arde → tahanan, jumlah batang untuk target ohm, tabel per jumlah batang.
+- **Hitung Lilitan Trafo** — VA dan tegangan (bisa CT) → lilit per volt, lilitan primer/sekunder, diameter kawat email.
+- **Kode Warna Kabel** — PUIL 2011/IEC, PUIL lama, NEC, DC, peta warna lama ke baru, jenis kabel NYA/NYM/NYY/NYAF/NYMHY/BC.
+- **Nota Servis AC** — pekerjaan dengan harga cepat → nota 58/80 mm, garansi, jadwal cuci berikutnya, kirim WhatsApp.
+- **Pengingat Servis Pelanggan** — jatuh tempo berurutan, yang terlewat, pengingat WhatsApp, ekspor CSV dan kalender .ics.
+- **Kalkulator Pipa AC** — ukuran dan panjang pipa, tambahan freon per gram, kabel, selang, oil trap, batas umum, biaya.
+
+## 2026-12-25 — Profesi 019: arsitek & insinyur sipil
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 448 tool):
+
+- **Estimasi Biaya Bangun per m²** — tipe bangunan, wilayah, lantai, luas → kisaran biaya, nilai tengah, jasa desain, pembagian per kelompok pekerjaan; harga bisa diganti.
+- **Template Presentasi Desain** — moodboard, denah, render dengan judul dan keterangan → PDF presentasi klien A4 landscape dengan sampul, tema gelap/terang.
+- **Hitung Poligon & Luas Koordinat** — X/Y meter atau lintang/bujur GPS → luas, keliling, jarak, azimut, sudut dalam, gambar berskala, Excel/SVG.
+- **Kalkulator Kemiringan & Elevasi** — %, derajat, 1:n, beda tinggi, tabel elevasi patok, cek batas ramp, saluran dan jalan.
+- **Kalkulator Volume Cut & Fill** — grid elevasi vs rencana datar/miring → galian, timbunan, sisa tanah, rit truk, elevasi seimbang, peta.
+- **Kalkulator Balok Sederhana** — beban terpusat/merata → reaksi, diagram lintang, momen, lendutan, tegangan lentur, cek L/240 dan L/360 (edukasi).
+- **Hitung Debit Saluran** — Manning untuk persegi, trapesium, segitiga, pipa → kecepatan, debit, Froude, tinggi air untuk debit rencana.
+- **Kalkulator Kuat Tekan Beton** — silinder/kubus, koreksi umur → fc′ 28 hari, simpangan baku, karakteristik, penerimaan SNI 2847, konversi K ⇄ fc′.
+- **Logbook Lapangan Surveyor** — titik dengan GPS ponsel, akurasi, elevasi, catatan, foto → ekspor CSV dan KML.
+- **Kalkulator Aspal & Jalan** — AC-WC, AC-BC, AC-Base, agregat kelas A → tonase, rit truk, prime/tack coat, biaya per m².
+
+`dec()` baru di `Form.tsx` membaca angka ukur seperti 0,013 atau 100,125 apa adanya (`num()` membaca tiga digit sebagai ribuan).
 
 ## 2026-12-23 — Aksesibilitas: Braille
 
-Satu tool baru di kategori Produktivitas; total sekarang **467 tools**.
+Satu tool baru di kategori Produktivitas; total sekarang **487 tools**.
 
 - **Penerjemah Braille** (`/braille/`): teks Indonesia/Inggris ⇄ Braille Unicode tanpa singkatan (Grade 1), dengan tanda angka ⠼, tanda kapital ⠠ (⠠⠠ untuk satu kata kapital), desimal dan tanda baca umum. Ada pratinjau titik besar untuk belajar, salin, unduh BRF untuk embosser, PDF titik timbul (jarak titik 2,5 mm, jarak sel 6 mm), dan arah sebaliknya: Braille → teks atau ketik pola titik dengan 6 tombol S-D-F-J-K-L ala Perkins (juga tombol layar untuk sentuh). Tanda baca memakai tabel Grade 1 umum dan belum dicocokkan dengan pedoman resmi Braille Indonesia; Grade 2 (liblouis) belum ada.
 - **Bahasa Isyarat BISINDO & SIBI** belum dikerjakan: ilustrasi abjad jari harus akurat dan ditinjau komunitas Tuli sebelum rilis, jadi dibiarkan di ROADMAP.
