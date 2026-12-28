@@ -5,6 +5,7 @@ import { Segmented } from '@/components/tool/Segmented'
 import { downloadBlob } from '@/lib/download'
 import { canvasBlob } from '@/lib/image'
 import { useT, tr } from '@/lib/i18n'
+import { PACKAGED } from '@/lib/packaged'
 import { digits, gradePattern, mean, median, pattern, rateReaction, sequence } from './memory'
 
 type Mode = 'reaksi' | 'angka' | 'urutan' | 'visual'
@@ -54,9 +55,11 @@ async function resultImage(title: string, big: string, lines: string[]) {
   ctx.fillStyle = '#e5e5e5'
   ctx.font = '500 44px Geist, system-ui, sans-serif'
   lines.forEach((l, i) => ctx.fillText(l, W / 2, 650 + i * 64))
-  ctx.fillStyle = '#8a8a8a'
-  ctx.font = '500 32px Geist, system-ui, sans-serif'
-  ctx.fillText('lab.covatom.com/tes-reaksi', W / 2, W - 70)
+  if (!PACKAGED) {
+    ctx.fillStyle = '#8a8a8a'
+    ctx.font = '500 32px Geist, system-ui, sans-serif'
+    ctx.fillText('lab.covatom.com/tes-reaksi', W / 2, W - 70)
+  }
   return canvasBlob(c)
 }
 

@@ -5,6 +5,7 @@ import { CopyButton } from '@/components/tool/CopyButton'
 import { escapeHtml, printHtml } from '@/lib/ledger'
 import { useSaved } from '@/lib/use-saved'
 import { useT } from '@/lib/i18n'
+import { scrollToToolTop } from '@/lib/scroll-top'
 import { CODES, QUESTIONS, TYPES, score } from './riasec'
 
 const CHOICES: { v: number; label: [string, string] }[] = [
@@ -62,7 +63,7 @@ export default function AngketRiasec() {
           <div className="sticky bottom-3 flex items-center gap-3 rounded-xl border bg-background/95 p-3 backdrop-blur">
             <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted"><div className="h-full bg-brand-fill" style={{ width: `${(done / QUESTIONS.length) * 100}%` }} /></div>
             <span className="text-xs tabular-nums">{done}/{QUESTIONS.length}</span>
-            <button type="button" disabled={done < QUESTIONS.length} onClick={() => setShow(true)} className="h-10 rounded-lg bg-brand-fill px-4 text-sm font-medium text-brand-ink disabled:opacity-40">
+            <button type="button" disabled={done < QUESTIONS.length} onClick={(e) => (setShow(true), scrollToToolTop(e.currentTarget))} className="h-10 rounded-lg bg-brand-fill px-4 text-sm font-medium text-brand-ink disabled:opacity-40">
               {t('Lihat hasil', 'See result')}
             </button>
           </div>

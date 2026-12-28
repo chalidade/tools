@@ -25,14 +25,17 @@ export function pareto(items: { label: string; value: number }[], cutoff = 80, o
   })
 }
 
+/** "1.200" and "1,200" are twelve hundred: counts come in thousands more often than in thousandths. */
+const count = (s: string) => Number(/^[1-9]\d{0,2}(?:([.,])\d{3})(?:\1\d{3})*$/.test(s) ? s.replace(/[.,]/g, '') : s.replace(',', '.'))
+
 /** "Gores 23", "Gores;23", "Gores\t23" lines → items (same labels added up). */
-export function parseLines(text: string) {
+export function parseLines(text: string): { label: string; value: number }[] {
   const m = new Map<string, number>()
   for (const line of text.split(/\r?\n/)) {
-    const mm = line.trim().match(/^(.*?)[\s;:,\t]+(\d+(?:[.,]\d+)?)$/)
+    const mm = line.trim().match(/^(.*?)[\s;:,\t]+(\d+(?:[.,]\d+)*)$/)
     if (!mm) continue
     const label = mm[1].trim()
-    m.set(label, (m.get(label) ?? 0) + Number(mm[2].replace(',', '.')))
+    m.set(label, (m.get(label) ?? 0) + (count(mm[2]) || 0))
   }
   return [...m].map(([label, value]) => ({ label, value }))
 }

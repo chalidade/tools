@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { RotateCcw } from 'lucide-react'
 import { useT } from '@/lib/i18n'
+import { scrollToToolTop } from '@/lib/scroll-top'
 import { QUESTIONS, STYLES, leading, scores, type Style } from './styles'
 
 export default function GayaBelajar() {
@@ -58,7 +59,7 @@ export default function GayaBelajar() {
             ))}
           </fieldset>
         ))}
-        <Button disabled={answered < QUESTIONS.length} onClick={() => setDone(true)}>
+        <Button disabled={answered < QUESTIONS.length} onClick={(e) => (setDone(true), scrollToToolTop(e.currentTarget))}>
           {t(`Lihat hasil (${answered}/${QUESTIONS.length})`, `See result (${answered}/${QUESTIONS.length})`)}
         </Button>
       </div>

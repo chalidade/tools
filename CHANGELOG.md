@@ -3,6 +3,63 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-28 — Paket batch 20: K3 dan mutu
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: HIRADC / JSA Builder, Checklist Inspeksi K3, Statistik Kecelakaan Kerja, Kalkulator APAR, Rambu & Poster K3, Lembar Periksa (Check Sheet), Diagram Pareto, Jadwal Perawatan Preventif.
+- Diagram Pareto: tombol simpan Excel yang dijanjikan di deskripsi kini ada, "1.200" dibaca seribu dua ratus (bukan 1,2), dan angka sumbu tepat untuk jumlah kecil.
+- Perbaikan Checklist Inspeksi K3: jawaban yang diisi saat foto masih diproses tidak lagi hilang, tanda tangan tetap tersimpan walau jari keluar kotak, dan muncul lagi setelah halaman dibuka ulang.
+- Perbaikan Lembar Periksa: hitungan di kolom jam yang dihapus tidak muncul lagi saat kolom baru ditambah.
+- Contoh isian delapan tool ini berbahasa Inggris di halaman Inggris.
+
+## 2026-12-27 — Paket batch 19: teknik
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Hukum Ohm & Daya, Ukuran Kabel & MCB, Kode Warna Resistor, Tabel Tekanan Freon, Kalkulator Berat Plat & Pipa Besi, Optimasi Potong Plywood, Kalkulator Kapasitas Kontainer, Kalkulator Pengenceran Larutan.
+- Perbaikan Pengenceran Larutan: angka nol tidak lagi menghasilkan "∞", petunjuk "ambil … mL" tidak muncul bila larutan justru harus dipekatkan, dan faktor seperti 2,5 tidak dibulatkan di tabel.
+- Perbaikan kecil: resistor 0 Ω tidak menampilkan "NaN", Ukuran Kabel tidak menulis susut 0% untuk beban di atas 125 A, dan contoh potongan plywood berbahasa Inggris di halaman Inggris.
+
+## 2026-12-27 — Paket batch 18: konstruksi
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: RAB Sederhana, Kalkulator Besi Beton, Kalkulator Cor Beton, Absen & Upah Tukang, Skala Gambar, Denah Sederhana, Konversi Koordinat UTM ⇄ Lat/Long, Kalkulator Kubikasi Kayu.
+- Perbaikan Denah Sederhana: ukuran desimal seperti 4,5 kini bisa diketik di kotak ukuran, lahan sangat besar tidak lagi terpotong di PDF (skala 1:1000), dan PDF jauh lebih kecil.
+- Perbaikan Konversi UTM: "48S" di daftar titik dibaca sebagai zona 48 belahan selatan, sama dengan yang ditulis tool ini.
+- Contoh isian tool konstruksi ikut berbahasa Inggris di halaman Inggris, begitu juga format angka di laporan cetak.
+
+## 2026-12-26 — Paket batch 17: tes dan psikotes
+
+- Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Tes Waktu Reaksi & Daya Ingat, Tes Kecepatan Membaca, Tes Gaya Belajar, Latihan Tes Kraepelin / Pauli, Latihan Soal Psikotes, Tes Kepribadian Big Five, Angket Minat Bakat (RIASEC).
+- Perbaikan: setelah menekan "Lihat hasil" di Tes Gaya Belajar dan Angket Minat Bakat, halaman kembali ke atas hasil. Di situs lain, ketiga kuesioner panjang (termasuk Big Five) kembali ke awal tool, bukan ke puncak halaman situs itu.
+## 2026-12-26 — Profesi 020: teknisi listrik & teknisi AC
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 458 tool):
+
+- **RAB Instalasi Listrik** — titik lampu, sakelar, stop kontak, AC → kabel NYM, pipa, dus, MCB dan box, grounding, jasa per titik; cetak atau Excel.
+- **Kalkulator Panel Surya** — beban harian → jumlah panel, kWp, baterai Ah, MPPT, inverter, luas atap, produksi, biaya dan balik modal.
+- **Kalkulator Genset & UPS** — daya jalan dan lonjakan start motor → kVA genset, BBM per jam, VA UPS, lama backup aki.
+- **Kalkulator Kapasitor (cos φ)** — kVAR, µF per fasa, bank bertahap, arus sebelum-sesudah, hemat denda kVARh.
+- **Kalkulator Grounding** — resistivitas tanah, batang arde → tahanan, jumlah batang untuk target ohm, tabel per jumlah batang.
+- **Hitung Lilitan Trafo** — VA dan tegangan (bisa CT) → lilit per volt, lilitan primer/sekunder, diameter kawat email.
+- **Kode Warna Kabel** — PUIL 2011/IEC, PUIL lama, NEC, DC, peta warna lama ke baru, jenis kabel NYA/NYM/NYY/NYAF/NYMHY/BC.
+- **Nota Servis AC** — pekerjaan dengan harga cepat → nota 58/80 mm, garansi, jadwal cuci berikutnya, kirim WhatsApp.
+- **Pengingat Servis Pelanggan** — jatuh tempo berurutan, yang terlewat, pengingat WhatsApp, ekspor CSV dan kalender .ics.
+- **Kalkulator Pipa AC** — ukuran dan panjang pipa, tambahan freon per gram, kabel, selang, oil trap, batas umum, biaya.
+
+## 2026-12-25 — Profesi 019: arsitek & insinyur sipil
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 448 tool):
+
+- **Estimasi Biaya Bangun per m²** — tipe bangunan, wilayah, lantai, luas → kisaran biaya, nilai tengah, jasa desain, pembagian per kelompok pekerjaan; harga bisa diganti.
+- **Template Presentasi Desain** — moodboard, denah, render dengan judul dan keterangan → PDF presentasi klien A4 landscape dengan sampul, tema gelap/terang.
+- **Hitung Poligon & Luas Koordinat** — X/Y meter atau lintang/bujur GPS → luas, keliling, jarak, azimut, sudut dalam, gambar berskala, Excel/SVG.
+- **Kalkulator Kemiringan & Elevasi** — %, derajat, 1:n, beda tinggi, tabel elevasi patok, cek batas ramp, saluran dan jalan.
+- **Kalkulator Volume Cut & Fill** — grid elevasi vs rencana datar/miring → galian, timbunan, sisa tanah, rit truk, elevasi seimbang, peta.
+- **Kalkulator Balok Sederhana** — beban terpusat/merata → reaksi, diagram lintang, momen, lendutan, tegangan lentur, cek L/240 dan L/360 (edukasi).
+- **Hitung Debit Saluran** — Manning untuk persegi, trapesium, segitiga, pipa → kecepatan, debit, Froude, tinggi air untuk debit rencana.
+- **Kalkulator Kuat Tekan Beton** — silinder/kubus, koreksi umur → fc′ 28 hari, simpangan baku, karakteristik, penerimaan SNI 2847, konversi K ⇄ fc′.
+- **Logbook Lapangan Surveyor** — titik dengan GPS ponsel, akurasi, elevasi, catatan, foto → ekspor CSV dan KML.
+- **Kalkulator Aspal & Jalan** — AC-WC, AC-BC, AC-Base, agregat kelas A → tonase, rit truk, prime/tack coat, biaya per m².
+
+`dec()` baru di `Form.tsx` membaca angka ukur seperti 0,013 atau 100,125 apa adanya (`num()` membaca tiga digit sebagai ribuan).
+
 ## 2026-12-25 — Profesi 018: kontraktor & arsitek
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 438 tool):
@@ -145,7 +202,7 @@ Sepuluh tool baru dari daftar "Tool per profesi" (total 370 tool).
 
 ## 2026-12-22 — Harian: catatan pribadi
 
-Tiga tool baru di kategori Produktivitas; total sekarang **466 tools**.
+Tiga tool baru di kategori Produktivitas; total sekarang **486 tools**.
 
 - **Jurnal Harian Terkunci** (`/jurnal/`): catatan per tanggal dengan suasana hati (5 tingkat), sampai 6 foto (diperkecil ke 1280 px), dan tag. Semuanya dienkripsi AES-256-GCM dengan kunci dari kata sandi (PBKDF2, memakai mesin `brankas/vault.ts`) dan disimpan di IndexedDB; jurnal terkunci lagi saat tab disembunyikan. Ada kalender bulan dengan titik di hari yang berisi, pencarian teks dan tag, "hari ini di tahun lalu", hitungan hari beruntun, ekspor PDF (cetak), ekspor teks (tidak terenkripsi, ada peringatan), serta cadangan terenkripsi `.twljurnal`. Lupa kata sandi = catatan tidak bisa dipulihkan, dan ini ditulis jelas sebelum jurnal dibuat.
 - **Hitung Kalori Harian** (`/kalori/`, `webOnly`): ±85 makanan dan minuman sehari-hari dengan ukuran rumah tangga (centong, piring, potong, mangkuk, gelas), catatan per waktu makan, kalori dan protein-karbo-lemak per hari, target dari BMR Mifflin-St Jeor × aktivitas (−500/+300 kkal, tidak di bawah 1.500/1.200), grafik 7 hari, makanan favorit, dan makanan buatan sendiri dari label kemasan. **Data TKPI Kemenkes tidak dipakai**: lisensi dan sumbernya tidak bisa dipastikan dari lingkungan pembuat, jadi angka di `foods.ts` adalah perkiraan bulat yang disusun sendiri dan halaman menyebut TKPI hanya sebagai pembanding. Perlu ditinjau ahli gizi sebelum dipromosikan; bukan nasihat medis.

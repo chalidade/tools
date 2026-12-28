@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Camera, FileDown, Plus, Trash2, X } from 'lucide-react'
 import { Field, Note, inputCls } from '@/components/tool/Form'
 import { downloadBlob } from '@/lib/download'
-import { useT } from '@/lib/i18n'
+import { tr, useT } from '@/lib/i18n'
 import { todayIso } from '@/lib/ledger'
 import { rowId, useSaved } from '@/lib/use-saved'
 import { cn } from '@/lib/utils'
@@ -10,11 +10,19 @@ import { photoData, reportPdf, type Answer, type Item, type Report } from './rep
 import { TEMPLATES, type TemplateKey } from './templates'
 
 const fromTemplate = (k: TemplateKey): Item[] => TEMPLATES()[k].items.map((text) => ({ id: rowId(), text, answer: '', note: '' }))
-const blank = (): Report & { tpl: TemplateKey } => ({ tpl: 'apd', title: `Inspeksi ${TEMPLATES().apd.name}`, place: '', inspector: '', date: todayIso(), items: fromTemplate('apd') })
+const blank = (): Report & { tpl: TemplateKey } => ({ tpl: 'apd', title: `${tr('Inspeksi', 'Inspection:')} ${TEMPLATES().apd.name}`, place: '', inspector: '', date: todayIso(), items: fromTemplate('apd') })
 
-function Signature({ onDone }: { onDone: (png: string | undefined) => void }) {
+function Signature({ saved, label, onDone }: { saved?: string; label: string; onDone: (png: string | undefined) => void }) {
   const ref = useRef<HTMLCanvasElement>(null)
   const drawing = useRef(false)
+  // A signature kept from the last visit is still in the report, so show it.
+  const first = useRef(saved)
+  useEffect(() => {
+    if (!first.current) return
+    const img = new Image()
+    img.onload = () => ref.current?.getContext('2d')?.drawImage(img, 0, 0)
+    img.src = first.current
+  }, [])
   const pos = (e: React.PointerEvent) => {
     const r = ref.current!.getBoundingClientRect()
     return [((e.clientX - r.left) / r.width) * 500, ((e.clientY - r.top) / r.height) * 200] as const
@@ -27,6 +35,7 @@ function Signature({ onDone }: { onDone: (png: string | undefined) => void }) {
       className="h-24 w-60 touch-none rounded-lg border bg-white"
       onPointerDown={(e) => {
         drawing.current = true
+        e.currentTarget.setPointerCapture(e.pointerId)
         const ctx = ref.current!.getContext('2d')!
         ctx.lineWidth = 3
         ctx.lineCap = 'round'
@@ -43,7 +52,7 @@ function Signature({ onDone }: { onDone: (png: string | undefined) => void }) {
         drawing.current = false
         onDone(ref.current!.toDataURL('image/png'))
       }}
-      aria-label="Tanda tangan"
+      aria-label={label}
     />
   )
 }
@@ -54,7 +63,7 @@ export default function ChecklistK3() {
   const [busy, setBusy] = useState(false)
   const [sigKey, setSigKey] = useState(0)
   const T = TEMPLATES()
-  const setItem = (id: string, p: Partial<Item>) => setR({ ...r, items: r.items.map((i) => (i.id === id ? { ...i, ...p } : i)) })
+  const setItem = (id: string, p: Partial<Item>) => setR((x) => ({ ...x, items: x.items.map((i) => (i.id === id ? { ...i, ...p } : i)) }))
   const count = (a: Answer) => r.items.filter((i) => i.answer === a).length
 
   const BTN: [Answer, string, string][] = [
@@ -144,7 +153,7 @@ export default function ChecklistK3() {
       <div className="space-y-1">
         <p className="text-xs font-medium text-muted-foreground">{t('Tanda tangan pemeriksa (opsional)', 'Inspector signature (optional)')}</p>
         <div className="flex items-end gap-2">
-          <Signature key={sigKey} onDone={(s) => setR({ ...r, signature: s })} />
+          <Signature key={sigKey} saved={r.signature} label={t('Tanda tangan', 'Signature')} onDone={(s) => setR((x) => ({ ...x, signature: s }))} />
           <button type="button" onClick={() => (setR({ ...r, signature: undefined }), setSigKey((k) => k + 1))} className="rounded-lg border px-3 py-1 text-xs hover:bg-muted">
             {t('Ulangi', 'Clear')}
           </button>
@@ -158,7 +167,7 @@ export default function ChecklistK3() {
           onClick={async () => {
             setBusy(true)
             try {
-              downloadBlob(await reportPdf(r), `inspeksi-${r.tpl}-${r.date}.pdf`)
+              downloadBlob(await reportPdf(r), `${t('inspeksi', 'inspection')}-${r.tpl}-${r.date}.pdf`)
             } finally {
               setBusy(false)
             }
@@ -167,7 +176,7 @@ export default function ChecklistK3() {
         >
           <FileDown className="size-4" /> {t('Laporan PDF', 'PDF report')}
         </button>
-        <button type="button" onClick={() => window.confirm(t('Mulai inspeksi baru dengan templat ini?', 'Start a new inspection with this template?')) && setR({ ...r, date: todayIso(), items: fromTemplate(r.tpl), signature: undefined })} className="rounded-xl border px-4 py-2 text-sm text-muted-foreground hover:bg-muted">
+        <button type="button" onClick={() => window.confirm(t('Mulai inspeksi baru dengan templat ini?', 'Start a new inspection with this template?')) && (setR({ ...r, date: todayIso(), items: fromTemplate(r.tpl), signature: undefined }), setSigKey((k) => k + 1))} className="rounded-xl border px-4 py-2 text-sm text-muted-foreground hover:bg-muted">
           {t('Inspeksi baru', 'New inspection')}
         </button>
       </div>
