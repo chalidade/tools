@@ -44,7 +44,7 @@ export default function KapasitasKontainer() {
                   {c.name} <span className="text-xs font-normal text-muted-foreground">({c.l}×{c.w}×{c.h} cm, {fmt(vol, 1)} m³)</span>
                 </h3>
                 <Stats cols={3}>
-                  <Stat label={t('Muat', 'Fits')} value={`${count.toLocaleString()} ${t('dus', 'ctn')}`} sub={byWeight < r.count ? t(`dibatasi berat (${fmt(c.payload, 0)} kg)`, `limited by weight (${fmt(c.payload, 0)} kg)`) : undefined} tone={byWeight < r.count ? 'bad' : undefined} />
+                  <Stat label={t('Muat', 'Fits')} value={`${fmt(count, 0)} ${t('dus', 'ctn')}`} sub={byWeight < r.count ? t(`dibatasi berat (${fmt(c.payload, 0)} kg)`, `limited by weight (${fmt(c.payload, 0)} kg)`) : undefined} tone={byWeight < r.count ? 'bad' : undefined} />
                   <Stat label={t('Isi volume', 'Volume used')} value={`${fmt(((count * cbm) / vol) * 100, 1)}%`} />
                   <Stat label={t('Berat muatan', 'Cargo weight')} value={`${fmt(count * num(kg), 0)} kg`} />
                 </Stats>

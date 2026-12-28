@@ -1,6 +1,7 @@
 // A floor plan as rectangles in metres, drawn to SVG; the same SVG is the
 // on-screen editor (with handles) and, without them, the PNG/PDF export.
 
+import { locale } from '@/lib/i18n'
 import { canvasBlob } from '@/lib/image'
 
 export interface Room {
@@ -22,11 +23,14 @@ export interface Plan {
   rooms: Room[]
 }
 
-export const snap = (v: number, g: number) => Math.round(v / g) * g
+export const snap = (v: number, g: number) => +(Math.round(v / g) * g).toFixed(3)
 export const area = (r: Room) => r.w * r.h
 
-const fmt = (n: number) => (Math.round(n * 100) / 100).toLocaleString('id-ID')
+const fmt = (n: number) => (Math.round(n * 100) / 100).toLocaleString(locale())
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
+
+/** Pixels per metre for an export: `want`, less for a plot so large the canvas would not fit in memory. */
+export const exportPx = (p: Plan, want: number) => Math.min(want, Math.sqrt(16e6 / ((p.width + 2.4) * (p.height + 3.3))))
 
 /** Plain SVG (no handles) at `px` pixels per metre, black on white, with dimensions and a title block. */
 export function planSvg(p: Plan, px = 60, labels: { area: string; scaleNote: string }) {
@@ -47,7 +51,10 @@ export function planSvg(p: Plan, px = 60, labels: { area: string; scaleNote: str
     const cy = Y(r.y + r.h / 2)
     const fs = Math.max(10, Math.min(px * 0.32, (r.w * px) / Math.max(4, r.name.length * 0.6)))
     parts.push(`<text x="${cx}" y="${cy - fs * 0.15}" font-size="${fs}" font-weight="600" text-anchor="middle" fill="#111">${esc(r.name)}</text>`)
-    parts.push(`<text x="${cx}" y="${cy + fs * 1.05}" font-size="${fs * 0.75}" text-anchor="middle" fill="#555">${fmt(r.w)} × ${fmt(r.h)} m · ${fmt(area(r))} m²</text>`)
+    const size = `${fmt(r.w)} × ${fmt(r.h)} m · ${fmt(area(r))} m²`
+    // kept inside the walls of a narrow room
+    const fs2 = Math.min(fs * 0.75, (r.w * px * 0.9) / (size.length * 0.5))
+    parts.push(`<text x="${cx}" y="${cy + fs * 1.05}" font-size="${fs2}" text-anchor="middle" fill="#555">${size}</text>`)
   }
   // overall dimensions
   const dim = (x1: number, y1: number, x2: number, y2: number, text: string, vertical = false) => {
@@ -90,15 +97,15 @@ export async function planPdf(p: Plan, labels: { area: string }) {
   const { jsPDF } = await import('jspdf')
   const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' })
   const avail = { w: 297 - 20, h: 210 - 20 }
-  const scales = [20, 25, 50, 75, 100, 125, 150, 200, 250, 500]
+  const scales = [20, 25, 50, 75, 100, 125, 150, 200, 250, 500, 1000]
   // drawing extent in metres including the margins planSvg adds
   const ext = { w: p.width + 2.4, h: p.height + 3.3 }
-  const scale = scales.find((s) => (ext.w * 1000) / s <= avail.w && (ext.h * 1000) / s <= avail.h) ?? 500
-  const { svg, W, H } = planSvg(p, 140, { area: labels.area, scaleNote: `1:${scale} (A4)` })
+  const scale = scales.find((s) => (ext.w * 1000) / s <= avail.w && (ext.h * 1000) / s <= avail.h) ?? 1000
+  const { svg, W, H } = planSvg(p, exportPx(p, 140), { area: labels.area, scaleNote: `1:${scale} (A4)` })
   const png = await svgToPng(svg, W, H)
   const data = new Uint8Array(await png.arrayBuffer())
   const wMm = (ext.w * 1000) / scale
   const hMm = (W > 0 ? H / W : 1) * wMm
-  pdf.addImage(data, 'PNG', 10, 10, wMm, hMm)
+  pdf.addImage(data, 'PNG', 10, 10, wMm, hMm, undefined, 'FAST')
   return pdf.output('blob')
 }

@@ -4,6 +4,7 @@
 // because clearing browser data deletes everything kept on the device.
 
 import { downloadBlob } from '@/lib/download'
+import { locale } from '@/lib/i18n'
 import { PACKAGED } from '@/lib/packaged'
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
@@ -150,7 +151,7 @@ export function printHtml(title: string, body: string) {
 export function htmlTable(head: string[], rows: Cell[][], money: number[] = [], foot?: Cell[]) {
   const cell = (v: Cell, i: number, tag: 'td' | 'th') => {
     const m = money.includes(i)
-    const text = v === null ? '' : v instanceof Date ? v.toLocaleDateString('id-ID') : typeof v === 'number' && m ? `Rp ${Math.round(v).toLocaleString('id-ID')}` : String(v)
+    const text = v === null ? '' : v instanceof Date ? v.toLocaleDateString(locale()) : typeof v === 'number' && m ? `Rp ${Math.round(v).toLocaleString(locale())}` : String(v)
     return `<${tag}${m ? ' class="n"' : ''}>${esc(text)}</${tag}>`
   }
   return `<table><thead><tr>${head.map((h, i) => cell(h, i, 'th')).join('')}</tr></thead><tbody>${rows

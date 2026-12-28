@@ -55,6 +55,27 @@ Tiga tool baru di kategori Produktivitas, plus satu halaman pendaratan; total se
 - **ID Card & Kartu Nama Massal** (`/id-card/`): CR80 atau kartu nama 90×55 mm, mendatar atau tegak, depan dan belakang, foto dicocokkan dari nama file dengan isi kolom, QR atau barcode Code 128 dari kolom, disusun di A4 dengan garis potong (belakang dicerminkan untuk cetak bolak-balik) atau satu kartu per halaman.
 - Tanpa dependensi baru. Logika (pemetaan kolom, hitungan slip, pengisian templat, nama file, PDF) dicek di Node; tampilan belum dicoba di peramban.
 
+## 2026-12-28 — Paket batch 20: K3 dan mutu
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: HIRADC / JSA Builder, Checklist Inspeksi K3, Statistik Kecelakaan Kerja, Kalkulator APAR, Rambu & Poster K3, Lembar Periksa (Check Sheet), Diagram Pareto, Jadwal Perawatan Preventif.
+- Diagram Pareto: tombol simpan Excel yang dijanjikan di deskripsi kini ada, "1.200" dibaca seribu dua ratus (bukan 1,2), dan angka sumbu tepat untuk jumlah kecil.
+- Perbaikan Checklist Inspeksi K3: jawaban yang diisi saat foto masih diproses tidak lagi hilang, tanda tangan tetap tersimpan walau jari keluar kotak, dan muncul lagi setelah halaman dibuka ulang.
+- Perbaikan Lembar Periksa: hitungan di kolom jam yang dihapus tidak muncul lagi saat kolom baru ditambah.
+- Contoh isian delapan tool ini berbahasa Inggris di halaman Inggris.
+
+## 2026-12-27 — Paket batch 19: teknik
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Hukum Ohm & Daya, Ukuran Kabel & MCB, Kode Warna Resistor, Tabel Tekanan Freon, Kalkulator Berat Plat & Pipa Besi, Optimasi Potong Plywood, Kalkulator Kapasitas Kontainer, Kalkulator Pengenceran Larutan.
+- Perbaikan Pengenceran Larutan: angka nol tidak lagi menghasilkan "∞", petunjuk "ambil … mL" tidak muncul bila larutan justru harus dipekatkan, dan faktor seperti 2,5 tidak dibulatkan di tabel.
+- Perbaikan kecil: resistor 0 Ω tidak menampilkan "NaN", Ukuran Kabel tidak menulis susut 0% untuk beban di atas 125 A, dan contoh potongan plywood berbahasa Inggris di halaman Inggris.
+
+## 2026-12-27 — Paket batch 18: konstruksi
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: RAB Sederhana, Kalkulator Besi Beton, Kalkulator Cor Beton, Absen & Upah Tukang, Skala Gambar, Denah Sederhana, Konversi Koordinat UTM ⇄ Lat/Long, Kalkulator Kubikasi Kayu.
+- Perbaikan Denah Sederhana: ukuran desimal seperti 4,5 kini bisa diketik di kotak ukuran, lahan sangat besar tidak lagi terpotong di PDF (skala 1:1000), dan PDF jauh lebih kecil.
+- Perbaikan Konversi UTM: "48S" di daftar titik dibaca sebagai zona 48 belahan selatan, sama dengan yang ditulis tool ini.
+- Contoh isian tool konstruksi ikut berbahasa Inggris di halaman Inggris, begitu juga format angka di laporan cetak.
+
 ## 2026-12-26 — Paket batch 17: tes dan psikotes
 
 - Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Tes Waktu Reaksi & Daya Ingat, Tes Kecepatan Membaca, Tes Gaya Belajar, Latihan Tes Kraepelin / Pauli, Latihan Soal Psikotes, Tes Kepribadian Big Five, Angket Minat Bakat (RIASEC).

@@ -1,0 +1,50 @@
+{
+ "hukum-ohm-dan-daya": {
+  "title": "Ohm's Law & Power Calculator",
+  "intro": "An Ohm's law and power calculator for any website: one `<script>` tag, one element. Any two of voltage, current, resistance and power give the other two; AC mode covers single and three phase loads with a power factor.",
+  "code": "import { solveDc, solveAc } from '@chalidade/hukum-ohm-dan-daya'\n\nsolveDc({ V: 220, P: 1000 }) // { V: 220, I: 4.545…, R: 48.4, P: 1000 }\nsolveDc({ R: 100, P: 25 })   // { V: 50, I: 0.5, R: 100, P: 25 }\nsolveDc({ V: 5 })            // null: needs two values\n\n// Phase, volts, power factor, what is known ('P' watts or 'I' amps), its value\nsolveAc(1, 220, 0.85, 'P', 2200) // { I: 11.76, P: 2200, S: 2588, Q: 1363 } (rounded)\nsolveAc(3, 380, 0.8, 'I', 10)    // { I: 10, P: 5265, S: 6582, Q: 3949 } (rounded)",
+  "notes": "\n`S` is apparent power in VA and `Q` reactive power in VAR. For three phases, the voltage is between lines. With more than two values, `solveDc` uses the first two. Nothing is stored.\n"
+ },
+ "ukuran-kabel-dan-mcb": {
+  "title": "Cable & Breaker Size Calculator",
+  "intro": "A cable and breaker size calculator for any website: one `<script>` tag, one element. From the load, voltage and cable length it works out the current, the breaker, the copper or aluminium cable size and the voltage drop.",
+  "code": "import { size, ampacity, dropPercent } from '@chalidade/ukuran-kabel-dan-mcb'\n\nconst circuit = {\n  phase: 1, load: 2200, volts: 220, pf: 0.85, // watts, volts, power factor\n  length: 80,    // metres, one way\n  metal: 'cu',   // or 'al'\n  maxDrop: 5,    // percent\n  margin: 25,    // percent of extra current\n  ambient: 40,   // °C: 30, 35, 40 or 45\n}\nsize(circuit)\n// { ib: 11.76, design: 14.71, breaker: 16, cable: 4, byAmp: 2.5, drop: 4.09 } (rounded)\n// 2.5 mm² carries the current, 4 mm² keeps the voltage drop under 5%\n\nampacity('cu', 2.5, 1, 40)     // 20.88 A\ndropPercent(circuit, 10, 2.5)  // 5.56… percent at 10 A",
+  "notes": "\nRatings follow IEC 60364-5-52, method B1 (cable in conduit on a wall, PVC insulation). `breaker` is `null` above 125 A and `cable` is `null` when no size up to 120 mm² will do. Grouped, buried or hotter runs need derating. A planning estimate, not a substitute for a licensed electrician and the local code. Nothing is stored.\n"
+ },
+ "kode-warna-resistor": {
+  "title": "Resistor Color Code Calculator",
+  "intro": "A resistor color code calculator for any website: one `<script>` tag, one element. Pick 3 to 6 bands to read the value, tolerance and range, or type a value such as 4k7 to see its colors.",
+  "code": "import { decode, encode, parseOhms, formatOhms, series, nearestE24 } from '@chalidade/kode-warna-resistor'\n\ndecode(4, ['yellow', 'violet', 'red', 'gold'])\n// { ohms: 4700, tol: 5, min: 4465, max: 4935 } (tcr is undefined without a sixth band)\n\nencode(4700, 4, 'gold')   // ['yellow', 'violet', 'red', 'gold']\nencode(4750, 4, 'gold')   // null: needs three digits\nencode(4750, 5, 'brown')  // ['yellow', 'violet', 'green', 'brown', 'brown']\n\nparseOhms('4k7')          // 4700\nparseOhms('2R2')          // 2.2\nformatOhms(4700, 'en-US') // '4.7 kΩ'\nseries(4750)              // 'E96'\nnearestE24(4800)          // 4700",
+  "notes": "\nColors are named by key: `black`, `brown`, `red`, `orange`, `yellow`, `green`, `blue`, `violet`, `grey`, `white`, `gold`, `silver`, and `none` for a missing tolerance band. `COLORS` lists them with their values and hex codes (IEC 60062). Nothing is stored.\n"
+ },
+ "tabel-tekanan-freon": {
+  "title": "Refrigerant Pressure Chart",
+  "intro": "A refrigerant pressure-temperature chart for any website: one `<script>` tag, one element. Saturation pressure for eight refrigerants in psig, bar or kPa, plus superheat and subcooling from a gauge reading and the pipe temperature.",
+  "code": "import { GASES, pressureAt, tempAt, fromAbs, toAbs } from '@chalidade/tabel-tekanan-freon'\n\nGASES.map((g) => g.key)\n// ['R32', 'R410A', 'R22', 'R134a', 'R290', 'R600a', 'R404A', 'R407C']\n\nconst bar = pressureAt('R32', 5, 0) // 9.514 bar absolute at 5 °C\nfromAbs(bar, 'psig')                // 123.3 (rounded)\ntempAt('R32', toAbs(130, 'psig'), 1) // 6.54 °C (rounded)\n\n// Blends have two pressures: 0 bubble (liquid), 1 dew (vapour)\npressureAt('R407C', 5, 0) // 6.66\npressureAt('R407C', 5, 1) // 5.469\npressureAt('R32', 90, 0)  // null: outside -40 to 65 °C",
+  "notes": "\nThe table holds one value per °C, computed with CoolProp, and is interpolated between them. Units are `psig`, `barg` and `kpa` (absolute); gauge units are relative to sea level. Use the dew side for superheat and the bubble side for subcooling. Check the maker's data before charging a system. Nothing is stored.\n"
+ },
+ "kalkulator-berat-plat-dan-pipa-besi": {
+  "title": "Metal Weight Calculator",
+  "intro": "A metal weight calculator for any website: one `<script>` tag, one element. Plate, round pipe, box section, angle, flat, round and square bar: weight per metre, per piece and in total, with the cost by the kilo.",
+  "code": "import { pieceKg, section, METALS } from '@chalidade/kalkulator-berat-plat-dan-pipa-besi'\n\n// Shape, a, b, thickness (mm), length (m), density (kg/m³)\npieceKg('plate', 1200, 2400, 2, 0, 7850) // 45.216 kg: a 2 mm sheet; length is not used\npieceKg('box', 40, 40, 1.6, 6, 7850)     // 11.575 kg (rounded): one 6 m bar\npieceKg('pipe', 60.3, 0, 3.9, 1, 7850)   // 5.425 kg (rounded) per metre\nsection('angle', 40, 40, 4)              // 304 mm²\n\nMETALS[1] // { key: 'ss', id: 'Stainless 304', en: 'Stainless 304', density: 7930 }",
+  "notes": "\nShapes: `plate`, `pipe` (outside diameter), `box`, `angle`, `flat`, `round` and `square`. Corners are taken as sharp, so box sections and angles can come out 1–3% above mill tables. The element shows the cost in rupiah. Nothing is stored.\n"
+ },
+ "optimasi-potong-plywood": {
+  "title": "Plywood Cut List Optimizer",
+  "intro": "A sheet cut list optimizer for any website: one `<script>` tag, one element. List the parts, set the sheet size and saw kerf, and see the layout of every sheet, the waste and the cost, ready to print.",
+  "code": "import { pack } from '@chalidade/optimasi-potong-plywood'\n\nconst parts = [\n  { id: '1', name: 'Side', w: 600, h: 1800, count: 2 },\n  { id: '2', name: 'Shelf', w: 564, h: 400, count: 5 },\n  { id: '3', name: 'Door', w: 300, h: 1790, count: 2 },\n]\n// Sheet width and length, saw kerf (mm), parts may be turned\nconst { sheets, tooBig, used } = pack(parts, 1220, 2440, 3, true)\nsheets.length    // 2\nsheets[0][0]     // { name: 'Side', x: 0, y: 0, w: 600, h: 1800, rotated: false }\nused / (sheets.length * 1220 * 2440) // 0.73…: share of the sheets used\ntooBig           // []: names of parts larger than a sheet",
+  "notes": "\nLayouts use the MaxRects method: usually close to the best, not guaranteed. Neighbouring parts are at least one kerf apart. They are not limited to straight through-cuts, so check the order for a panel saw. At most 500 pieces per part are placed. The element shows the cost in rupiah and keeps the list in the visitor's `localStorage`.\n"
+ },
+ "kalkulator-kapasitas-kontainer": {
+  "title": "Container Load Calculator",
+  "intro": "A container load calculator for any website: one `<script>` tag, one element. Enter a carton's size and weight to see how many fit in a 20', 40', 40' HC and 45' HC container, and how to stack them.",
+  "code": "import { CONTAINERS, bestFit } from '@chalidade/kalkulator-kapasitas-kontainer'\n\nconst c = CONTAINERS[0]\n// { key: '20', name: \"20' GP\", l: 589, w: 235, h: 239, payload: 28200, door: 228 }\n\nconst r = bestFit(c, [60, 40, 35], true) // carton in cm, this side up\n// { count: 288, main: [9, 5, 6], extra: 18, o: [60, 40, 35] }\n// 9 along × 5 across × 6 high, plus 18 turned in the leftover length\n\nMath.min(r.count, Math.floor(c.payload / 40)) // 288: cartons of 40 kg stay under the payload",
+  "notes": "\n`bestFit` counts by size only; apply the payload yourself, as above (the element does). Sizes in cm, payload in kg, typical for ISO dry containers; check the plate on the door. `door` is the door opening height, for information. Real loads are often 85–90% of the count. Nothing is stored.\n"
+ },
+ "kalkulator-pengenceran-larutan": {
+  "title": "Dilution Calculator",
+  "intro": "A dilution calculator for any website: one `<script>` tag, one element. Solve C₁V₁ = C₂V₂ for whichever value is missing, plan a serial dilution tube by tube, or weigh out a percent w/v solution.",
+  "code": "import { solveDilution, serial, soluteGrams } from '@chalidade/kalkulator-pengenceran-larutan'\n\n// Any three of the four; the missing one is worked out\nsolveDilution({ c1: 70, c2: 10, v2: 100 }) // { c1: 70, v1: 14.2857…, c2: 10, v2: 100 }\nsolveDilution({ c1: 70, v1: 5, c2: 10 })   // { c1: 70, v1: 5, c2: 10, v2: 35 }\nsolveDilution({ c1: 0, c2: 10, v2: 100 })  // null: values must be above zero\n\n// Start, factor per step, tubes, final volume per tube\nserial(1000, 10, 3, 1)[1] // { tube: 2, conc: 10, total: 100, transfer: 0.1, diluent: 0.9 }\n\nsoluteGrams(0.9, 500)     // 4.5 g for 500 mL of 0.9% w/v",
+  "notes": "\nBoth concentrations share one unit, and so do both volumes. `solveDilution` does not check that c2 is below c1; the element says so when it isn't. Nothing is stored.\n"
+ }
+}

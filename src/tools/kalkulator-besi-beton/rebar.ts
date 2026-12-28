@@ -6,6 +6,7 @@
 export const DIAMETERS = [6, 8, 10, 12, 13, 16, 19, 22, 25, 29, 32] as const
 export const STOCK_LENGTH = 12
 
+/** Weight of one metre of bar, for a diameter in mm. */
 export const kgPerM = (d: number) => (Math.PI / 4) * d * d * 7850 * 1e-6
 
 export interface CutRow {
@@ -18,6 +19,7 @@ export interface CutRow {
 
 export interface Bar {
   pieces: number[]
+  /** Left over, in metres. */
   waste: number
 }
 

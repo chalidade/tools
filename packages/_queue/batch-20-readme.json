@@ -1,0 +1,50 @@
+{
+ "hiradc-jsa-builder": {
+  "title": "JSA & HIRADC Builder",
+  "intro": "A job safety analysis (JSA) and HIRADC builder for any website: one `<script>` tag, one element. Break a job into steps, score each hazard on a 5×5 matrix, add controls from elimination to PPE, and save the form to Excel or print it.",
+  "code": "import { level, levelName, LEVEL_COLOR, LIKELIHOOD, CONTROLS } from '@chalidade/hiradc-jsa-builder'\n\nlevel(3 * 5)        // 'high': likelihood 3 × severity 5\nlevelName('high')   // 'High'\nLEVEL_COLOR.high    // '#f97316'\nLIKELIHOOD()[2]     // '3 Possible'\nCONTROLS().map(([key]) => key) // ['elim', 'subst', 'eng', 'admin', 'ppe']",
+  "notes": "\nScores 1–4 are low, 5–9 medium, 10–16 high and 20–25 extreme. Names come in Indonesian when the browser prefers Indonesian or Malay, otherwise in English. Adjust the criteria to your own procedure. The element keeps the form in the visitor's `localStorage`.\n"
+ },
+ "checklist-inspeksi-k3": {
+  "title": "Safety Inspection Checklist",
+  "intro": "A workplace safety inspection checklist for any website: one `<script>` tag, one element. Templates for PPE, fire extinguishers, scaffolding, first-aid boxes, electrical and housekeeping, with photos of findings, a signature and a PDF report.",
+  "code": "import { TEMPLATES, reportPdf } from '@chalidade/checklist-inspeksi-k3'\n\nconst { name, items } = TEMPLATES().apar // 'Fire extinguishers', 8 items\nitems[0] // 'Gauge in the green'\n\nconst pdf = await reportPdf({\n  title: 'Monthly extinguisher check',\n  place: 'Warehouse A',\n  inspector: 'Sari',\n  date: '2026-12-28',\n  items: items.map((text, i) => ({\n    id: String(i), text,\n    answer: i === 4 ? 'no' : 'ok', // 'ok', 'no', 'na' or ''\n    note: i === 4 ? 'Refill overdue' : '',\n  })),\n}) // Blob, application/pdf",
+  "notes": "\nTemplates: `apd` (PPE), `apar` (fire extinguishers), `scaffold`, `p3k` (first aid), `listrik` (electrical) and `housekeeping`, based on common Indonesian inspection forms. Text comes in Indonesian when the browser prefers Indonesian or Malay, otherwise in English. `photo` (JPEG) and `signature` (PNG) are data URLs. The element keeps answers and photos in the visitor's `localStorage`.\n"
+ },
+ "statistik-kecelakaan-kerja": {
+  "title": "Injury Rate Calculator",
+  "intro": "A workplace injury rate calculator for any website: one `<script>` tag, one element. Hours worked and case counts give the frequency rate (LTIFR), severity rate, average days charged, TRIR, TRIFR and AIFR.",
+  "code": "import { rates } from '@chalidade/statistik-kecelakaan-kerja'\n\n// Hours, lost-time, first aid, restricted work, medical treatment, fatalities, days lost\nrates(600000, 2, 12, 1, 4, 0, 37)\n// { fr: 3.33, sr: 61.67, asr: 18.5, trir: 2.33, trifr: 11.67, aifr: 31.67,\n//   recordable: 7, charged: 37 } (rounded)\n\nrates(1000000, 0, 0, 0, 0, 1, 0).sr // 6000: a fatality is charged 6,000 days\nrates(0, 0, 0, 0, 0, 0, 0)          // null: needs hours",
+  "notes": "\n`fr`, `sr`, `trifr` and `aifr` are per million hours, `trir` per 200,000 hours (OSHA). `days` leaves out fatalities, which are charged automatically. Nothing is stored.\n"
+ },
+ "kalkulator-apar": {
+  "title": "Fire Extinguisher Calculator",
+  "intro": "A fire extinguisher calculator for any website: one `<script>` tag, one element. The floor area and hazard give the number of extinguishers, with suitable types for each fire class and mounting rules.",
+  "code": "import { count, NFPA_RATING } from '@chalidade/kalkulator-apar'\n\n// Area per floor (m²), hazard, floors\ncount(1000, 'ordinary', 2) // { byNfpa: 8, bySpacing: 5, perFloor: 8, total: 16 }\ncount(1000, 'light', 1)    // { byNfpa: 4, bySpacing: 5, perFloor: 5, total: 5 }\ncount(0, 'light', 1)       // null\n\nNFPA_RATING.extra // '4-A': minimum rating per unit",
+  "notes": "\nThe larger of two rules wins: at most 15 m between extinguishers (Indonesian rule PER.04/MEN/1980, about 225 m² each) and the NFPA 10 maximum class A area per unit. Hazards are `light`, `ordinary` and `extra`. A planning estimate; local fire codes and a fire safety professional have the last word. Nothing is stored.\n"
+ },
+ "rambu-dan-poster-k3": {
+  "title": "Safety Sign Maker",
+  "intro": "A safety sign maker for any website: one `<script>` tag, one element. Pick a ready-made sign or write your own, in ISO 7010 shapes and colours, and save an A4 PDF or a PNG.",
+  "code": "import { PRESETS, KIND_COLOR, wrapText } from '@chalidade/rambu-dan-poster-k3'\n\nPRESETS.length // 16\nPRESETS[4]\n// { kind: 'warning', icon: 'Zap', id: ['AWAS', 'Bahaya listrik tegangan tinggi'],\n//   en: ['DANGER', 'High voltage'] }\n\nKIND_COLOR.warning // { bg: '#F9A800', fg: '#111' }\nwrapText('Wear a safety helmet and gloves', 18) // ['Wear a safety', 'helmet and gloves']",
+  "notes": "\nKinds are `warning`, `mandatory`, `prohibition`, `safe` and `fire`; `icon` is a [lucide](https://lucide.dev) icon name. Drawing the sign itself needs the element. The pictograms are generic icons, not the official ISO artwork: buy certified signs where an audit requires them. Nothing is stored.\n"
+ },
+ "lembar-periksa-check-sheet": {
+  "title": "Defect Check Sheet",
+  "intro": "A defect check sheet for any website: one `<script>` tag, one element. Tally defects by type and time slot with one tap, see totals, the defect rate and a Pareto chart, and save to Excel.",
+  "code": "import { summarize, cell } from '@chalidade/lembar-periksa-check-sheet'\n\nsummarize({\n  defects: [{ id: 'a', name: 'Scratch' }, { id: 'b', name: 'Dent' }],\n  slots: ['07–09', '09–11'],\n  counts: { 'a:0': 3, 'a:1': 5, [cell('b', 1)]: 2 }, // '<defect id>:<slot index>'\n  checked: { 0: '200', 1: '300' },                   // units checked per slot\n})\n// { byDefect: [8, 2], bySlot: [3, 7], total: 10, checked: 500, dppm: 20000 }",
+  "notes": "\n`dppm` is defects per million units checked, or `null` when nothing was checked. For the Pareto figures, see `@chalidade/diagram-pareto`. The element keeps the sheet in the visitor's `localStorage`.\n"
+ },
+ "diagram-pareto": {
+  "title": "Pareto Chart Maker",
+  "intro": "A Pareto chart maker for any website: one `<script>` tag, one element. Paste categories and counts for sorted bars, a cumulative line and the 80% mark, then save a PNG or an Excel file.",
+  "code": "import { parseLines, pareto } from '@chalidade/diagram-pareto'\n\nparseLines('Scratch 48\\nDent;21\\nColour\\t1,200')\n// [{ label: 'Scratch', value: 48 }, { label: 'Dent', value: 21 }, { label: 'Colour', value: 1200 }]\n\nconst bars = pareto(parseLines('Other 6\\nScratch 48\\nDent 21\\nColour 64\\nCrack 30'), 80)\nbars.map((b) => b.label) // ['Colour', 'Scratch', 'Crack', 'Dent', 'Other']\nbars[2]                  // { label: 'Crack', value: 30, share: 17.75, cum: 84.02, vital: true } (rounded)\nbars[3].vital            // false: past the 80% line",
+  "notes": "\nBars are sorted largest first, with \"Other\" kept last (pass your own names as the third argument). `vital` marks the bars up to the cut-off. Three digits after a separator are read as thousands: `1,200` and `1.200` are 1200. Nothing is stored.\n"
+ },
+ "jadwal-perawatan-preventif": {
+  "title": "Preventive Maintenance Schedule",
+  "intro": "A preventive maintenance schedule for any website: one `<script>` tag, one element. List machines, tasks and intervals to see due dates, what is overdue and a 12-month calendar, and save it to Excel.",
+  "code": "import { nextDue, dueInMonth, iso } from '@chalidade/jadwal-perawatan-preventif'\n\n// Last done, every, 'day' | 'week' | 'month'\niso(nextDue('2026-12-28', 2, 'week'))  // '2027-01-11'\niso(nextDue('2027-01-31', 1, 'month')) // '2027-02-28': cut to the month's length\nnextDue('', 1, 'day')                  // null\n\n// Does the repeating task fall in the month starting on this date?\ndueInMonth('2026-12-28', 3, 'month', new Date(2027, 2, 1)) // true: March 2027\ndueInMonth('2026-12-28', 3, 'month', new Date(2027, 1, 1)) // false",
+  "notes": "\n`nextDue` returns a local `Date`. The element does not send reminders; it keeps the schedule in the visitor's `localStorage`.\n"
+ }
+}

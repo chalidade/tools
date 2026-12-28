@@ -4316,6 +4316,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Item × volume × harga → RAB Excel/PDF',
     badge: 'Baru',
     component: lazy(() => import('./rab-sederhana/RabSederhana')),
+    package: { name: '@chalidade/rab-sederhana', element: 'bill-of-quantities', dir: 'rab-sederhana', published: false },
     faq: [
       { q: 'Bagaimana cara membuat RAB rumah?', a: 'Bagi pekerjaan per kelompok (persiapan, pondasi, struktur, pasangan, atap, finishing), hitung volume tiap item dari gambar, kalikan dengan harga satuan (bahan + upah) di daerahmu, lalu jumlahkan dan tambahkan jasa kontraktor 10–15% bila diborongkan.' },
       { q: 'Apakah RAB perlu pakai PPN?', a: 'Hanya bila kontraktornya Pengusaha Kena Pajak dan menagih PPN (11–12%). Tukang borongan perorangan biasanya tidak menagih PPN, jadi isi 0.' },
@@ -4331,6 +4332,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Daftar potongan → Batang 12 m & kg',
     badge: 'Baru',
     component: lazy(() => import('./kalkulator-besi-beton/BesiBeton')),
+    package: { name: '@chalidade/kalkulator-besi-beton', element: 'rebar-calculator', dir: 'kalkulator-besi-beton', published: false },
     faq: [
       { q: 'Berapa berat besi 10 mm per batang?', a: 'Besi Ø10 beratnya 0,617 kg per meter, jadi satu batang 12 m = 7,4 kg. Rumusnya d² × 0,00617 kg per meter (d dalam mm).' },
       { q: 'Berapa berat besi 12 mm per batang?', a: 'Ø12 = 0,888 kg/m, satu batang 12 m = 10,65 kg. Ø8 = 4,74 kg dan Ø16 = 18,94 kg per batang.' },
@@ -4346,6 +4348,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Ukuran cor → Semen, pasir, split',
     badge: 'Baru',
     component: lazy(() => import('./kalkulator-cor-beton/CorBeton')),
+    package: { name: '@chalidade/kalkulator-cor-beton', element: 'concrete-calculator', dir: 'kalkulator-cor-beton', published: false },
     faq: [
       { q: 'Berapa sak semen untuk 1 m³ beton K-225?', a: 'Menurut SNI 7394:2008, beton K-225 butuh 371 kg semen per m³, yaitu 7,4 sak 50 kg atau 9,3 sak 40 kg, ditambah 698 kg pasir, 1.047 kg kerikil dan 215 liter air.' },
       { q: 'Bagaimana menghitung volume cor kolom?', a: 'Lebar × tebal penampang (dalam meter) × tinggi × jumlah kolom. Kolom 15×15 cm setinggi 3,5 m: 0,15 × 0,15 × 3,5 = 0,079 m³ per kolom.' },
@@ -4361,6 +4364,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Absen harian → Rekap gajian',
     badge: 'Baru',
     component: lazy(() => import('./absen-dan-upah-tukang/AbsenTukang')),
+    package: { name: '@chalidade/absen-dan-upah-tukang', element: 'crew-pay-sheet', dir: 'absen-dan-upah-tukang', published: false },
     faq: [
       { q: 'Bagaimana menghitung upah tukang harian?', a: 'Jumlah hari masuk × upah per hari, ditambah jam lembur × upah lembur per jam, dikurangi kasbon yang sudah diambil. Setengah hari dihitung 0,5 hari.' },
     ],
@@ -4375,6 +4379,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Ukuran nyata ⇄ Di kertas',
     badge: 'Baru',
     component: lazy(() => import('./skala-gambar/SkalaGambar')),
+    package: { name: '@chalidade/skala-gambar', element: 'drawing-scale', dir: 'skala-gambar', published: false },
     faq: [
       { q: 'Skala 1:100 artinya apa?', a: '1 cm di gambar sama dengan 100 cm atau 1 m di lapangan. Dinding 4,5 m digambar sepanjang 4,5 cm.' },
       { q: 'Bagaimana menghitung jarak sebenarnya dari peta?', a: 'Kalikan jarak di peta dengan angka skalanya. 3 cm di peta 1:25.000 = 75.000 cm = 750 m.' },
@@ -4390,6 +4395,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Gambar ruang → Denah PNG/PDF',
     badge: 'Baru',
     component: lazy(() => import('./denah-sederhana/DenahSederhana')),
+    package: { name: '@chalidade/denah-sederhana', element: 'floor-plan-maker', dir: 'denah-sederhana', published: false },
     faq: [
       { q: 'Bagaimana membuat denah rumah sendiri?', a: 'Isi lebar dan panjang lahan, lalu seret di grid untuk tiap ruang. Ukuran dan luas tertulis otomatis; ubah angkanya di kotak bawah bila perlu presisi, lalu simpan PDF untuk dibawa ke tukang.' },
     ],
@@ -4404,6 +4410,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Lat/Long ⇄ UTM',
     badge: 'Baru',
     component: lazy(() => import('./konversi-koordinat-utm-lat-long/KonversiUtm')),
+    package: { name: '@chalidade/konversi-koordinat-utm-lat-long', element: 'utm-converter', dir: 'konversi-koordinat-utm-lat-long', published: false },
     faq: [
       { q: 'Jakarta masuk zona UTM berapa?', a: 'Zona 48 Selatan (48M). Indonesia terbagi dari zona 46 di Aceh sampai 54 di Papua; Jawa Tengah dan Jawa Timur ada di zona 49.' },
       { q: 'Kenapa northing di selatan khatulistiwa angkanya besar?', a: 'Di belahan selatan UTM menambahkan 10.000.000 m (false northing) supaya angkanya tidak negatif, jadi titik di Jawa punya northing sekitar 9,1–9,3 juta.' },
@@ -4419,6 +4426,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'V, I, R, P · 1/3 fasa',
     badge: 'Baru',
     component: lazy(() => import('./hukum-ohm-dan-daya/HukumOhm')),
+    package: { name: '@chalidade/hukum-ohm-dan-daya', element: 'ohms-law-calculator', dir: 'hukum-ohm-dan-daya', published: false },
     faq: [
       { q: 'Berapa ampere untuk 1000 watt?', a: 'Pada 220 V beban resistif (setrika, pemanas) 1000 W ≈ 4,5 A. Dengan cos φ 0,8 (motor) arusnya 1000 / (220 × 0,8) ≈ 5,7 A.' },
       { q: 'Apa beda watt dan VA?', a: 'Watt adalah daya nyata yang dipakai alat; VA adalah daya semu = tegangan × arus. Watt = VA × cos φ. Daya langganan PLN dihitung dalam VA.' },
@@ -4434,6 +4442,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Beban & panjang → mm² & MCB',
     badge: 'Baru',
     component: lazy(() => import('./ukuran-kabel-dan-mcb/KabelMcb')),
+    package: { name: '@chalidade/ukuran-kabel-dan-mcb', element: 'cable-size-calculator', dir: 'ukuran-kabel-dan-mcb', published: false },
     faq: [
       { q: 'Kabel ukuran berapa untuk MCB 16 A?', a: 'Minimal tembaga 2,5 mm² (KHA ±24 A dalam pipa). Kabel 1,5 mm² cukup untuk MCB 10 A, misalnya jalur lampu.' },
       { q: 'Kapan kabel perlu dibesarkan?', a: 'Bila jalurnya panjang. Susut tegangan sebaiknya tidak lebih dari 5%; beban 2.200 W sejauh 70 m sudah butuh 4 mm² walau arusnya hanya sekitar 12 A.' },
@@ -4449,6 +4458,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Warna gelang ⇄ Ohm',
     badge: 'Baru',
     component: lazy(() => import('./kode-warna-resistor/KodeWarnaResistor')),
+    package: { name: '@chalidade/kode-warna-resistor', element: 'resistor-color-code', dir: 'kode-warna-resistor', published: false },
     faq: [
       { q: 'Kuning ungu merah emas berapa ohm?', a: 'Kuning 4, ungu 7, merah ×100, emas ±5%: 4.700 Ω atau 4,7 kΩ.' },
       { q: 'Bagaimana tahu arah membaca resistor?', a: 'Gelang toleransi (emas, perak, atau cokelat pada resistor 1%) biasanya sedikit terpisah dan berada di kanan. Mulai baca dari ujung yang lain.' },
@@ -4464,6 +4474,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Suhu ⇄ psig · R32, R410A, R22…',
     badge: 'Baru',
     component: lazy(() => import('./tabel-tekanan-freon/TekananFreon')),
+    package: { name: '@chalidade/tabel-tekanan-freon', element: 'refrigerant-pt-chart', dir: 'tabel-tekanan-freon', published: false },
     faq: [
       { q: 'Berapa tekanan freon R32 yang normal?', a: 'Untuk AC split R32 yang menyala, tekanan hisap biasanya sekitar 115–135 psig (suhu evaporasi 3–8 °C). Pastikan dengan superheat 5–12 K, karena tekanan berubah dengan suhu ruang dan luar.' },
       { q: 'Berapa tekanan R22 normal?', a: 'Tekanan hisap AC R22 umumnya 65–78 psig, yaitu suhu evaporasi sekitar 3–8 °C.' },
@@ -4479,6 +4490,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Ukuran → kg per batang/lembar',
     badge: 'Baru',
     component: lazy(() => import('./kalkulator-berat-plat-dan-pipa-besi/BeratBesi')),
+    package: { name: '@chalidade/kalkulator-berat-plat-dan-pipa-besi', element: 'metal-weight-calculator', dir: 'kalkulator-berat-plat-dan-pipa-besi', published: false },
     faq: [
       { q: 'Berapa berat hollow 40x40 tebal 1,6 mm?', a: 'Sekitar 1,93 kg per meter, jadi satu batang 6 m kira-kira 11,6 kg (dihitung sudut tajam; tabel pabrik sedikit lebih ringan).' },
       { q: 'Berapa berat plat besi 4x8 tebal 2 mm?', a: 'Plat 1,2 × 2,4 m tebal 2 mm beratnya 1,2 × 2,4 × 0,002 × 7.850 = 45,2 kg.' },
@@ -4494,6 +4506,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'P × L × T → m³ & harga',
     badge: 'Baru',
     component: lazy(() => import('./kalkulator-kubikasi-kayu/KubikasiKayu')),
+    package: { name: '@chalidade/kalkulator-kubikasi-kayu', element: 'timber-calculator', dir: 'kalkulator-kubikasi-kayu', published: false },
     faq: [
       { q: '1 kubik kayu 5/7 panjang 4 m berapa batang?', a: 'Satu batang 5/7 × 4 m = 0,05 × 0,07 × 4 = 0,014 m³, jadi 1 m³ berisi sekitar 71 batang.' },
     ],
@@ -4508,6 +4521,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Daftar potongan → Pola per lembar',
     badge: 'Baru',
     component: lazy(() => import('./optimasi-potong-plywood/PotongPlywood')),
+    package: { name: '@chalidade/optimasi-potong-plywood', element: 'cut-list-optimizer', dir: 'optimasi-potong-plywood', published: false },
     faq: [
       { q: 'Ukuran plywood standar berapa?', a: 'Plywood, multiplek, MDF dan HPL umumnya 1220 × 2440 mm (4 × 8 kaki). Tebal bervariasi 3–18 mm.' },
     ],
@@ -4533,6 +4547,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Bahaya → Risiko → Kendali → PDF/Excel',
     badge: 'Baru',
     component: lazy(() => import('./hiradc-jsa-builder/Hiradc')),
+    package: { name: '@chalidade/hiradc-jsa-builder', element: 'risk-assessment-builder', dir: 'hiradc-jsa-builder', published: false },
     faq: [
       { q: 'Apa beda HIRADC dan JSA?', a: 'HIRADC (IBPR) menilai bahaya untuk seluruh area atau proses, biasanya setahun sekali. JSA memecah satu pekerjaan menjadi langkah-langkah dan menilai bahaya tiap langkah sebelum pekerjaan dimulai.' },
       { q: 'Bagaimana membaca matriks risiko 5×5?', a: 'Kalikan kemungkinan (1–5) dengan keparahan (1–5). 1–4 rendah, 5–9 sedang, 10–16 tinggi, 20–25 ekstrem dan pekerjaan sebaiknya tidak dimulai sebelum dikendalikan.' },
@@ -4548,6 +4563,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Checklist + foto → Laporan PDF',
     badge: 'Baru',
     component: lazy(() => import('./checklist-inspeksi-k3/ChecklistK3')),
+    package: { name: '@chalidade/checklist-inspeksi-k3', element: 'safety-inspection-checklist', dir: 'checklist-inspeksi-k3', published: false },
     faq: [
       { q: 'Apa saja yang diperiksa pada APAR?', a: 'Tekanan di jarum hijau, segel dan pin utuh, selang tidak retak, tabung tidak berkarat, tanggal isi ulang, tanda terlihat, puncak tabung maksimal 1,2 m dan jarak antar APAR maksimal 15 m (Permenakertrans PER.04/MEN/1980).' },
     ],
@@ -4562,6 +4578,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Kasus & jam kerja → FR, SR, TRIR',
     badge: 'Baru',
     component: lazy(() => import('./statistik-kecelakaan-kerja/StatistikKecelakaan')),
+    package: { name: '@chalidade/statistik-kecelakaan-kerja', element: 'injury-rate-calculator', dir: 'statistik-kecelakaan-kerja', published: false },
     faq: [
       { q: 'Bagaimana rumus Frequency Rate?', a: 'FR = jumlah kecelakaan hilang waktu × 1.000.000 ÷ total jam kerja orang. 2 LTI dalam 1.250.000 jam kerja = FR 1,6.' },
       { q: 'Bagaimana rumus Severity Rate?', a: 'SR = jumlah hari kerja hilang × 1.000.000 ÷ total jam kerja orang. Satu kematian dihitung 6.000 hari hilang.' },
@@ -4577,6 +4594,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Luas & bahaya → Jumlah & jenis APAR',
     badge: 'Baru',
     component: lazy(() => import('./kalkulator-apar/KalkulatorApar')),
+    package: { name: '@chalidade/kalkulator-apar', element: 'fire-extinguisher-calculator', dir: 'kalkulator-apar', published: false },
     faq: [
       { q: 'Berapa jarak antar APAR menurut aturan?', a: 'Permenakertrans PER.04/MEN/1980 pasal 4: jarak antar APAR paling jauh 15 m, kecuali ditetapkan lain oleh pegawai pengawas atau ahli K3. Puncak tabung paling tinggi 1,2 m dari lantai.' },
     ],
@@ -4591,6 +4609,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Pilih rambu → PDF A4 / PNG',
     badge: 'Baru',
     component: lazy(() => import('./rambu-dan-poster-k3/RambuK3')),
+    package: { name: '@chalidade/rambu-dan-poster-k3', element: 'safety-sign-maker', dir: 'rambu-dan-poster-k3', published: false },
   },
   {
     slug: 'lembar-periksa-check-sheet',
@@ -4602,6 +4621,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Tally per jam → Rekap & Excel',
     badge: 'Baru',
     component: lazy(() => import('./lembar-periksa-check-sheet/CheckSheet')),
+    package: { name: '@chalidade/lembar-periksa-check-sheet', element: 'defect-check-sheet', dir: 'lembar-periksa-check-sheet', published: false },
     faq: [
       { q: 'Apa itu check sheet dalam QC?', a: 'Check sheet (lembar periksa) adalah formulir untuk menghitung kejadian, misalnya jenis cacat, di tempat dan saat terjadinya. Ini salah satu dari tujuh alat QC dan menjadi bahan diagram pareto.' },
     ],
@@ -4616,6 +4636,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Kategori & jumlah → Pareto PNG/Excel',
     badge: 'Baru',
     component: lazy(() => import('./diagram-pareto/DiagramPareto')),
+    package: { name: '@chalidade/diagram-pareto', element: 'pareto-chart-maker', dir: 'diagram-pareto', published: false },
     faq: [
       { q: 'Bagaimana cara membuat diagram pareto?', a: 'Urutkan kategori dari jumlah terbesar, hitung persentase dan persentase kumulatifnya, lalu gambar batang per kategori dan garis kumulatif. Kategori sampai sekitar 80% kumulatif adalah yang diprioritaskan.' },
     ],
@@ -4630,6 +4651,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Mesin & interval → Kalender PM',
     badge: 'Baru',
     component: lazy(() => import('./jadwal-perawatan-preventif/JadwalPm')),
+    package: { name: '@chalidade/jadwal-perawatan-preventif', element: 'maintenance-schedule', dir: 'jadwal-perawatan-preventif', published: false },
   },
   {
     slug: 'kalkulator-kapasitas-kontainer',
@@ -4641,6 +4663,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Ukuran karton → Muat berapa',
     badge: 'Baru',
     component: lazy(() => import('./kalkulator-kapasitas-kontainer/KapasitasKontainer')),
+    package: { name: '@chalidade/kalkulator-kapasitas-kontainer', element: 'container-load-calculator', dir: 'kalkulator-kapasitas-kontainer', published: false },
     faq: [
       { q: 'Berapa ukuran dalam kontainer 20 feet?', a: 'Kontainer 20GP kira-kira 5,90 × 2,35 × 2,39 m bagian dalam, sekitar 33 m³, muatan maksimal sekitar 28 ton. 40GP 12,03 × 2,35 × 2,39 m (67 m³), 40HC tingginya 2,69 m (76 m³).' },
     ],
@@ -5106,6 +5129,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'C₁V₁ = C₂V₂ · serial dilution',
     badge: 'Baru',
     component: lazy(() => import('./kalkulator-pengenceran-larutan/Pengenceran')),
+    package: { name: '@chalidade/kalkulator-pengenceran-larutan', element: 'dilution-calculator', dir: 'kalkulator-pengenceran-larutan', published: false },
     faq: [
       { q: 'Bagaimana membuat alkohol 70% dari alkohol 96%?', a: 'V₁ = 70 × 100 ÷ 96 ≈ 72,9 mL alkohol 96%, tambahkan air sampai 100 mL.' },
     ],

@@ -1,14 +1,17 @@
 import { useRef, useState } from 'react'
-import { ImageDown } from 'lucide-react'
+import { FileSpreadsheet, ImageDown } from 'lucide-react'
 import { Field, Note, fmt, inputCls, num } from '@/components/tool/Form'
 import { downloadBlob } from '@/lib/download'
 import { useT } from '@/lib/i18n'
+import { saveXlsx } from '@/lib/ledger'
 import { ParetoChart, svgToPngBlob } from './ParetoChart'
 import { pareto, parseLines } from './pareto'
 
+const round1 = (n: number) => Math.round(n * 10) / 10
+
 export default function DiagramPareto() {
   const t = useT()
-  const [text, setText] = useState('Gores 48\nPenyok 21\nWarna belang 64\nUkuran tidak pas 12\nKotor 9\nRetak 30\nLain-lain 6')
+  const [text, setText] = useState(t('Gores 48\nPenyok 21\nWarna belang 64\nUkuran tidak pas 12\nKotor 9\nRetak 30\nLain-lain 6', 'Scratch 48\nDent 21\nUneven colour 64\nWrong size 12\nDirty 9\nCrack 30\nOther 6'))
   const [title, setTitle] = useState(t('Pareto cacat produk', 'Defect Pareto'))
   const [cutoff, setCutoff] = useState('80')
   const ref = useRef<SVGSVGElement>(null)
@@ -32,9 +35,19 @@ export default function DiagramPareto() {
         </div>
         <div className="space-y-3">
           <div className="overflow-hidden rounded-xl border bg-white">{bars.length ? <ParetoChart ref={ref} bars={bars} title={title} cutoff={cut} /> : <p className="p-6 text-sm text-neutral-500">{t('Isi data dulu.', 'Add data first.')}</p>}</div>
+          <div className="flex flex-wrap gap-2">
           <button type="button" disabled={!bars.length} onClick={async () => ref.current && downloadBlob(await svgToPngBlob(ref.current), 'pareto.png')} className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50">
             <ImageDown className="size-4" /> PNG
           </button>
+          <button
+            type="button"
+            disabled={!bars.length}
+            onClick={() => void saveXlsx('pareto.xlsx', [{ name: 'Pareto', rows: [[t('Kategori', 'Category'), t('Jumlah', 'Count'), '%', t('Kumulatif %', 'Cumulative %')], ...bars.map((b) => [b.label, b.value, round1(b.share), round1(b.cum)]), [t('Total', 'Total'), total, 100, null]] }])}
+            className="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium hover:bg-muted disabled:opacity-50"
+          >
+            <FileSpreadsheet className="size-4" /> Excel
+          </button>
+          </div>
         </div>
       </div>
 
@@ -42,8 +55,8 @@ export default function DiagramPareto() {
         <>
           <p className="rounded-xl border bg-muted/40 p-4 text-sm">
             {t(
-              `${vital.length} dari ${bars.length} kategori (${vital.map((b) => b.label).join(', ')}) menyumbang ${fmt(vital[vital.length - 1]?.cum ?? 0, 1)}% dari ${total} kasus. Fokuskan perbaikan di sana dulu.`,
-              `${vital.length} of ${bars.length} categories (${vital.map((b) => b.label).join(', ')}) make up ${fmt(vital[vital.length - 1]?.cum ?? 0, 1)}% of ${total} cases. Fix those first.`,
+              `${vital.length} dari ${bars.length} kategori (${vital.map((b) => b.label).join(', ')}) menyumbang ${fmt(vital[vital.length - 1]?.cum ?? 0, 1)}% dari ${fmt(total)} kasus. Fokuskan perbaikan di sana dulu.`,
+              `${vital.length} of ${bars.length} categories (${vital.map((b) => b.label).join(', ')}) make up ${fmt(vital[vital.length - 1]?.cum ?? 0, 1)}% of ${fmt(total)} cases. Fix those first.`,
             )}
           </p>
           <div className="overflow-x-auto">
@@ -60,7 +73,7 @@ export default function DiagramPareto() {
                 {bars.map((b) => (
                   <tr key={b.label} className="border-t">
                     <td className="p-1">{b.vital ? <b>{b.label}</b> : b.label}</td>
-                    <td className="p-1 text-right">{b.value}</td>
+                    <td className="p-1 text-right">{fmt(b.value)}</td>
                     <td className="p-1 text-right">{fmt(b.share, 1)}</td>
                     <td className="p-1 text-right">{fmt(b.cum, 1)}</td>
                   </tr>

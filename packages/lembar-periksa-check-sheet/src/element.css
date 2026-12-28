@@ -1,0 +1,4 @@
+/* Styles for <defect-check-sheet>'s Shadow DOM: the shared base plus this tool's classes. */
+@import "../../_shared/base.css";
+@source "../../../src/tools/lembar-periksa-check-sheet";
+@source "../../../src/tools/diagram-pareto";
