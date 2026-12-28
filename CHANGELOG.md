@@ -3,6 +3,16 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-28 — Enam tool musik baru
+
+- **Slowed + Reverb**: atur kecepatan, gema, ukuran ruang, dan bass sambil mendengarkan, simpan MP3 atau WAV. Halaman tambahan: **8D Audio** dan **Nightcore**.
+- **Audio ke MIDI**: rekaman piano, gitar, bass, atau senandung jadi not dengan model Basic Pitch di perangkat, lalu bisa diperbaiki sebelum disimpan.
+- **Editor MIDI**: buka, putar, dan edit file MIDI di piano roll; simpan .mid, MP3, atau WAV.
+- **Pencari Ketukan Lagu**: posisi tiap ketukan dan awal bar, dengan bunyi klik untuk mengecek; unduh CSV, label Audacity, atau JSON.
+- **Pembuat Video Lirik**: tempel lirik atau .lrc, tandai waktunya dengan ketukan, simpan MP4 atau .lrc.
+- **Pembuat Video Loop**: foto atau sampul lagu jadi video yang menyambung mulus. Halaman tambahan: **Pembuat Spotify Canvas**.
+- Halaman baru **Tap Tempo** (metronom).
+
 ## 2026-12-28 — Penghapus Vokal: tampilan baru dan mixer stem
 
 - **Penghapus Vokal AI** kini dua panel: pengaturan di kiri, pemutar di kanan. Semua stem diputar serempak lewat satu pemutar; tiap stem punya gelombang suara, volume, solo, dan bisukan.

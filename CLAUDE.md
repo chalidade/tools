@@ -153,6 +153,21 @@ picture; the rules that matter when editing:
   started at the same instant of one AudioContext, never separate `<audio>`
   elements, which drift); `StemDeck.tsx` is the player bar plus stem cards.
   `/stem-splitter/` is a `VARIANTS` page of it that starts in 4-stem mode. Re-check against PyTorch (stems ≥ 50 dB SNR) if any of it changes.
+- Song tools (`vocal-remover` deck, `slowed-reverb`, `beat-finder`, `audio-to-midi`,
+  `lyric-video`, `loop-video`) share `SongPanel.tsx` (`SongShell` two panels,
+  `useSong`, `SongPicker`) and `PlayerBar.tsx` (`Transport` + `useTransport`: any
+  player with time/play/pause/seek/dispose). Videos made from scratch go through
+  `src/lib/canvas-video.ts`; the scene classes (`lyric-video/scene.ts`,
+  `loop-video/loop.ts`) draw any moment for preview and export alike, and every
+  loop motion must repeat at whole turns or the seam shows.
+- `audio-to-midi` runs Spotify's Basic Pitch 0.4.0 (Apache-2.0, 230 KB ONNX, see
+  its `NOTICE`) on `onnxruntime-web/wasm` in a worker; `notes.ts` ports its
+  windowing and note creation and matched the Python original note for note, so
+  re-check against it if it changes. The result opens in `MidiPane` from
+  `midi-editor`. MIDI files are `src/lib/midi.ts` (notes in beats, one tempo),
+  their sound `src/lib/midi-sound.ts`.
+- `beat-finder/beats.ts` reuses `onsetEnvelope`/`tempo` of `bpm-key/analyze.ts`;
+  its `LATENCY` was measured with clicks, so re-measure if the FFT or hop changes.
 - Music tools (`guitar-tuner`, `metronome`, `chords`, `bpm-key`, `piano`, `guitar`, `drums`) use only the
   Web Audio API plus in-house DSP; shared note/frequency helpers and the
   Karplus–Strong `pluck()` live in `src/lib/music.ts`. Heavy analysis runs in a
