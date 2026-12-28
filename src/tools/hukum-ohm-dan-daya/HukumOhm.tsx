@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Field, Note, Stat, Stats, fmt, num } from '@/components/tool/Form'
 import { Segmented } from '@/components/tool/Segmented'
 import { useT } from '@/lib/i18n'
+import { PACKAGED } from '@/lib/packaged'
 import { solveAc, solveDc, type Phase, type Q } from './ohm'
 
 /** 1234 W → "1,23 kW" etc. */
@@ -94,9 +95,10 @@ export default function HukumOhm() {
 
       <Note>
         {t(
-          'Daya langganan PLN dihitung dalam VA (daya semu), jadi beban 900 W dengan cos φ 0,8 memakan 1.125 VA. Untuk memilih kabel dan MCB, pakai tool Ukuran Kabel & MCB.',
-          'Utility (PLN) subscriptions are in VA (apparent power): a 900 W load at power factor 0.8 takes 1,125 VA. To choose cable and breaker size, use the Cable & MCB Size tool.',
+          'Daya langganan PLN dihitung dalam VA (daya semu), jadi beban 900 W dengan cos φ 0,8 memakan 1.125 VA.',
+          'Utility (PLN) subscriptions are in VA (apparent power): a 900 W load at power factor 0.8 takes 1,125 VA.',
         )}
+        {!PACKAGED && t(' Untuk memilih kabel dan MCB, pakai tool Ukuran Kabel & MCB.', ' To choose cable and breaker size, use the Cable & Breaker Size tool.')}
       </Note>
     </div>
   )

@@ -4,38 +4,8 @@ import { Field, Note, inputCls, num } from '@/components/tool/Form'
 import { Segmented } from '@/components/tool/Segmented'
 import { downloadBlob } from '@/lib/download'
 import { useT } from '@/lib/i18n'
+import { convertLine, r2, r7 } from './batch'
 import { bandOf, fromUtm, parseAngle, toDms, toUtm, zoneOf } from './utm'
-
-const r2 = (v: number) => v.toFixed(2)
-const r7 = (v: number) => v.toFixed(7)
-
-/** One line of batch input → one CSV line out. */
-function convertLine(line: string, dir: 'toUtm' | 'toGeo', zone: number, hemi: 'N' | 'S'): string | null {
-  const parts = line.split(/[;\t,]\s*|\s+/).filter(Boolean)
-  if (dir === 'toUtm') {
-    if (parts.length < 2) return null
-    const lat = parseAngle(parts[0])
-    const lon = parseAngle(parts[1])
-    if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 84 || Math.abs(lon) > 180) return null
-    const u = toUtm(lat, lon)
-    return [r7(lat), r7(lon), `${u.zone}${u.hemi}`, r2(u.easting), r2(u.northing)].join(',')
-  }
-  // "E N" or "zone E N" (e.g. "49M 612345 9212345" / "49S …")
-  let z = zone
-  let h = hemi
-  let nums = parts
-  const zm = parts[0]?.match(/^(\d{1,2})([A-Z])?$/i)
-  if (parts.length >= 3 && zm) {
-    z = Number(zm[1])
-    if (zm[2]) h = zm[2].toUpperCase() >= 'N' ? 'N' : 'S'
-    nums = parts.slice(1)
-  }
-  const e = Number(nums[0])
-  const n = Number(nums[1])
-  if (!Number.isFinite(e) || !Number.isFinite(n) || z < 1 || z > 60) return null
-  const g = fromUtm({ zone: z, hemi: h, easting: e, northing: n })
-  return [`${z}${h}`, r2(e), r2(n), r7(g.lat), r7(g.lon)].join(',')
-}
 
 export default function KonversiUtm() {
   const t = useT()
@@ -142,7 +112,7 @@ export default function KonversiUtm() {
             <pre className="max-h-64 overflow-auto rounded-lg bg-muted/40 p-3 text-xs">{[header, ...out].join('\n')}</pre>
             <div className="flex gap-2">
               <CopyButton text={[header, ...out].join('\n')} />
-              <button type="button" onClick={() => downloadBlob(new Blob([[header, ...out].join('\n')], { type: 'text/csv' }), 'koordinat.csv')} className="rounded-lg border px-3 py-1.5 text-sm hover:bg-muted">
+              <button type="button" onClick={() => downloadBlob(new Blob([[header, ...out].join('\n')], { type: 'text/csv' }), t('koordinat.csv', 'coordinates.csv'))} className="rounded-lg border px-3 py-1.5 text-sm hover:bg-muted">
                 CSV
               </button>
             </div>
