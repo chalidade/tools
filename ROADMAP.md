@@ -1960,18 +1960,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Arah Matahari & Bayangan** (`#/arah-matahari-dan-bayangan`): Posisi matahari per jam di lokasi untuk orientasi bangunan. _Untuk: Arsitek & drafter._
 - [x] **Hitung Luas Bangunan Bertingkat** (`#/hitung-luas-bangunan-bertingkat`): Luas per lantai, teras setengah, total untuk IMB/PBG. _Untuk: Arsitek & drafter._
 
-## Profesi 019 · Fase 2 · Konstruksi & Teknik: Arsitek & drafter, Insinyur sipil & surveyor
+## Profesi 019 · 2026-12-25 · Fase 2 · Konstruksi & Teknik: Arsitek & drafter, Insinyur sipil & surveyor
 
-- [ ] **Estimasi Biaya per m²** (`#/estimasi-biaya-per-m`): Tipe bangunan & kota → kisaran biaya bangun. _Untuk: Arsitek & drafter._
-- [ ] **Template Presentasi Desain** (`#/template-presentasi-desain`): Moodboard + denah + render jadi PDF presentasi klien. _Untuk: Arsitek & drafter._
-- [ ] **Hitung Poligon & Luas Koordinat** (`#/hitung-poligon-dan-luas-koordinat`): Daftar koordinat → luas, keliling, gambar. _Untuk: Insinyur sipil & surveyor._
-- [ ] **Kalkulator Kemiringan & Elevasi** (`#/kalkulator-kemiringan-dan-elevasi`): Beda tinggi, jarak → kemiringan %, derajat. _Untuk: Insinyur sipil & surveyor._
-- [ ] **Kalkulator Volume Cut & Fill** (`#/kalkulator-volume-cut-dan-fill`): Grid elevasi → volume galian dan timbunan. _Untuk: Insinyur sipil & surveyor._
-- [ ] **Kalkulator Balok Sederhana** (`#/kalkulator-balok-sederhana`): Momen & lendutan balok tumpuan sederhana (edukasi). _Untuk: Insinyur sipil & surveyor._
-- [ ] **Hitung Debit Saluran** (`#/hitung-debit-saluran`): Dimensi saluran & kemiringan → debit (Manning). _Untuk: Insinyur sipil & surveyor._
-- [ ] **Kalkulator Kuat Tekan Beton** (`#/kalkulator-kuat-tekan-beton`): Hasil uji silinder/kubus → konversi mutu K ⇄ fc'. _Untuk: Insinyur sipil & surveyor._
-- [ ] **Logbook Lapangan Surveyor** (`#/logbook-lapangan-surveyor`): Catatan titik, foto, koordinat, ekspor CSV/KML. _Untuk: Insinyur sipil & surveyor._
-- [ ] **Kalkulator Aspal & Jalan** (`#/kalkulator-aspal-dan-jalan`): Panjang × lebar × tebal → tonase aspal. _Untuk: Insinyur sipil & surveyor._
+- [x] **Estimasi Biaya per m²** (`#/estimasi-biaya-per-m`): Tipe bangunan & kota → kisaran biaya bangun. _Untuk: Arsitek & drafter._
+- [x] **Template Presentasi Desain** (`#/template-presentasi-desain`): Moodboard + denah + render jadi PDF presentasi klien. _Untuk: Arsitek & drafter._
+- [x] **Hitung Poligon & Luas Koordinat** (`#/hitung-poligon-dan-luas-koordinat`): Daftar koordinat → luas, keliling, gambar. _Untuk: Insinyur sipil & surveyor._
+- [x] **Kalkulator Kemiringan & Elevasi** (`#/kalkulator-kemiringan-dan-elevasi`): Beda tinggi, jarak → kemiringan %, derajat. _Untuk: Insinyur sipil & surveyor._
+- [x] **Kalkulator Volume Cut & Fill** (`#/kalkulator-volume-cut-dan-fill`): Grid elevasi → volume galian dan timbunan. _Untuk: Insinyur sipil & surveyor._
+- [x] **Kalkulator Balok Sederhana** (`#/kalkulator-balok-sederhana`): Momen & lendutan balok tumpuan sederhana (edukasi). _Untuk: Insinyur sipil & surveyor._
+- [x] **Hitung Debit Saluran** (`#/hitung-debit-saluran`): Dimensi saluran & kemiringan → debit (Manning). _Untuk: Insinyur sipil & surveyor._
+- [x] **Kalkulator Kuat Tekan Beton** (`#/kalkulator-kuat-tekan-beton`): Hasil uji silinder/kubus → konversi mutu K ⇄ fc'. _Untuk: Insinyur sipil & surveyor._
+- [x] **Logbook Lapangan Surveyor** (`#/logbook-lapangan-surveyor`): Catatan titik, foto, koordinat, ekspor CSV/KML. _Untuk: Insinyur sipil & surveyor._
+- [x] **Kalkulator Aspal & Jalan** (`#/kalkulator-aspal-dan-jalan`): Panjang × lebar × tebal → tonase aspal. _Untuk: Insinyur sipil & surveyor._
 
 ## Profesi 020 · Fase 2 · Konstruksi & Teknik: Teknisi listrik, Teknisi AC & kulkas
 
