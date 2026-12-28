@@ -1,0 +1,47 @@
+{
+  "name": "@chalidade/tabel-tekanan-freon",
+  "version": "0.1.0",
+  "description": "Refrigerant pressure-temperature chart for R32, R410A, R22, R134a, R290, R600a, R404A and R407C, with superheat and subcooling from gauge pressure: a drop-in <refrigerant-pt-chart> element plus a headless API.",
+  "keywords": [
+    "web component",
+    "custom element"
+  ],
+  "license": "AGPL-3.0-only",
+  "author": "Chalid Ade Rahman",
+  "homepage": "https://lab.covatom.com/tabel-tekanan-freon/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chalidade/tools.git",
+    "directory": "packages/tabel-tekanan-freon"
+  },
+  "bugs": "https://github.com/chalidade/tools/issues",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "jsdelivr": "./dist/element.js",
+  "unpkg": "./dist/element.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "import": "./dist/element.js"
+    }
+  },
+  "sideEffects": [
+    "./dist/element.js"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scripts": {
+    "build": "tsc --noEmit -p . && vite build && cp types/*.d.ts dist/",
+    "prepublishOnly": "npm run build"
+  }
+}

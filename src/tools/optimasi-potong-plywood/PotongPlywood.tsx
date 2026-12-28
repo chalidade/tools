@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Plus, Printer, Trash2 } from 'lucide-react'
 import { Field, Note, Stat, Stats, fmt, num, rp } from '@/components/tool/Form'
-import { useT } from '@/lib/i18n'
+import { tr, useT } from '@/lib/i18n'
 import { printElement } from '@/lib/print'
 import { rowId, useSaved } from '@/lib/use-saved'
 import { pack, type Part } from './pack'
@@ -17,9 +17,9 @@ interface State {
 
 const blank = (): State => ({
   parts: [
-    { id: rowId(), name: 'Sisi lemari', w: '600', h: '1800', count: '2' },
-    { id: rowId(), name: 'Rak', w: '564', h: '400', count: '5' },
-    { id: rowId(), name: 'Pintu', w: '300', h: '1790', count: '2' },
+    { id: rowId(), name: tr('Sisi lemari', 'Cabinet side'), w: '600', h: '1800', count: '2' },
+    { id: rowId(), name: tr('Rak', 'Shelf'), w: '564', h: '400', count: '5' },
+    { id: rowId(), name: tr('Pintu', 'Door'), w: '300', h: '1790', count: '2' },
   ],
   sheetW: '1220',
   sheetH: '2440',
@@ -66,7 +66,7 @@ export default function PotongPlywood() {
         <Field label={t('Lebar lembar (mm)', 'Sheet width (mm)')} value={s.sheetW} onChange={(v) => setS({ ...s, sheetW: v })} />
         <Field label={t('Panjang lembar (mm)', 'Sheet length (mm)')} value={s.sheetH} onChange={(v) => setS({ ...s, sheetH: v })} />
         <Field label={t('Tebal mata gergaji (mm)', 'Saw kerf (mm)')} value={s.kerf} onChange={(v) => setS({ ...s, kerf: v })} />
-        <Field label={t('Harga per lembar', 'Price per sheet')} value={s.price} onChange={(v) => setS({ ...s, price: v })} />
+        <Field label={t('Harga per lembar (Rp)', 'Price per sheet (Rp)')} value={s.price} onChange={(v) => setS({ ...s, price: v })} />
         <label className="flex items-center gap-2 self-end pb-2 text-sm">
           <input type="checkbox" checked={s.rotate} onChange={(e) => setS({ ...s, rotate: e.target.checked })} className="size-4" />
           {t('Boleh diputar (abaikan serat)', 'Allow rotation (ignore grain)')}

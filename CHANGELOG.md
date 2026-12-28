@@ -3,6 +3,12 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-27 — Paket batch 19: teknik
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Hukum Ohm & Daya, Ukuran Kabel & MCB, Kode Warna Resistor, Tabel Tekanan Freon, Kalkulator Berat Plat & Pipa Besi, Optimasi Potong Plywood, Kalkulator Kapasitas Kontainer, Kalkulator Pengenceran Larutan.
+- Perbaikan Pengenceran Larutan: angka nol tidak lagi menghasilkan "∞", petunjuk "ambil … mL" tidak muncul bila larutan justru harus dipekatkan, dan faktor seperti 2,5 tidak dibulatkan di tabel.
+- Perbaikan kecil: resistor 0 Ω tidak menampilkan "NaN", Ukuran Kabel tidak menulis susut 0% untuk beban di atas 125 A, dan contoh potongan plywood berbahasa Inggris di halaman Inggris.
+
 ## 2026-12-27 — Paket batch 18: konstruksi
 
 - Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: RAB Sederhana, Kalkulator Besi Beton, Kalkulator Cor Beton, Absen & Upah Tukang, Skala Gambar, Denah Sederhana, Konversi Koordinat UTM ⇄ Lat/Long, Kalkulator Kubikasi Kayu.

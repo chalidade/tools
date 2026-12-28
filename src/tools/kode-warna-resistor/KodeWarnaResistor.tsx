@@ -59,7 +59,7 @@ export default function KodeWarnaResistor() {
           <p className="text-sm text-muted-foreground tabular-nums">
             ±{d.tol}% · {formatOhms(d.min, locale())} – {formatOhms(d.max, locale())}
             {d.tcr !== undefined && ` · ${d.tcr} ppm/K`}
-            {ser ? ` · ${t('nilai standar', 'standard value')} ${ser}` : ` · ${t('bukan nilai standar; terdekat E24', 'not a standard value; nearest E24')} ${formatOhms(nearestE24(d.ohms), locale())}`}
+            {d.ohms <= 0 ? '' : ser ? ` · ${t('nilai standar', 'standard value')} ${ser}` : ` · ${t('bukan nilai standar; terdekat E24', 'not a standard value; nearest E24')} ${formatOhms(nearestE24(d.ohms), locale())}`}
           </p>
         </div>
         <div className="space-y-3">
