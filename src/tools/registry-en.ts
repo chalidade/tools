@@ -3344,6 +3344,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Bearing code → Size & L10 life',
     keywords: ['bearing size chart', 'bearing code meaning', 'bearing life l10'],
   },
+  'kalkulator-pelumas': {
+    title: 'Lubrication Calculator',
+    description: 'Lube points with capacity, hour interval and last hour meter, plus the current hour meter → overdue and due soon, hours left, expected dates, lubricant to prepare; bearing grease quantity from its size.',
+    formats: 'HM & intervals → Oil change schedule',
+    keywords: ['lubrication schedule', 'oil change interval', 'grease quantity'],
+  },
+  'kalkulator-pompa-dan-head': {
+    title: 'Pump & Head Calculator',
+    description: 'Flow, suction and delivery heights, pipe length, diameter and material, efficiency → velocity, friction loss, total head, hydraulic and shaft power and motor size.',
+    formats: 'Flow & head → Pump power',
+    keywords: ['pump power calculator', 'total dynamic head', 'pipe friction loss'],
+  },
+  'kalkulator-produktivitas-excavator': {
+    title: 'Excavator Productivity',
+    description: 'Bucket capacity, fill factor, cycle time, efficiency and swell → loose and bank m³ per hour, day and month, and machine hours for a target volume.',
+    formats: 'Bucket & cycle → m³ per hour',
+    keywords: ['excavator production', 'bcm per hour', 'excavator productivity formula'],
+  },
+  'kalkulator-kebutuhan-dump-truck': {
+    title: 'Dump Truck Fleet Calculator',
+    description: 'Excavator bucket and cycle, truck capacity, haul distance, loaded and empty speeds, dump time → passes, truck cycle, trucks needed, match factor and fleet output.',
+    formats: 'Excavator & haul → Trucks needed',
+    keywords: ['truck fleet calculator', 'match factor', 'haul cycle time'],
+  },
+  'konsumsi-bbm-alat-berat': {
+    title: 'Heavy Equipment Fuel Use',
+    description: 'Hours per day and litres per hour per unit (or an estimate from engine hp and load) → diesel per day and month, cost, and a check of real use from refuelling and hour meters.',
+    formats: 'Hours & L/h → Diesel per month',
+    keywords: ['heavy equipment fuel consumption', 'diesel per hour', 'fuel cost'],
+  },
+  'logbook-hour-meter': {
+    title: 'Hour Meter Logbook',
+    description: 'Daily start and end hour meter, operator and notes → hours per day, total, average, and the next periodic services (250/500/1000/2000 h) with expected dates; Excel export.',
+    formats: 'Daily HM → Service schedule',
+    keywords: ['hour meter log', 'equipment service schedule', 'periodic service'],
+  },
+  'kalkulator-stripping-ratio': {
+    title: 'Stripping Ratio Calculator',
+    description: 'Overburden volume and coal tonnes (or volume × density) → stripping ratio; with stripping cost, coal cost and selling price → margin per tonne and break-even SR.',
+    formats: 'OB : coal → SR & margin',
+    keywords: ['stripping ratio', 'break even stripping ratio', 'coal mining'],
+  },
+  'checklist-p2h-unit': {
+    title: 'Pre-Use Inspection (P2H)',
+    description: 'Light vehicle, dump truck, excavator or dozer: each item OK / fault / n.a. with notes, critical items decide fitness for use, operator and supervisor signatures → an A4 form or PDF.',
+    formats: 'Daily check → Inspection form PDF',
+    keywords: ['pre use inspection checklist', 'vehicle inspection form', 'daily equipment check'],
+  },
+  'kalkulator-palet': {
+    title: 'Pallet Calculator',
+    description: 'Pallet size, height and load limits, carton size and weight → best layer pattern, layers, cartons per pallet, height, weight and a top view.',
+    formats: 'Carton size → Pallet pattern',
+    keywords: ['pallet calculator', 'cartons per pallet', 'pallet pattern'],
+  },
+  'stock-opname': {
+    title: 'Stock Take',
+    description: 'System stock from Excel/CSV, physical count with a barcode scanner, phone camera or typing → difference per item and its value, codes not in the system, a printed report and Excel.',
+    formats: 'Scan & count → Physical vs system',
+    keywords: ['stock take', 'inventory count', 'barcode stock count'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
