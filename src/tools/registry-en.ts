@@ -3230,6 +3230,60 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Evacuation timer per team',
     keywords: ['fire drill timer', 'evacuation drill', 'headcount'],
   },
+  'label-ghs-bahan-kimia': {
+    title: 'GHS Chemical Label',
+    description: 'Product name and hazard (H) and precautionary (P) statements picked from a list → pictograms and signal word chosen automatically, then 1, 2, 4 or 8 labels per A4 to print.',
+    formats: 'H/P statements → GHS label',
+    keywords: ['ghs label maker', 'chemical label', 'hazard pictograms'],
+  },
+  'lembar-data-bahan-sds-ringkas': {
+    title: 'Short SDS Sheet',
+    description: 'Key safety data sheet sections (identity, hazards, first aid, fire, spills, storage, PPE) → a one-page summary to post at the workplace, with a GHS label.',
+    formats: 'SDS → One-page summary + label',
+    keywords: ['sds summary', 'safety data sheet summary', 'msds'],
+  },
+  'inspeksi-scaffolding-tag': {
+    title: 'Scaffold Inspection Tag',
+    description: 'Green (safe), yellow (with conditions) or red (do not use), location, load, inspector, checklist and inspection log → tags to print, 2 or 4 per A4.',
+    formats: 'Scaffold status → Printable tag',
+    keywords: ['scaffold tag', 'scafftag', 'scaffold inspection'],
+  },
+  'kalkulator-ventilasi-ruang-terbatas': {
+    title: 'Confined Space Ventilation',
+    description: 'Space size (box or cylinder/tank) and blower capacity → air changes per hour, time for N air changes, purge time from an initial to a target level, or the blower needed.',
+    formats: 'Space volume → Airflow & purge time',
+    keywords: ['confined space ventilation', 'purge time', 'air changes per hour'],
+  },
+  'rekap-medical-check-up': {
+    title: 'Medical Check-Up Summary',
+    description: 'Paste or open employees’ check-up data (Excel/CSV) → counts by fitness conclusion and department, BMI, blood pressure, glucose and cholesterol findings, a follow-up list; print or Excel.',
+    formats: 'Check-up data → Summary & follow-up',
+    keywords: ['medical check up summary', 'employee health screening', 'mcu report'],
+  },
+  'program-kerja-k3-tahunan': {
+    title: 'Annual Safety Programme',
+    description: 'Safety activities with owner and planned months; tap again when done → realisation per activity, month and year, a landscape A4 calendar or Excel.',
+    formats: 'Activities per month → Realisation %',
+    keywords: ['annual safety plan', 'hse programme calendar', 'safety committee plan'],
+  },
+  'peta-kendali-control-chart': {
+    title: 'Control Chart',
+    description: 'Measurements per subgroup (X̄-R), one per line (I-MR) or defectives per sample (p) → centre line, 3-sigma limits, points outside and runs of seven; print or PNG.',
+    formats: 'Measurements → X̄-R, I-MR, p chart',
+    keywords: ['control chart maker', 'xbar r chart', 'spc chart'],
+  },
+  'kalkulator-cp-dan-cpk': {
+    title: 'Cp & Cpk Calculator',
+    description: 'Measurements and spec limits (LSL/USL) → Cp, Cpk, Pp, Ppk, within and overall sigma, expected ppm out of spec, and a histogram with the normal curve.',
+    formats: 'Data & specs → Process capability',
+    keywords: ['cpk calculator', 'process capability', 'ppk'],
+  },
+  'kalkulator-oee': {
+    title: 'OEE Calculator',
+    description: 'Shift length, breaks, downtime, ideal speed, total count and rejects → availability, performance, quality, OEE against the 85% mark, and the minutes lost to each loss.',
+    formats: 'Availability × performance × quality',
+    keywords: ['oee calculator', 'overall equipment effectiveness', 'tpm'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
