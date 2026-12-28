@@ -99,8 +99,9 @@ export function series(ohms: number): string | null {
   return null
 }
 
-/** Nearest E24 value, for "did you mean". */
+/** Nearest E24 value, for "did you mean"; NaN for zero or less. */
 export function nearestE24(ohms: number) {
+  if (!(ohms > 0)) return NaN
   const exp = Math.floor(Math.log10(ohms)) - 1
   const cands = [...E.E24.map((v) => v * 10 ** exp), 100 * 10 ** exp]
   return cands.reduce((a, b) => (Math.abs(b - ohms) < Math.abs(a - ohms) ? b : a))

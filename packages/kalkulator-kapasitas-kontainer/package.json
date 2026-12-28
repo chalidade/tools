@@ -1,0 +1,47 @@
+{
+  "name": "@chalidade/kalkulator-kapasitas-kontainer",
+  "version": "0.1.0",
+  "description": "Container load calculator: how many cartons fit in a 20', 40', 40' HC or 45' HC container by size and by weight, with the stacking layout: a drop-in <container-load-calculator> element plus a headless API.",
+  "keywords": [
+    "web component",
+    "custom element"
+  ],
+  "license": "AGPL-3.0-only",
+  "author": "Chalid Ade Rahman",
+  "homepage": "https://lab.covatom.com/kalkulator-kapasitas-kontainer/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chalidade/tools.git",
+    "directory": "packages/kalkulator-kapasitas-kontainer"
+  },
+  "bugs": "https://github.com/chalidade/tools/issues",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "jsdelivr": "./dist/element.js",
+  "unpkg": "./dist/element.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "import": "./dist/element.js"
+    }
+  },
+  "sideEffects": [
+    "./dist/element.js"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scripts": {
+    "build": "tsc --noEmit -p . && vite build && cp types/*.d.ts dist/",
+    "prepublishOnly": "npm run build"
+  }
+}

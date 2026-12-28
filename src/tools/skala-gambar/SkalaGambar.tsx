@@ -2,19 +2,7 @@ import { useState } from 'react'
 import { Field, Note, fmt, inputCls, num } from '@/components/tool/Form'
 import { Segmented } from '@/components/tool/Segmented'
 import { useT } from '@/lib/i18n'
-
-const SCALES = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000, 10000]
-const UNITS = { mm: 1, cm: 10, m: 1000, km: 1_000_000 } as const
-type Unit = keyof typeof UNITS
-
-// Paper sizes in mm (ISO A series), portrait.
-const PAPERS: [string, number, number][] = [
-  ['A4', 210, 297],
-  ['A3', 297, 420],
-  ['A2', 420, 594],
-  ['A1', 594, 841],
-  ['A0', 841, 1189],
-]
+import { PAPERS, SCALES, UNITS, fitScale, nearestScale, toPaper, toReal, type Unit } from './scale'
 
 export default function SkalaGambar() {
   const t = useT()
@@ -46,12 +34,6 @@ export default function SkalaGambar() {
     if (mm >= 1000) return `${fmt(mm / 1000, 4)} m`
     if (mm >= 10) return `${fmt(mm / 10, 3)} cm`
     return `${fmt(mm, 3)} mm`
-  }
-
-  // Largest standard scale whose drawing still fits a sheet.
-  const fit = (w: number, h: number) => {
-    const m = num(margin) * 2
-    return SCALES.find((s) => (realMm / s <= Math.max(w, h) - m && realMm / s > 0) || false)
   }
 
   return (
@@ -86,7 +68,7 @@ export default function SkalaGambar() {
             {unitSelect(realUnit, setRealUnit, t('Satuan', 'Unit'))}
           </div>
           <p className="rounded-xl border bg-muted/40 p-4 text-lg tabular-nums">
-            {t('Di kertas', 'On paper')}: <b>{N > 0 ? show(realMm / N) : '—'}</b>
+            {t('Di kertas', 'On paper')}: <b>{N > 0 ? show(toPaper(realMm, N)) : '—'}</b>
           </p>
         </div>
       )}
@@ -98,7 +80,7 @@ export default function SkalaGambar() {
             {unitSelect(paperUnit, setPaperUnit, t('Satuan', 'Unit'))}
           </div>
           <p className="rounded-xl border bg-muted/40 p-4 text-lg tabular-nums">
-            {t('Ukuran nyata', 'Real size')}: <b>{N > 0 ? show(paperMm * N) : '—'}</b>
+            {t('Ukuran nyata', 'Real size')}: <b>{N > 0 ? show(toReal(paperMm, N)) : '—'}</b>
           </p>
         </div>
       )}
@@ -112,8 +94,8 @@ export default function SkalaGambar() {
             {unitSelect(paperUnit, setPaperUnit, t('Satuan', 'Unit'))}
           </div>
           <p className="rounded-xl border bg-muted/40 p-4 text-lg tabular-nums">
-            {t('Skala', 'Scale')}: <b>{paperMm > 0 ? `1 : ${fmt(realMm / paperMm, 2)}` : '—'}</b>
-            {paperMm > 0 && <span className="block text-sm text-muted-foreground">{t('Skala standar terdekat', 'Nearest standard scale')}: 1 : {SCALES.reduce((a, b) => (Math.abs(Math.log(b / (realMm / paperMm))) < Math.abs(Math.log(a / (realMm / paperMm))) ? b : a))}</span>}
+            {t('Skala', 'Scale')}: <b>{paperMm > 0 && realMm > 0 ? `1 : ${fmt(realMm / paperMm, 2)}` : '—'}</b>
+            {paperMm > 0 && realMm > 0 && <span className="block text-sm text-muted-foreground">{t('Skala standar terdekat', 'Nearest standard scale')}: 1 : {nearestScale(realMm / paperMm)}</span>}
           </p>
         </div>
       )}
@@ -123,12 +105,12 @@ export default function SkalaGambar() {
           <h3 className="font-semibold">{t('Muat di kertas apa?', 'Which sheet fits?')}</h3>
           <Field className="max-w-[10rem]" label={t('Margin tiap sisi (mm)', 'Margin per side (mm)')} value={margin} onChange={setMargin} />
           <ul className="grid gap-1 text-sm tabular-nums sm:grid-cols-2">
-            {PAPERS.map(([name, w, h]) => {
-              const f = fit(w, h)
+            {PAPERS.map((p) => {
+              const f = fitScale(realMm, p, num(margin))
               return (
-                <li key={name} className="flex justify-between rounded-lg bg-muted/40 px-3 py-1.5">
+                <li key={p.name} className="flex justify-between rounded-lg bg-muted/40 px-3 py-1.5">
                   <span>
-                    {name} <span className="text-muted-foreground">({w}×{h} mm)</span>
+                    {p.name} <span className="text-muted-foreground">({p.width}×{p.height} mm)</span>
                   </span>
                   <b>{f ? `1 : ${f}` : '—'}</b>
                 </li>
@@ -145,7 +127,7 @@ export default function SkalaGambar() {
           {[20, 50, 100, 200, 500, 1000, 5000, 25000].map((s) => (
             <li key={s} className="flex justify-between rounded-lg bg-muted/40 px-3 py-1.5">
               <span className="text-muted-foreground">1:{s}</span>
-              <b>{show(10 * s)}</b>
+              <b>{show(toReal(10, s))}</b>
             </li>
           ))}
         </ul>

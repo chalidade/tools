@@ -1,9 +1,10 @@
 import { FileSpreadsheet, Plus, Printer, Trash2 } from 'lucide-react'
 import { Field, Note, Stat, Stats, fmt, inputCls, num, rp } from '@/components/tool/Form'
-import { locale, useT } from '@/lib/i18n'
+import { locale, tr, useT } from '@/lib/i18n'
 import { escapeHtml, htmlTable, printHtml, saveXlsx, todayIso, type Cell } from '@/lib/ledger'
 import { rowId, useSaved } from '@/lib/use-saved'
 import { cn } from '@/lib/utils'
+import { addDays, mondayOf, pay, type Mark } from './pay'
 
 interface Worker {
   id: string
@@ -12,9 +13,6 @@ interface Worker {
   wage: string
   otRate: string
 }
-
-/** 0 absent, 0.5 half day, 1 full day. */
-type Mark = 0 | 0.5 | 1
 
 interface State {
   project: string
@@ -26,19 +24,13 @@ interface State {
   kasbon: Record<string, string>
 }
 
-const monday = () => {
-  const d = new Date()
-  d.setDate(d.getDate() - ((d.getDay() + 6) % 7))
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-}
-
 const blank = (): State => ({
   project: '',
-  start: monday(),
+  start: mondayOf(new Date()),
   days: 6,
   workers: [
-    { id: rowId(), name: 'Pak Darto', role: 'Tukang', wage: '150000', otRate: '20000' },
-    { id: rowId(), name: 'Andi', role: 'Kenek', wage: '110000', otRate: '15000' },
+    { id: rowId(), name: 'Pak Darto', role: tr('Tukang', 'Mason'), wage: '150000', otRate: '20000' },
+    { id: rowId(), name: 'Andi', role: tr('Kenek', 'Helper'), wage: '110000', otRate: '15000' },
   ],
   att: {},
   ot: {},
@@ -50,20 +42,20 @@ const NEXT: Record<string, Mark> = { '0': 1, '1': 0.5, '0.5': 0 }
 export default function AbsenTukang() {
   const t = useT()
   const [s, setS] = useSaved<State>('absen-dan-upah-tukang', blank)
-  const dates = Array.from({ length: s.days }, (_, i) => {
-    const d = new Date(`${s.start || todayIso()}T00:00:00`)
-    d.setDate(d.getDate() + i)
-    return d
-  })
+  const dates = Array.from({ length: s.days }, (_, i) => new Date(`${addDays(s.start || todayIso(), i)}T00:00:00`))
   const key = (w: string, i: number) => `${w}:${i}`
   const setW = (id: string, p: Partial<Worker>) => setS({ ...s, workers: s.workers.map((w) => (w.id === id ? { ...w, ...p } : w)) })
 
   const recap = s.workers.map((w) => {
-    const days = dates.reduce((a, _, i) => a + (s.att[key(w.id, i)] ?? 0), 0)
-    const otH = dates.reduce((a, _, i) => a + num(s.ot[key(w.id, i)] ?? ''), 0)
-    const gross = days * num(w.wage) + otH * num(w.otRate)
     const kasbon = num(s.kasbon[w.id] ?? '')
-    return { w, days, otH, gross, kasbon, net: gross - kasbon }
+    const p = pay({
+      marks: dates.map((_, i) => s.att[key(w.id, i)] ?? 0),
+      overtime: dates.map((_, i) => num(s.ot[key(w.id, i)] ?? '')),
+      dayRate: num(w.wage),
+      overtimeRate: num(w.otRate),
+      advance: kasbon,
+    })
+    return { w, days: p.days, otH: p.overtimeHours, gross: p.gross, kasbon, net: p.net }
   })
   const totalNet = recap.reduce((a, r) => a + r.net, 0)
   const totalDays = recap.reduce((a, r) => a + r.days, 0)
@@ -191,7 +183,7 @@ export default function AbsenTukang() {
           type="button"
           onClick={() => {
             const tb = table()
-            void saveXlsx(`upah-tukang-${s.start}.xlsx`, [{ name: t('Rekap', 'Pay'), rows: [tb.head, ...tb.rows, tb.foot], money: moneyCols(dates.length) }])
+            void saveXlsx(`${t('upah-tukang', 'crew-pay')}-${s.start || todayIso()}.xlsx`, [{ name: t('Rekap', 'Pay'), rows: [tb.head, ...tb.rows, tb.foot], money: moneyCols(dates.length) }])
           }}
           className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
         >
@@ -211,9 +203,7 @@ export default function AbsenTukang() {
           type="button"
           onClick={() => {
             if (!window.confirm(t('Mulai minggu baru? Absen, lembur dan kasbon dikosongkan; daftar tukang tetap.', 'Start a new week? Attendance, overtime and advances are cleared; workers stay.'))) return
-            const d = new Date(`${s.start}T00:00:00`)
-            d.setDate(d.getDate() + 7)
-            setS({ ...s, start: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, att: {}, ot: {}, kasbon: {} })
+            setS({ ...s, start: addDays(s.start || todayIso(), 7), att: {}, ot: {}, kasbon: {} })
           }}
           className="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm text-muted-foreground hover:bg-muted"
         >

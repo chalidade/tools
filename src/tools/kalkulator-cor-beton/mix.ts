@@ -42,7 +42,11 @@ export interface Member {
   count: string
 }
 
-/** Volume in m³ of one member. a, b in cm (section or thickness), c in m (length/height) — per shape below. */
+/**
+ * Volume in m³ of one member. Column (kolom) and beam (balok): a × b cm
+ * section, c m long. Slab (plat) and pad footing (footplat): a × b m, c cm
+ * thick. Bored pile (silinder): a cm diameter, c m deep, b unused.
+ */
 export function volume(shape: Shape, a: number, b: number, c: number) {
   switch (shape) {
     case 'kolom': // a × b cm section, c m tall

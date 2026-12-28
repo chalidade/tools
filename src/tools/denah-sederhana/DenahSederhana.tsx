@@ -2,25 +2,25 @@ import { useRef, useState } from 'react'
 import { FileDown, ImageDown, Plus, RotateCcw, Trash2 } from 'lucide-react'
 import { Field, Note, fmt, inputCls, num } from '@/components/tool/Form'
 import { downloadBlob } from '@/lib/download'
-import { useT } from '@/lib/i18n'
+import { tr, useT } from '@/lib/i18n'
 import { rowId, useSaved } from '@/lib/use-saved'
 import { cn } from '@/lib/utils'
-import { area, planPdf, planSvg, snap, svgToPng, type Plan, type Room } from './plan'
+import { area, exportPx, planPdf, planSvg, snap, svgToPng, type Plan, type Room } from './plan'
 
 const blank = (): Plan => ({
-  title: 'Denah rumah',
+  title: tr('Denah rumah', 'House plan'),
   width: 9,
   height: 12,
   grid: 0.5,
   wall: 0.15,
   rooms: [
-    { id: rowId(), name: 'Teras', x: 0, y: 0, w: 9, h: 2 },
-    { id: rowId(), name: 'R. Tamu', x: 0, y: 2, w: 4.5, h: 4 },
-    { id: rowId(), name: 'K. Tidur 1', x: 4.5, y: 2, w: 4.5, h: 4 },
-    { id: rowId(), name: 'R. Keluarga', x: 0, y: 6, w: 5.5, h: 4 },
-    { id: rowId(), name: 'K. Tidur 2', x: 5.5, y: 6, w: 3.5, h: 3 },
-    { id: rowId(), name: 'KM', x: 5.5, y: 9, w: 1.5, h: 2 },
-    { id: rowId(), name: 'Dapur', x: 0, y: 10, w: 5.5, h: 2 },
+    { id: rowId(), name: tr('Teras', 'Porch'), x: 0, y: 0, w: 9, h: 2 },
+    { id: rowId(), name: tr('R. Tamu', 'Living room'), x: 0, y: 2, w: 4.5, h: 4 },
+    { id: rowId(), name: tr('K. Tidur 1', 'Bedroom 1'), x: 4.5, y: 2, w: 4.5, h: 4 },
+    { id: rowId(), name: tr('R. Keluarga', 'Family room'), x: 0, y: 6, w: 5.5, h: 4 },
+    { id: rowId(), name: tr('K. Tidur 2', 'Bedroom 2'), x: 5.5, y: 6, w: 3.5, h: 3 },
+    { id: rowId(), name: tr('KM', 'Bath'), x: 5.5, y: 9, w: 1.5, h: 2 },
+    { id: rowId(), name: tr('Dapur', 'Kitchen'), x: 0, y: 10, w: 5.5, h: 2 },
   ],
 })
 
@@ -28,6 +28,23 @@ const PX = 40 // editor pixels per metre (the SVG scales to fit)
 const PAD = 0.6
 
 type Drag = { kind: 'new'; x0: number; y0: number; id: string } | { kind: 'move'; id: string; dx: number; dy: number } | { kind: 'size'; id: string }
+
+/** A number box that keeps what is being typed ("4." on the way to "4.5") until it loses focus. */
+function NumField({ label, value, onChange }: { label: string; value: number; onChange: (v: number) => void }) {
+  const [draft, setDraft] = useState<string | null>(null)
+  return (
+    <div onBlur={() => setDraft(null)}>
+      <Field
+        label={label}
+        value={draft ?? String(value)}
+        onChange={(v) => {
+          setDraft(v)
+          onChange(num(v))
+        }}
+      />
+    </div>
+  )
+}
 
 export default function DenahSederhana() {
   const t = useT()
@@ -98,12 +115,12 @@ export default function DenahSederhana() {
   const selected = p.rooms.find((r) => r.id === sel)
   const total = p.rooms.reduce((a, r) => a + area(r), 0)
   const labels = { area: t('Luas ruang', 'Room area') }
-  const base = (p.title || 'denah').toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  const base = (p.title || t('denah', 'floor-plan')).toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
   const savePng = async () => {
     setBusy(true)
     try {
-      const { svg, W, H } = planSvg(p, 100, { ...labels, scaleNote: t('skala grafis', 'graphic scale') })
+      const { svg, W, H } = planSvg(p, exportPx(p, 100), { ...labels, scaleNote: t('skala grafis', 'graphic scale') })
       downloadBlob(await svgToPng(svg, W, H), `${base}.png`)
     } finally {
       setBusy(false)
@@ -122,8 +139,8 @@ export default function DenahSederhana() {
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         <Field numeric={false} className="col-span-2" label={t('Judul', 'Title')} value={p.title} onChange={(v) => setP({ ...p, title: v })} />
-        <Field label={t('Lebar lahan (m)', 'Plot width (m)')} value={String(p.width)} onChange={(v) => setP({ ...p, width: Math.min(100, Math.max(1, num(v) || 1)) })} />
-        <Field label={t('Panjang lahan (m)', 'Plot depth (m)')} value={String(p.height)} onChange={(v) => setP({ ...p, height: Math.min(100, Math.max(1, num(v) || 1)) })} />
+        <NumField label={t('Lebar lahan (m)', 'Plot width (m)')} value={p.width} onChange={(v) => v >= 1 && setP({ ...p, width: Math.min(100, v) })} />
+        <NumField label={t('Panjang lahan (m)', 'Plot depth (m)')} value={p.height} onChange={(v) => v >= 1 && setP({ ...p, height: Math.min(100, v) })} />
         <label className="space-y-1 text-xs font-medium text-muted-foreground">
           {t('Grid', 'Grid')}
           <select value={p.grid} onChange={(e) => setP({ ...p, grid: Number(e.target.value) })} className={inputCls}>
@@ -177,10 +194,10 @@ export default function DenahSederhana() {
       {selected && (
         <div className="grid grid-cols-2 items-end gap-2 rounded-xl border p-3 sm:grid-cols-[1fr_5rem_5rem_5rem_5rem_auto]">
           <Field numeric={false} className="col-span-2 sm:col-span-1" label={t('Nama ruang', 'Room name')} value={selected.name} onChange={(v) => setRoom(selected.id, { name: v })} />
-          <Field label="X (m)" value={String(selected.x)} onChange={(v) => setRoom(selected.id, { x: num(v) })} />
-          <Field label="Y (m)" value={String(selected.y)} onChange={(v) => setRoom(selected.id, { y: num(v) })} />
-          <Field label={t('Lebar (m)', 'Width (m)')} value={String(selected.w)} onChange={(v) => setRoom(selected.id, { w: num(v) })} />
-          <Field label={t('Panjang (m)', 'Depth (m)')} value={String(selected.h)} onChange={(v) => setRoom(selected.id, { h: num(v) })} />
+          <NumField key={`x${selected.id}`} label="X (m)" value={selected.x} onChange={(v) => setRoom(selected.id, { x: v })} />
+          <NumField key={`y${selected.id}`} label="Y (m)" value={selected.y} onChange={(v) => setRoom(selected.id, { y: v })} />
+          <NumField key={`w${selected.id}`} label={t('Lebar (m)', 'Width (m)')} value={selected.w} onChange={(v) => setRoom(selected.id, { w: v })} />
+          <NumField key={`h${selected.id}`} label={t('Panjang (m)', 'Depth (m)')} value={selected.h} onChange={(v) => setRoom(selected.id, { h: v })} />
           <button type="button" onClick={() => (setP({ ...p, rooms: p.rooms.filter((r) => r.id !== selected.id) }), setSel(null))} className="inline-flex items-center gap-1 rounded-lg border px-3 py-2 text-sm hover:bg-muted">
             <Trash2 className="size-4" /> {t('Hapus', 'Delete')}
           </button>
@@ -199,7 +216,7 @@ export default function DenahSederhana() {
         <li className="flex justify-between px-3 py-1.5 font-semibold sm:col-span-2">
           <span>{t('Total luas ruang', 'Total room area')}</span>
           <span>
-            {fmt(total)} m² {t('dari lahan', 'of a')} {fmt(p.width * p.height)} m²
+            {fmt(total)} m² {t('dari lahan', 'of')} {fmt(p.width * p.height)} m²
           </span>
         </li>
       </ul>

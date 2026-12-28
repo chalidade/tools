@@ -47,7 +47,7 @@ export default function BeratBesi() {
         {s.dims[2] && <Field label={s.dims[2]} value={th} onChange={setTh} />}
         {s.len && <Field label={t('Panjang batang (m)', 'Bar length (m)')} value={len} onChange={setLen} hint={t('Umumnya 6 m', 'Usually 6 m')} />}
         <Field label={t('Jumlah', 'Quantity')} value={qty} onChange={setQty} />
-        <Field label={t('Harga per kg (Rp)', 'Price per kg')} value={price} onChange={setPrice} />
+        <Field label={t('Harga per kg (Rp)', 'Price per kg (Rp)')} value={price} onChange={setPrice} />
         <label className="space-y-1 text-xs font-medium text-muted-foreground">
           {t('Bahan', 'Material')}
           <select value={metal} onChange={(e) => setMetal(e.target.value)} className={inputCls}>

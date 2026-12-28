@@ -1,0 +1,3 @@
+/* Styles for <cable-size-calculator>'s Shadow DOM: the shared base plus this tool's classes. */
+@import "../../_shared/base.css";
+@source "../../../src/tools/ukuran-kabel-dan-mcb";

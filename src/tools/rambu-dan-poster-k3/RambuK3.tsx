@@ -10,49 +10,17 @@ import { downloadBlob } from '@/lib/download'
 import { canvasBlob } from '@/lib/image'
 import { useLang, useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
-
-// Safety signs in the five ISO 7010 / SNI families, drawn as SVG: shape and
-// colour follow the standard; the pictogram is a generic icon (lucide, ISC),
-// not the official ISO artwork.
-
-type Kind = 'warning' | 'mandatory' | 'prohibition' | 'safe' | 'fire'
+import { KIND_COLOR, PRESETS, wrapText, type Kind } from './signs'
 
 const ICONS: Record<string, ComponentType<LucideProps>> = {
   HardHat, Glasses, Ear, Hand, Footprints, Shirt, Wind, Zap, Flame, Skull, Biohazard, Radiation, Forklift, Magnet, Snowflake, ThermometerSun, TriangleAlert, Cigarette, Phone, Camera, Utensils, Car, Droplet, Eye, Wrench, BriefcaseMedical, ShowerHead, DoorOpen, ArrowBigRight, FireExtinguisher, Siren,
-}
-
-const PRESETS: { kind: Kind; icon: string; id: [string, string]; en: [string, string] }[] = [
-  { kind: 'mandatory', icon: 'HardHat', id: ['WAJIB', 'Gunakan helm keselamatan'], en: ['MANDATORY', 'Wear a safety helmet'] },
-  { kind: 'mandatory', icon: 'Glasses', id: ['WAJIB', 'Gunakan kacamata pelindung'], en: ['MANDATORY', 'Wear eye protection'] },
-  { kind: 'mandatory', icon: 'Ear', id: ['WAJIB', 'Gunakan pelindung telinga'], en: ['MANDATORY', 'Wear ear protection'] },
-  { kind: 'mandatory', icon: 'Footprints', id: ['WAJIB', 'Gunakan sepatu keselamatan'], en: ['MANDATORY', 'Wear safety footwear'] },
-  { kind: 'warning', icon: 'Zap', id: ['AWAS', 'Bahaya listrik tegangan tinggi'], en: ['DANGER', 'High voltage'] },
-  { kind: 'warning', icon: 'Flame', id: ['AWAS', 'Bahan mudah terbakar'], en: ['WARNING', 'Flammable material'] },
-  { kind: 'warning', icon: 'Forklift', id: ['HATI-HATI', 'Lalu lintas forklift'], en: ['CAUTION', 'Forklift traffic'] },
-  { kind: 'warning', icon: 'Skull', id: ['AWAS', 'Bahan beracun'], en: ['DANGER', 'Toxic substance'] },
-  { kind: 'prohibition', icon: 'Cigarette', id: ['DILARANG', 'Dilarang merokok'], en: ['PROHIBITED', 'No smoking'] },
-  { kind: 'prohibition', icon: 'Flame', id: ['DILARANG', 'Dilarang menyalakan api'], en: ['PROHIBITED', 'No open flames'] },
-  { kind: 'prohibition', icon: 'Phone', id: ['DILARANG', 'Dilarang menggunakan HP'], en: ['PROHIBITED', 'No mobile phones'] },
-  { kind: 'safe', icon: 'DoorOpen', id: ['JALUR EVAKUASI', 'Pintu darurat'], en: ['EMERGENCY EXIT', 'Exit this way'] },
-  { kind: 'safe', icon: 'BriefcaseMedical', id: ['P3K', 'Kotak pertolongan pertama'], en: ['FIRST AID', 'First-aid kit'] },
-  { kind: 'safe', icon: 'ShowerHead', id: ['DARURAT', 'Pancuran & pencuci mata'], en: ['EMERGENCY', 'Safety shower & eyewash'] },
-  { kind: 'fire', icon: 'FireExtinguisher', id: ['APAR', 'Alat pemadam api ringan'], en: ['FIRE EXTINGUISHER', ''] },
-  { kind: 'fire', icon: 'Siren', id: ['ALARM KEBAKARAN', 'Tekan bila terjadi kebakaran'], en: ['FIRE ALARM', 'Press in case of fire'] },
-]
-
-const KIND_COLOR: Record<Kind, { bg: string; fg: string }> = {
-  warning: { bg: '#F9A800', fg: '#111' },
-  mandatory: { bg: '#24578E', fg: '#fff' },
-  prohibition: { bg: '#B71E3F', fg: '#fff' },
-  safe: { bg: '#237F52', fg: '#fff' },
-  fire: { bg: '#B71E3F', fg: '#fff' },
 }
 
 /** One sign, A4 portrait proportions (210 × 297 units). */
 function Sign({ kind, icon, head, body, svgRef }: { kind: Kind; icon: string; head: string; body: string; svgRef?: React.Ref<SVGSVGElement> }) {
   const Icon = ICONS[icon] ?? TriangleAlert
   const c = KIND_COLOR[kind]
-  const lines = wrap(body, 18)
+  const lines = wrapText(body, 18)
   return (
     <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" className="w-full" role="img" aria-label={`${head}: ${body}`}>
       <rect width="210" height="297" fill="#fff" />
@@ -76,19 +44,6 @@ function Sign({ kind, icon, head, body, svgRef }: { kind: Kind; icon: string; he
       ))}
     </svg>
   )
-}
-
-function wrap(s: string, n: number) {
-  const out: string[] = []
-  let cur = ''
-  for (const w of s.split(/\s+/).filter(Boolean)) {
-    if ((cur + ' ' + w).trim().length > n && cur) {
-      out.push(cur)
-      cur = w
-    } else cur = (cur + ' ' + w).trim()
-  }
-  if (cur) out.push(cur)
-  return out.slice(0, 3)
 }
 
 async function svgPng(svg: SVGSVGElement, w: number) {
@@ -115,10 +70,10 @@ export default function RambuK3() {
   const p = PRESETS[preset]
   const [kind, setKind] = useState<Kind>(p.kind)
   const [icon, setIcon] = useState(p.icon)
-  const [head, setHead] = useState(p.id[0])
-  const [body, setBody] = useState(p.id[1])
+  const [head, setHead] = useState((lang === 'en' ? p.en : p.id)[0])
+  const [body, setBody] = useState((lang === 'en' ? p.en : p.id)[1])
   const ref = useRef<SVGSVGElement>(null)
-  const name = body.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'rambu'
+  const name = body.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'a4'
 
   const use = (i: number) => {
     const q = PRESETS[i]
@@ -178,7 +133,7 @@ export default function RambuK3() {
                 const c = await svgPng(ref.current, 2480)
                 const pdf = new jsPDF({ unit: 'mm', format: 'a4' })
                 pdf.addImage(c.toDataURL('image/png'), 'PNG', 0, 0, 210, 297)
-                downloadBlob(pdf.output('blob'), `rambu-${name}.pdf`)
+                downloadBlob(pdf.output('blob'), `${t('rambu', 'sign')}-${name}.pdf`)
               }}
               className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
             >
@@ -188,7 +143,7 @@ export default function RambuK3() {
               type="button"
               onClick={async () => {
                 if (!ref.current) return
-                downloadBlob(await canvasBlob(await svgPng(ref.current, 1240), 'image/png'), `rambu-${name}.png`)
+                downloadBlob(await canvasBlob(await svgPng(ref.current, 1240), 'image/png'), `${t('rambu', 'sign')}-${name}.png`)
               }}
               className="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium hover:bg-muted"
             >

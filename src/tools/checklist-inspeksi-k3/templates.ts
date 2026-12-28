@@ -10,7 +10,7 @@ export const TEMPLATES = () => ({
     items: [tr('Helm keselamatan dipakai dan tidak retak', 'Hard hat worn and not cracked'), tr('Sepatu keselamatan', 'Safety shoes'), tr('Rompi reflektif', 'High-visibility vest'), tr('Kacamata pelindung saat menggerinda/memotong', 'Eye protection when grinding/cutting'), tr('Sarung tangan sesuai pekerjaan', 'Gloves suitable for the task'), tr('Pelindung telinga di area bising (> 85 dB)', 'Hearing protection in noisy areas (> 85 dB)'), tr('Masker/respirator di area debu atau bahan kimia', 'Mask/respirator for dust or chemicals'), tr('Full body harness saat bekerja di ketinggian > 1,8 m', 'Full body harness above 1.8 m')],
   },
   apar: {
-    name: 'APAR',
+    name: tr('APAR', 'Fire extinguishers'),
     items: [tr('Tekanan di jarum hijau', 'Gauge in the green'), tr('Segel dan pin pengaman utuh', 'Seal and safety pin intact'), tr('Selang dan nozzle tidak retak/tersumbat', 'Hose and nozzle not cracked/blocked'), tr('Tabung tidak berkarat atau penyok', 'Cylinder not rusted or dented'), tr('Label & tanggal isi ulang masih berlaku', 'Label and refill date still valid'), tr('Tanda APAR terlihat, tidak terhalang', 'Sign visible, not obstructed'), tr('Puncak tabung maks. 1,2 m dari lantai', 'Top no higher than 1.2 m from the floor'), tr('Jarak antar APAR ≤ 15 m', 'No more than 15 m between extinguishers')],
   },
   scaffold: {
