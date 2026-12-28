@@ -1,7 +1,7 @@
 import { FileSpreadsheet, Plus, Printer, Trash2 } from 'lucide-react'
 import { Field, Note, inputCls } from '@/components/tool/Form'
 import { Segmented } from '@/components/tool/Segmented'
-import { useT } from '@/lib/i18n'
+import { tr, useT } from '@/lib/i18n'
 import { escapeHtml, printHtml, saveXlsx, todayIso, type Cell } from '@/lib/ledger'
 import { rowId, useSaved } from '@/lib/use-saved'
 import { CONTROLS, LEVEL_COLOR, LIKELIHOOD, SEVERITY, level, levelName, type ControlKey, type RiskRow } from './risk'
@@ -19,13 +19,13 @@ const emptyControls = (): Record<ControlKey, string> => ({ elim: '', subst: '', 
 const newRow = (): RiskRow => ({ id: rowId(), step: '', hazard: '', consequence: '', l: 3, s: 3, controls: emptyControls(), l2: 2, s2: 3, pic: '' })
 const blank = (): State => ({
   kind: 'jsa',
-  job: 'Pemasangan rangka atap baja ringan',
+  job: tr('Pemasangan rangka atap baja ringan', 'Installing light steel roof trusses'),
   place: '',
   by: '',
   date: todayIso(),
   rows: [
-    { ...newRow(), step: 'Naik ke atap', hazard: 'Bekerja di ketinggian', consequence: 'Jatuh, patah tulang', l: 3, s: 5, controls: { ...emptyControls(), eng: 'Perancah dan tangga terikat', admin: 'Izin kerja ketinggian, pengawas', ppe: 'Full body harness dengan lanyard, helm' }, l2: 1, s2: 5 },
-    { ...newRow(), step: 'Memotong baja ringan', hazard: 'Gerinda potong', consequence: 'Luka sayat, serpihan ke mata', l: 3, s: 3, controls: { ...emptyControls(), eng: 'Pelindung mata gerinda terpasang', ppe: 'Kacamata, sarung tangan, penutup telinga' }, l2: 2, s2: 2 },
+    { ...newRow(), step: tr('Naik ke atap', 'Climb to the roof'), hazard: tr('Bekerja di ketinggian', 'Working at height'), consequence: tr('Jatuh, patah tulang', 'Fall, broken bones'), l: 3, s: 5, controls: { ...emptyControls(), eng: tr('Perancah dan tangga terikat', 'Scaffold and tied ladder'), admin: tr('Izin kerja ketinggian, pengawas', 'Work-at-height permit, supervisor'), ppe: tr('Full body harness dengan lanyard, helm', 'Full body harness with lanyard, helmet') }, l2: 1, s2: 5 },
+    { ...newRow(), step: tr('Memotong baja ringan', 'Cut the steel'), hazard: tr('Gerinda potong', 'Angle grinder'), consequence: tr('Luka sayat, serpihan ke mata', 'Cuts, debris in the eyes'), l: 3, s: 3, controls: { ...emptyControls(), eng: tr('Pelindung mata gerinda terpasang', 'Grinder guard fitted'), ppe: tr('Kacamata, sarung tangan, penutup telinga', 'Goggles, gloves, ear muffs') }, l2: 2, s2: 2 },
   ],
 })
 
@@ -73,7 +73,7 @@ export default function Hiradc() {
     const body = d.rows
       .map((r, i) => `<tr><td>${i + 1}</td><td>${cell(r.step)}</td><td>${cell(r.hazard)}</td><td>${cell(r.consequence)}</td><td>${r.l}</td><td>${r.s}</td><td>${badge(r.l, r.s)}</td><td>${cell(ctrlText(r).join('\n'))}</td><td>${r.l2}</td><td>${r.s2}</td><td>${badge(r.l2, r.s2)}</td><td>${cell(r.pic)}</td></tr>`)
       .join('')
-    printHtml(title, `<style>@page{size:A4 landscape}td{vertical-align:top;font-size:10px}</style><h1>${escapeHtml(title)}</h1>${info.map((x) => `<p>${escapeHtml(x)}</p>`).join('')}<table><thead><tr>${head.map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table><p style="margin-top:10px">${escapeHtml(t('Matriks 5×5: 1–4 Rendah, 5–9 Sedang, 10–16 Tinggi, 20–25 Ekstrem.', '5×5 matrix: 1–4 Low, 5–9 Medium, 10–16 High, 20–25 Extreme.'))}</p>`)
+    printHtml(title, `<style>@page{size:A4 landscape}td{vertical-align:top;font-size:10px}span{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><h1>${escapeHtml(title)}</h1>${info.map((x) => `<p>${escapeHtml(x)}</p>`).join('')}<table><thead><tr>${head.map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table><p style="margin-top:10px">${escapeHtml(t('Matriks 5×5: 1–4 Rendah, 5–9 Sedang, 10–16 Tinggi, 20–25 Ekstrem.', '5×5 matrix: 1–4 Low, 5–9 Medium, 10–16 High, 20–25 Extreme.'))}</p>`)
   }
 
   return (

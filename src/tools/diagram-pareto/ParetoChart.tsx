@@ -1,4 +1,5 @@
 import { forwardRef } from 'react'
+import { fmt } from '@/components/tool/Form'
 import type { Bar } from './pareto'
 
 /** Bars (count, left axis) + cumulative % line (right axis) + cut-off line, as a self-contained SVG. */
@@ -29,7 +30,7 @@ export const ParetoChart = forwardRef<SVGSVGElement, { bars: Bar[]; title?: stri
             {p}%
           </text>
           <text x={m.l - 6} y={yp(p) + 4} fontSize="12" fill="#555" textAnchor="end">
-            {Math.round((max * p) / 100)}
+            {fmt((max * p) / 100, max < 40 ? 2 : 0)}
           </text>
         </g>
       ))}
@@ -37,8 +38,8 @@ export const ParetoChart = forwardRef<SVGSVGElement, { bars: Bar[]; title?: stri
       {bars.map((b, i) => (
         <g key={i}>
           <rect x={m.l + bw * i + bw * 0.1} y={y(b.value)} width={bw * 0.8} height={m.t + ih - y(b.value)} fill={b.vital ? '#2563eb' : '#93c5fd'} />
-          <text x={m.l + bw * (i + 0.5)} y={y(b.value) - 5} fontSize="12" textAnchor="middle" fill="#111">
-            {b.value}
+          <text x={m.l + bw * (i + 0.5)} y={y(b.value) - (i === 0 ? 10 : 5)} fontSize="12" textAnchor="middle" fill="#111">
+            {fmt(b.value)}
           </text>
           <text transform={`translate(${m.l + bw * (i + 0.5)} ${m.t + ih + 12}) rotate(35)`} fontSize="12" fill="#111">
             {b.label.length > 18 ? b.label.slice(0, 17) + '…' : b.label}

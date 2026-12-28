@@ -3,6 +3,14 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-28 — Paket batch 20: K3 dan mutu
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: HIRADC / JSA Builder, Checklist Inspeksi K3, Statistik Kecelakaan Kerja, Kalkulator APAR, Rambu & Poster K3, Lembar Periksa (Check Sheet), Diagram Pareto, Jadwal Perawatan Preventif.
+- Diagram Pareto: tombol simpan Excel yang dijanjikan di deskripsi kini ada, "1.200" dibaca seribu dua ratus (bukan 1,2), dan angka sumbu tepat untuk jumlah kecil.
+- Perbaikan Checklist Inspeksi K3: jawaban yang diisi saat foto masih diproses tidak lagi hilang, tanda tangan tetap tersimpan walau jari keluar kotak, dan muncul lagi setelah halaman dibuka ulang.
+- Perbaikan Lembar Periksa: hitungan di kolom jam yang dihapus tidak muncul lagi saat kolom baru ditambah.
+- Contoh isian delapan tool ini berbahasa Inggris di halaman Inggris.
+
 ## 2026-12-27 — Paket batch 19: teknik
 
 - Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Hukum Ohm & Daya, Ukuran Kabel & MCB, Kode Warna Resistor, Tabel Tekanan Freon, Kalkulator Berat Plat & Pipa Besi, Optimasi Potong Plywood, Kalkulator Kapasitas Kontainer, Kalkulator Pengenceran Larutan.

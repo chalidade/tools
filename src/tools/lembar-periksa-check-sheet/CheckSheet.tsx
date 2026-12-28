@@ -1,28 +1,19 @@
 import { useRef } from 'react'
 import { FileSpreadsheet, ImageDown, Minus, Plus, Trash2 } from 'lucide-react'
-import { Field, Note } from '@/components/tool/Form'
+import { Field, Note, fmt } from '@/components/tool/Form'
 import { downloadBlob } from '@/lib/download'
-import { useT } from '@/lib/i18n'
+import { tr, useT } from '@/lib/i18n'
 import { saveXlsx, todayIso } from '@/lib/ledger'
 import { rowId, useSaved } from '@/lib/use-saved'
 import { ParetoChart, svgToPngBlob } from '@/tools/diagram-pareto/ParetoChart'
 import { pareto } from '@/tools/diagram-pareto/pareto'
+import { cell, countAt, summarize, type Sheet } from './sheet'
 
-interface State {
-  title: string
-  line: string
-  date: string
-  defects: { id: string; name: string }[]
-  slots: string[]
-  counts: Record<string, number>
-  checked: Record<string, string>
-}
-
-const blank = (): State => ({
-  title: 'Check sheet cacat',
+const blank = (): Sheet => ({
+  title: tr('Check sheet cacat', 'Defect check sheet'),
   line: '',
   date: todayIso(),
-  defects: ['Gores', 'Penyok', 'Warna belang', 'Ukuran tidak pas', 'Kotor'].map((name) => ({ id: rowId(), name })),
+  defects: [tr('Gores', 'Scratch'), tr('Penyok', 'Dent'), tr('Warna belang', 'Uneven colour'), tr('Ukuran tidak pas', 'Wrong size'), tr('Kotor', 'Dirty')].map((name) => ({ id: rowId(), name })),
   slots: ['07–09', '09–11', '11–13', '13–15', '15–17'],
   counts: {},
   checked: {},
@@ -42,15 +33,18 @@ function Tally({ n }: { n: number }) {
 
 export default function CheckSheet() {
   const t = useT()
-  const [s, setS] = useSaved<State>('lembar-periksa-check-sheet', blank)
+  const [s, setS] = useSaved<Sheet>('lembar-periksa-check-sheet', blank)
   const ref = useRef<SVGSVGElement>(null)
-  const k = (d: string, i: number) => `${d}:${i}`
-  const bump = (d: string, i: number, by: number) => setS({ ...s, counts: { ...s.counts, [k(d, i)]: Math.max(0, (s.counts[k(d, i)] ?? 0) + by) } })
-  const rowTotal = (d: string) => s.slots.reduce((a, _, i) => a + (s.counts[k(d, i)] ?? 0), 0)
-  const colTotal = (i: number) => s.defects.reduce((a, d) => a + (s.counts[k(d.id, i)] ?? 0), 0)
-  const total = s.defects.reduce((a, d) => a + rowTotal(d.id), 0)
-  const checkedTotal = s.slots.reduce((a, _, i) => a + (Number(s.checked[i]) || 0), 0)
-  const bars = pareto(s.defects.map((d) => ({ label: d.name || '?', value: rowTotal(d.id) })))
+  const bump = (d: string, i: number, by: number) => setS({ ...s, counts: { ...s.counts, [cell(d, i)]: Math.max(0, countAt(s, d, i) + by) } })
+  const { byDefect, bySlot, total, checked: checkedTotal, dppm } = summarize(s)
+  const bars = pareto(s.defects.map((d, i) => ({ label: d.name || '?', value: byDefect[i] })))
+  // A removed column takes its numbers along, or they would return with the next one.
+  const dropSlot = () => {
+    const last = s.slots.length - 1
+    const checked = { ...s.checked }
+    delete checked[last]
+    setS({ ...s, slots: s.slots.slice(0, -1), counts: Object.fromEntries(Object.entries(s.counts).filter(([key]) => !key.endsWith(`:${last}`))), checked })
+  }
 
   return (
     <div className="space-y-5">
@@ -75,13 +69,13 @@ export default function CheckSheet() {
             </tr>
           </thead>
           <tbody>
-            {s.defects.map((d) => (
+            {s.defects.map((d, row) => (
               <tr key={d.id} className="border-t">
                 <td className="p-1">
                   <input value={d.name} onChange={(e) => setS({ ...s, defects: s.defects.map((x) => (x.id === d.id ? { ...x, name: e.target.value } : x)) })} className="w-full bg-transparent px-1 py-1 outline-none" aria-label={t('Jenis cacat', 'Defect')} />
                 </td>
                 {s.slots.map((_, i) => {
-                  const n = s.counts[k(d.id, i)] ?? 0
+                  const n = countAt(s, d.id, i)
                   return (
                     <td key={i} className="p-1 text-center">
                       <div className="flex items-center justify-center gap-0.5">
@@ -96,7 +90,7 @@ export default function CheckSheet() {
                     </td>
                   )
                 })}
-                <td className="p-2 text-center font-semibold tabular-nums">{rowTotal(d.id)}</td>
+                <td className="p-2 text-center font-semibold tabular-nums">{byDefect[row]}</td>
                 <td>
                   <button type="button" onClick={() => setS({ ...s, defects: s.defects.filter((x) => x.id !== d.id) })} className="p-1 text-muted-foreground hover:text-foreground" aria-label={t('Hapus', 'Remove')}>
                     <Trash2 className="size-4" />
@@ -108,7 +102,7 @@ export default function CheckSheet() {
               <td className="p-2">{t('Total cacat', 'Total defects')}</td>
               {s.slots.map((_, i) => (
                 <td key={i} className="p-2 text-center">
-                  {colTotal(i)}
+                  {bySlot[i]}
                 </td>
               ))}
               <td className="p-2 text-center">{total}</td>
@@ -135,7 +129,7 @@ export default function CheckSheet() {
           <Plus className="size-4" /> {t('Kolom jam', 'Time slot')}
         </button>
         {s.slots.length > 1 && (
-          <button type="button" onClick={() => setS({ ...s, slots: s.slots.slice(0, -1) })} className="rounded-lg border px-3 py-1.5 text-sm hover:bg-muted">
+          <button type="button" onClick={dropSlot} className="rounded-lg border px-3 py-1.5 text-sm hover:bg-muted">
             {t('Hapus kolom terakhir', 'Remove last slot')}
           </button>
         )}
@@ -143,7 +137,7 @@ export default function CheckSheet() {
 
       {checkedTotal > 0 && (
         <p className="text-sm tabular-nums">
-          {t('Rasio cacat', 'Defect rate')}: <b>{((total / checkedTotal) * 100).toFixed(2)}%</b> ({total}/{checkedTotal}) · {Math.round((total / checkedTotal) * 1e6).toLocaleString()} DPPM
+          {t('Rasio cacat', 'Defect rate')}: <b>{fmt((total / checkedTotal) * 100)}%</b> ({total}/{checkedTotal}) · {fmt(dppm ?? 0, 0)} DPPM
         </p>
       )}
 
@@ -168,8 +162,8 @@ export default function CheckSheet() {
                   [s.line, s.date],
                   [],
                   [t('Jenis cacat', 'Defect'), ...s.slots, t('Total', 'Total')],
-                  ...s.defects.map((d) => [d.name, ...s.slots.map((_, i) => s.counts[k(d.id, i)] ?? 0), rowTotal(d.id)]),
-                  [t('Total', 'Total'), ...s.slots.map((_, i) => colTotal(i)), total],
+                  ...s.defects.map((d, row) => [d.name, ...s.slots.map((_, i) => countAt(s, d.id, i)), byDefect[row]]),
+                  [t('Total', 'Total'), ...bySlot, total],
                   [t('Diperiksa', 'Checked'), ...s.slots.map((_, i) => Number(s.checked[i]) || 0), checkedTotal],
                 ],
               },
