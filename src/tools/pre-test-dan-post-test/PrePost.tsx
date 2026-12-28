@@ -3,14 +3,8 @@ import { FileSpreadsheet } from 'lucide-react'
 import { Field, Note, Stat, Stats, fmt, inputCls, num } from '@/components/tool/Form'
 import { saveXlsx } from '@/lib/ledger'
 import { useSaved } from '@/lib/use-saved'
-import { mean } from '@/lib/stats'
 import { useT } from '@/lib/i18n'
-import { paired } from '../uji-statistik-dasar/tests'
-
-// Training evaluation: per participant pre/post score, gain and Hake's
-// normalized gain g = (post − pre) / (max − pre); class g from the means.
-// High ≥ 0.7, medium 0.3–0.7, low < 0.3 (Hake 1998). Paired t-test for the
-// whole group.
+import { evaluate, gainBand, nGain, parseScores } from './gain'
 
 const SAMPLE = `Nama\tPre\tPost
 Andi\t55\t80
@@ -22,7 +16,7 @@ Fajar\t50\t78
 Gita\t40\t72
 Hana\t75\t95`
 
-const gBand = (g: number): [string, string] => (g >= 0.7 ? ['tinggi', 'high'] : g >= 0.3 ? ['sedang', 'medium'] : ['rendah', 'low'])
+const BAND: Record<ReturnType<typeof gainBand>, [string, string]> = { high: ['tinggi', 'high'], medium: ['sedang', 'medium'], low: ['rendah', 'low'] }
 
 export default function PrePost() {
   const t = useT()
@@ -30,38 +24,20 @@ export default function PrePost() {
   const [sort, setSort] = useState<'list' | 'gain'>('list')
   const max = num(s.max) || 100
   const pass = num(s.pass)
-  const rows = useMemo(
-    () =>
-      s.text
-        .split(/\r?\n/)
-        .map((l) => l.split(/\t|;|,(?=\s*\d)/).map((c) => c.trim()))
-        .filter((c) => c.length >= 3 && Number.isFinite(Number(c[1].replace(',', '.'))) && Number.isFinite(Number(c[2].replace(',', '.'))) && c[1] !== '')
-        .map(([name, a, b]) => {
-          const pre = Number(a.replace(',', '.'))
-          const post = Number(b.replace(',', '.'))
-          return { name, pre, post, gain: post - pre, g: max > pre ? (post - pre) / (max - pre) : 0 }
-        }),
-    [s.text, max],
-  )
-  const pre = rows.map((r) => r.pre)
-  const post = rows.map((r) => r.post)
-  const mPre = mean(pre)
-  const mPost = mean(post)
-  const gClass = max > mPre ? (mPost - mPre) / (max - mPre) : NaN
-  const tt = paired(post, pre)
-  const improved = rows.filter((r) => r.post > r.pre).length
-  const passPre = rows.filter((r) => r.pre >= pass).length
-  const passPost = rows.filter((r) => r.post >= pass).length
-  const shown = sort === 'gain' ? [...rows].sort((a, b) => b.g - a.g) : rows
+  const rows = useMemo(() => parseScores(s.text).map((r) => ({ ...r, gain: r.post - r.pre, g: nGain(r.pre, r.post, max) })), [s.text, max])
+  const { meanPre: mPre, meanPost: mPost, g: gClass, improved, passedPre: passPre, passedPost: passPost, t: tt } = evaluate(rows, max, pass)
+  const band = (g: number | null) => (g === null ? '—' : t(...BAND[gainBand(g)]))
+  const shown = sort === 'gain' ? [...rows].sort((a, b) => (b.g ?? -Infinity) - (a.g ?? -Infinity)) : rows
 
   const excel = () =>
     saveXlsx('pre-post-test.xlsx', [
       {
         name: t('Hasil', 'Results'),
         rows: [
+          ...(s.title ? [[s.title]] : []),
           [t('Nama', 'Name'), 'Pre', 'Post', t('Selisih', 'Gain'), 'N-gain', t('Kategori', 'Category'), t('Lulus post', 'Passed post')],
-          ...rows.map((r) => [r.name, r.pre, r.post, r.gain, +r.g.toFixed(3), t(...gBand(r.g)), r.post >= pass ? t('Ya', 'Yes') : t('Tidak', 'No')]),
-          [t('Rata-rata', 'Mean'), +mPre.toFixed(2), +mPost.toFixed(2), +(mPost - mPre).toFixed(2), +gClass.toFixed(3), t(...gBand(gClass)), `${passPost}/${rows.length}`],
+          ...rows.map((r) => [r.name, r.pre, r.post, r.gain, r.g === null ? null : +r.g.toFixed(3), band(r.g), r.post >= pass ? t('Ya', 'Yes') : t('Tidak', 'No')]),
+          [t('Rata-rata', 'Mean'), +mPre.toFixed(2), +mPost.toFixed(2), +(mPost - mPre).toFixed(2), gClass === null ? null : +gClass.toFixed(3), band(gClass), `${passPost}/${rows.length}`],
         ],
       },
     ])
@@ -83,9 +59,9 @@ export default function PrePost() {
         <>
           <Stats cols={4}>
             <Stat label={t('Rata-rata pre → post', 'Mean pre → post')} value={`${fmt(mPre, 1)} → ${fmt(mPost, 1)}`} sub={`${mPost >= mPre ? '+' : ''}${fmt(mPost - mPre, 1)} (${fmt(((mPost - mPre) / (mPre || 1)) * 100, 0)}%)`} />
-            <Stat label="N-gain" value={fmt(gClass, 2)} sub={t(...gBand(gClass))} tone={gClass >= 0.3 ? 'good' : 'bad'} />
+            <Stat label="N-gain" value={gClass === null ? '—' : fmt(gClass, 2)} sub={gClass === null ? undefined : band(gClass)} tone={gClass === null ? undefined : gClass >= 0.3 ? 'good' : 'bad'} />
             <Stat label={t('Meningkat', 'Improved')} value={`${improved}/${rows.length}`} sub={`${t('lulus', 'passed')} ${passPre} → ${passPost}`} />
-            <Stat label={t('Uji t berpasangan', 'Paired t-test')} value={tt ? `p = ${tt.p < 0.001 ? '< 0,001' : fmt(tt.p, 3)}` : '—'} sub={tt ? `t(${tt.df}) = ${fmt(tt.t, 2)} · ${tt.p < 0.05 ? t('signifikan', 'significant') : t('tidak signifikan', 'not significant')}` : undefined} tone={tt && tt.p < 0.05 ? 'good' : undefined} />
+            <Stat label={t('Uji t berpasangan', 'Paired t-test')} value={tt ? tt.p < 0.001 ? `p < ${fmt(0.001, 3)}` : `p = ${fmt(tt.p, 3)}` : '—'} sub={tt ? `t(${tt.df}) = ${fmt(tt.t, 2)} · ${tt.p < 0.05 ? t('signifikan', 'significant') : t('tidak signifikan', 'not significant')}` : undefined} tone={tt && tt.p < 0.05 ? 'good' : undefined} />
           </Stats>
           <div className="flex items-center justify-between">
             <div className="flex gap-1 text-xs">
@@ -104,7 +80,7 @@ export default function PrePost() {
                   <div className="absolute inset-y-1 left-0 rounded bg-brand-fill" style={{ width: `${Math.min(100, (r.post / max) * 100)}%` }} />
                   {pass > 0 && <div className="absolute inset-y-0 w-px bg-red-500" style={{ left: `${(pass / max) * 100}%` }} />}
                 </div>
-                <span className="text-right text-xs tabular-nums">{r.pre} → <b>{r.post}</b> · g {fmt(r.g, 2)}</span>
+                <span className="text-right text-xs tabular-nums">{r.pre} → <b>{r.post}</b> · g {r.g === null ? '—' : fmt(r.g, 2)}</span>
               </div>
             ))}
           </div>

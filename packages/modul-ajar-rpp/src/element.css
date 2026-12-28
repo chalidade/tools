@@ -1,0 +1,3 @@
+/* Styles for <lesson-plan-maker>'s Shadow DOM: the shared base plus this tool's classes. */
+@import "../../_shared/base.css";
+@source "../../../src/tools/modul-ajar-rpp";

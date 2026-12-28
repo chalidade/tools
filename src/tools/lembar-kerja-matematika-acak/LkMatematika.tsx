@@ -4,7 +4,7 @@ import { Field, Note, inputCls, num } from '@/components/tool/Form'
 import { Segmented } from '@/components/tool/Segmented'
 import { escapeHtml, printHtml } from '@/lib/ledger'
 import { useSaved } from '@/lib/use-saved'
-import { useT } from '@/lib/i18n'
+import { tr, useT } from '@/lib/i18n'
 import { LEVELS, answer, generate, show, type Op, type Settings } from './gen'
 
 const OPS: Op[] = ['+', '-', '×', ':']
@@ -18,23 +18,24 @@ interface State extends Settings {
   packs: number
 }
 
-const initial: State = {
+const initial = (): State => ({
   ...LEVELS[0].s,
   level: 'k1',
   count: 30,
   missing: false,
-  title: 'Lembar Kerja Matematika',
+  title: tr('Lembar Kerja Matematika', 'Math Worksheet'),
   cols: 3,
   seed: 'A',
   packs: 1,
-}
+})
 
 const letter = (i: number) => String.fromCharCode(65 + (i % 26)) + (i >= 26 ? Math.floor(i / 26) : '')
 
 export default function LkMatematika() {
   const t = useT()
-  const [s, setS] = useSaved<State>('lembar-kerja-matematika-acak', () => initial)
+  const [s, setS] = useSaved<State>('lembar-kerja-matematika-acak', initial)
   const set = (p: Partial<State>) => setS({ ...s, ...p })
+  const divide = t(':', '÷')
   const [showKey, setShowKey] = useState(false)
 
   const settings = (): Settings => ({
@@ -60,11 +61,11 @@ export default function LkMatematika() {
         .map((x, i) => `<div><b style="color:#888;font-weight:400">${i + 1}.</b> ${escapeHtml(x)}</div>`)
         .join('')}</div>`
     const head = (code: string) =>
-      `<h1>${escapeHtml(s.title)}</h1><p>${t('Nama', 'Name')}: ______________________ &nbsp; ${t('Kelas', 'Class')}: ______ &nbsp; ${t('Nilai', 'Score')}: ______ &nbsp; ${t('Paket', 'Set')} ${code}</p>`
+      `<h1>${escapeHtml(s.title)}</h1><p>${t('Nama', 'Name')}: ______________________ &nbsp; ${t('Kelas', 'Class')}: ______ &nbsp; ${t('Nilai', 'Score')}: ______ &nbsp; ${t('Paket', 'Set')} ${escapeHtml(code)}</p>`
     const seeds = Array.from({ length: packs }, (_, i) => (packs === 1 ? s.seed : `${s.seed}${letter(i)}`))
     const sheets = seeds.map((code) => {
       const ps = generate(settings(), code)
-      return { code, html: head(code) + grid(ps.map((p) => show(p))), key: ps }
+      return { code, html: head(code) + grid(ps.map((p) => show(p, false, divide))), key: ps }
     })
     const keys = sheets
       .map(
@@ -104,7 +105,7 @@ export default function LkMatematika() {
                   className={`h-10 w-12 rounded-lg border text-lg font-semibold ${s.ops.includes(op) ? 'bg-brand-fill text-brand-ink border-transparent' : 'hover:bg-muted'}`}
                   aria-pressed={s.ops.includes(op)}
                 >
-                  {OP_LABEL[op]}
+                  {op === ':' ? divide : OP_LABEL[op]}
                 </button>
               ))}
             </div>
@@ -116,7 +117,7 @@ export default function LkMatematika() {
           </div>
           <div className="grid grid-cols-3 gap-3">
             <Field label={t('Jumlah soal', 'Problems')} numeric value={String(s.count)} onChange={(v) => set({ count: num(v) })} />
-            <Field label={t('Kode paket', 'Set code')} value={s.seed} onChange={(v) => set({ seed: v.slice(0, 12) })} />
+            <Field numeric={false} label={t('Kode paket', 'Set code')} value={s.seed} onChange={(v) => set({ seed: v.slice(0, 12) })} />
             <Field label={t('Jumlah paket', 'Sets')} numeric value={String(s.packs)} onChange={(v) => set({ packs: num(v) })} />
           </div>
           <label className="flex items-center gap-2 text-sm">
@@ -127,7 +128,7 @@ export default function LkMatematika() {
             <input type="checkbox" checked={s.negative} onChange={(e) => set({ negative: e.target.checked })} />
             {t('Boleh hasil negatif', 'Allow negative results')}
           </label>
-          <Field label={t('Judul lembar', 'Sheet title')} value={s.title} onChange={(v) => set({ title: v })} />
+          <Field numeric={false} label={t('Judul lembar', 'Sheet title')} value={s.title} onChange={(v) => set({ title: v })} />
           <Segmented label={t('Kolom', 'Columns')} value={s.cols} onChange={(v) => set({ cols: v })} options={[2, 3, 4].map((v) => ({ value: v, label: String(v) }))} />
         </div>
 
@@ -153,10 +154,10 @@ export default function LkMatematika() {
             <div className="mb-4 text-xs text-neutral-500">
               {t('Nama', 'Name')}: ________ · {t('Paket', 'Set')} {s.seed}
             </div>
-            <ol className="grid gap-x-4 gap-y-3 font-mono text-[15px]" style={{ gridTemplateColumns: `repeat(${Math.min(4, Math.max(1, s.cols))}, minmax(0, 1fr))` }}>
+            <ol className="grid overflow-x-auto gap-x-3 gap-y-3 font-mono text-[13px]" style={{ gridTemplateColumns: `repeat(${Math.min(4, Math.max(1, s.cols))}, minmax(max-content, 1fr))` }}>
               {problems.map((p, i) => (
                 <li key={i} className="whitespace-nowrap">
-                  <span className="text-neutral-400">{i + 1}.</span> {show(p, showKey)}
+                  <span className="text-neutral-400">{i + 1}.</span> {show(p, showKey, divide)}
                 </li>
               ))}
             </ol>

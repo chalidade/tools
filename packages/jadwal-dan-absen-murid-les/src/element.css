@@ -1,0 +1,3 @@
+/* Styles for <tutoring-attendance>'s Shadow DOM: the shared base plus this tool's classes. */
+@import "../../_shared/base.css";
+@source "../../../src/tools/jadwal-dan-absen-murid-les";

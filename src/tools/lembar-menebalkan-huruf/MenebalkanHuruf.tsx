@@ -6,16 +6,15 @@ import { downloadBlob } from '@/lib/download'
 import { useT } from '@/lib/i18n'
 import { drawSheets, type SheetOpts } from './sheet'
 
-const PRESETS = {
+const FIXED = {
   abc: 'A a\nB b\nC c\nD d\nE e\nF f\nG g',
   num: '1 2 3\n4 5 6\n7 8 9\n10',
-  name: 'Aisyah',
-  words: 'ibu\nbapak\nbola\nsapi',
 }
 
 export default function MenebalkanHuruf() {
   const t = useT()
-  const [text, setText] = useState(PRESETS.abc)
+  const PRESETS = { ...FIXED, name: t('Aisyah', 'Emma'), words: t('ibu\nbapak\nbola\nsapi', 'mum\ndad\nball\ncow') }
+  const [text, setText] = useState(FIXED.abc)
   const [size, setSize] = useState('14')
   const [repeat, setRepeat] = useState('2')
   const [title, setTitle] = useState(t('Ayo menebalkan huruf', 'Let’s trace the letters'))
@@ -41,7 +40,7 @@ export default function MenebalkanHuruf() {
     const pages = drawSheets(opts())
     el.replaceChildren(...pages.map((p) => Object.assign(p, { className: 'w-full rounded-lg border bg-white shadow-sm' })))
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text, size, repeat, title, showName, font])
+  }, [text, size, repeat, title, showName, font, t])
 
   const pdf = async () => {
     setBusy(true)
@@ -52,7 +51,7 @@ export default function MenebalkanHuruf() {
         if (i) doc.addPage()
         doc.addImage(c.toDataURL('image/png'), 'PNG', 0, 0, 210, 297)
       })
-      downloadBlob(doc.output('blob'), 'lembar-menebalkan.pdf')
+      downloadBlob(doc.output('blob'), `${t('lembar-menebalkan', 'tracing-sheet')}.pdf`)
     } finally {
       setBusy(false)
     }

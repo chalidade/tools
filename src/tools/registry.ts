@@ -4379,6 +4379,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Huruf/nama → PDF A4',
     badge: 'Baru',
     component: lazy(() => import('./lembar-menebalkan-huruf/MenebalkanHuruf')),
+    package: { name: '@chalidade/lembar-menebalkan-huruf', element: 'letter-tracing-worksheet', dir: 'lembar-menebalkan-huruf', published: false },
   },
   {
     slug: 'pembuat-soal-dan-paket-acak',
@@ -4390,6 +4391,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Bank soal → Paket A/B/C + kunci',
     badge: 'Baru',
     component: lazy(() => import('./pembuat-soal-dan-paket-acak/PaketSoal')),
+    package: { name: '@chalidade/pembuat-soal-dan-paket-acak', element: 'test-version-maker', dir: 'pembuat-soal-dan-paket-acak', published: false },
     faq: [
       { q: 'Bagaimana cara mengacak soal ujian agar tiap murid beda?', a: 'Buat beberapa paket dari bank soal yang sama: urutan soal dan urutan pilihan jawaban diacak per paket, lalu kunci jawaban dibuat terpisah untuk tiap paket.' },
     ],
@@ -4404,6 +4406,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Jawaban + kunci → p, D, KR-20',
     badge: 'Baru',
     component: lazy(() => import('./analisis-butir-soal/AnalisisButir')),
+    package: { name: '@chalidade/analisis-butir-soal', element: 'test-item-analysis', dir: 'analisis-butir-soal', published: false },
     faq: [
       { q: 'Bagaimana kriteria tingkat kesukaran soal?', a: 'Indeks kesukaran p = jumlah yang menjawab benar ÷ jumlah peserta. p < 0,30 sukar, 0,30–0,70 sedang, p > 0,70 mudah.' },
       { q: 'Berapa daya beda soal yang baik?', a: 'D = p kelompok atas − p kelompok bawah (27% teratas dan terbawah). D ≥ 0,40 sangat baik, 0,30–0,39 baik, 0,20–0,29 perlu diperbaiki, di bawah 0,20 dibuang atau dirombak.' },
@@ -4419,6 +4422,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Nilai per TP → Kalimat rapor',
     badge: 'Baru',
     component: lazy(() => import('./deskripsi-rapor-otomatis/DeskripsiRapor')),
+    package: { name: '@chalidade/deskripsi-rapor-otomatis', element: 'report-card-comments', dir: 'deskripsi-rapor-otomatis', published: false },
     faq: [
       { q: 'Bagaimana menulis deskripsi capaian kompetensi di rapor Kurikulum Merdeka?', a: 'Deskripsi memuat tujuan pembelajaran yang sudah dikuasai dengan baik ("Menunjukkan penguasaan yang baik dalam …") dan yang perlu ditingkatkan ("Perlu bimbingan dalam …"), berdasarkan nilai tiap TP.' },
     ],
@@ -4433,6 +4437,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Templat → Modul ajar DOCX',
     badge: 'Baru',
     component: lazy(() => import('./modul-ajar-rpp/ModulAjar')),
+    package: { name: '@chalidade/modul-ajar-rpp', element: 'lesson-plan-maker', dir: 'modul-ajar-rpp', published: false },
   },
   {
     slug: 'lembar-kerja-matematika-acak',
@@ -4444,6 +4449,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Tingkat → Soal acak + kunci',
     badge: 'Baru',
     component: lazy(() => import('./lembar-kerja-matematika-acak/LkMatematika')),
+    package: { name: '@chalidade/lembar-kerja-matematika-acak', element: 'math-worksheet-generator', dir: 'lembar-kerja-matematika-acak', published: false },
   },
   {
     slug: 'angket-minat-bakat-riasec',
@@ -4567,6 +4573,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Jadwal + absen → Sisa paket & rekap',
     badge: 'Baru',
     component: lazy(() => import('./jadwal-dan-absen-murid-les/MuridLes')),
+    package: { name: '@chalidade/jadwal-dan-absen-murid-les', element: 'tutoring-attendance', dir: 'jadwal-dan-absen-murid-les', published: false },
   },
   {
     slug: 'buku-prestasi-iqro-tahfidz',
@@ -4589,6 +4596,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Skor pre/post → N-gain & uji t',
     badge: 'Baru',
     component: lazy(() => import('./pre-test-dan-post-test/PrePost')),
+    package: { name: '@chalidade/pre-test-dan-post-test', element: 'pre-post-test-analysis', dir: 'pre-test-dan-post-test', published: false },
     faq: [
       { q: 'Bagaimana rumus N-gain?', a: 'N-gain = (skor post − skor pre) ÷ (skor maksimal − skor pre). Nilai ≥ 0,7 tinggi, 0,3–0,7 sedang, di bawah 0,3 rendah (Hake, 1998).' },
     ],

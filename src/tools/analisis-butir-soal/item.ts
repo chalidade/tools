@@ -9,6 +9,7 @@ export interface Parsed {
   items: number
 }
 
+/** Reads rows pasted from a spreadsheet: a name, then one answer per item. */
 export function parseSheet(text: string): Parsed {
   const rows = text
     .split(/\r?\n/)
@@ -24,7 +25,7 @@ export function parseSheet(text: string): Parsed {
       continue
     }
     // header row: "nama", "no 1 2 3" etc. — skip when every cell after the first is a number label
-    if (/^(nama|name|no|siswa|student)$/.test(first) && r.slice(1).every((c) => /^\d+$|^(s|soal|q)?\d+$/i.test(c))) continue
+    if (/^(nama|name|no|siswa|student|nama (siswa|murid|lengkap)|(student|full) name)$/.test(first) && r.slice(1).every((c) => /^\d+$|^(s|soal|q)?\d+$/i.test(c))) continue
     names.push(r[0])
     answers.push(r.slice(1).map((c) => c.toUpperCase()))
   }
@@ -34,6 +35,7 @@ export function parseSheet(text: string): Parsed {
 
 const mean = (a: number[]) => a.reduce((x, y) => x + y, 0) / (a.length || 1)
 
+/** Item and test statistics; the upper and lower groups are `groupShare` of the students each. */
 export function analyse(p: Parsed, groupShare = 0.27) {
   const n = p.answers.length
   const right = p.answers.map((a) =>
@@ -74,6 +76,6 @@ export function analyse(p: Parsed, groupShare = 0.27) {
   return { totals, items, kr20, mean: mT, sd: sdT, groupSize: g, n }
 }
 
-export const difficulty = (p: number) => (p < 0.3 ? 'hard' : p <= 0.7 ? 'medium' : 'easy')
+export const difficulty = (p: number): 'hard' | 'medium' | 'easy' => (p < 0.3 ? 'hard' : p <= 0.7 ? 'medium' : 'easy')
 /** Ebel's discrimination bands. */
-export const discrimination = (d: number) => (d >= 0.4 ? 'excellent' : d >= 0.3 ? 'good' : d >= 0.2 ? 'fair' : 'poor')
+export const discrimination = (d: number): 'excellent' | 'good' | 'fair' | 'poor' => (d >= 0.4 ? 'excellent' : d >= 0.3 ? 'good' : d >= 0.2 ? 'fair' : 'poor')

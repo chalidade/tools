@@ -36,7 +36,7 @@ export default function MuridLes() {
 
   const sum = monthSummary(d, month)
   const excel = () =>
-    saveXlsx(`rekap-les-${month}.xlsx`, [
+    saveXlsx(`${t('rekap-les', 'lessons')}-${month}.xlsx`, [
       {
         name: t('Rekap', 'Summary'),
         rows: [
@@ -47,7 +47,7 @@ export default function MuridLes() {
       },
       {
         name: t('Absensi', 'Attendance'),
-        rows: [[t('Tanggal', 'Date'), t('Murid', 'Student'), 'Status'], ...d.marks.filter((m) => m.date.startsWith(month)).sort((a, b) => a.date.localeCompare(b.date)).map((m) => [m.date, d.students.find((s) => s.id === m.student)?.name ?? '?', m.status])],
+        rows: [[t('Tanggal', 'Date'), t('Murid', 'Student'), 'Status'], ...d.marks.filter((m) => m.date.startsWith(month)).sort((a, b) => a.date.localeCompare(b.date)).map((m) => [m.date, d.students.find((s) => s.id === m.student)?.name ?? '?', t(...STATUS.find((x) => x.v === m.status)!.label)])],
       },
     ])
 
@@ -193,8 +193,8 @@ export default function MuridLes() {
             <thead className="text-xs text-muted-foreground">
               <tr>
                 <th className="py-1 text-left font-medium">{t('Murid', 'Student')}</th>
-                <th className="text-right font-medium">H</th>
-                <th className="text-right font-medium">I</th>
+                <th className="text-right font-medium">{t('H', 'P')}</th>
+                <th className="text-right font-medium">{t('I', 'E')}</th>
                 <th className="text-right font-medium">A</th>
                 <th className="text-right font-medium">{t('Jumlah', 'Amount')}</th>
                 <th className="text-right font-medium">{t('Sisa', 'Left')}</th>
