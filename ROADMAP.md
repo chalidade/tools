@@ -2064,18 +2064,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Kalkulator Palet** (`#/kalkulator-palet`): Ukuran kardus → susunan per palet dan per layer. _Untuk: Petugas gudang & logistik._
 - [x] **Stock Opname** (`#/stock-opname`): Scan barcode, hitung fisik vs sistem, selisih. _Untuk: Petugas gudang & logistik._
 
-## Profesi 027 · Fase 2 · K3 & Industri / Pendidikan: Petugas gudang & logistik, Guru TK & PAUD
+## Profesi 027 · 2026-12-28 · Fase 2 · K3 & Industri / Pendidikan: Petugas gudang & logistik, Guru TK & PAUD
 
-- [ ] **Kalkulator FIFO/FEFO** (`#/kalkulator-fifo-fefo`): Daftar batch & ED → urutan keluar barang. _Untuk: Petugas gudang & logistik._
-- [ ] **Kalkulator Reorder Point** (`#/kalkulator-reorder-point`): Pemakaian & lead time → titik pesan ulang, safety stock. _Untuk: Petugas gudang & logistik._
-- [ ] **Surat Jalan** (`#/surat-jalan`): Surat jalan/DO dengan nomor otomatis, cetak rangkap. _Untuk: Petugas gudang & logistik._
-- [ ] **Label Rak & Lokasi Gudang** (`#/label-rak-dan-lokasi-gudang`): Kode lokasi + barcode → label rak cetak. _Untuk: Petugas gudang & logistik._
-- [ ] **Kalkulator Kubikasi CBM** (`#/kalkulator-kubikasi-cbm`): P × L × T × jumlah → CBM dan berat volumetrik. _Untuk: Petugas gudang & logistik._
-- [ ] **Kartu Huruf & Angka** (`#/kartu-huruf-dan-angka`): Flashcard bergambar siap cetak. _Untuk: Guru TK & PAUD._
-- [ ] **Laporan Perkembangan Anak** (`#/laporan-perkembangan-anak`): Ceklis STPPA per aspek → rapor naratif PAUD. _Untuk: Guru TK & PAUD._
-- [ ] **Jadwal Kegiatan Harian PAUD** (`#/jadwal-kegiatan-harian-paud`): Rutinitas harian bergambar untuk ditempel. _Untuk: Guru TK & PAUD._
-- [ ] **Lagu & Tepuk Anak** (`#/lagu-dan-tepuk-anak`): Kumpulan lirik tepuk dengan timer & metronom. _Untuk: Guru TK & PAUD._
-- [ ] **Papan Bintang Hadiah** (`#/papan-bintang-hadiah`): Reward chart per anak, cetak atau layar. _Untuk: Guru TK & PAUD._
+- [x] **Kalkulator FIFO/FEFO** (`#/kalkulator-fifo-fefo`): Daftar batch & ED → urutan keluar barang. _Untuk: Petugas gudang & logistik._
+- [x] **Kalkulator Reorder Point** (`#/kalkulator-reorder-point`): Pemakaian & lead time → titik pesan ulang, safety stock. _Untuk: Petugas gudang & logistik._
+- [x] **Surat Jalan** (`#/surat-jalan`): Surat jalan/DO dengan nomor otomatis, cetak rangkap. _Untuk: Petugas gudang & logistik._
+- [x] **Label Rak & Lokasi Gudang** (`#/label-rak-dan-lokasi-gudang`): Kode lokasi + barcode → label rak cetak. _Untuk: Petugas gudang & logistik._
+- [x] **Kalkulator Kubikasi CBM** (`#/kalkulator-kubikasi-cbm`): P × L × T × jumlah → CBM dan berat volumetrik. _Untuk: Petugas gudang & logistik._
+- [x] **Kartu Huruf & Angka** (`#/kartu-huruf-dan-angka`): Flashcard bergambar siap cetak. _Untuk: Guru TK & PAUD._
+- [x] **Laporan Perkembangan Anak** (`#/laporan-perkembangan-anak`): Ceklis STPPA per aspek → rapor naratif PAUD. _Untuk: Guru TK & PAUD._
+- [x] **Jadwal Kegiatan Harian PAUD** (`#/jadwal-kegiatan-harian-paud`): Rutinitas harian bergambar untuk ditempel. _Untuk: Guru TK & PAUD._
+- [x] **Lagu & Tepuk Anak** (`#/lagu-dan-tepuk-anak`): Kumpulan lirik tepuk dengan timer & metronom. _Untuk: Guru TK & PAUD._
+- [x] **Papan Bintang Hadiah** (`#/papan-bintang-hadiah`): Reward chart per anak, cetak atau layar. _Untuk: Guru TK & PAUD._
 
 ## Profesi 028 · Fase 2 · Pendidikan: Guru SD/SMP/SMA
 

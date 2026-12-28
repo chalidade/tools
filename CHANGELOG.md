@@ -28,6 +28,21 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
 - Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Tes Waktu Reaksi & Daya Ingat, Tes Kecepatan Membaca, Tes Gaya Belajar, Latihan Tes Kraepelin / Pauli, Latihan Soal Psikotes, Tes Kepribadian Big Five, Angket Minat Bakat (RIASEC).
 - Perbaikan: setelah menekan "Lihat hasil" di Tes Gaya Belajar dan Angket Minat Bakat, halaman kembali ke atas hasil. Di situs lain, ketiga kuesioner panjang (termasuk Big Five) kembali ke awal tool, bukan ke puncak halaman situs itu.
+## 2026-12-28 — Profesi 027: gudang & logistik, guru TK & PAUD
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 526 tool):
+
+- **Kalkulator FIFO/FEFO** — batch dengan tanggal masuk dan kedaluwarsa → urutan ambil dan jumlah per batch, batch kedaluwarsa ditahan, peringatan yang segera habis.
+- **Kalkulator Reorder Point** — pemakaian dan lead time (cara terburuk atau tingkat layanan) → stok pengaman, ROP, EOQ, stok maksimum, status stok.
+- **Surat Jalan** — nomor otomatis SJ/tahun/bulan/urut, daftar barang, kendaraan dan sopir; cetak 2–4 rangkap berlabel Asli/Copy.
+- **Label Rak & Lokasi Gudang** — rentang zona-rak-tingkat-bin atau daftar sendiri → label dengan barcode Code 128 dan panah tingkat.
+- **Kalkulator Kubikasi CBM** — CBM, berat volumetrik udara/kurir/laut, berat ditagih, ongkos, isi kontainer 20/40/40 HC.
+- **Kartu Huruf & Angka** — flashcard A–Z bergambar (kata Indonesia atau Inggris) dan angka 1–20, berwarna atau garis untuk diwarnai.
+- **Laporan Perkembangan Anak** — ceklis BB/MB/BSH/BSB per elemen Kurikulum Merdeka atau aspek K13 → narasi rapor otomatis, cetak per anak atau sekelas.
+- **Jadwal Kegiatan Harian PAUD** — rutinitas bergambar → poster A4 kartu atau daftar, kegiatan sekarang ditandai.
+- **Lagu & Tepuk Anak** — tepuk yang ditulis khusus (bisa ditambah), metronom berkedip dan timer kegiatan.
+- **Papan Bintang Hadiah** — reward chart layar penuh dengan tombol tambah bintang dan suara, atau papan kosong untuk dicetak.
+
 ## 2026-12-28 — Profesi 026: maintenance, alat berat & gudang
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 516 tool):
