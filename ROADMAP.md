@@ -2077,18 +2077,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Lagu & Tepuk Anak** (`#/lagu-dan-tepuk-anak`): Kumpulan lirik tepuk dengan timer & metronom. _Untuk: Guru TK & PAUD._
 - [x] **Papan Bintang Hadiah** (`#/papan-bintang-hadiah`): Reward chart per anak, cetak atau layar. _Untuk: Guru TK & PAUD._
 
-## Profesi 028 · Fase 2 · Pendidikan: Guru SD/SMP/SMA
+## Profesi 028 · 2026-12-29 · Fase 2 · Pendidikan: Guru SD/SMP/SMA
 
-- [ ] **Jurnal Mengajar** (`#/jurnal-mengajar`): Catatan harian per kelas, rekap bulanan. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Lampu Kebisingan Kelas** (`#/lampu-kebisingan-kelas`): Mikrofon → hijau/kuning/merah layar penuh. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Kisi-kisi Soal** (`#/kisi-kisi-soal`): Tabel KD/TP, indikator, level kognitif, nomor soal. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Rubrik Penilaian** (`#/rubrik-penilaian`): Buat rubrik kriteria × level, hitung skor. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Leger Nilai** (`#/leger-nilai`): Rekap semua mapel per siswa dengan peringkat, ekspor Excel. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Remedial & Pengayaan** (`#/remedial-dan-pengayaan`): Daftar siswa di bawah KKM dan jadwal remedial. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Timer Kelas Visual** (`#/timer-kelas-visual`): Timer besar dengan visual pasir/lingkaran untuk aktivitas. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Pemilih Siswa Acak** (`#/pemilih-siswa-acak`): Nama keluar satu per satu tanpa ulang. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Kartu Pelajar & Nametag** (`#/kartu-pelajar-dan-nametag`): Data siswa → kartu nama meja/kartu pelajar massal. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Absensi QR Siswa** (`#/absensi-qr-siswa`): QR per siswa, scan untuk hadir. _Untuk: Guru SD/SMP/SMA._
+- [x] **Jurnal Mengajar** (`#/jurnal-mengajar`): Catatan harian per kelas, rekap bulanan. _Untuk: Guru SD/SMP/SMA._
+- [x] **Lampu Kebisingan Kelas** (`#/lampu-kebisingan-kelas`): Mikrofon → hijau/kuning/merah layar penuh. _Untuk: Guru SD/SMP/SMA._
+- [x] **Kisi-kisi Soal** (`#/kisi-kisi-soal`): Tabel KD/TP, indikator, level kognitif, nomor soal. _Untuk: Guru SD/SMP/SMA._
+- [x] **Rubrik Penilaian** (`#/rubrik-penilaian`): Buat rubrik kriteria × level, hitung skor. _Untuk: Guru SD/SMP/SMA._
+- [x] **Leger Nilai** (`#/leger-nilai`): Rekap semua mapel per siswa dengan peringkat, ekspor Excel. _Untuk: Guru SD/SMP/SMA._
+- [x] **Remedial & Pengayaan** (`#/remedial-dan-pengayaan`): Daftar siswa di bawah KKM dan jadwal remedial. _Untuk: Guru SD/SMP/SMA._
+- [x] **Timer Kelas Visual** (`#/timer-kelas-visual`): Timer besar dengan visual pasir/lingkaran untuk aktivitas. _Untuk: Guru SD/SMP/SMA._
+- [x] **Pemilih Siswa Acak** (`#/pemilih-siswa-acak`): Nama keluar satu per satu tanpa ulang. _Untuk: Guru SD/SMP/SMA._
+- [x] **Kartu Pelajar & Nametag** (`#/kartu-pelajar-dan-nametag`): Data siswa → kartu nama meja/kartu pelajar massal. _Untuk: Guru SD/SMP/SMA._
+- [x] **Absensi QR Siswa** (`#/absensi-qr-siswa`): QR per siswa, scan untuk hadir. _Untuk: Guru SD/SMP/SMA._
 
 ## Profesi 029 · Fase 2 · Pendidikan: Guru SD/SMP/SMA, Guru BK
 

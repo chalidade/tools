@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-29 — Profesi 028: guru SD/SMP/SMA
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 536 tool):
+
+- **Jurnal Mengajar** — catatan tiap selesai mengajar (kelas, mapel, JP, materi, kegiatan, siswa tidak hadir, refleksi) → rekap pertemuan dan JP per kelas tiap bulan, cetak dengan tanda tangan atau Excel.
+- **Lampu Kebisingan Kelas** — mikrofon → lampu hijau/kuning/merah atau wajah layar penuh, batas bisa diatur, lonceng bila terlalu ramai, porsi waktu tiap warna; suara tidak direkam.
+- **Kisi-kisi Soal** — TP/KD, materi, indikator, level C1–C6 atau L1–L3, bentuk dan jumlah soal → nomor soal otomatis (bisa per bentuk), sebaran LOTS/MOTS/HOTS, cetak lanskap dan Excel.
+- **Rubrik Penilaian** — kriteria berbobot × level berdeskriptor (contoh presentasi, laporan, proyek), nilai 0–100 dan predikat per siswa, cetak rubrik dan lembar nilai.
+- **Leger Nilai** — tempel nilai dari Excel → jumlah, rata-rata, peringkat (nilai sama peringkat sama), nilai di bawah KKM per mapel, statistik tiap mapel, Excel dan cetak.
+- **Remedial & Pengayaan** — nilai dan KKM → daftar remedial terurut dan pengayaan, jadwal dan materi tiap kelompok, nilai remedial dengan aturan nilai akhir sekolah.
+- **Timer Kelas Visual** — lingkaran menyusut, jam pasir atau batang, layar penuh, kuning dan merah menjelang habis, lonceng di akhir.
+- **Pemilih Siswa Acak** — daftar per kelas, nama keluar tanpa ulang sampai semua dapat giliran, 1–4 sekaligus, animasi dan layar penuh.
+- **Kartu Pelajar & Nametag** — kartu pelajar ukuran KTP dengan kotak foto dan QR NIS, nametag dada, atau papan nama meja lipat, dicetak massal.
+- **Absensi QR Siswa** — kartu QR per siswa, scan kamera atau scanner USB untuk hadir dengan jam, S/I/A sekali ketuk, rekap bulanan dan Excel.
+
 ## 2026-12-28 — Paket batch 20: K3 dan mutu
 
 - Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: HIRADC / JSA Builder, Checklist Inspeksi K3, Statistik Kecelakaan Kerja, Kalkulator APAR, Rambu & Poster K3, Lembar Periksa (Check Sheet), Diagram Pareto, Jadwal Perawatan Preventif.
