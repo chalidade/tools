@@ -1,10 +1,11 @@
 # Paket: tools yang bisa dipasang di situs lain
 
 Setiap folder di sini adalah satu tool yang dikemas sebagai paket npm, supaya
-orang lain bisa memasangnya di website mereka. Semua 207 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
+orang lain bisa memasangnya di website mereka. Semua 215 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
 
 | Paket | Elemen | Status |
 | --- | --- | --- |
+| [`@chalidade/absen-dan-upah-tukang`](./absen-dan-upah-tukang) | `<crew-pay-sheet>` | siap terbit (0.1.0) |
 | [`@chalidade/acak`](./acak) | `<random-picker>` | siap terbit (0.1.0) |
 | [`@chalidade/add-music`](./add-music) | `<add-music-to-video>` | siap terbit (0.1.0) |
 | [`@chalidade/angket-minat-bakat-riasec`](./angket-minat-bakat-riasec) | `<career-interest-quiz>` | siap terbit (0.1.0) |
@@ -53,6 +54,7 @@ orang lain bisa memasangnya di website mereka. Semua 207 tool di bawah sudah pun
 | [`@chalidade/daftar-hadir`](./daftar-hadir) | `<attendance-sheet>` | siap terbit (0.1.0) |
 | [`@chalidade/dana-darurat`](./dana-darurat) | `<emergency-fund-planner>` | siap terbit (0.1.0) |
 | [`@chalidade/date-calculator`](./date-calculator) | `<date-calculator>` | siap terbit (0.1.0) |
+| [`@chalidade/denah-sederhana`](./denah-sederhana) | `<floor-plan-maker>` | siap terbit (0.1.0) |
 | [`@chalidade/denoise`](./denoise) | `<audio-denoise>` | kit saja |
 | [`@chalidade/doc-to-pdf`](./doc-to-pdf) | `<doc-to-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/drums`](./drums) | `<drum-machine>` | siap terbit (0.1.0) |
@@ -94,12 +96,16 @@ orang lain bisa memasangnya di website mereka. Semua 207 tool di bawah sudah pun
 | [`@chalidade/json-xml`](./json-xml) | `<json-xml>` | siap terbit (0.1.0) |
 | [`@chalidade/kalender`](./kalender) | `<holiday-calendar>` | siap terbit (0.1.0) |
 | [`@chalidade/kalender-cetak`](./kalender-cetak) | `<printable-calendar>` | siap terbit (0.1.0) |
+| [`@chalidade/kalkulator-besi-beton`](./kalkulator-besi-beton) | `<rebar-calculator>` | siap terbit (0.1.0) |
+| [`@chalidade/kalkulator-cor-beton`](./kalkulator-cor-beton) | `<concrete-calculator>` | siap terbit (0.1.0) |
+| [`@chalidade/kalkulator-kubikasi-kayu`](./kalkulator-kubikasi-kayu) | `<timber-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/kalkulator-waris`](./kalkulator-waris) | `<inheritance-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/kartu-memori`](./kartu-memori) | `<memory-card-game>` | siap terbit (0.1.0) |
 | [`@chalidade/kas`](./kas) | `<group-cash-book>` | siap terbit (0.1.0) |
 | [`@chalidade/kebiasaan`](./kebiasaan) | `<habit-tracker>` | siap terbit (0.1.0) |
 | [`@chalidade/kolase`](./kolase) | `<photo-collage>` | siap terbit (0.1.0) |
 | [`@chalidade/kontras-warna`](./kontras-warna) | `<contrast-checker>` | siap terbit (0.1.0) |
+| [`@chalidade/konversi-koordinat-utm-lat-long`](./konversi-koordinat-utm-lat-long) | `<utm-converter>` | siap terbit (0.1.0) |
 | [`@chalidade/kpr`](./kpr) | `<mortgage-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/kraepelin`](./kraepelin) | `<kraepelin-test>` | siap terbit (0.1.0) |
 | [`@chalidade/kuis`](./kuis) | `<quiz-maker>` | siap terbit (0.1.0) |
@@ -153,6 +159,7 @@ orang lain bisa memasangnya di website mereka. Semua 207 tool di bawah sudah pun
 | [`@chalidade/qr-generator`](./qr-generator) | `<qr-generator>` | terbit (0.1.0) |
 | [`@chalidade/qr-reader`](./qr-reader) | `<qr-reader>` | terbit (0.1.0) |
 | [`@chalidade/qris`](./qris) | `<qris-amount>` | terbit (0.1.0) |
+| [`@chalidade/rab-sederhana`](./rab-sederhana) | `<bill-of-quantities>` | siap terbit (0.1.0) |
 | [`@chalidade/redact-pdf`](./redact-pdf) | `<redact-pdf>` | siap terbit (0.1.0) |
 | [`@chalidade/regex`](./regex) | `<regex-tester>` | siap terbit (0.1.0) |
 | [`@chalidade/remove-background`](./remove-background) | `<remove-background>` | siap terbit (0.1.0) |
@@ -162,6 +169,7 @@ orang lain bisa memasangnya di website mereka. Semua 207 tool di bawah sudah pun
 | [`@chalidade/sensor-foto`](./sensor-foto) | `<censor-photo>` | siap terbit (0.1.0) |
 | [`@chalidade/sign-pdf`](./sign-pdf) | `<sign-pdf>` | terbit (0.1.0) |
 | [`@chalidade/signature-png`](./signature-png) | `<signature-png>` | siap terbit (0.1.0) |
+| [`@chalidade/skala-gambar`](./skala-gambar) | `<drawing-scale>` | siap terbit (0.1.0) |
 | [`@chalidade/split-pdf`](./split-pdf) | `<split-pdf>` | terbit (0.1.0) |
 | [`@chalidade/sql-formatter`](./sql-formatter) | `<sql-formatter>` | siap terbit (0.1.0) |
 | [`@chalidade/status-wa`](./status-wa) | `<whatsapp-status-splitter>` | siap terbit (0.1.0) |
