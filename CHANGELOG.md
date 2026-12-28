@@ -11,23 +11,6 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 - Perbaikan Lembar Periksa: hitungan di kolom jam yang dihapus tidak muncul lagi saat kolom baru ditambah.
 - Contoh isian delapan tool ini berbahasa Inggris di halaman Inggris.
 
-## 2026-12-27 — Paket batch 19: teknik
-
-- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Hukum Ohm & Daya, Ukuran Kabel & MCB, Kode Warna Resistor, Tabel Tekanan Freon, Kalkulator Berat Plat & Pipa Besi, Optimasi Potong Plywood, Kalkulator Kapasitas Kontainer, Kalkulator Pengenceran Larutan.
-- Perbaikan Pengenceran Larutan: angka nol tidak lagi menghasilkan "∞", petunjuk "ambil … mL" tidak muncul bila larutan justru harus dipekatkan, dan faktor seperti 2,5 tidak dibulatkan di tabel.
-- Perbaikan kecil: resistor 0 Ω tidak menampilkan "NaN", Ukuran Kabel tidak menulis susut 0% untuk beban di atas 125 A, dan contoh potongan plywood berbahasa Inggris di halaman Inggris.
-
-## 2026-12-27 — Paket batch 18: konstruksi
-
-- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: RAB Sederhana, Kalkulator Besi Beton, Kalkulator Cor Beton, Absen & Upah Tukang, Skala Gambar, Denah Sederhana, Konversi Koordinat UTM ⇄ Lat/Long, Kalkulator Kubikasi Kayu.
-- Perbaikan Denah Sederhana: ukuran desimal seperti 4,5 kini bisa diketik di kotak ukuran, lahan sangat besar tidak lagi terpotong di PDF (skala 1:1000), dan PDF jauh lebih kecil.
-- Perbaikan Konversi UTM: "48S" di daftar titik dibaca sebagai zona 48 belahan selatan, sama dengan yang ditulis tool ini.
-- Contoh isian tool konstruksi ikut berbahasa Inggris di halaman Inggris, begitu juga format angka di laporan cetak.
-
-## 2026-12-26 — Paket batch 17: tes dan psikotes
-
-- Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Tes Waktu Reaksi & Daya Ingat, Tes Kecepatan Membaca, Tes Gaya Belajar, Latihan Tes Kraepelin / Pauli, Latihan Soal Psikotes, Tes Kepribadian Big Five, Angket Minat Bakat (RIASEC).
-- Perbaikan: setelah menekan "Lihat hasil" di Tes Gaya Belajar dan Angket Minat Bakat, halaman kembali ke atas hasil. Di situs lain, ketiga kuesioner panjang (termasuk Big Five) kembali ke awal tool, bukan ke puncak halaman situs itu.
 ## 2026-12-28 — Profesi 027: gudang & logistik, guru TK & PAUD
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 526 tool):
@@ -57,6 +40,19 @@ Sepuluh tool baru dari roadmap "Tool per profesi" (total 516 tool):
 - **Checklist P2H Unit** — LV, dump truck, excavator, dozer: OK/rusak/N/A, butir kritis menentukan layak operasi, tanda tangan, cetak A4.
 - **Kalkulator Palet** — ukuran palet dan kardus → pola susun terbaik (satu arah atau campuran), lapis, kardus per palet, tampak atas.
 - **Stock Opname** — stok sistem dari Excel/CSV, hitung dengan scanner barcode, kamera HP atau ketik → selisih dan nilainya, kode di luar sistem, berita acara dan Excel.
+
+## 2026-12-27 — Paket batch 19: teknik
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Hukum Ohm & Daya, Ukuran Kabel & MCB, Kode Warna Resistor, Tabel Tekanan Freon, Kalkulator Berat Plat & Pipa Besi, Optimasi Potong Plywood, Kalkulator Kapasitas Kontainer, Kalkulator Pengenceran Larutan.
+- Perbaikan Pengenceran Larutan: angka nol tidak lagi menghasilkan "∞", petunjuk "ambil … mL" tidak muncul bila larutan justru harus dipekatkan, dan faktor seperti 2,5 tidak dibulatkan di tabel.
+- Perbaikan kecil: resistor 0 Ω tidak menampilkan "NaN", Ukuran Kabel tidak menulis susut 0% untuk beban di atas 125 A, dan contoh potongan plywood berbahasa Inggris di halaman Inggris.
+
+## 2026-12-27 — Paket batch 18: konstruksi
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: RAB Sederhana, Kalkulator Besi Beton, Kalkulator Cor Beton, Absen & Upah Tukang, Skala Gambar, Denah Sederhana, Konversi Koordinat UTM ⇄ Lat/Long, Kalkulator Kubikasi Kayu.
+- Perbaikan Denah Sederhana: ukuran desimal seperti 4,5 kini bisa diketik di kotak ukuran, lahan sangat besar tidak lagi terpotong di PDF (skala 1:1000), dan PDF jauh lebih kecil.
+- Perbaikan Konversi UTM: "48S" di daftar titik dibaca sebagai zona 48 belahan selatan, sama dengan yang ditulis tool ini.
+- Contoh isian tool konstruksi ikut berbahasa Inggris di halaman Inggris, begitu juga format angka di laporan cetak.
 
 ## 2026-12-27 — Profesi 025: operator produksi, QC & teknisi maintenance
 
@@ -103,6 +99,11 @@ Sepuluh tool baru dari roadmap "Tool per profesi" (total 487 tool):
 - **Kalkulator Pencahayaan Tempat Kerja** — standar lux Permenaker 5/2018, titik ukur SNI 7062:2019, hasil lux meter → rata-rata, minimum, keseragaman.
 - **Jalur Evakuasi** — denah ruang, pintu darurat, titik kumpul, APAR, P3K, alarm dan jalur berpanah → poster A4 atau PNG.
 - **Simulasi Drill Timer** — alarm mulai, catat tiba dan jumlah hadir per regu → waktu terhadap target, yang belum terhitung, laporan dan CSV.
+
+## 2026-12-26 — Paket batch 17: tes dan psikotes
+
+- Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Tes Waktu Reaksi & Daya Ingat, Tes Kecepatan Membaca, Tes Gaya Belajar, Latihan Tes Kraepelin / Pauli, Latihan Soal Psikotes, Tes Kepribadian Big Five, Angket Minat Bakat (RIASEC).
+- Perbaikan: setelah menekan "Lihat hasil" di Tes Gaya Belajar dan Angket Minat Bakat, halaman kembali ke atas hasil. Di situs lain, ketiga kuesioner panjang (termasuk Big Five) kembali ke awal tool, bukan ke puncak halaman situs itu.
 
 ## 2026-12-26 — Profesi 022: tukang ledeng, desainer interior & ahli K3
 
@@ -515,13 +516,6 @@ Kategori baru **Hiburan & Permainan** (`fun`); Panggilan Palsu dan Hitung Weton 
 - **Kartu Bingo & Pemanggil** (`/bingo/`): kartu bingo angka 1–75 atau kata sendiri, dua kartu per halaman A4 dalam PDF (jsPDF, dimuat saat dipakai), plus pemanggil angka tanpa pengulangan.
 - **Sudoku, TTS & Cari Kata** (`/teka-teki/`): sudoku berjawaban tunggal (mudah/sedang/sulit), teka-teki silang dari daftar kata + petunjuk, dan cari kata; PDF berisi soal dan halaman solusi. Semua dibangkitkan di browser.
 
-## 2026-12-11 — Ucapan & hitung mundur: hitung mundur acara, kartu ucapan
-
-Dua tool baru; total sekarang **239 tools**.
-
-- **Hitung Mundur Acara** (`/hitung-mundur/`): hari, jam, menit, dan detik menuju acara. Tambah acara sendiri (nama, tanggal, jam) atau pilih yang siap pakai: Tahun Baru, Awal Ramadan, Idulfitri, Iduladha (kalender Umm al-Qura dari tool Hijriah, bisa beda sehari dengan Kemenag), Natal, 17 Agustus. Acara tersimpan di perangkat, tampilan layar penuh (`Stage`), bagikan lewat link (data acara ada di alamat `?n=…&at=…`, tanpa server) atau unduh gambar PNG. Acara yang sudah lewat dihitung mundur sejak kejadian.
-- **Kartu Ucapan & Undangan** (`/kartu-ucapan/`): kartu ulang tahun, nikah, Lebaran, Natal, tahun baru, dan undangan acara dengan bentuk dan huruf digambar sendiri (tanpa aset berhak cipta). Isi nama, pesan, tanggal, jam, tempat, peta (teks/link), dan foto sendiri (bulat); ukuran story 9:16 atau feed 4:5, warna bisa diubah. Unduh PNG atau PDF, plus salin teks siap tempel ke WhatsApp.
-
 ## 2026-12-12 — Perbaikan kecil: nama file, teks, durasi rekaman layar
 
 - Nama file hasil di halaman Inggris kini berbahasa Inggris (`-images.zip`, `-grayscale.pdf`, `-black-white.pdf`, `-redacted.pdf`, `-music.mp4`, `kept-photos.zip`, `book.pdf`).
@@ -566,10 +560,18 @@ Tiga tool baru, tampilan bulan di Kalender, dan satu halaman varian; total sekar
 - **Stopwatch & Timer** (`/stopwatch/`, varian `timer`): lap dengan tercepat dan terlambat, beberapa timer sekaligus dengan preset, semuanya dihitung dari `Date.now()` agar tetap tepat di tab latar.
 - **Timer Pomodoro** (`/pomodoro/`): fokus/istirahat pendek/panjang yang bisa diatur, mulai otomatis, bunyi dan notifikasi, Wake Lock, grafik fokus 7 hari.
 - `src/lib/alarm.ts` baru: nada (Web Audio), dering sampai dihentikan dengan getar, notifikasi, Wake Lock, `useNow`, format durasi.
+
 ## 2026-12-12 — Panduan: 10 panduan audio, dokumen & foto sosmed (total 73)
 
 - Panduan baru: Perekam Suara (`/guides/voice-recorder/`), Teks ke Suara (`/guides/text-to-speech/`), Kompres Audio (`/guides/compress-audio/`), Scan Dokumen (`/guides/document-scanner/`), OCR Foto ke Teks (`/guides/photo-to-text-ocr/`), Potong Video untuk Status WA (`/guides/split-video-whatsapp-status/`), Kolase Foto (`/guides/photo-collage/`), Foto ke Video (`/guides/photos-to-video/`), Grid & Carousel Instagram (`/guides/split-photo-instagram-grid/`), Watermark Foto Massal (`/guides/bulk-watermark-photos/`). Hasil dicek: WAV 30,3 MB → MP3 1,4 MB (ffprobe), video 1:15 → 3 bagian 25 detik 9,2 MB H.264 720×1280, PDF scan terbaca, hasil watermark tanpa EXIF.
 - Watermark Foto Massal: teks bawaan di halaman bahasa Inggris sekarang "© My Shop" (sebelumnya selalu "© Toko Saya").
+
+## 2026-12-11 — Ucapan & hitung mundur: hitung mundur acara, kartu ucapan
+
+Dua tool baru; total sekarang **239 tools**.
+
+- **Hitung Mundur Acara** (`/hitung-mundur/`): hari, jam, menit, dan detik menuju acara. Tambah acara sendiri (nama, tanggal, jam) atau pilih yang siap pakai: Tahun Baru, Awal Ramadan, Idulfitri, Iduladha (kalender Umm al-Qura dari tool Hijriah, bisa beda sehari dengan Kemenag), Natal, 17 Agustus. Acara tersimpan di perangkat, tampilan layar penuh (`Stage`), bagikan lewat link (data acara ada di alamat `?n=…&at=…`, tanpa server) atau unduh gambar PNG. Acara yang sudah lewat dihitung mundur sejak kejadian.
+- **Kartu Ucapan & Undangan** (`/kartu-ucapan/`): kartu ulang tahun, nikah, Lebaran, Natal, tahun baru, dan undangan acara dengan bentuk dan huruf digambar sendiri (tanpa aset berhak cipta). Isi nama, pesan, tanggal, jam, tempat, peta (teks/link), dan foto sendiri (bulat); ukuran story 9:16 atau feed 4:5, warna bisa diubah. Unduh PNG atau PDF, plus salin teks siap tempel ke WhatsApp.
 
 ## 2026-12-11 — Ucapan & hitung mundur: hitung mundur acara, kartu ucapan
 
@@ -809,13 +811,6 @@ Dua tool baru; total sekarang **161 tools**.
 - **Edit Video Ringan** (`/edit-video/`): putar 90°/180°/270°, crop bagian tengah ke rasio 1:1, 16:9, 9:16, 4:3, atau 4:5, hapus suara, dan gabung beberapa klip berurutan jadi satu MP4. Frame dibaca Mediabunny (`CanvasSink`), digambar ke satu canvas lalu di-encode (`CanvasSource`), jadi klip yang ukuran atau orientasinya beda tetap bisa digabung (tanpa crop, klip diberi pinggiran hitam). Suara tiap klip dialirkan ke satu encoder AAC, dengan jeda senyap bila ada klip tanpa suara supaya tetap sinkron.
 - **Ubah Nada Lagu** (`/ubah-nada/`): naik atau turunkan kunci −12 sampai +12 semiton tanpa mengubah tempo, memakai ulang `TimeStretch` dan `Resample` dari Ubah Kecepatan (regangkan waktu sebesar rasio nada, lalu resample dengan rasio yang sama). Pratinjau 20 detik dari bagian tengah lagu sebelum disimpan; kunci asal dan kunci baru ditampilkan bila Deteksi BPM & Kunci Lagu cukup yakin. Hasil MP3, M4A, atau WAV.
 
-## 2026-11-29 — Dokumen kantor
-
-Dua tool baru; total sekarang **153 tools**.
-
-- **Kompres Word & PowerPoint** (`/compress-office/`): mengecilkan gambar JPG/PNG di folder `media/` dalam `.docx`, `.pptx`, dan `.xlsx` (JSZip, dimuat saat dipakai). Pilih Ringan/Sedang/Kuat atau atur sendiri kualitas JPEG dan sisi terpanjang maksimum; gambar hanya diganti kalau hasilnya lebih kecil, PNG hanya diperkecil bila melebihi batas, dan semua bagian dokumen lain tidak diubah. Ukuran sebelum/sesudah ditampilkan dengan `SizeResult`.
-- **Hapus Metadata PDF & Office** (`/strip-metadata/`): menampilkan penulis, perusahaan, software, tanggal, nomor revisi, properti kustom, dan gambar mini, lalu menghapusnya. PDF lewat pdf-lib (kamus Info dan XMP dibuang, bukan hanya dikosongkan); Office dengan menyunting `docProps/` di ZIP-nya (termasuk `[Content_Types].xml` dan `_rels/.rels`). Komentar dokumen dan track changes tidak dihapus, tetapi ditandai agar pengguna tahu. Pasangan Hapus Metadata Foto.
-
 ## 2026-11-30 — Pasang satu tool sebagai aplikasi, bagikan hasil, 77 halaman landing
 
 - **Pasang satu tool saja**: di halaman tool, tombol "Pasang aplikasi" (dan menu "⋯" di HP) sekarang punya dua pilihan: "Pasang <nama tool> saja" atau "Pasang toowl (semua tool)". Build menulis `manifest.webmanifest` di samping tiap halaman tool (nama tool, `id` sendiri supaya terpasang berdampingan dengan toowl, `start_url` ke tool itu dengan `?app=1`, scope tetap seluruh situs) dan ikon 192/512 dari ikon registry (lime di atas hitam, dirender `sharp`). Memilih satu tool menukar `<link rel="manifest">`; kalau browser tidak menawarkan lagi, halaman dimuat ulang dengan `?app=1` (skrip di `index.html` memasang manifest tool sejak awal) dan muncul tombol "Pasang sekarang". iPhone: judul dan ikon layar utama ikut diganti sebelum langkah "Tambahkan ke Layar Utama". Hanya di web; aplikasi Play/App Store tidak berubah.
@@ -849,6 +844,13 @@ Dua tool baru; total sekarang **153 tools**.
 - **Kompres PDF → Target ukuran**: pilih maksimal 100 KB, 200 KB, 300 KB, 500 KB, 1 MB, 2 MB, atau isi sendiri. Foto di dalam PDF dikecilkan bertahap (pencarian biner dari tajam ke kasar) dan dipilih kualitas tertinggi yang masih muat, jadi teks tetap bisa diseleksi. Kalau belum cukup, halaman bisa dirender jadi gambar JPEG seperti hasil scan (opsional, tercentang default, dan diberi tahu di hasil). `compressToSize` di `src/tools/compress-pdf/compress.ts`, `rasterize.ts`; `compressPdf` sekarang juga menerima `{ maxSide, quality }`.
 - Halaman landing baru (`variantOf`): **Kompres PDF ke 100 KB / 200 KB / 300 KB / 500 KB / 1 MB** (`compress-pdf-<n>kb`, target sudah terpilih), **Putar PDF** (`rotate-pdf`), **Hapus Halaman PDF** (`delete-pdf-pages`), dan **Ekstrak Halaman PDF** (`extract-pdf-pages`, dari Pisah PDF).
 - **Atur Halaman PDF**: tombol **Putar semua kiri/kanan**.
+
+## 2026-11-29 — Dokumen kantor
+
+Dua tool baru; total sekarang **153 tools**.
+
+- **Kompres Word & PowerPoint** (`/compress-office/`): mengecilkan gambar JPG/PNG di folder `media/` dalam `.docx`, `.pptx`, dan `.xlsx` (JSZip, dimuat saat dipakai). Pilih Ringan/Sedang/Kuat atau atur sendiri kualitas JPEG dan sisi terpanjang maksimum; gambar hanya diganti kalau hasilnya lebih kecil, PNG hanya diperkecil bila melebihi batas, dan semua bagian dokumen lain tidak diubah. Ukuran sebelum/sesudah ditampilkan dengan `SizeResult`.
+- **Hapus Metadata PDF & Office** (`/strip-metadata/`): menampilkan penulis, perusahaan, software, tanggal, nomor revisi, properti kustom, dan gambar mini, lalu menghapusnya. PDF lewat pdf-lib (kamus Info dan XMP dibuang, bukan hanya dikosongkan); Office dengan menyunting `docProps/` di ZIP-nya (termasuk `[Content_Types].xml` dan `_rels/.rels`). Komentar dokumen dan track changes tidak dihapus, tetapi ditandai agar pengguna tahu. Pasangan Hapus Metadata Foto.
 
 ## 2026-11-29 — toowl Pro di app iOS (1.1)
 
@@ -886,6 +888,7 @@ Dua tool baru; total sekarang **151 tools**.
 ## 2026-11-28 — Actor Apify untuk 4 tool AI baru
 
 - Empat tool AI terbaru sekarang juga ada sebagai **Actor Apify** berbayar di `apify/`, dengan engine dan model yang sama persis dengan versi browsernya: **Speech to Text & Subtitles** (Whisper, 99 bahasa, hasil TXT/SRT/VTT/JSON, $0.02 per menit audio), **AI Vocal Remover & Stem Splitter** (SCNet, vokal + instrumental atau 4 stem, $0.07 per menit), **Text to Speech MP3** (suara neural Joe + eSpeak 100+ bahasa, $0.02 per 1.000 karakter), dan **AI Object Remover** (MI-GAN, lewat mask atau kotak, $0.01 per gambar). Model tidak disalin: Dockerfile mengambilnya dari `src/tools/` saat build dengan cek SHA-256. Twibbon sengaja tidak dibuat Actor, karena pasang bingkai massal sudah tercakup Bulk Image Watermark.
+
 ## 2026-11-28 — Transkrip suara ke teks
 
 Satu tool baru; total sekarang **149 tools**.
@@ -935,13 +938,6 @@ Dua tool baru; total sekarang **144 tools**.
 - **Kalkulator Pesangon** (`/pesangon/`): uang pesangon, uang penghargaan masa kerja, dan uang penggantian hak menurut PP 35/2021 untuk tiap alasan PHK (efisiensi, tutup, pailit, merger, pelanggaran, pensiun, sakit, meninggal, resign, mangkir). Isi upah sebulan terakhir, masa kerja, sisa cuti, dan hak lain; layar menunjukkan rumus per baris (tabel Pasal 40 × faktor alasan), pasalnya, dan catatan bahwa perjanjian kerja atau PKB bisa memberi lebih, kontrak PKWT mendapat kompensasi (bukan pesangon), dan ini bukan nasihat hukum. Tabel, faktor, pasal, dan tanggal berlakunya ada di `rules.ts` supaya mudah diperbarui.
 - **Cek Stunting & Kurva Tumbuh Anak** (`/kurva-tumbuh/`): dari tanggal lahir, jenis kelamin, berat, panjang/tinggi, dan lingkar kepala, hitung z-score BB/U, TB/U, BB/TB, IMT/U, dan LK/U dengan metode LMS Standar Pertumbuhan Anak WHO 0–5 tahun (dasar Permenkes 2/2020), lengkap dengan kategorinya, persentil, koreksi 0,7 cm berbaring/berdiri, dan peringatan angka yang tidak wajar. Ada grafik kurva (−3, −2, median, +2, +3 SD) dengan titik pengukuran dan riwayat yang hanya tersimpan di perangkat. Tabel LMS WHO (dijarangkan, selisih < 0,01 SD) ada di satu berkas `data.ts`. Ditandai tool khusus web seperti Hitung HPL; tertulis jelas bahwa ini skrining, bukan diagnosis.
 
-## 2026-11-26 — Foto produk & barcode
-
-Dua tool baru; total sekarang **142 tools**.
-
-- **Watermark Foto Massal** (`/watermark-foto/`): logo (PNG transparan) atau teks toko dipasang di banyak foto produk sekaligus. Pilih salah satu dari sembilan posisi atau pola berulang yang memenuhi foto (jarak dan sudut bisa diatur), ukuran relatif terhadap lebar foto, dan opasitas. Pratinjau satu foto langsung berubah saat pengaturan digeser, lalu semua foto diproses satu per satu di Web Worker (OffscreenCanvas) dan diunduh sebagai ZIP. Foto dibaca dengan `decodeImage`-nya (rotasi EXIF diterapkan), bisa diperkecil ke 2048/1200/800 px, dan metadata (GPS, kamera) tidak ikut ke hasil.
-- **Generator Barcode** (`/barcode/`): EAN-13, EAN-8, UPC-A, Code 128 (set B, otomatis set C untuk deretan angka), dan Code 39, ditulis sendiri tanpa library. Digit cek EAN/UPC dihitung otomatis atau divalidasi bila diisi, dengan pesan jelas untuk panjang atau karakter yang salah. Atur lebar modul, tinggi batang, dan teks di bawahnya; unduh PNG atau SVG. Tulis satu nomor per baris untuk membuat **lembar label A4** (2×5, 3×8, atau 4×10, dengan jumlah salinan per baris) sebagai PDF vektor lewat pdf-lib. Semua pola sudah diuji dengan membaca ulang hasilnya memakai pembaca zxing.
-
 ## 2026-11-27 — Halaman API untuk developer
 
 - Halaman baru **/api/** ([toowl.my.id/en/api/](https://toowl.my.id/en/api/)): semua API toowl di Apify dalam satu tempat, dengan harga per 1.000 file, link ke tool gratis yang sama, contoh kode cURL/Python/JavaScript dan FAQ (termasuk penjelasan jujur bahwa lewat API file diproses di server Apify). Ditulis juga sebagai halaman statis untuk mesin pencari, masuk sitemap.
@@ -975,6 +971,7 @@ Dua tool baru; total sekarang **142 tools**.
 - Menu **klik kanan**: QR code untuk halaman, link, atau teks terpilih; dan di gambar: kompres, ubah format, hapus latar, atau baca QR-nya. Gambar dari situs yang menolak diambil meminta izin untuk situs itu saja.
 - toowl Pro dibuka dengan kunci **Gumroad** atau **Lemon Squeezy** (kunci All-Access yang sudah ada ikut berlaku), dicek seminggu sekali. ZIP 14 MB, plus screenshot 1280×800 (EN/ID), promo tile, dan teks listing Chrome Web Store.
 - Hapus Latar: teks di samping tombol AI tidak lagi terjepit di layar sempit.
+
 ## 2026-11-27 — IndexNow
 
 - Setiap deploy sekarang mengirim semua halaman di `sitemap.xml` ke **IndexNow** (Bing, Yandex, dan lainnya) lewat `scripts/indexnow.mjs`, jadi tool baru cepat masuk mesin pencari. Kuncinya ada di `public/<kunci>.txt`. Google tidak memakai IndexNow; Google membaca sitemap dari Search Console.
@@ -996,6 +993,13 @@ Dua tool baru; total sekarang **142 tools**.
 - Halaman baru **toowl untuk WordPress** (`/wordpress/`): gratis vs Pro, harga semua lisensi, tombol beli ke Gumroad, dan FAQ, dalam bahasa Inggris dan Indonesia. Plugin gratis dan Pro menautkan ke sini.
 - Plugin gratis menunjukkan Pro dengan cara yang diizinkan WordPress.org: satu bagian "More tools: toowl Pro" di halaman pengaturannya sendiri dan satu tautan di baris plugin, tanpa notice dan tanpa fitur terkunci.
 - **toowl Pro sekarang memberi tahu kalau ada versi baru** di halaman Plugins, lengkap dengan changelog, dan menunjukkan bahwa ZIP-nya ada di library Gumroad. Datanya dari `/wordpress/toowl-pro.json`. Kebijakan privasi menyebut pengecekan ini.
+
+## 2026-11-26 — Foto produk & barcode
+
+Dua tool baru; total sekarang **142 tools**.
+
+- **Watermark Foto Massal** (`/watermark-foto/`): logo (PNG transparan) atau teks toko dipasang di banyak foto produk sekaligus. Pilih salah satu dari sembilan posisi atau pola berulang yang memenuhi foto (jarak dan sudut bisa diatur), ukuran relatif terhadap lebar foto, dan opasitas. Pratinjau satu foto langsung berubah saat pengaturan digeser, lalu semua foto diproses satu per satu di Web Worker (OffscreenCanvas) dan diunduh sebagai ZIP. Foto dibaca dengan `decodeImage`-nya (rotasi EXIF diterapkan), bisa diperkecil ke 2048/1200/800 px, dan metadata (GPS, kamera) tidak ikut ke hasil.
+- **Generator Barcode** (`/barcode/`): EAN-13, EAN-8, UPC-A, Code 128 (set B, otomatis set C untuk deretan angka), dan Code 39, ditulis sendiri tanpa library. Digit cek EAN/UPC dihitung otomatis atau divalidasi bila diisi, dengan pesan jelas untuk panjang atau karakter yang salah. Atur lebar modul, tinggi batang, dan teks di bawahnya; unduh PNG atau SVG. Tulis satu nomor per baris untuk membuat **lembar label A4** (2×5, 3×8, atau 4×10, dengan jumlah salinan per baris) sebagai PDF vektor lewat pdf-lib. Semua pola sudah diuji dengan membaca ulang hasilnya memakai pembaca zxing.
 
 ## 2026-11-26 — Template website gereja
 
@@ -1103,6 +1107,7 @@ Hapus Latar Gambar (`#/remove-background`) kini punya mode sekali ketuk; jumlah 
 
 - **Hapus latar otomatis (AI)**: tombol baru memakai model segmentasi U²-Net-P (Apache-2.0, 4,6 MB) lewat ONNX Runtime Web — WebGPU bila ada, WebAssembly sebagai cadangan. Model dan mesinnya di-host sendiri dan baru diunduh saat tombol ditekan (ukurannya, ±12 MB, ditulis di halaman). Hasilnya jadi mask yang bisa langsung dirapikan dengan tongkat, lasso, kuas, kikis, dan haluskan; Urungkan mengembalikan mask sebelumnya.
 - **Blur latar**: pilihan latar baru selain transparan/putih/merah/biru/warna lain, dengan penggeser kekuatan blur; berlaku juga di unduhan PNG/JPG.
+
 ## 2026-11-20 — Sebelas tool developer
 
 Seluruh batch developer dari roadmap (Hari 52 sampai 55) dirilis sekaligus; total sekarang **126 tools**.
