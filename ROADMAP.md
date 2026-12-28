@@ -1999,18 +1999,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Katalog & Penawaran Furnitur** (`#/katalog-dan-penawaran-furnitur`): Foto produk + ukuran + harga → katalog PDF. _Untuk: Tukang kayu & furnitur._
 - [x] **Kalkulator Pipa Air** (`#/kalkulator-pipa-air`): Debit & panjang → diameter pipa, kehilangan tekanan. _Untuk: Tukang ledeng & sanitasi._
 
-## Profesi 022 · Fase 2 · Konstruksi & Teknik / K3 & Industri: Tukang ledeng & sanitasi, Desainer interior, Safety officer / Ahli K3
+## Profesi 022 · 2026-12-26 · Fase 2 · Konstruksi & Teknik / K3 & Industri: Tukang ledeng & sanitasi, Desainer interior, Safety officer / Ahli K3
 
-- [ ] **Kapasitas Toren & Pompa** (`#/kapasitas-toren-dan-pompa`): Jumlah penghuni → ukuran toren, daya pompa. _Untuk: Tukang ledeng & sanitasi._
-- [ ] **Kalkulator Septic Tank** (`#/kalkulator-septic-tank`): Jumlah penghuni → dimensi septic tank. _Untuk: Tukang ledeng & sanitasi._
-- [ ] **Kalkulator Talang Air** (`#/kalkulator-talang-air`): Luas atap & curah hujan → ukuran talang. _Untuk: Tukang ledeng & sanitasi._
-- [ ] **Kalkulator Wallpaper** (`#/kalkulator-wallpaper`): Ukuran dinding → jumlah roll dengan motif repeat. _Untuk: Desainer interior._
-- [ ] **Kalkulator Gorden** (`#/kalkulator-gorden`): Lebar jendela → kain, rel, ring, ongkos jahit. _Untuk: Desainer interior._
-- [ ] **Kalkulator Karpet & Vinyl** (`#/kalkulator-karpet-dan-vinyl`): Luas lantai → box vinyl/roll karpet. _Untuk: Desainer interior._
-- [ ] **Penawaran Desain Interior** (`#/penawaran-desain-interior`): Item furnitur & jasa → penawaran PDF. _Untuk: Desainer interior._
-- [ ] **Papan Hari Tanpa Kecelakaan** (`#/papan-hari-tanpa-kecelakaan`): Layar penuh "X hari tanpa kecelakaan" untuk TV pabrik. _Untuk: Safety officer / Ahli K3._
-- [ ] **Dosis Kebisingan** (`#/dosis-kebisingan`): Paparan dB × durasi → dosis vs NAB 85 dBA (Permenaker 5/2018). _Untuk: Safety officer / Ahli K3._
-- [ ] **Heat Stress ISBB/WBGT** (`#/heat-stress-isbb-wbgt`): Suhu basah, kering, radiasi → ISBB dan rasio kerja-istirahat. _Untuk: Safety officer / Ahli K3._
+- [x] **Kapasitas Toren & Pompa** (`#/kapasitas-toren-dan-pompa`): Jumlah penghuni → ukuran toren, daya pompa. _Untuk: Tukang ledeng & sanitasi._
+- [x] **Kalkulator Septic Tank** (`#/kalkulator-septic-tank`): Jumlah penghuni → dimensi septic tank. _Untuk: Tukang ledeng & sanitasi._
+- [x] **Kalkulator Talang Air** (`#/kalkulator-talang-air`): Luas atap & curah hujan → ukuran talang. _Untuk: Tukang ledeng & sanitasi._
+- [x] **Kalkulator Wallpaper** (`#/kalkulator-wallpaper`): Ukuran dinding → jumlah roll dengan motif repeat. _Untuk: Desainer interior._
+- [x] **Kalkulator Gorden** (`#/kalkulator-gorden`): Lebar jendela → kain, rel, ring, ongkos jahit. _Untuk: Desainer interior._
+- [x] **Kalkulator Karpet & Vinyl** (`#/kalkulator-karpet-dan-vinyl`): Luas lantai → box vinyl/roll karpet. _Untuk: Desainer interior._
+- [x] **Penawaran Desain Interior** (`#/penawaran-desain-interior`): Item furnitur & jasa → penawaran PDF. _Untuk: Desainer interior._
+- [x] **Papan Hari Tanpa Kecelakaan** (`#/papan-hari-tanpa-kecelakaan`): Layar penuh "X hari tanpa kecelakaan" untuk TV pabrik. _Untuk: Safety officer / Ahli K3._
+- [x] **Dosis Kebisingan** (`#/dosis-kebisingan`): Paparan dB × durasi → dosis vs NAB 85 dBA (Permenaker 5/2018). _Untuk: Safety officer / Ahli K3._
+- [x] **Heat Stress ISBB/WBGT** (`#/heat-stress-isbb-wbgt`): Suhu basah, kering, radiasi → ISBB dan rasio kerja-istirahat. _Untuk: Safety officer / Ahli K3._
 
 ## Profesi 023 · Fase 2 · K3 & Industri: Safety officer / Ahli K3
 
