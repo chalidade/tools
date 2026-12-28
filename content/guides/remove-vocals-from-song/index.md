@@ -23,32 +23,32 @@ toowl works differently. When you open the vocal remover, your browser downloads
 1. **Open the tool.** Go to [lab.covatom.com/vocal-remover/](/vocal-remover/) in Chrome, Edge, Safari or Firefox, on a computer or a phone.
 2. **Add your song.** Drag the file onto the page or tap to pick it. MP3, M4A, WAV, OGG and FLAC work, and so does an MP4 video, up to 300 MB.
 3. **Pick what you want back.**
-   - **Vocals + Instrumental** gives you two files: the voice alone and the song without the voice.
+   - **Vocals + music** gives you two files: the voice alone and the song without the voice.
    - **4 stems** splits the song into vocals, drums, bass and everything else.
 4. **Pick the quality.** **Fast** is fine for most songs. **Thorough** takes longer and can be a little cleaner on dense mixes.
 5. **Pick a download format.** MP3 for a small file, WAV for the best quality (for example if you'll edit it further).
 6. **Press Separate.** The first time, the model downloads. Then a progress bar shows how far along it is.
 
-![The AI Vocal Remover with a song loaded: choose Vocals + Instrumental or 4 stems, Fast or Thorough quality, and MP3 or WAV.](vocal-remover-options.jpg)
-*The song is loaded on the left; the options are on the right. The badge at the top says "Nothing is uploaded".*
+![The AI Vocal Remover with a song loaded: choose Vocals + music or 4 stems, Fast or Thorough quality, and MP3 or WAV.](vocal-remover-options.jpg)
+*Settings on the left, the player on the right. The song's BPM and key appear beside its name as soon as you open it.*
 
-When it's done, each part gets its own player so you can listen before you save it, and a download button.
+When it's done, one player plays all the parts in step. Each part has its own volume, a **Solo** button, a mute button and a download button. **Download all** puts every part in one ZIP, and **Download this mix** saves exactly what you hear, for example the song with the vocals turned down instead of removed.
 
-![The results: an Instrumental (no vocals) track and a Vocals track, each with a player and an .mp3 download button.](vocal-remover-result.jpg)
+![The results: a player for the whole song above a Vocals card and an Instrumental card, each with a waveform, a volume slider, Solo and an MP3 download button.](vocal-remover-result.jpg)
 *Listen to each part, then download the one you need.*
 
 ## How long does it take?
 
 On a laptop or desktop with a reasonably modern graphics card, separating a song takes about as long as the song itself. Without a usable GPU, the tool falls back to the processor, which can take several times longer.
 
-To keep memory in check, the tool processes one piece of the song at a time: up to 10 minutes in Vocals + Instrumental mode on a computer (6 minutes with 4 stems), and up to 2 minutes on a phone (1 minute with 4 stems). For a longer file, choose where the piece **starts**, separate it, then move on to the next part.
+To keep memory in check, the tool processes one piece of the song at a time: up to 10 minutes in Vocals + music mode on a computer (6 minutes with 4 stems), and up to 2 minutes on a phone (1 minute with 4 stems). For a longer file, choose where the piece **starts**, separate it, then move on to the next part.
 
 ## How to get the cleanest result
 
 - **Start from the best file you have.** A WAV or FLAC, or a high-bitrate MP3, separates more cleanly than a low-quality copy from a video site.
 - **Try Thorough on busy songs.** If you hear bits of voice left in the instrumental, run it again with Thorough.
 - **Expect some limits.** The tool notes it plainly: it works best on studio recordings. Heavy reverb on the voice, choirs, and instruments that sound like a voice (flutes, some synths) may leave a little behind.
-- **Need just the beat or the bass line?** Use 4 stems instead. Practising musicians often mute their own instrument this way.
+- **Need just the beat or the bass line?** Use the [AI Stem Splitter](/stem-splitter/), the same tool starting with 4 stems. Practising musicians often mute their own instrument this way.
 
 ## How it works (in short)
 
