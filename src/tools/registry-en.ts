@@ -3404,6 +3404,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Scan & count → Physical vs system',
     keywords: ['stock take', 'inventory count', 'barcode stock count'],
   },
+  'kalkulator-fifo-fefo': {
+    title: 'FIFO / FEFO Calculator',
+    description: 'Batches with received and expiry dates, quantity and location, plus the quantity to issue → picking order and quantity per batch, expired batches held back, and those expiring soon.',
+    formats: 'Batches & expiry → Picking order',
+    keywords: ['fefo calculator', 'fifo picking', 'batch expiry'],
+  },
+  'kalkulator-reorder-point': {
+    title: 'Reorder Point Calculator',
+    description: 'Daily usage, lead time and worst-case usage or lead time (or a service level) → safety stock, reorder point, EOQ, maximum stock and current stock status.',
+    formats: 'Usage & lead time → ROP, safety stock',
+    keywords: ['reorder point calculator', 'safety stock formula', 'eoq calculator'],
+  },
+  'surat-jalan': {
+    title: 'Delivery Note',
+    description: 'Sender, recipient, PO number, vehicle, driver and items → an auto-numbered delivery note printed in 2–4 copies labelled Original/Copy with signature boxes.',
+    formats: 'Items & recipient → Delivery note copies',
+    keywords: ['delivery note template', 'delivery order', 'dispatch note'],
+  },
+  'label-rak-dan-lokasi-gudang': {
+    title: 'Warehouse Rack Labels',
+    description: 'Zone, rack, level and bin ranges (or your own list) → location codes like A-01-2-03 with a Code 128 barcode and level arrow, 2–4 columns per A4.',
+    formats: 'Location codes → Barcode rack labels',
+    keywords: ['warehouse location labels', 'rack labels barcode', 'bin labels'],
+  },
+  'kalkulator-kubikasi-cbm': {
+    title: 'CBM Calculator',
+    description: 'Package sizes, counts and weights → CBM, volumetric weight (air, courier, sea), chargeable weight, estimated freight and fill of 20 ft, 40 ft and 40 ft HC containers.',
+    formats: 'L × W × H × count → CBM & volumetric weight',
+    keywords: ['cbm calculator', 'volumetric weight', 'container loading'],
+  },
+  'kartu-huruf-dan-angka': {
+    title: 'Letter & Number Flashcards',
+    description: 'Letters A–Z with a word and picture (Indonesian or English) or numbers 1–20 with that many objects, in colour or outline to colour in, 2/4/6 cards per A4.',
+    formats: 'Printable picture flashcards',
+    keywords: ['alphabet flashcards printable', 'number flashcards', 'preschool flashcards'],
+  },
+  'laporan-perkembangan-anak': {
+    title: 'Child Progress Report',
+    description: 'Indicator checklist per Kurikulum Merdeka element (or K13 aspect) rated BB/MB/BSH/BSB for each child → an automatic narrative report plus teacher notes, printed per child or for the class.',
+    formats: 'Checklist → Narrative preschool report',
+    keywords: ['preschool progress report', 'kindergarten report comments', 'early years report'],
+  },
+  'jadwal-kegiatan-harian-paud': {
+    title: 'Preschool Daily Schedule',
+    description: 'Activities with times, pictures and names → a colourful A4 poster (cards or list) for the wall, with the current activity highlighted on screen.',
+    formats: 'Routine → Picture schedule poster',
+    keywords: ['visual schedule', 'preschool daily routine', 'classroom schedule poster'],
+  },
+  'lagu-dan-tepuk-anak': {
+    title: 'Clapping Chants for Kids',
+    description: 'Editable clapping chants shown big for the class, with a flashing metronome to keep the beat and an activity timer that chimes at the end.',
+    formats: 'Chants, metronome & timer',
+    keywords: ['clapping chants', 'classroom timer', 'metronome for kids'],
+  },
+  'papan-bintang-hadiah': {
+    title: 'Star Reward Chart',
+    description: 'Children, a star goal and a reward → a full-screen board with add-a-star buttons and sounds, celebrating whoever reaches the goal; or a blank chart to print for stickers.',
+    formats: 'Reward chart per child',
+    keywords: ['reward chart', 'star chart for kids', 'classroom behaviour chart'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
