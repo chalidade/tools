@@ -4248,6 +4248,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Bahaya → Risiko → Kendali → PDF/Excel',
     badge: 'Baru',
     component: lazy(() => import('./hiradc-jsa-builder/Hiradc')),
+    package: { name: '@chalidade/hiradc-jsa-builder', element: 'risk-assessment-builder', dir: 'hiradc-jsa-builder', published: false },
     faq: [
       { q: 'Apa beda HIRADC dan JSA?', a: 'HIRADC (IBPR) menilai bahaya untuk seluruh area atau proses, biasanya setahun sekali. JSA memecah satu pekerjaan menjadi langkah-langkah dan menilai bahaya tiap langkah sebelum pekerjaan dimulai.' },
       { q: 'Bagaimana membaca matriks risiko 5×5?', a: 'Kalikan kemungkinan (1–5) dengan keparahan (1–5). 1–4 rendah, 5–9 sedang, 10–16 tinggi, 20–25 ekstrem dan pekerjaan sebaiknya tidak dimulai sebelum dikendalikan.' },
@@ -4263,6 +4264,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Checklist + foto → Laporan PDF',
     badge: 'Baru',
     component: lazy(() => import('./checklist-inspeksi-k3/ChecklistK3')),
+    package: { name: '@chalidade/checklist-inspeksi-k3', element: 'safety-inspection-checklist', dir: 'checklist-inspeksi-k3', published: false },
     faq: [
       { q: 'Apa saja yang diperiksa pada APAR?', a: 'Tekanan di jarum hijau, segel dan pin utuh, selang tidak retak, tabung tidak berkarat, tanggal isi ulang, tanda terlihat, puncak tabung maksimal 1,2 m dan jarak antar APAR maksimal 15 m (Permenakertrans PER.04/MEN/1980).' },
     ],
@@ -4277,6 +4279,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Kasus & jam kerja → FR, SR, TRIR',
     badge: 'Baru',
     component: lazy(() => import('./statistik-kecelakaan-kerja/StatistikKecelakaan')),
+    package: { name: '@chalidade/statistik-kecelakaan-kerja', element: 'injury-rate-calculator', dir: 'statistik-kecelakaan-kerja', published: false },
     faq: [
       { q: 'Bagaimana rumus Frequency Rate?', a: 'FR = jumlah kecelakaan hilang waktu × 1.000.000 ÷ total jam kerja orang. 2 LTI dalam 1.250.000 jam kerja = FR 1,6.' },
       { q: 'Bagaimana rumus Severity Rate?', a: 'SR = jumlah hari kerja hilang × 1.000.000 ÷ total jam kerja orang. Satu kematian dihitung 6.000 hari hilang.' },
@@ -4292,6 +4295,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Luas & bahaya → Jumlah & jenis APAR',
     badge: 'Baru',
     component: lazy(() => import('./kalkulator-apar/KalkulatorApar')),
+    package: { name: '@chalidade/kalkulator-apar', element: 'fire-extinguisher-calculator', dir: 'kalkulator-apar', published: false },
     faq: [
       { q: 'Berapa jarak antar APAR menurut aturan?', a: 'Permenakertrans PER.04/MEN/1980 pasal 4: jarak antar APAR paling jauh 15 m, kecuali ditetapkan lain oleh pegawai pengawas atau ahli K3. Puncak tabung paling tinggi 1,2 m dari lantai.' },
     ],
@@ -4306,6 +4310,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Pilih rambu → PDF A4 / PNG',
     badge: 'Baru',
     component: lazy(() => import('./rambu-dan-poster-k3/RambuK3')),
+    package: { name: '@chalidade/rambu-dan-poster-k3', element: 'safety-sign-maker', dir: 'rambu-dan-poster-k3', published: false },
   },
   {
     slug: 'lembar-periksa-check-sheet',
@@ -4317,6 +4322,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Tally per jam → Rekap & Excel',
     badge: 'Baru',
     component: lazy(() => import('./lembar-periksa-check-sheet/CheckSheet')),
+    package: { name: '@chalidade/lembar-periksa-check-sheet', element: 'defect-check-sheet', dir: 'lembar-periksa-check-sheet', published: false },
     faq: [
       { q: 'Apa itu check sheet dalam QC?', a: 'Check sheet (lembar periksa) adalah formulir untuk menghitung kejadian, misalnya jenis cacat, di tempat dan saat terjadinya. Ini salah satu dari tujuh alat QC dan menjadi bahan diagram pareto.' },
     ],
@@ -4331,6 +4337,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Kategori & jumlah → Pareto PNG/Excel',
     badge: 'Baru',
     component: lazy(() => import('./diagram-pareto/DiagramPareto')),
+    package: { name: '@chalidade/diagram-pareto', element: 'pareto-chart-maker', dir: 'diagram-pareto', published: false },
     faq: [
       { q: 'Bagaimana cara membuat diagram pareto?', a: 'Urutkan kategori dari jumlah terbesar, hitung persentase dan persentase kumulatifnya, lalu gambar batang per kategori dan garis kumulatif. Kategori sampai sekitar 80% kumulatif adalah yang diprioritaskan.' },
     ],
@@ -4345,6 +4352,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Mesin & interval → Kalender PM',
     badge: 'Baru',
     component: lazy(() => import('./jadwal-perawatan-preventif/JadwalPm')),
+    package: { name: '@chalidade/jadwal-perawatan-preventif', element: 'maintenance-schedule', dir: 'jadwal-perawatan-preventif', published: false },
   },
   {
     slug: 'kalkulator-kapasitas-kontainer',

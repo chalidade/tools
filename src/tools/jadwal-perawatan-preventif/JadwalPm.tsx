@@ -1,11 +1,10 @@
 import { Check, FileSpreadsheet, Plus, Trash2 } from 'lucide-react'
 import { Field, Note, inputCls, num } from '@/components/tool/Form'
-import { locale, useT } from '@/lib/i18n'
+import { locale, tr, useT } from '@/lib/i18n'
 import { saveXlsx, todayIso } from '@/lib/ledger'
 import { rowId, useSaved } from '@/lib/use-saved'
 import { cn } from '@/lib/utils'
-
-type Unit = 'day' | 'week' | 'month'
+import { dueInMonth, iso, nextDue, type Unit } from './schedule'
 
 interface Task {
   id: string
@@ -19,26 +18,10 @@ interface Task {
 }
 
 const blank = (): Task[] => [
-  { id: rowId(), machine: 'Kompresor 1', task: 'Kuras tangki & cek oli', every: '1', unit: 'week', last: todayIso(), pic: '', history: [] },
-  { id: rowId(), machine: 'Kompresor 1', task: 'Ganti filter udara', every: '3', unit: 'month', last: todayIso(), pic: '', history: [] },
-  { id: rowId(), machine: 'Genset 100 kVA', task: 'Ganti oli & filter (atau tiap 250 jam)', every: '3', unit: 'month', last: todayIso(), pic: '', history: [] },
+  { id: rowId(), machine: tr('Kompresor 1', 'Compressor 1'), task: tr('Kuras tangki & cek oli', 'Drain tank & check oil'), every: '1', unit: 'week', last: todayIso(), pic: '', history: [] },
+  { id: rowId(), machine: tr('Kompresor 1', 'Compressor 1'), task: tr('Ganti filter udara', 'Replace air filter'), every: '3', unit: 'month', last: todayIso(), pic: '', history: [] },
+  { id: rowId(), machine: tr('Genset 100 kVA', '100 kVA generator'), task: tr('Ganti oli & filter (atau tiap 250 jam)', 'Change oil & filter (or every 250 h)'), every: '3', unit: 'month', last: todayIso(), pic: '', history: [] },
 ]
-
-const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
-
-export function nextDue(last: string, every: number, unit: Unit) {
-  const d = new Date(`${last}T00:00:00`)
-  if (Number.isNaN(d.getTime()) || !(every > 0)) return null
-  if (unit === 'day') d.setDate(d.getDate() + every)
-  else if (unit === 'week') d.setDate(d.getDate() + every * 7)
-  else {
-    const day = d.getDate()
-    d.setDate(1)
-    d.setMonth(d.getMonth() + every)
-    d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()))
-  }
-  return d
-}
 
 export default function JadwalPm() {
   const t = useT()
@@ -59,17 +42,7 @@ export default function JadwalPm() {
 
   // The next 12 months: which tasks fall in each (repeating from their next due date).
   const months = Array.from({ length: 12 }, (_, i) => new Date(today.getFullYear(), today.getMonth() + i, 1))
-  const inMonth = (x: Task, m: Date) => {
-    let d = nextDue(x.last, num(x.every), x.unit)
-    let n = 0
-    const end = new Date(m.getFullYear(), m.getMonth() + 1, 0)
-    while (d && d <= end && n < 400) {
-      if (d >= m) return true
-      d = nextDue(iso(d), num(x.every), x.unit)
-      n++
-    }
-    return false
-  }
+  const inMonth = (x: Task, m: Date) => dueInMonth(x.last, num(x.every), x.unit, m)
 
   return (
     <div className="space-y-5">
@@ -153,7 +126,7 @@ export default function JadwalPm() {
       <button
         type="button"
         onClick={() =>
-          void saveXlsx(`jadwal-pm-${todayIso()}.xlsx`, [
+          void saveXlsx(`${t('jadwal-pm', 'pm-schedule')}-${todayIso()}.xlsx`, [
             {
               name: 'PM',
               rows: [
