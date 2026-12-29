@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-30 — Profesi 030: guru BK, dosen & peneliti
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 556 tool):
+
+- **Kalkulator Peluang SNBP** — akreditasi, e-Rapor, jumlah siswa dan peringkat paralel → masuk kuota eligible SNBP 2027 atau tidak, plus keketatan prodi pilihan.
+- **Pohon Karier** — rumpun ilmu → jurusan → pekerjaan dengan kode Holland, bekal dan mapel pendukung; cari, saring kode, cetak.
+- **Statistik Deskriptif** — mean, median, modus, SD, kuartil, skewness, kurtosis, CI 95%, pencilan, histogram dan box plot untuk beberapa kolom.
+- **Skala Likert ke Skor** — jawaban angket → skor dengan butir negatif dibalik, skor dimensi, kategori dan rata-rata butir, Excel.
+- **Format Tabel APA** — tabel dari Excel/SPSS → gaya APA 7, salin ke Word atau unduh .docx.
+- **Pengatur Jadwal Bimbingan** — mahasiswa bimbingan, sesi, tugas bertenggat → agenda, tugas terlambat, file kalender, kartu bimbingan.
+- **Rekap Nilai Kuliah** — komponen berbobot → nilai akhir, huruf dari skala yang bisa diubah, sebaran huruf, Excel dan daftar nilai.
+- **Pembuat Poster Ilmiah** — poster A0/A1/A2 dalam 2–4 kolom, dicetak pada ukuran asli untuk PDF siap cetak.
+- **Kalkulator h-index** — sitasi → h, i10, g-index, m-quotient, sitasi untuk h + 1, kurva sitasi.
+- **Gantt Penelitian** — tahap dan kegiatan → tabel jadwal penelitian berarsir, salin ke Word, .docx, PNG, cetak.
+
 ## 2026-12-29 — Profesi 029: guru SD/SMP/SMA & guru BK
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 546 tool):

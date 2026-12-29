@@ -2103,18 +2103,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Sosiogram Kelas** (`#/sosiogram-kelas`): Pilihan teman → peta hubungan sosial kelas. _Untuk: Guru BK._
 - [x] **Daftar Cek Masalah (DCM)** (`#/daftar-cek-masalah-dcm`): Angket masalah siswa → rekap per bidang. _Untuk: Guru BK._
 
-## Profesi 030 · Fase 2 · Pendidikan: Guru BK, Dosen & peneliti
+## Profesi 030 · 2026-12-30 · Fase 2 · Pendidikan: Guru BK, Dosen & peneliti
 
-- [ ] **Kalkulator Peluang SNBP** (`#/kalkulator-peluang-snbp`): Nilai rapor & peringkat → gambaran peluang. _Untuk: Guru BK._
-- [ ] **Pohon Karier** (`#/pohon-karier`): Jurusan → profesi dan kebutuhan keterampilan. _Untuk: Guru BK._
-- [ ] **Statistik Deskriptif** (`#/statistik-deskriptif`): Mean, median, SD, kuartil, histogram. _Untuk: Dosen & peneliti._
-- [ ] **Skala Likert ke Skor** (`#/skala-likert-ke-skor`): Jawaban kuesioner → skor dan kategori. _Untuk: Dosen & peneliti._
-- [ ] **Format Tabel APA** (`#/format-tabel-apa`): Tempel data → tabel gaya APA siap salin. _Untuk: Dosen & peneliti._
-- [ ] **Pengatur Jadwal Bimbingan** (`#/pengatur-jadwal-bimbingan`): Jadwal bimbingan mahasiswa dan catatan per sesi. _Untuk: Dosen & peneliti._
-- [ ] **Rekap Nilai Kuliah** (`#/rekap-nilai-kuliah`): Bobot tugas/UTS/UAS → nilai huruf per mahasiswa. _Untuk: Dosen & peneliti._
-- [ ] **Pembuat Poster Ilmiah** (`#/pembuat-poster-ilmiah`): Templat poster A0/A1 dari teks dan gambar. _Untuk: Dosen & peneliti._
-- [ ] **Kalkulator H-Index** (`#/kalkulator-h-index`): Daftar sitasi → h-index, i10. _Untuk: Dosen & peneliti._
-- [ ] **Gantt Penelitian** (`#/gantt-penelitian`): Jadwal penelitian per bulan siap tempel di proposal. _Untuk: Dosen & peneliti._
+- [x] **Kalkulator Peluang SNBP** (`#/kalkulator-peluang-snbp`): Nilai rapor & peringkat → gambaran peluang. _Untuk: Guru BK._
+- [x] **Pohon Karier** (`#/pohon-karier`): Jurusan → profesi dan kebutuhan keterampilan. _Untuk: Guru BK._
+- [x] **Statistik Deskriptif** (`#/statistik-deskriptif`): Mean, median, SD, kuartil, histogram. _Untuk: Dosen & peneliti._
+- [x] **Skala Likert ke Skor** (`#/skala-likert-ke-skor`): Jawaban kuesioner → skor dan kategori. _Untuk: Dosen & peneliti._
+- [x] **Format Tabel APA** (`#/format-tabel-apa`): Tempel data → tabel gaya APA siap salin. _Untuk: Dosen & peneliti._
+- [x] **Pengatur Jadwal Bimbingan** (`#/pengatur-jadwal-bimbingan`): Jadwal bimbingan mahasiswa dan catatan per sesi. _Untuk: Dosen & peneliti._
+- [x] **Rekap Nilai Kuliah** (`#/rekap-nilai-kuliah`): Bobot tugas/UTS/UAS → nilai huruf per mahasiswa. _Untuk: Dosen & peneliti._
+- [x] **Pembuat Poster Ilmiah** (`#/pembuat-poster-ilmiah`): Templat poster A0/A1 dari teks dan gambar. _Untuk: Dosen & peneliti._
+- [x] **Kalkulator H-Index** (`#/kalkulator-h-index`): Daftar sitasi → h-index, i10. _Untuk: Dosen & peneliti._
+- [x] **Gantt Penelitian** (`#/gantt-penelitian`): Jadwal penelitian per bulan siap tempel di proposal. _Untuk: Dosen & peneliti._
 
 ## Profesi 031 · Fase 2 · Pendidikan: Dosen & peneliti, Pelajar & mahasiswa
 
