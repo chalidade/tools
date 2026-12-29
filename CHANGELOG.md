@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-29 — Profesi 029: guru SD/SMP/SMA & guru BK
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 546 tool):
+
+- **Penilaian Sikap & Karakter** — ceklis observasi 8 dimensi profil lulusan (Permendikdasmen 13/2025) atau 6 dimensi P5, BB/MB/BSH/SB dan catatan anekdot → deskripsi sikap otomatis, rekap kelas.
+- **Jadwal Piket Guru** — piket harian merata dengan hari berhalangan, atau pengawas ujian per sesi dan ruang tanpa bentrok; beban tiap guru, acak ulang.
+- **Kartu Peserta Ujian** — nomor peserta, pembagian ruang dengan kelas diselang-seling, kartu dengan kotak foto dan tanda tangan kepala sekolah 8 per A4, daftar per ruang di Excel.
+- **Denah Ruang Ujian** — memakai daftar yang sama: denah meja per ruang (1/2 per meja, baris atau zig-zag), warna per kelas, satu halaman per ruang.
+- **Kalender Pendidikan** — Juli–Juni dengan libur nasional dan cuti bersama, agenda sekolah, hari efektif per bulan dan semester, cetak satu A4 lanskap.
+- **Surat untuk Orang Tua** — undangan rapat, pemberitahuan, izin dengan surat balasan, panggilan, libur; berkop sekolah, satu surat bernama per siswa.
+- **Hitung Nilai Akhir Berbobot** — formatif, sumatif lingkup materi, sumatif akhir semester, proyek sekelas → nilai akhir, predikat, ketuntasan, Excel.
+- **Catatan Konseling** — catatan sesi BK per siswa terenkripsi AES-GCM dengan kata sandi, terkunci otomatis, cadangan terenkripsi.
+- **Sosiogram Kelas** — pilihan dan penolakan teman → indeks pemilihan, bintang, terisolasi, pasangan saling pilih, kelompok, gambar sosiogram melingkar.
+- **Daftar Cek Masalah (DCM)** — 64 pernyataan buatan sendiri dalam 8 bidang; siswa mengirim kode, guru BK merekap per bidang dan prioritas siswa.
+
 ## 2026-12-29 — Profesi 028: guru SD/SMP/SMA
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 536 tool):

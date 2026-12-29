@@ -3524,6 +3524,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Scan QR → Present & monthly recap',
     keywords: ['qr attendance', 'student attendance', 'attendance tracker'],
   },
+  'penilaian-sikap-dan-karakter': {
+    title: 'Character Assessment',
+    description: 'Observation checklist of the 8 graduate-profile dimensions (or 6 Pancasila profile dimensions) per student with BB/MB/BSH/SB and anecdotal notes → an automatic description, class recap, print and Excel.',
+    formats: 'Observation → Character description',
+    keywords: ['character assessment', 'behaviour observation', 'student profile'],
+  },
+  'jadwal-piket-guru': {
+    title: 'Teacher Duty Rota',
+    description: 'Teachers with unavailable days → an even daily duty rota, or exam invigilators per session and room without clashes, each teacher’s load, print and Excel.',
+    formats: 'Teachers → Even duty & invigilation',
+    keywords: ['duty rota', 'invigilator schedule', 'teacher roster'],
+  },
+  'kartu-peserta-ujian': {
+    title: 'Exam Cards',
+    description: 'A student list → candidate numbers, room allocation (classes interleaved if wanted), exam cards with photo box and principal’s signature 8 per A4, room lists in Excel.',
+    formats: 'Students → Numbers, rooms & cards',
+    keywords: ['exam cards', 'admission ticket', 'candidate numbers'],
+  },
+  'denah-ruang-ujian': {
+    title: 'Exam Seating Plan',
+    description: 'Candidates and rooms from Exam Cards → a desk plan per room (1 or 2 per desk, row by row or snaking), colour per class, one page per room for the door.',
+    formats: 'Candidates → Desk plan per room',
+    keywords: ['exam seating plan', 'seating chart', 'desk plan'],
+  },
+  'kalender-pendidikan': {
+    title: 'School Calendar',
+    description: 'A July–June school year with public holidays and cuti bersama, school events (holidays, assessments, activities) → school days per month and semester, printed on one landscape A4.',
+    formats: 'Events → Calendar & school days',
+    keywords: ['school calendar', 'academic calendar', 'school days count'],
+  },
+  'surat-untuk-orang-tua': {
+    title: 'Letters to Parents',
+    description: 'Templates for meeting invitations, activity notices, permission with a reply slip, summons and holidays with the school letterhead → one named letter per student, ready to print.',
+    formats: 'Templates → A letter per student',
+    keywords: ['letter to parents', 'permission slip', 'school letter template'],
+  },
+  'hitung-nilai-akhir-berbobot': {
+    title: 'Weighted Final Grade',
+    description: 'A class’s formative, unit summative, end-of-semester and project scores (paste from Excel) with weights → final grade, predicate, pass status, Excel.',
+    formats: 'Formative, summative, project → Final',
+    keywords: ['weighted grade calculator', 'final grade', 'grade weighting'],
+  },
+  'catatan-konseling': {
+    title: 'Counselling Notes',
+    description: 'Session notes per student (service, area, issue, action, follow-up) password-locked and encrypted on this device, auto-lock, encrypted backup, print per student.',
+    formats: 'Sessions → Encrypted notes',
+    keywords: ['counselling notes', 'school counsellor records', 'confidential notes'],
+  },
+  'sosiogram-kelas': {
+    title: 'Class Sociogram',
+    description: 'Each student’s friend picks (and rejections) → times chosen, choice index, mutual pairs, stars, isolates, groups, and a ring sociogram drawing.',
+    formats: 'Friend picks → Social map',
+    keywords: ['sociogram', 'sociometry', 'class social map'],
+  },
+  'daftar-cek-masalah-dcm': {
+    title: 'Problem Checklist',
+    description: 'Students tick 64 statements in 8 areas and send a code → the counsellor pastes the class’s codes for a recap per area, the most ticked items and who to see first; or prints a blank form.',
+    formats: 'Checklist → Problems per area',
+    keywords: ['problem checklist', 'student needs assessment', 'counselling survey'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
