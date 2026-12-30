@@ -2116,18 +2116,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Kalkulator H-Index** (`#/kalkulator-h-index`): Daftar sitasi → h-index, i10. _Untuk: Dosen & peneliti._
 - [x] **Gantt Penelitian** (`#/gantt-penelitian`): Jadwal penelitian per bulan siap tempel di proposal. _Untuk: Dosen & peneliti._
 
-## Profesi 031 · Fase 2 · Pendidikan: Dosen & peneliti, Pelajar & mahasiswa
+## Profesi 031 · 2026-12-30 · Fase 2 · Pendidikan: Dosen & peneliti, Pelajar & mahasiswa
 
-- [ ] **Parafrase Kutipan Checker** (`#/parafrase-kutipan-checker`): Bandingkan dua teks untuk kemiripan (lokal). _Untuk: Dosen & peneliti._
-- [ ] **Hitung Jumlah Kata Skripsi per Bab** (`#/hitung-jumlah-kata-skripsi-per-bab`): Target kata per bab dan progres. _Untuk: Pelajar & mahasiswa._
-- [ ] **Kalkulator Nilai Minimal UAS** (`#/kalkulator-nilai-minimal-uas`): Target nilai akhir → nilai UAS yang dibutuhkan. _Untuk: Pelajar & mahasiswa._
-- [ ] **Jadwal Belajar Ujian** (`#/jadwal-belajar-ujian`): Tanggal ujian & materi → rencana belajar harian. _Untuk: Pelajar & mahasiswa._
-- [ ] **Kalkulator Biaya Kuliah** (`#/kalkulator-biaya-kuliah`): UKT, kos, makan, transport → biaya per semester. _Untuk: Pelajar & mahasiswa._
-- [ ] **Latihan Soal UTBK** (`#/latihan-soal-utbk`): Soal penalaran umum dan kuantitatif acak. _Untuk: Pelajar & mahasiswa._
-- [ ] **Kartu Rumus** (`#/kartu-rumus`): Rumus matematika/fisika/kimia per bab siap cetak. _Untuk: Pelajar & mahasiswa._
-- [ ] **Kalkulator Fisika** (`#/kalkulator-fisika`): GLB/GLBB, gaya, energi, listrik dengan langkah. _Untuk: Pelajar & mahasiswa._
-- [ ] **Kalkulator Matriks & Persamaan** (`#/kalkulator-matriks-dan-persamaan`): Determinan, invers, SPL dengan langkah. _Untuk: Pelajar & mahasiswa._
-- [ ] **Kalkulator Statistika Tugas** (`#/kalkulator-statistika-tugas`): Mean, modus, simpangan dengan cara pengerjaan. _Untuk: Pelajar & mahasiswa._
+- [x] **Parafrase Kutipan Checker** (`#/parafrase-kutipan-checker`): Bandingkan dua teks untuk kemiripan (lokal). _Untuk: Dosen & peneliti._
+- [x] **Hitung Jumlah Kata Skripsi per Bab** (`#/hitung-jumlah-kata-skripsi-per-bab`): Target kata per bab dan progres. _Untuk: Pelajar & mahasiswa._
+- [x] **Kalkulator Nilai Minimal UAS** (`#/kalkulator-nilai-minimal-uas`): Target nilai akhir → nilai UAS yang dibutuhkan. _Untuk: Pelajar & mahasiswa._
+- [x] **Jadwal Belajar Ujian** (`#/jadwal-belajar-ujian`): Tanggal ujian & materi → rencana belajar harian. _Untuk: Pelajar & mahasiswa._
+- [x] **Kalkulator Biaya Kuliah** (`#/kalkulator-biaya-kuliah`): UKT, kos, makan, transport → biaya per semester. _Untuk: Pelajar & mahasiswa._
+- [x] **Latihan Soal UTBK** (`#/latihan-soal-utbk`): Soal penalaran umum dan kuantitatif acak. _Untuk: Pelajar & mahasiswa._
+- [x] **Kartu Rumus** (`#/kartu-rumus`): Rumus matematika/fisika/kimia per bab siap cetak. _Untuk: Pelajar & mahasiswa._
+- [x] **Kalkulator Fisika** (`#/kalkulator-fisika`): GLB/GLBB, gaya, energi, listrik dengan langkah. _Untuk: Pelajar & mahasiswa._
+- [x] **Kalkulator Matriks & Persamaan** (`#/kalkulator-matriks-dan-persamaan`): Determinan, invers, SPL dengan langkah. _Untuk: Pelajar & mahasiswa._
+- [x] **Kalkulator Statistika Tugas** (`#/kalkulator-statistika-tugas`): Mean, modus, simpangan dengan cara pengerjaan. _Untuk: Pelajar & mahasiswa._
 
 ## Profesi 032 · Fase 2 · Pendidikan: Guru les & bimbel, Guru ngaji & TPQ, Pustakawan
 
