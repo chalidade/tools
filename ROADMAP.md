@@ -2129,18 +2129,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Kalkulator Matriks & Persamaan** (`#/kalkulator-matriks-dan-persamaan`): Determinan, invers, SPL dengan langkah. _Untuk: Pelajar & mahasiswa._
 - [x] **Kalkulator Statistika Tugas** (`#/kalkulator-statistika-tugas`): Mean, modus, simpangan dengan cara pengerjaan. _Untuk: Pelajar & mahasiswa._
 
-## Profesi 032 · Fase 2 · Pendidikan: Guru les & bimbel, Guru ngaji & TPQ, Pustakawan
+## Profesi 032 · 2026-12-31 · Fase 2 · Pendidikan: Guru les & bimbel, Guru ngaji & TPQ, Pustakawan
 
-- [ ] **Tagihan SPP Les** (`#/tagihan-spp-les`): Paket pertemuan → tagihan dan kwitansi bulanan. _Untuk: Guru les & bimbel._
-- [ ] **Laporan Progres Murid** (`#/laporan-progres-murid`): Nilai latihan per sesi → grafik dan laporan ke ortu. _Untuk: Guru les & bimbel._
-- [ ] **Rate Card Guru Privat** (`#/rate-card-guru-privat`): Paket harga per jenjang, gambar untuk promosi. _Untuk: Guru les & bimbel._
-- [ ] **Jadwal Setoran Hafalan** (`#/jadwal-setoran-hafalan`): Target juz → jadwal setoran harian. _Untuk: Guru ngaji & TPQ._
-- [ ] **Kartu Huruf Hijaiyah** (`#/kartu-huruf-hijaiyah`): Flashcard hijaiyah dan harakat siap cetak. _Untuk: Guru ngaji & TPQ._
-- [ ] **Rapor TPQ** (`#/rapor-tpq`): Nilai bacaan, hafalan, adab → rapor PDF. _Untuk: Guru ngaji & TPQ._
-- [ ] **Syahriah & Infaq Santri** (`#/syahriah-dan-infaq-santri`): Iuran bulanan per santri dan rekap. _Untuk: Guru ngaji & TPQ._
-- [ ] **Tajwid Interaktif** (`#/tajwid-interaktif`): Hukum bacaan dengan contoh dan latihan. _Untuk: Guru ngaji & TPQ._
-- [ ] **Katalog Buku Sederhana** (`#/katalog-buku-sederhana`): Data buku, nomor panggil, label punggung cetak. _Untuk: Pustakawan._
-- [ ] **Peminjaman Buku** (`#/peminjaman-buku`): Pinjam/kembali, denda keterlambatan. _Untuk: Pustakawan._
+- [x] **Tagihan SPP Les** (`#/tagihan-spp-les`): Paket pertemuan → tagihan dan kwitansi bulanan. _Untuk: Guru les & bimbel._
+- [x] **Laporan Progres Murid** (`#/laporan-progres-murid`): Nilai latihan per sesi → grafik dan laporan ke ortu. _Untuk: Guru les & bimbel._
+- [x] **Rate Card Guru Privat** (`#/rate-card-guru-privat`): Paket harga per jenjang, gambar untuk promosi. _Untuk: Guru les & bimbel._
+- [x] **Jadwal Setoran Hafalan** (`#/jadwal-setoran-hafalan`): Target juz → jadwal setoran harian. _Untuk: Guru ngaji & TPQ._
+- [x] **Kartu Huruf Hijaiyah** (`#/kartu-huruf-hijaiyah`): Flashcard hijaiyah dan harakat siap cetak. _Untuk: Guru ngaji & TPQ._
+- [x] **Rapor TPQ** (`#/rapor-tpq`): Nilai bacaan, hafalan, adab → rapor PDF. _Untuk: Guru ngaji & TPQ._
+- [x] **Syahriah & Infaq Santri** (`#/syahriah-dan-infaq-santri`): Iuran bulanan per santri dan rekap. _Untuk: Guru ngaji & TPQ._
+- [x] **Tajwid Interaktif** (`#/tajwid-interaktif`): Hukum bacaan dengan contoh dan latihan. _Untuk: Guru ngaji & TPQ._
+- [x] **Katalog Buku Sederhana** (`#/katalog-buku-sederhana`): Data buku, nomor panggil, label punggung cetak. _Untuk: Pustakawan._
+- [x] **Peminjaman Buku** (`#/peminjaman-buku`): Pinjam/kembali, denda keterlambatan. _Untuk: Pustakawan._
 
 ## Profesi 033 · Fase 2 · Pendidikan / Kesehatan: Pustakawan, Pelatih & trainer korporat, Dokter umum
 
