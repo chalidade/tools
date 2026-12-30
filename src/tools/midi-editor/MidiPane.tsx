@@ -388,7 +388,7 @@ export function MidiPane({ initial, name, extra }: { initial: Song; name: string
             onChange={(e) => setBpmText(e.target.value)}
             onBlur={commitBpm}
             onKeyDown={(e) => e.key === 'Enter' && commitBpm()}
-            className={cn(pill, 'w-16 text-foreground tabular-nums')}
+            className={cn(pill, 'w-20 text-foreground tabular-nums')}
           />
         </label>
         <label className="flex items-center gap-2 text-xs text-muted-foreground">

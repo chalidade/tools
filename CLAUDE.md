@@ -163,7 +163,8 @@ picture; the rules that matter when editing:
 - `audio-to-midi` runs Spotify's Basic Pitch 0.4.0 (Apache-2.0, 230 KB ONNX, see
   its `NOTICE`) on `onnxruntime-web/wasm` in a worker; `notes.ts` ports its
   windowing and note creation and matched the Python original note for note, so
-  re-check against it if it changes. The result opens in `MidiPane` from
+  re-check against it if it changes. Notes are placed by
+  the song's own beats (`beatClock` of the Beat Finder), so its bars fall on the grid. The result opens in `MidiPane` from
   `midi-editor`. MIDI files are `src/lib/midi.ts` (notes in beats, one tempo),
   their sound `src/lib/midi-sound.ts`.
 - `beat-finder/beats.ts` reuses `onsetEnvelope`/`tempo` of `bpm-key/analyze.ts`;

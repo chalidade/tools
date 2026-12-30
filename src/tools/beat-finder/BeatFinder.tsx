@@ -15,7 +15,7 @@ import { toMono } from '@/tools/bpm-key/analyze'
 import { bpmText, STEADY } from '@/tools/bpm-key/names'
 import { mixDown, StemMixer } from '@/tools/vocal-remover/mixer'
 import type { Beats } from './beats'
-import type { BeatRequest } from './worker'
+import { track } from './track'
 
 type Meter = 3 | 4
 interface Mark {
@@ -23,22 +23,6 @@ interface Mark {
   /** 1-based; bar 0 is a pickup before the first "one". */
   bar: number
   beat: number
-}
-
-function track(samples: Float32Array, bpm?: number): Promise<Beats> {
-  return new Promise((resolve, reject) => {
-    const w = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })
-    w.onmessage = (e: MessageEvent<Beats>) => {
-      resolve(e.data)
-      w.terminate()
-    }
-    w.onerror = (e) => {
-      reject(e)
-      w.terminate()
-    }
-    const msg: BeatRequest = { samples, bpm }
-    w.postMessage(msg)
-  })
 }
 
 const marksOf = (times: number[], first: number, meter: Meter): Mark[] =>

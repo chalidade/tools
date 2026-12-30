@@ -9,7 +9,8 @@ import { SongPicker, SongShell, useSong, type OpenSong } from '@/components/tool
 import { useT } from '@/lib/i18n'
 import type { Song } from '@/lib/midi'
 import { toMono } from '@/tools/bpm-key/analyze'
-import { analyzeInWorker, STEADY } from '@/tools/bpm-key/names'
+import { STEADY } from '@/tools/bpm-key/names'
+import { beatClock, track } from '@/tools/beat-finder/track'
 import { MidiPane } from '@/tools/midi-editor/MidiPane'
 import { RATE, type Found, type Settings } from './notes'
 import type { Reply, Request } from './worker'
@@ -20,6 +21,13 @@ type Range = keyof typeof RANGES
 
 const MAX_SECONDS = 15 * 60
 const FRAME_MS = 256 / RATE * 1000
+
+interface Tempo {
+  bpm: number
+  /** Seconds → beats along the song's own beat; null without a steady one. */
+  at: ((t: number) => number) | null
+}
+const FREE: Tempo = { bpm: 120, at: null }
 
 async function mono(song: OpenSong) {
   const ctx = new OfflineAudioContext(1, Math.ceil(song.buffer.duration * RATE), RATE)
@@ -40,7 +48,8 @@ export default function AudioToMidi() {
   const [range, setRange] = useState<Range>('all')
   const [job, setJob] = useState<{ startedAt: number; progress: number } | null>(null)
   const [found, setFound] = useState<{ rev: number; notes: Found[] } | null>(null)
-  const [bpm, setBpm] = useState(120)
+  const [tempo, setTempo] = useState<Tempo>(FREE)
+  const [onBar, setOnBar] = useState(true)
   const worker = useRef<Worker | null>(null)
 
   const settings: Settings = {
@@ -82,9 +91,14 @@ export default function AudioToMidi() {
     }
     try {
       // The tempo first, so the notes land on its grid; without a steady beat, 120.
-      const tempo = await analyzeInWorker(await toMono(song.buffer)).catch(() => null)
+      const beats = await track(await toMono(song.buffer)).catch(() => null)
       if (worker.current !== w) return
-      setBpm(tempo && tempo.bpmConfidence >= STEADY ? Math.round(tempo.bpm * 10) / 10 : 120)
+      if (beats && beats.confidence >= STEADY && beats.times.length > 8) {
+        const { bpm, at } = beatClock(beats)
+        // Nearly whole is whole: notes are placed in beats, so nothing drifts from it.
+        const whole = Math.round(bpm)
+        setTempo({ bpm: Math.abs(bpm - whole) < 0.05 ? whole : Math.round(bpm * 100) / 100, at })
+      } else setTempo(FREE)
       const audio = await mono(song)
       if (worker.current !== w) return
       const msg: Request = { type: 'listen', audio, settings }
@@ -108,10 +122,12 @@ export default function AudioToMidi() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onset, frame, minFrames, low, high])
 
+  const { bpm } = tempo
+  const at = (onBar && tempo.at) || ((sec: number) => (sec * bpm) / 60)
   const midi: Song | null = found && {
     bpm,
     programs: {},
-    notes: found.notes.map((n) => ({ pitch: n.pitch, at: (n.start * bpm) / 60, len: ((n.end - n.start) * bpm) / 60, vel: n.vel, ch: 0 })),
+    notes: found.notes.map((n) => ({ pitch: n.pitch, at: at(n.start), len: at(n.end) - at(n.start), vel: n.vel, ch: 0 })),
   }
   const pct = (v: number) => `${Math.round(v * 100)}%`
 
@@ -142,6 +158,15 @@ export default function AudioToMidi() {
           <Slider label={t('Ketat memilih awal not', 'Strictness for note starts')} text={pct(sure)} min={0.1} max={0.95} step={0.05} value={sure} onChange={setSure} />
           <Slider label={t('Not ditahan', 'Hold notes')} text={pct(hold)} min={0.1} max={0.95} step={0.05} value={hold} onChange={setHold} />
           <Slider label={t('Not terpendek', 'Shortest note')} text={`${shortest} ms`} min={30} max={500} step={10} value={shortest} onChange={setShortest} />
+          <label className="flex items-start gap-2 text-sm">
+            <input type="checkbox" checked={onBar} onChange={(e) => setOnBar(e.target.checked)} className="mt-0.5 size-4 accent-[var(--brand-2)]" />
+            <span>
+              {t('Paskan bar lagu ke grid', 'Line the song up with the bars')}
+              <span className="block text-xs text-muted-foreground">
+                {t('Not mengikuti ketukan lagu. Matikan kalau MIDI-nya harus berjalan persis bersama rekaman.', 'Notes follow the beat of the song. Turn off if the MIDI must run exactly along with the recording.')}
+              </span>
+            </span>
+          </label>
           {found && (
             <p className="text-xs text-muted-foreground">
               {t('Mengubah pengaturan mencari ulang not dan mengganti hasil editanmu.', 'Changing a setting finds the notes again and replaces your edits.')}
@@ -170,7 +195,7 @@ export default function AudioToMidi() {
           }
         />
       ) : midi && song && midi.notes.length ? (
-        <MidiPane key={`${song.id}-${found!.rev}`} initial={midi} name={song.name} />
+        <MidiPane key={`${song.id}-${found!.rev}-${onBar}`} initial={midi} name={song.name} />
       ) : (
         !error && (
           <div className="mx-auto max-w-sm space-y-3 py-8 text-center text-sm text-muted-foreground">
