@@ -1346,6 +1346,13 @@ bermain anak.
   CC-BY-NC, jadi tidak bisa), uji di lingkungan yang bisa mengunduh dari
   huggingface.co, lalu tambahkan sebagai suara di `tts.ts` (pemetaan fonem
   Piper sudah ada di `piper.ts`).
+  *Dicek 2026-12-30:* satu-satunya suara Indonesia di `rhasspy/piper-voices`
+  adalah `id_ID-news_tts-medium` (63 MB, 1 pembicara), tetapi datasetnya
+  (s-sakti/data_indsp_news_tts) berlisensi CC BY-NC-SA 4.0 — nonkomersial dan
+  share-alike, jadi tidak boleh dibundel di sini (kita menjual lisensi
+  komersial). Tidak ada model VITS/Piper Indonesia berlisensi permisif yang
+  ditemukan. Item tetap terbuka sampai ada model baru (atau pemilik melatih
+  suara sendiri dari data berlisensi bebas); suara eSpeak NG tetap dipakai.
 
 ## Hari 47 — 2026-12-09 · Kelas & latihan
 
