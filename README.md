@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-487 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+489 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -319,6 +319,8 @@ Each reader opens the other three formats too.
 - [CPR Guide](https://lab.covatom.com/cpr/): 100–120/min beat (metronome click), 30 : 2 or hands-only count, short illustrated steps, call-112-first reminder, Wake Lock; follows AHA/PMI and is not a substitute for training
 - [First Aid Guide](https://lab.covatom.com/p3k/): illustrated step cards for choking (incl. infants), burns, bleeding, fainting, seizures, snake bites and fractures; 112/119 button always visible; text and sources in one data file, follows PMI/WHO and is not a substitute for training
 - [Fake Call](https://lab.covatom.com/panggilan-palsu/): mock incoming-call screen with custom caller name, Web Audio ringtone and vibration, instant or timed, full screen with Wake Lock and a running call timer
+- [Emergency Message Board](https://lab.covatom.com/papan-pesan/): giant full-screen text to show someone, ready-made phrases in 8 languages read aloud with the device’s own voices (Web Speech), your own phrases, high contrast, Wake Lock
+- [Return to Point](https://lab.covatom.com/kembali-ke-titik/): named spots kept on the device, then a compass arrow and distance back to one, with GPS accuracy and a calibration reminder
 
 The [Indonesian README](README.id.md) has a longer per-tool table with every option and limitation.
 

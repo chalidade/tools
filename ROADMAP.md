@@ -1464,16 +1464,16 @@ bermain anak.
 
 ## Hari 57 — 2026-12-13 · Darurat: arah & pesan
 
-- [ ] **Papan Pesan** (`#/papan-pesan`): teks raksasa satu layar penuh yang
+- [x] **Papan Pesan** (`#/papan-pesan`): teks raksasa satu layar penuh yang
   menyesuaikan ukuran supaya muat, untuk ditunjukkan ke orang lain. Frasa siap
   pakai ID/EN ("Tolong panggil ambulans", "Saya tuli", "Saya alergi …"), bisa
   menambah frasa sendiri (disimpan di perangkat), mode kontras tinggi, Wake Lock.
-- [ ] **Frasa Darurat Bersuara** di `#/papan-pesan`: bacakan frasa lewat
+- [x] **Frasa Darurat Bersuara** di `#/papan-pesan`: bacakan frasa lewat
   Web Speech (`speechSynthesis`) dalam bahasa yang suaranya tersedia di
   perangkat (ID, EN, AR, JA, …); frasa siap pakai diterjemahkan ke beberapa
   bahasa di satu file data. Bahasa tanpa suara di perangkat tetap tampil
   sebagai teks.
-- [ ] **Kembali ke Titik** (`#/kembali-ke-titik`): simpan beberapa lokasi
+- [x] **Kembali ke Titik** (`#/kembali-ke-titik`): simpan beberapa lokasi
   bernama (titik kumpul keluarga, mobil, tenda) di perangkat, lalu tampilkan
   panah kompas dan jarak ke titik itu. Pakai ulang pembacaan kompas dari Arah
   Kiblat; tampilkan akurasi GPS dan beri tahu bahwa kompas HP perlu kalibrasi.

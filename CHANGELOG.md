@@ -3,6 +3,13 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-31 — Hari 57: Darurat, arah & pesan
+
+- Dua tool baru di kategori Darurat; total kini 489 tool.
+- **Papan Pesan Darurat** (`/papan-pesan/`): teks raksasa satu layar penuh yang otomatis menyesuaikan ukuran supaya muat, untuk ditunjukkan ke orang lain ("Tolong panggil ambulans", "Saya tuli", "Saya punya alergi berat", dll.). Frasa siap pakai tersedia dalam 8 bahasa (Indonesia, Inggris, Arab, Jepang, Mandarin, Spanyol, Prancis, Jerman) di satu berkas data dan bisa dibacakan dengan suara bawaan perangkat lewat Web Speech; bahasa yang suaranya tidak terpasang tetap tampil sebagai teks. Bisa menambah frasa sendiri (disimpan di perangkat), mode kontras tinggi, dan layar dijaga menyala.
+- **Kembali ke Titik** (`/kembali-ke-titik/`): simpan beberapa lokasi bernama (titik kumpul keluarga, mobil, tenda) di perangkat, lalu lihat panah kompas dan jarak ke titik itu. Menampilkan akurasi GPS dan mengingatkan bahwa kompas HP perlu dikalibrasi.
+- Pembacaan kompas HP dipindah ke `src/lib/compass.ts` dan dipakai bersama Arah Kiblat dan Kembali ke Titik.
+
 ## 2026-12-28 — Paket batch 20: K3 dan mutu
 
 - Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: HIRADC / JSA Builder, Checklist Inspeksi K3, Statistik Kecelakaan Kerja, Kalkulator APAR, Rambu & Poster K3, Lembar Periksa (Check Sheet), Diagram Pareto, Jadwal Perawatan Preventif.

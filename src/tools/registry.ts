@@ -4,6 +4,8 @@ import { CATEGORIES_EN, TOOLS_EN } from './registry-en'
 import { CITY_PAGES, IMSAKIYAH_PAGES, cityName } from './jadwal-sholat/city-pages'
 import { bridgeText, holidayListText, longWeekendText, YEARS as HOLIDAY_YEARS } from './kalender/holidays'
 import {
+  MessageSquareWarning,
+  LocateFixed,
   Layers,
   Hourglass,
   Paintbrush,
@@ -3514,6 +3516,35 @@ const ALL_TOOLS: Tool[] = [
     formats: 'GPS → Teks lokasi',
     badge: 'Baru',
     component: lazy(() => import('./darurat/Darurat')),
+  },
+  {
+    slug: 'papan-pesan',
+    category: 'emergency',
+    keywords: ['papan pesan', 'teks besar', 'teks raksasa', 'layar penuh', 'tunjukkan pesan', 'saya tuli', 'tuli', 'bisu', 'tidak bisa bicara', 'alergi', 'panggil ambulans', 'frasa darurat', 'penerjemah darurat', 'big text', 'show message', 'full screen message', 'deaf', 'emergency phrases', 'phrasebook', 'speak aloud', 'text to speech', 'communication board'],
+    title: 'Papan Pesan Darurat',
+    description: 'Teks raksasa satu layar penuh untuk ditunjukkan ke orang lain ("Tolong panggil ambulans", "Saya tuli", "Saya alergi …"), frasa siap pakai dalam 8 bahasa yang bisa dibacakan dengan suara perangkat, plus frasa buatanmu sendiri.',
+    icon: MessageSquareWarning,
+    formats: 'Frasa → Teks besar & suara',
+    badge: 'Baru',
+    component: lazy(() => import('./papan-pesan/PapanPesan')),
+    faq: [
+      { q: 'Apakah suaranya perlu internet?', a: 'Tidak. Bacaan memakai suara yang sudah terpasang di HP atau komputermu (Web Speech). Bahasa yang suaranya tidak ada tetap tampil sebagai teks besar.' },
+      { q: 'Apakah frasa yang kutambah dikirim ke server?', a: 'Tidak. Frasa dan pilihanmu disimpan di perangkat ini saja.' },
+    ],
+  },
+  {
+    slug: 'kembali-ke-titik',
+    category: 'emergency',
+    keywords: ['kembali ke titik', 'titik kumpul', 'cari mobil', 'lokasi mobil', 'parkir', 'tenda', 'arah balik', 'tersesat', 'kompas', 'panah arah', 'jarak ke titik', 'gps', 'find my car', 'return to point', 'waypoint', 'meeting point', 'compass arrow', 'lost', 'camp'],
+    title: 'Kembali ke Titik',
+    description: 'Simpan beberapa lokasi bernama (titik kumpul keluarga, mobil, tenda) di perangkat, lalu lihat panah kompas dan jarak ke titik itu, lengkap dengan akurasi GPS.',
+    icon: LocateFixed,
+    formats: 'GPS → Panah & jarak',
+    badge: 'Baru',
+    component: lazy(() => import('./kembali-ke-titik/KembaliKeTitik')),
+    faq: [
+      { q: 'Apakah ini bekerja tanpa sinyal?', a: 'GPS HP umumnya tetap bekerja tanpa sinyal seluler, dan titik tersimpan di perangkat. Buka halaman ini sekali saat masih online agar bisa dibuka lagi.' },
+    ],
   },
   {
     slug: 'status-wa',

@@ -145,6 +145,25 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Year → Calendar & holidays',
     keywords: ['calendar', 'calendar 2027', 'indonesia public holidays', 'bank holidays indonesia', 'long weekend', 'printable calendar', 'online calendar', 'hijri calendar', 'events', 'ics'],
   },
+  'papan-pesan': {
+    title: 'Emergency Message Board',
+    description: 'Giant full-screen text to show someone (“Please call an ambulance”, “I am deaf”, “I have a severe allergy”), ready-made phrases in 8 languages that can be read aloud with the device’s own voices, plus phrases of your own.',
+    formats: 'Phrase → Big text & voice',
+    keywords: ['message board', 'big text', 'giant text', 'show message', 'full screen message', 'deaf', 'cannot speak', 'allergy', 'call ambulance', 'emergency phrases', 'phrasebook', 'text to speech', 'communication board'],
+    faq: [
+      { q: 'Does the voice need internet?', a: 'No. Reading aloud uses the voices already installed on your phone or computer (Web Speech). A language with no installed voice is still shown as big text.' },
+      { q: 'Are the phrases I add sent to a server?', a: 'No. Your phrases and choices stay on this device.' },
+    ],
+  },
+  'kembali-ke-titik': {
+    title: 'Return to Point',
+    description: 'Save several named spots (family meeting point, car, tent) on your device, then see a compass arrow and the distance back to one, with the GPS accuracy shown.',
+    formats: 'GPS → Arrow & distance',
+    keywords: ['return to point', 'find my car', 'meeting point', 'waypoint', 'compass arrow', 'distance to point', 'lost', 'camp', 'tent', 'parking spot', 'gps'],
+    faq: [
+      { q: 'Does it work without a signal?', a: 'A phone’s GPS usually still works without mobile signal, and the points are stored on the device. Open this page once while online so it can open again.' },
+    ],
+  },
   'arah-kiblat': {
     title: 'Qibla Direction',
     description: 'Work out the Qibla bearing from your location and aim your phone with a live compass, with a calibration warning.',
