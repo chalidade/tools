@@ -4,8 +4,9 @@ import { CopyButton } from '@/components/tool/CopyButton'
 import { fmt, inputCls } from '@/components/tool/Form'
 import { elements, type Element, type ElementCategory } from '@/lib/elements'
 import { useT } from '@/lib/i18n'
+import { blockOf, findElement, groupName, groupOf, isMassNumber, outerElectrons, periodOf } from './table'
 
-export const CATS: Record<ElementCategory, { label: [string, string]; cls: string }> = {
+const CATS: Record<ElementCategory, { label: [string, string]; cls: string }> = {
   alkali: { label: ['Logam alkali', 'Alkali metal'], cls: 'bg-red-500/15 border-red-500/40' },
   alkaline: { label: ['Logam alkali tanah', 'Alkaline earth metal'], cls: 'bg-orange-500/15 border-orange-500/40' },
   transition: { label: ['Logam transisi', 'Transition metal'], cls: 'bg-yellow-500/15 border-yellow-500/40' },
@@ -17,11 +18,6 @@ export const CATS: Record<ElementCategory, { label: [string, string]; cls: strin
   lanthanide: { label: ['Lantanida', 'Lanthanide'], cls: 'bg-pink-500/15 border-pink-500/40' },
   actinide: { label: ['Aktinida', 'Actinide'], cls: 'bg-rose-500/15 border-rose-500/40' },
 }
-
-const GROUP_NAMES: Record<number, string> = { 1: 'IA', 2: 'IIA', 3: 'IIIB', 4: 'IVB', 5: 'VB', 6: 'VIB', 7: 'VIIB', 8: 'VIIIB', 9: 'VIIIB', 10: 'VIIIB', 11: 'IB', 12: 'IIB', 13: 'IIIA', 14: 'IVA', 15: 'VA', 16: 'VIA', 17: 'VIIA', 18: 'VIIIA' }
-
-const period = (e: Element) => (e.y === 9 ? 6 : e.y === 10 ? 7 : e.y)
-const valence = (e: Element) => e.shells[e.shells.length - 1]
 
 export default function TabelPeriodik() {
   const t = useT()
@@ -40,12 +36,12 @@ export default function TabelPeriodik() {
 
   const pick = (s: string) => {
     setQ(s)
-    const v = s.trim().toLowerCase()
-    const hit = elements.find((e) => e.symbol.toLowerCase() === v || String(e.z) === v) ?? elements.find((e) => v && e.name.some((n) => n.toLowerCase().startsWith(v)))
+    const hit = findElement(s)
     if (hit) setSel(hit)
   }
 
-  const g = sel.y >= 9 ? 3 : sel.x
+  const g = groupOf(sel)
+  const mass = isMassNumber(sel) ? `[${sel.mass}]` : fmt(sel.mass, 4)
   return (
     <div className="space-y-4">
       <div className="relative max-w-sm">
@@ -60,7 +56,7 @@ export default function TabelPeriodik() {
               key={e.z}
               type="button"
               onClick={() => setSel(e)}
-              style={{ gridColumn: e.x, gridRow: e.y >= 9 ? e.y : e.y }}
+              style={{ gridColumn: e.x, gridRow: e.y }}
               className={`aspect-square rounded-md border p-0.5 text-left leading-none transition ${CATS[e.category].cls} ${sel.z === e.z ? 'ring-2 ring-brand-2' : ''} ${match && !match.has(e.z) ? 'opacity-20' : ''}`}
               title={`${e.z} ${t(...e.name)}`}
             >
@@ -74,7 +70,7 @@ export default function TabelPeriodik() {
             <div className={`flex size-20 shrink-0 flex-col items-center justify-center rounded-lg border ${CATS[sel.category].cls}`}>
               <span className="text-xs text-muted-foreground">{sel.z}</span>
               <span className="text-3xl font-bold">{sel.symbol}</span>
-              <span className="text-[10px]">{fmt(sel.mass, 3)}</span>
+              <span className="text-[10px]">{isMassNumber(sel) ? mass : fmt(sel.mass, 3)}</span>
             </div>
             <div className="min-w-0 text-sm">
               <p className="text-lg font-semibold">{t(...sel.name)}</p>
@@ -96,13 +92,13 @@ export default function TabelPeriodik() {
         <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-3">
           <Item k={t('Nama', 'Name')} v={`${t(...sel.name)} (${sel.symbol})`} />
           <Item k={t('Nomor atom', 'Atomic number')} v={sel.z} />
-          <Item k={t('Massa atom relatif (Ar)', 'Relative atomic mass')} v={sel.z > 94 ? `[${sel.mass}]` : fmt(sel.mass, 4)} />
-          <Item k={t('Golongan', 'Group')} v={sel.y >= 9 ? `3 (${t(...CATS[sel.category].label)})` : `${g} · ${GROUP_NAMES[g]}`} />
-          <Item k={t('Periode', 'Period')} v={period(sel)} />
-          <Item k="Blok" v={sel.y >= 9 ? 'f' : g <= 2 || sel.z === 2 ? 's' : g <= 12 ? 'd' : 'p'} />
+          <Item k={t('Massa atom relatif (Ar)', 'Relative atomic mass')} v={mass} />
+          <Item k={t('Golongan', 'Group')} v={sel.y >= 9 ? `3 (${t(...CATS[sel.category].label)})` : `${g} · ${groupName(g)}`} />
+          <Item k={t('Periode', 'Period')} v={periodOf(sel)} />
+          <Item k={t('Blok', 'Block')} v={blockOf(sel)} />
           <Item k={t('Konfigurasi elektron', 'Electron configuration')} v={<span className="font-mono">{sel.config.replace(/(\d)([spdf])(\d+)/g, '$1$2^$3').split('^').map((p, i) => (i ? <span key={i}><sup>{p.match(/^\d+/)?.[0]}</sup>{p.replace(/^\d+/, '')}</span> : p))}</span>} />
           <Item k={t('Elektron per kulit', 'Electrons per shell')} v={<span className="font-mono">{sel.shells.join(' · ')}</span>} />
-          <Item k={t('Elektron valensi (kulit terluar)', 'Outer-shell electrons')} v={valence(sel)} />
+          <Item k={t('Elektron valensi (kulit terluar)', 'Outer-shell electrons')} v={outerElectrons(sel)} />
           <Item k={t('Proton · neutron (isotop umum)', 'Protons · neutrons (common isotope)')} v={`${sel.z} · ${Math.round(sel.mass) - sel.z}`} />
           <div className="col-span-full flex items-center gap-2 pt-1">
             <CopyButton text={`${t(...sel.name)} (${sel.symbol}), Z = ${sel.z}, Ar = ${sel.mass}, ${sel.config}`} label={t('Salin data', 'Copy data')} />

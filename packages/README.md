@@ -1,7 +1,7 @@
 # Paket: tools yang bisa dipasang di situs lain
 
 Setiap folder di sini adalah satu tool yang dikemas sebagai paket npm, supaya
-orang lain bisa memasangnya di website mereka. Semua 239 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
+orang lain bisa memasangnya di website mereka. Semua 247 tool di bawah sudah punya paket (8 terakhir, AI Kit, baru dijual di kit; belum terbit di npm):
 
 | Paket | Elemen | Status |
 | --- | --- | --- |
@@ -24,6 +24,7 @@ orang lain bisa memasangnya di website mereka. Semua 239 tool di bawah sudah pun
 | [`@chalidade/bmi`](./bmi) | `<bmi-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/bpm-key`](./bpm-key) | `<bpm-key>` | siap terbit (0.1.0) |
 | [`@chalidade/brankas`](./brankas) | `<file-vault>` | siap terbit (0.1.0) |
+| [`@chalidade/buku-prestasi-iqro-tahfidz`](./buku-prestasi-iqro-tahfidz) | `<quran-progress-book>` | siap terbit (0.1.0) |
 | [`@chalidade/buku-resep`](./buku-resep) | `<recipe-book>` | siap terbit (0.1.0) |
 | [`@chalidade/bunga-pinjaman`](./bunga-pinjaman) | `<loan-interest-checker>` | siap terbit (0.1.0) |
 | [`@chalidade/calculator`](./calculator) | `<basic-calculator>` | siap terbit (0.1.0) |
@@ -78,6 +79,7 @@ orang lain bisa memasangnya di website mereka. Semua 239 tool di bawah sudah pun
 | [`@chalidade/gaji-bersih`](./gaji-bersih) | `<take-home-pay>` | siap terbit (0.1.0) |
 | [`@chalidade/gaya-belajar`](./gaya-belajar) | `<learning-style-quiz>` | siap terbit (0.1.0) |
 | [`@chalidade/gif-mp4`](./gif-mp4) | `<gif-mp4>` | siap terbit (0.1.0) |
+| [`@chalidade/grafik-fungsi`](./grafik-fungsi) | `<function-grapher>` | siap terbit (0.1.0) |
 | [`@chalidade/grid-instagram`](./grid-instagram) | `<instagram-grid>` | siap terbit (0.1.0) |
 | [`@chalidade/guitar`](./guitar) | `<virtual-guitar>` | siap terbit (0.1.0) |
 | [`@chalidade/guitar-tuner`](./guitar-tuner) | `<guitar-tuner>` | terbit (0.1.0) |
@@ -109,8 +111,10 @@ orang lain bisa memasangnya di website mereka. Semua 239 tool di bawah sudah pun
 | [`@chalidade/kalkulator-besi-beton`](./kalkulator-besi-beton) | `<rebar-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/kalkulator-cor-beton`](./kalkulator-cor-beton) | `<concrete-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/kalkulator-kapasitas-kontainer`](./kalkulator-kapasitas-kontainer) | `<container-load-calculator>` | siap terbit (0.1.0) |
+| [`@chalidade/kalkulator-kimia`](./kalkulator-kimia) | `<chemistry-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/kalkulator-kubikasi-kayu`](./kalkulator-kubikasi-kayu) | `<timber-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/kalkulator-pengenceran-larutan`](./kalkulator-pengenceran-larutan) | `<dilution-calculator>` | siap terbit (0.1.0) |
+| [`@chalidade/kalkulator-ukuran-sampel`](./kalkulator-ukuran-sampel) | `<sample-size-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/kalkulator-waris`](./kalkulator-waris) | `<inheritance-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/kartu-memori`](./kartu-memori) | `<memory-card-game>` | siap terbit (0.1.0) |
 | [`@chalidade/kas`](./kas) | `<group-cash-book>` | siap terbit (0.1.0) |
@@ -201,12 +205,14 @@ orang lain bisa memasangnya di website mereka. Semua 239 tool di bawah sudah pun
 | [`@chalidade/subnet`](./subnet) | `<subnet-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/subtitle`](./subtitle) | `<subtitle-editor>` | kit saja |
 | [`@chalidade/surat`](./surat) | `<letter-generator>` | siap terbit (0.1.0) |
+| [`@chalidade/tabel-periodik-interaktif`](./tabel-periodik-interaktif) | `<periodic-table>` | siap terbit (0.1.0) |
 | [`@chalidade/tabel-tekanan-freon`](./tabel-tekanan-freon) | `<refrigerant-pt-chart>` | siap terbit (0.1.0) |
 | [`@chalidade/tabungan`](./tabungan) | `<savings-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/tasbih`](./tasbih) | `<tasbih-counter>` | siap terbit (0.1.0) |
 | [`@chalidade/tebak-kata`](./tebak-kata) | `<word-guess-game>` | siap terbit (0.1.0) |
 | [`@chalidade/teka-teki`](./teka-teki) | `<puzzle-generator>` | siap terbit (0.1.0) |
 | [`@chalidade/teleprompter`](./teleprompter) | `<web-teleprompter>` | siap terbit (0.1.0) |
+| [`@chalidade/template-skripsi`](./template-skripsi) | `<thesis-template-maker>` | siap terbit (0.1.0) |
 | [`@chalidade/terbilang`](./terbilang) | `<terbilang-converter>` | terbit (0.1.0) |
 | [`@chalidade/tes-membaca`](./tes-membaca) | `<reading-speed-test>` | siap terbit (0.1.0) |
 | [`@chalidade/tes-mengetik`](./tes-mengetik) | `<typing-test>` | siap terbit (0.1.0) |
@@ -224,6 +230,8 @@ orang lain bisa memasangnya di website mereka. Semua 239 tool di bawah sudah pun
 | [`@chalidade/twibbon`](./twibbon) | `<twibbon-maker>` | siap terbit (0.1.0) |
 | [`@chalidade/ubah-huruf`](./ubah-huruf) | `<text-case>` | siap terbit (0.1.0) |
 | [`@chalidade/ubah-nada`](./ubah-nada) | `<pitch-shifter>` | siap terbit (0.1.0) |
+| [`@chalidade/uji-statistik-dasar`](./uji-statistik-dasar) | `<statistics-tests>` | siap terbit (0.1.0) |
+| [`@chalidade/uji-validitas-dan-reliabilitas`](./uji-validitas-dan-reliabilitas) | `<cronbach-alpha-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/ukuran-kabel-dan-mcb`](./ukuran-kabel-dan-mcb) | `<cable-size-calculator>` | siap terbit (0.1.0) |
 | [`@chalidade/ukuran-sosmed`](./ukuran-sosmed) | `<social-image-resizer>` | siap terbit (0.1.0) |
 | [`@chalidade/undian`](./undian) | `<name-draw>` | siap terbit (0.1.0) |

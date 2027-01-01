@@ -71,7 +71,7 @@ dengan ZIP yang dijual.
 - [x] **Batch 19** (2026-12-27, teknik): hukum-ohm-dan-daya, ukuran-kabel-dan-mcb, kode-warna-resistor, tabel-tekanan-freon, kalkulator-berat-plat-dan-pipa-besi, optimasi-potong-plywood, kalkulator-kapasitas-kontainer, kalkulator-pengenceran-larutan
 - [x] **Batch 20** (2026-12-28, K3 dan mutu): hiradc-jsa-builder, checklist-inspeksi-k3, statistik-kecelakaan-kerja, kalkulator-apar, rambu-dan-poster-k3, lembar-periksa-check-sheet, diagram-pareto, jadwal-perawatan-preventif
 - [x] **Batch 21** (2026-12-28, guru): lembar-menebalkan-huruf, pembuat-soal-dan-paket-acak, analisis-butir-soal, deskripsi-rapor-otomatis, modul-ajar-rpp, lembar-kerja-matematika-acak, pre-test-dan-post-test, jadwal-dan-absen-murid-les
-- [ ] **Batch 22** (mahasiswa dan sains): kalkulator-ukuran-sampel, uji-statistik-dasar, uji-validitas-dan-reliabilitas, template-skripsi, tabel-periodik-interaktif, kalkulator-kimia, grafik-fungsi, buku-prestasi-iqro-tahfidz
+- [x] **Batch 22** (2027-01-02, mahasiswa dan sains): kalkulator-ukuran-sampel, uji-statistik-dasar, uji-validitas-dan-reliabilitas, template-skripsi, tabel-periodik-interaktif, kalkulator-kimia, grafik-fungsi, buku-prestasi-iqro-tahfidz
 - [ ] **Batch 23** (administrasi kesehatan dan kreator): jadwal-dinas-perawat, etiket-obat, jadwal-minum-obat, surat-keterangan-sehat, caption, kalender-konten, bio-link, moodboard-maker
 - [ ] **Batch 24** (gambar untuk kreator): kartu-kutipan, kartu-ucapan, foto-profil, carousel-maker, thumbnail-youtube, sebelum-sesudah, proofing, stiker-wa
 - [ ] **Batch 25** (foto dan video): teks-foto, edit-foto, cetak-ktp, video-vertikal, hapus-jeda, photobooth, pengubah-suara

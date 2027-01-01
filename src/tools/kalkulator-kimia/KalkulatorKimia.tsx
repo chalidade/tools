@@ -1,10 +1,13 @@
 import { useState } from 'react'
-import { Field, Note, Stat, Stats, fmt, inputCls, num } from '@/components/tool/Form'
+import { Field, Note, Stat, Stats, dec, fmt, inputCls } from '@/components/tool/Form'
 import { Segmented } from '@/components/tool/Segmented'
 import { useT } from '@/lib/i18n'
 import { AVOGADRO, FormulaError, molarMass, ph } from './chem'
 
 type Tab = 'mr' | 'mol' | 'molar' | 'dilute' | 'ph'
+
+/** A typed amount, never below 0: "0.125" and "0,125" alike. */
+const pos = (s: string) => Math.max(0, dec(s))
 
 const sci = (x: number) => {
   if (!Number.isFinite(x)) return '—'
@@ -94,7 +97,7 @@ function MolTab({ Mr, field }: { Mr: number; field: React.ReactNode }) {
   const t = useT()
   const [from, setFrom] = useState<'g' | 'mol' | 'n' | 'L'>('g')
   const [v, setV] = useState('90')
-  const x = from === 'n' ? Number(v.replace(',', '.')) || 0 : num(v)
+  const x = from === 'n' ? Number(v.replace(',', '.')) || 0 : pos(v)
   const mol = from === 'g' ? (Mr ? x / Mr : NaN) : from === 'mol' ? x : from === 'n' ? x / AVOGADRO : x / 22.4
   return (
     <>
@@ -116,8 +119,8 @@ function MolTab({ Mr, field }: { Mr: number; field: React.ReactNode }) {
       <Stats cols={4}>
         <Stat label="Mol (n)" value={sci(mol)} />
         <Stat label={t('Massa', 'Mass')} value={`${sci(mol * Mr)} g`} sub="n × Mr" />
-        <Stat label={t('Jumlah partikel', 'Particles')} value={sci(mol * AVOGADRO)} sub="n × 6,022 × 10²³" />
-        <Stat label={t('Volume gas (STP)', 'Gas volume (STP)')} value={`${sci(mol * 22.4)} L`} sub="n × 22,4 L" />
+        <Stat label={t('Jumlah partikel', 'Particles')} value={sci(mol * AVOGADRO)} sub={t('n × 6,022 × 10²³', 'n × 6.022 × 10²³')} />
+        <Stat label={t('Volume gas (STP)', 'Gas volume (STP)')} value={`${sci(mol * 22.4)} L`} sub={t('n × 22,4 L', 'n × 22.4 L')} />
       </Stats>
     </>
   )
@@ -126,12 +129,12 @@ function MolTab({ Mr, field }: { Mr: number; field: React.ReactNode }) {
 function MolarTab({ Mr, field }: { Mr: number; field: React.ReactNode }) {
   const t = useT()
   const [mode, setMode] = useState<'find-M' | 'find-g'>('find-g')
-  const [g, setG] = useState('5,85')
+  const [g, setG] = useState(t('5,85', '5.85'))
   const [vol, setVol] = useState('250')
-  const [M, setM] = useState('0,1')
-  const L = num(vol) / 1000
-  const molarity = Mr && L ? num(g) / Mr / L : NaN
-  const grams = num(M) * L * Mr
+  const [M, setM] = useState(t('0,1', '0.1'))
+  const L = pos(vol) / 1000
+  const molarity = Mr && L ? pos(g) / Mr / L : NaN
+  const grams = pos(M) * L * Mr
   return (
     <>
       {field}
@@ -154,7 +157,7 @@ function MolarTab({ Mr, field }: { Mr: number; field: React.ReactNode }) {
         ) : (
           <Stat label={t('Timbang', 'Weigh')} value={`${sci(grams)} g`} sub="g = M × V(L) × Mr" />
         )}
-        <Stat label="Mol" value={sci(mode === 'find-M' ? (Mr ? num(g) / Mr : NaN) : num(M) * L)} />
+        <Stat label="Mol" value={sci(mode === 'find-M' ? (Mr ? pos(g) / Mr : NaN) : pos(M) * L)} />
       </Stats>
     </>
   )
@@ -166,7 +169,7 @@ function DiluteTab() {
   const [v1, setV1] = useState('')
   const [m2, setM2] = useState('1')
   const [v2, setV2] = useState('500')
-  const vals = [m1, v1, m2, v2].map((s) => (s.trim() ? num(s) : NaN))
+  const vals = [m1, v1, m2, v2].map((s) => (s.trim() ? pos(s) : NaN))
   const blank = vals.findIndex((x) => Number.isNaN(x))
   const [a, b, c, d] = vals
   const solved = blank === 0 ? (c * d) / b : blank === 1 ? (c * d) / a : blank === 2 ? (a * b) / d : blank === 3 ? (a * b) / c : NaN
@@ -197,13 +200,13 @@ function DiluteTab() {
 function PhTab() {
   const t = useT()
   const [kind, setKind] = useState<'strong-acid' | 'strong-base' | 'weak-acid' | 'weak-base'>('strong-acid')
-  const [c, setC] = useState('0,01')
+  const [c, setC] = useState(t('0,01', '0.01'))
   const [n, setN] = useState('1')
-  const [k, setK] = useState('1.8e-5')
+  const [k, setK] = useState(t('1,8e-5', '1.8e-5'))
   const K = Number(k.replace(',', '.'))
-  const p = ph(kind, num(c), Math.max(1, num(n)), K)
+  const p = ph(kind, pos(c), Math.max(1, pos(n)), K)
   const weak = kind.startsWith('weak')
-  const alpha = weak ? Math.sqrt(K / num(c)) : 1
+  const alpha = weak ? 10 ** (kind === 'weak-acid' ? -p : p - 14) / pos(c) : 1
   return (
     <>
       <Segmented
@@ -223,7 +226,7 @@ function PhTab() {
           <label className="block space-y-1 text-xs font-medium text-muted-foreground">
             {kind === 'weak-acid' ? 'Ka' : 'Kb'}
             <input className={inputCls} value={k} onChange={(e) => setK(e.target.value)} />
-            <span className="block text-[11px] font-normal">{t('CH₃COOH Ka = 1,8 × 10⁻⁵ · NH₃ Kb = 1,8 × 10⁻⁵ (tulis 1.8e-5)', 'CH₃COOH Ka = 1.8 × 10⁻⁵ · NH₃ Kb = 1.8 × 10⁻⁵ (type 1.8e-5)')}</span>
+            <span className="block text-[11px] font-normal">{t('CH₃COOH Ka = 1,8 × 10⁻⁵ · NH₃ Kb = 1,8 × 10⁻⁵ (tulis 1,8e-5)', 'CH₃COOH Ka = 1.8 × 10⁻⁵ · NH₃ Kb = 1.8 × 10⁻⁵ (type 1.8e-5)')}</span>
           </label>
         ) : (
           <Field label={kind === 'strong-acid' ? t('Valensi (jumlah H⁺, mis. H₂SO₄ = 2)', 'Valence (H⁺ count, e.g. H₂SO₄ = 2)') : t('Valensi (jumlah OH⁻, mis. Ca(OH)₂ = 2)', 'Valence (OH⁻ count, e.g. Ca(OH)₂ = 2)')} value={n} onChange={setN} />

@@ -7,30 +7,40 @@ export interface Chapter {
   subs: string[]
 }
 export interface Format {
+  /** Margins in cm. */
   top: number
   left: number
   bottom: number
-  right: number // cm
+  right: number
   font: string
-  size: number // pt
-  spacing: number // 1, 1.5, 2
-  indent: number // first-line indent, cm
+  /** Points. */
+  size: number
+  /** Line spacing: 1, 1.5 or 2. */
+  spacing: number
+  /** First-line indent in cm. */
+  indent: number
   pageNum: 'bottom-center' | 'top-right' | 'bottom-right'
-  subStyle: 'decimal' | 'letter' // 1.1 vs A.
+  /** Section labels: 1.1 or A. */
+  subStyle: 'decimal' | 'letter'
 }
+/** What the cover and front matter say; empty fields become placeholders. */
 export interface Info {
   kind: string
   title: string
   name: string
+  /** Student number. */
   nim: string
+  /** Study programme. */
   prodi: string
   faculty: string
   university: string
   city: string
   year: string
+  /** One per line. */
   advisors: string
   purpose: string
 }
+/** Which front matter pages to include. */
 export interface Front {
   approval: boolean
   statement: boolean
@@ -45,11 +55,13 @@ export interface Front {
 export interface Logo {
   data: ArrayBuffer
   type: 'png' | 'jpg'
+  /** Size in pixels, for the proportions. */
   w: number
   h: number
 }
 
-export const roman = (n: number) =>
+/** 4 → "IV". */
+export const roman = (n: number): string =>
   [['M', 1000], ['CM', 900], ['D', 500], ['CD', 400], ['C', 100], ['XC', 90], ['L', 50], ['XL', 40], ['X', 10], ['IX', 9], ['V', 5], ['IV', 4], ['I', 1]].reduce<[string, number]>(
     ([s, r], [sym, v]) => {
       while (r >= (v as number)) {
@@ -61,8 +73,10 @@ export const roman = (n: number) =>
     ['', n],
   )[0]
 
-export const subLabel = (f: Format, chapter: number, i: number) => (f.subStyle === 'decimal' ? `${chapter}.${i + 1}` : `${String.fromCharCode(65 + i)}.`)
+/** The label of section `i` (from 0): "2.1" or "A.". */
+export const subLabel = (f: Format, chapter: number, i: number): string => (f.subStyle === 'decimal' ? `${chapter}.${i + 1}` : `${String.fromCharCode(65 + i)}.`)
 
+/** Chapter outlines: quantitative, qualitative, engineering project. */
 export const PRESETS: Record<'kuanti' | 'kuali' | 'ta', Chapter[]> = {
   kuanti: [
     { title: 'PENDAHULUAN', subs: ['Latar Belakang', 'Rumusan Masalah', 'Tujuan Penelitian', 'Manfaat Penelitian', 'Batasan Masalah', 'Sistematika Penulisan'] },
@@ -89,6 +103,7 @@ export const PRESETS: Record<'kuanti' | 'kuali' | 'ta', Chapter[]> = {
 
 const CM = 567
 
+/** The thesis skeleton as a Word document. */
 export async function buildDocx(info: Info, fmt: Format, front: Front, chapters: Chapter[], logo: Logo | null): Promise<Blob> {
   const d = await import('docx')
   const { Document, Packer, Paragraph, TextRun, AlignmentType, HeadingLevel, Footer, Header, PageNumber, NumberFormat, TableOfContents, ImageRun, LineRuleType, SectionType } = d
@@ -185,7 +200,7 @@ export async function buildDocx(info: Info, fmt: Format, front: Front, chapters:
   const body: InstanceType<typeof Paragraph>[] = []
   chapters.forEach((c, i) => {
     body.push(h1(`BAB ${roman(i + 1)}\n${c.title.toUpperCase()}`, i > 0))
-    c.subs.forEach((s, j) => body.push(h2(`${subLabel(fmt, i + 1, j)} ${s}`), p(`[Isi ${s.toLowerCase()}.]`)))
+    c.subs.filter((s) => s.trim()).forEach((s, j) => body.push(h2(`${subLabel(fmt, i + 1, j)} ${s}`), p(`[Isi ${s.toLowerCase()}.]`)))
   })
   body.push(h1('DAFTAR PUSTAKA', true), new Paragraph({ indent: { left: 720, hanging: 720, firstLine: 0 }, children: run('[Penulis, A. (Tahun). Judul buku. Kota: Penerbit.]') }))
   body.push(h1('LAMPIRAN', true), p('[Lampiran 1. Instrumen penelitian]'))

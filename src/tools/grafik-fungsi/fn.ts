@@ -3,9 +3,10 @@
 // multiplication (2x, 3(x+1), x sin x), ^ right-assoc, unary minus binds
 // looser than ^ (−x² = −(x²)), × ÷ − accepted, comma decimals between digits.
 
+/** The formula could not be read; `message` is the part at fault. */
 export class FnError extends Error {}
 
-type F = (x: number) => number
+export type F = (x: number) => number
 
 const FUNCS: Record<string, (v: number) => number> = {
   sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan,
@@ -62,6 +63,7 @@ function tokenize(src: string): Tok[] {
   return out
 }
 
+/** "2x^2 - 3 sin(x)" → a function of x. Throws FnError. */
 export function compile(src: string): F {
   const toks = tokenize(src)
   if (!toks.length) throw new FnError('empty')
@@ -148,7 +150,15 @@ export function compile(src: string): F {
         p++
         pow = atom()
       }
-      const arg = isOp('(') ? atom() : power()
+      const paren = isOp('(')
+      let arg = paren ? atom() : power()
+      // sin 2x is sin(2x): without brackets the argument takes the factors up
+      // to the next function (sin x cos x stays a product). √2x is √2 · x.
+      while (!paren && !['sqrt', 'akar', 'cbrt'].includes(t.v) && toks[p]?.k === 'id' && !(String(toks[p].v) in FUNCS)) {
+        const l = arg
+        const r = power()
+        arg = (x) => l(x) * r(x)
+      }
       return pow ? (x) => fn(arg(x)) ** pow!(x) : (x) => fn(arg(x))
     }
     throw new FnError(t.v)
@@ -174,22 +184,25 @@ const bisect = (f: F, a: number, b: number) => {
   return (a + b) / 2
 }
 
-/** Zeros of f on [a, b]: sign changes on a fine grid, refined by bisection; jumps (tan at π/2) are skipped. */
+/** Zeros of f on [a, b]: sign changes on a fine grid, refined by bisection; jumps (tan at π/2) and stretches where f is 0 throughout are skipped. */
 export function zeros(f: F, a: number, b: number, steps = 2000): number[] {
   const out: number[] = []
   const h = (b - a) / steps
   let x0 = a
   let y0 = f(x0)
+  let flat = false
   for (let i = 1; i <= steps; i++) {
     const x1 = a + i * h
     const y1 = f(x1)
     if (Number.isFinite(y0) && Number.isFinite(y1)) {
-      if (y0 === 0) out.push(x0)
-      else if (y0 * y1 < 0) {
+      if (y0 === 0) {
+        if (y1 !== 0 && !flat) out.push(x0)
+      } else if (y0 * y1 < 0) {
         const r = bisect(f, x0, x1)
         if (Math.abs(f(r)) < 1e-6 * Math.max(1, Math.abs(y0), Math.abs(y1))) out.push(r)
       }
     }
+    flat = y0 === 0 && y1 === 0
     x0 = x1
     y0 = y1
   }
@@ -197,7 +210,7 @@ export function zeros(f: F, a: number, b: number, steps = 2000): number[] {
 }
 
 /** Local minima/maxima: sign changes of the slope. */
-export function extrema(f: F, a: number, b: number, steps = 2000) {
+export function extrema(f: F, a: number, b: number, steps = 2000): { x: number; y: number; max: boolean }[] {
   const h = (b - a) / steps
   const d = (x: number) => (f(x + h / 10) - f(x - h / 10)) / (h / 5)
   return zeros(d, a, b, steps)
@@ -212,7 +225,7 @@ function dedupe(xs: number[], h: number) {
 }
 
 /** A "nice" grid step (1, 2, 5 × 10ⁿ) for a span covering about `target` lines. */
-export function niceStep(span: number, target = 10) {
+export function niceStep(span: number, target = 10): number {
   const raw = span / target
   const p = 10 ** Math.floor(Math.log10(raw))
   const m = raw / p

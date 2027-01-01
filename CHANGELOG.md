@@ -3,6 +3,16 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2027-01-02 — Paket batch 22: mahasiswa dan sains
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Kalkulator Ukuran Sampel, Uji Statistik Dasar, Uji Validitas & Reliabilitas, Template Skripsi, Tabel Periodik Interaktif, Kalkulator Kimia, Grafik Fungsi, Buku Prestasi Iqro/Tahfidz.
+- Perbaikan Grafik Fungsi: "sin 2x" tanpa kurung kini dibaca sin(2x), bukan sin(2)·x, dan fungsi konstan tidak lagi memunculkan ribuan titik di tabel.
+- Perbaikan Kalkulator Kimia: angka seperti "0,125" dibaca sebagai desimal, bukan 125, dan pH asam/basa yang sangat encer ikut menghitung ion dari air (asam 10⁻⁸ M tetap di bawah 7).
+- Perbaikan Kalkulator Ukuran Sampel: simpangan baku dengan tiga angka desimal dibaca benar, dan tabel strata muat di layar HP.
+- Perbaikan Template Skripsi: margin desimal (misalnya 2,5 cm) kini bisa diketik, dan baris kosong tidak lagi menjadi subbab.
+- Perbaikan Uji Validitas: judul kolom yang memakai spasi ("Butir 1") tidak lagi terpecah, dan butir yang semua jawabannya sama tidak lagi menulis NaN.
+- Perbaikan Tabel Periodik: unsur tanpa berat atom standar (misalnya Tc, Pm, Ra) kini memakai tanda [ ], sesuai keterangannya.
+
 ## 2027-01-01 — Profesi 034: dokter umum & perawat
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 596 tool):

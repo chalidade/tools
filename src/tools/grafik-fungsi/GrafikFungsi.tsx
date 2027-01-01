@@ -109,7 +109,7 @@ export default function GrafikFungsi() {
       ctx.fillStyle = COLORS[i % COLORS.length]
       ctx.fillText(`f${i + 1}(x) = ${s}`, 24, 40 + i * 30)
     })
-    downloadBlob(await canvasBlob(c, 'image/png'), 'grafik-fungsi.png')
+    downloadBlob(await canvasBlob(c, 'image/png'), `${t('grafik-fungsi', 'function-graph')}.png`)
   }
 
   return (
@@ -117,7 +117,7 @@ export default function GrafikFungsi() {
       <div className="space-y-2">
         {exprs.map((s, i) => (
           <div key={i} className="flex items-center gap-2">
-            <span className="w-14 shrink-0 font-mono text-sm font-semibold" style={{ color: COLORS[i % COLORS.length] }}>
+            <span className="shrink-0 whitespace-nowrap font-mono text-sm font-semibold" style={{ color: COLORS[i % COLORS.length] }}>
               f{i + 1}(x) =
             </span>
             <input className={`${inputCls} font-mono`} value={s} onChange={(e) => setExprs(exprs.map((x, j) => (j === i ? e.target.value : x)))} placeholder="x^2 - 2x + 1" spellCheck={false} />
