@@ -3464,6 +3464,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Reward chart per child',
     keywords: ['reward chart', 'star chart for kids', 'classroom behaviour chart'],
   },
+  'jurnal-mengajar': {
+    title: 'Teaching Journal',
+    description: 'A note after each lesson: class, subject, hours, topic, activity, absent students and reflection → a monthly recap of lessons and hours per class, printed or in Excel.',
+    formats: 'Daily notes → Monthly recap',
+    keywords: ['teaching journal', 'lesson log', 'teacher diary'],
+  },
+  'lampu-kebisingan-kelas': {
+    title: 'Classroom Noise Light',
+    description: 'The microphone measures how loud the class is → a full-screen green, yellow or red light (or face) for the projector, adjustable limits, a chime when too loud. Nothing is recorded.',
+    formats: 'Microphone → Traffic light',
+    keywords: ['classroom noise meter', 'noise traffic light', 'sound level classroom'],
+  },
+  'kisi-kisi-soal': {
+    title: 'Test Blueprint',
+    description: 'Learning goals, topics, question indicators, cognitive level C1–C6 or L1–L3, question form and count → automatic question numbers, LOTS/MOTS/HOTS spread, landscape print or Excel.',
+    formats: 'Goals & indicators → Blueprint table',
+    keywords: ['test blueprint', 'table of specifications', 'exam blueprint'],
+  },
+  'rubrik-penilaian': {
+    title: 'Scoring Rubric',
+    description: 'Weighted criteria × levels with descriptors (presentation, report, project templates) → pick each student’s level, a 0–100 score and grade, print the rubric and score sheet.',
+    formats: 'Criteria × levels → Student scores',
+    keywords: ['rubric maker', 'scoring rubric', 'assessment rubric'],
+  },
+  'leger-nilai': {
+    title: 'Grade Ledger',
+    description: 'Every subject’s score per student (paste from Excel) → total, average, rank, scores below the pass mark, each subject’s average, highest and lowest, Excel and print.',
+    formats: 'Scores per subject → Ledger & rank',
+    keywords: ['grade ledger', 'class ranking', 'gradebook'],
+  },
+  'remedial-dan-pengayaan': {
+    title: 'Remedial & Enrichment',
+    description: 'Names and scores → students below the pass mark for remedial and the rest for enrichment, a schedule and topic for each group, retest scores under the school’s rule, a printed programme.',
+    formats: 'Scores & pass mark → Remedial list',
+    keywords: ['remedial list', 'retest planner', 'enrichment'],
+  },
+  'timer-kelas-visual': {
+    title: 'Visual Class Timer',
+    description: 'A big timer as a shrinking pie, an hourglass or a bar, full screen for the projector, turning yellow then red near the end and ringing a bell.',
+    formats: 'Countdown with visuals',
+    keywords: ['visual timer', 'classroom timer', 'online hourglass'],
+  },
+  'pemilih-siswa-acak': {
+    title: 'Random Student Picker',
+    description: 'A class list → one (or a few) names per pick with no repeats until everyone has had a turn, with a shuffle animation, sound and full screen.',
+    formats: 'Class list → Random names, no repeats',
+    keywords: ['random name picker', 'student picker', 'name generator classroom'],
+  },
+  'kartu-pelajar-dan-nametag': {
+    title: 'Student Cards & Name Tags',
+    description: 'Names, IDs and classes → ID-1 size student cards with a photo box and QR, name badges, or folding desk name tents, printed in bulk.',
+    formats: 'Student data → Cards & tags in bulk',
+    keywords: ['student id card maker', 'name tags', 'desk name plates'],
+  },
+  'absensi-qr-siswa': {
+    title: 'QR Student Attendance',
+    description: 'A QR card per student, scanned with the camera or a USB scanner to mark present with the time, sick/excused/absent in one tap, a monthly recap per student and Excel.',
+    formats: 'Scan QR → Present & monthly recap',
+    keywords: ['qr attendance', 'student attendance', 'attendance tracker'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
