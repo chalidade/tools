@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
-import { Field, Note, Stat, Stats, fmt, inputCls, num } from '@/components/tool/Form'
+import { Field, Note, Stat, Stats, dec, fmt, inputCls, num } from '@/components/tool/Form'
 import { Segmented } from '@/components/tool/Segmented'
 import { useT } from '@/lib/i18n'
 import { chiCrit } from '@/lib/stats'
@@ -22,16 +22,17 @@ export default function UkuranSampel() {
   ])
 
   const N = num(pop)
-  const err = num(e) / 100
-  const P = Math.min(0.99, Math.max(0.01, num(p) / 100 || 0.5))
+  const moe = Math.max(0, dec(e))
+  const err = moe / 100
+  const P = Math.min(0.99, Math.max(0.01, dec(p) / 100 || 0.5))
   const sl = slovin(N, err)
   const kr = krejcie(N, conf, err || 0.05, P)
   const co = cochran(conf, err || 0.05, P, N)
-  const sd = num(sigma)
-  const mn = sd > 0 && err > 0 ? forMean(conf, sd, num(e), N) : NaN
+  const sd = dec(sigma)
+  const mn = sd > 0 && err > 0 ? forMean(conf, sd, moe, N) : NaN
   const up = (x: number) => (Number.isFinite(x) ? Math.ceil(x - 1e-9) : 0)
   const [base, setBase] = useState<'slovin' | 'krejcie' | 'cochran'>('slovin')
-  const chosen = base === 'slovin' ? up(sl) : base === 'krejcie' ? Math.round(kr) : up(co.n)
+  const chosen = base === 'slovin' ? up(sl) : base === 'krejcie' ? Math.round(kr) || 0 : up(co.n)
   const sizes = strata.map((s) => num(s.size))
   const alloc = allocate(chosen, sizes)
 
@@ -53,7 +54,7 @@ export default function UkuranSampel() {
         ]}
       />
       <Stats cols={3}>
-        <Stat label="Slovin" value={N ? up(sl) : '—'} sub={N ? `n = N / (1 + N·e²) = ${fmt(sl)}` : t('butuh N', 'needs N')} />
+        <Stat label="Slovin" value={N && err ? up(sl) : '—'} sub={N && err ? `n = N / (1 + N·e²) = ${fmt(sl)}` : t('butuh N dan batas kesalahan', 'needs N and a margin of error')} />
         <Stat label="Krejcie–Morgan" value={N ? Math.round(kr) : '—'} sub={N ? `χ² = ${fmt(chiCrit(1 - conf, 1), 3)} · ${fmt(kr)}` : t('butuh N', 'needs N')} />
         <Stat
           label={N ? 'Cochran (N)' : t('Cochran / Lemeshow', 'Cochran / Lemeshow')}
@@ -92,8 +93,8 @@ export default function UkuranSampel() {
           <thead className="text-xs text-muted-foreground">
             <tr>
               <th className="py-1 text-left font-medium">{t('Strata', 'Stratum')}</th>
-              <th className="py-1 text-right font-medium">{t('Populasi', 'Population')}</th>
-              <th className="py-1 text-right font-medium">{t('Rumus', 'Formula')}</th>
+              <th className="py-1 pr-2 text-right font-medium">{t('Populasi', 'Population')}</th>
+              <th className="hidden py-1 text-right font-medium sm:table-cell">{t('Rumus', 'Formula')}</th>
               <th className="py-1 text-right font-medium">{t('Sampel', 'Sample')}</th>
               <th />
             </tr>
@@ -104,10 +105,10 @@ export default function UkuranSampel() {
                 <td className="py-1 pr-2">
                   <input className={inputCls} value={s.name} onChange={(ev) => setStrata(strata.map((x, j) => (j === i ? { ...x, name: ev.target.value } : x)))} />
                 </td>
-                <td className="w-28 py-1 pr-2">
+                <td className="w-24 py-1 sm:w-28 pr-2">
                   <input className={`${inputCls} text-right`} inputMode="numeric" value={s.size} onChange={(ev) => setStrata(strata.map((x, j) => (j === i ? { ...x, size: ev.target.value } : x)))} />
                 </td>
-                <td className="py-1 text-right text-xs text-muted-foreground tabular-nums">
+                <td className="hidden py-1 text-right text-xs text-muted-foreground tabular-nums sm:table-cell">
                   {sizes[i]}/{sizes.reduce((a, b) => a + b, 0)} × {chosen}
                 </td>
                 <td className="py-1 text-right font-semibold tabular-nums">{alloc[i]}</td>

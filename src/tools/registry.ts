@@ -4532,6 +4532,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Populasi & error → n sampel',
     badge: 'Baru',
     component: lazy(() => import('./kalkulator-ukuran-sampel/UkuranSampel')),
+    package: { name: '@chalidade/kalkulator-ukuran-sampel', element: 'sample-size-calculator', dir: 'kalkulator-ukuran-sampel', published: false },
     faq: [
       { q: 'Bagaimana rumus Slovin?', a: 'n = N ÷ (1 + N·e²). Populasi 1.200 dengan batas kesalahan 5% memberi 1.200 ÷ (1 + 1.200 × 0,0025) = 300 responden.' },
       { q: 'Berapa sampel jika populasi tidak diketahui?', a: 'Pakai rumus Cochran/Lemeshow n = z²·p(1−p) ÷ e². Dengan kepercayaan 95% (z = 1,96), p = 0,5 dan e = 5% hasilnya 385 responden.' },
@@ -4547,6 +4548,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Data tempel → t, χ², r + kesimpulan',
     badge: 'Baru',
     component: lazy(() => import('./uji-statistik-dasar/UjiStatistik')),
+    package: { name: '@chalidade/uji-statistik-dasar', element: 'statistics-tests', dir: 'uji-statistik-dasar', published: false },
     faq: [
       { q: 'Kapan memakai uji t berpasangan?', a: 'Untuk dua pengukuran pada subjek yang sama, misalnya nilai pre-test dan post-test satu kelas. Untuk dua kelompok berbeda (kelas eksperimen dan kontrol) pakai independent sample t-test.' },
     ],
@@ -4561,6 +4563,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Data angket → r hitung, r tabel, α',
     badge: 'Baru',
     component: lazy(() => import('./uji-validitas-dan-reliabilitas/UjiValiditas')),
+    package: { name: '@chalidade/uji-validitas-dan-reliabilitas', element: 'cronbach-alpha-calculator', dir: 'uji-validitas-dan-reliabilitas', published: false },
     faq: [
       { q: 'Berapa r tabel untuk 30 responden?', a: 'Untuk n = 30 (df = 28) pada taraf 5% dua sisi, r tabel = 0,361. Butir valid bila r hitung lebih besar dari 0,361.' },
       { q: 'Berapa nilai Cronbach alpha yang reliabel?', a: 'Umumnya instrumen dianggap reliabel bila alpha ≥ 0,70; sebagian pedoman memakai batas 0,60.' },
@@ -4576,6 +4579,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Pedoman kampus → DOCX siap isi',
     badge: 'Baru',
     component: lazy(() => import('./template-skripsi/TemplateSkripsi')),
+    package: { name: '@chalidade/template-skripsi', element: 'thesis-template-maker', dir: 'template-skripsi', published: false },
     faq: [
       { q: 'Berapa margin skripsi yang umum?', a: 'Kebanyakan pedoman memakai kertas A4 dengan margin atas 4 cm, kiri 4 cm, bawah 3 cm dan kanan 3 cm, Times New Roman 12 pt dan spasi 2. Selalu cek pedoman kampusmu.' },
     ],
@@ -4590,6 +4594,7 @@ const ALL_TOOLS: Tool[] = [
     formats: '118 unsur · Ar · konfigurasi',
     badge: 'Baru',
     component: lazy(() => import('./tabel-periodik-interaktif/TabelPeriodik')),
+    package: { name: '@chalidade/tabel-periodik-interaktif', element: 'periodic-table', dir: 'tabel-periodik-interaktif', published: false },
     faq: [
       { q: 'Bagaimana konfigurasi elektron besi (Fe)?', a: 'Fe (nomor atom 26): [Ar] 3d⁶ 4s², elektron per kulit 2 · 8 · 14 · 2.' },
     ],
@@ -4604,6 +4609,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Mr, mol, molaritas, pH',
     badge: 'Baru',
     component: lazy(() => import('./kalkulator-kimia/KalkulatorKimia')),
+    package: { name: '@chalidade/kalkulator-kimia', element: 'chemistry-calculator', dir: 'kalkulator-kimia', published: false },
     faq: [
       { q: 'Bagaimana cara menghitung pH asam lemah?', a: '[H⁺] dihitung dari Ka = x² ÷ (C − x). Untuk CH₃COOH 0,1 M dengan Ka = 1,8 × 10⁻⁵, [H⁺] ≈ 1,33 × 10⁻³ M sehingga pH ≈ 2,88.' },
     ],
@@ -4618,6 +4624,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'f(x) → Grafik + titik potong',
     badge: 'Baru',
     component: lazy(() => import('./grafik-fungsi/GrafikFungsi')),
+    package: { name: '@chalidade/grafik-fungsi', element: 'function-grapher', dir: 'grafik-fungsi', published: false },
   },
   {
     slug: 'jadwal-dan-absen-murid-les',
@@ -4641,6 +4648,7 @@ const ALL_TOOLS: Tool[] = [
     formats: 'Setoran → Progres hafalan & cetak',
     badge: 'Baru',
     component: lazy(() => import('./buku-prestasi-iqro-tahfidz/BukuPrestasi')),
+    package: { name: '@chalidade/buku-prestasi-iqro-tahfidz', element: 'quran-progress-book', dir: 'buku-prestasi-iqro-tahfidz', published: false },
   },
   {
     slug: 'pre-test-dan-post-test',

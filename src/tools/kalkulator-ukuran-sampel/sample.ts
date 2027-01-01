@@ -6,15 +6,18 @@ import { chiCrit, zInv } from '@/lib/stats'
 //  Cochran:         n₀ = z² p(1−p) / e², finite population: n = n₀ / (1 + (n₀ − 1)/N)
 //  (Cochran without N is also what many texts call Lemeshow.)
 
-export function slovin(N: number, e: number) {
+/** Slovin: n = N / (1 + N e²). `e` is a fraction (0.05); results are not rounded. */
+export function slovin(N: number, e: number): number {
   return N > 0 && e > 0 ? N / (1 + N * e * e) : NaN
 }
 
-export function krejcie(N: number, conf: number, d = 0.05, P = 0.5) {
+/** Krejcie–Morgan at confidence `conf` (0.95) and margin of error `d`. */
+export function krejcie(N: number, conf: number, d = 0.05, P = 0.5): number {
   const chi = chiCrit(1 - conf, 1)
   return N > 0 ? (chi * N * P * (1 - P)) / (d * d * (N - 1) + chi * P * (1 - P)) : NaN
 }
 
+/** Cochran (Lemeshow without `N`): `n0` before and `n` after the finite population correction. */
 export function cochran(conf: number, e: number, p = 0.5, N?: number) {
   const z = zInv(1 - (1 - conf) / 2)
   const n0 = (z * z * p * (1 - p)) / (e * e)
@@ -22,14 +25,14 @@ export function cochran(conf: number, e: number, p = 0.5, N?: number) {
 }
 
 /** Sample size for estimating a mean: n = (z σ / e)², finite-corrected. */
-export function forMean(conf: number, sigma: number, e: number, N?: number) {
+export function forMean(conf: number, sigma: number, e: number, N?: number): number {
   const z = zInv(1 - (1 - conf) / 2)
   const n0 = ((z * sigma) / e) ** 2
   return N && N > 0 ? n0 / (1 + (n0 - 1) / N) : n0
 }
 
 /** Proportional stratified allocation, rounded so the parts add up to n. */
-export function allocate(n: number, sizes: number[]) {
+export function allocate(n: number, sizes: number[]): number[] {
   const total = sizes.reduce((a, b) => a + b, 0)
   if (!total) return sizes.map(() => 0)
   const raw = sizes.map((s) => (s / total) * n)

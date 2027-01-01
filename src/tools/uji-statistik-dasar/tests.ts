@@ -3,11 +3,15 @@ import { chiP, mean, pearson, sd, spearman, tP2, variance } from '@/lib/stats'
 export interface TResult {
   t: number
   df: number
+  /** Two-tailed. */
   p: number
+  /** Difference of the means. */
   diff: number
+  /** Cohen's d. */
   d: number
 }
 
+/** One-sample t-test against `mu`; null with fewer than 2 values. */
 export function oneSample(x: number[], mu: number): TResult | null {
   const n = x.length
   if (n < 2) return null
@@ -16,6 +20,7 @@ export function oneSample(x: number[], mu: number): TResult | null {
   return { t, df: n - 1, p: tP2(t, n - 1), diff: mean(x) - mu, d: (mean(x) - mu) / s }
 }
 
+/** Paired t-test on x − y, pair by pair. */
 export function paired(x: number[], y: number[]): TResult | null {
   const n = Math.min(x.length, y.length)
   if (n < 2) return null
@@ -25,6 +30,7 @@ export function paired(x: number[], y: number[]): TResult | null {
   )
 }
 
+/** Independent t-test, pooled and Welch, with Levene's test (mean-centred) to choose between them. */
 export function independent(x: number[], y: number[]): { pooled: TResult; welch: TResult; levene: { f: number; p: number } } | null {
   const n1 = x.length
   const n2 = y.length
@@ -54,6 +60,7 @@ export function independent(x: number[], y: number[]): { pooled: TResult; welch:
   }
 }
 
+/** Chi-square test of independence on a table of counts; null below 2 × 2. */
 export function chiSquare(table: number[][]) {
   const r = table.length
   const c = Math.max(0, ...table.map((row) => row.length))
@@ -93,6 +100,7 @@ export function chiSquare(table: number[][]) {
   }
 }
 
+/** Pearson and Spearman with p-values, and the least-squares line; null below 3 pairs. */
 export function correlation(x: number[], y: number[]) {
   const n = Math.min(x.length, y.length)
   if (n < 3) return null
@@ -108,7 +116,7 @@ export function correlation(x: number[], y: number[]) {
   return { n, pearson: test(r), spearman: test(spearman(a, b)), slope, intercept: mean(b) - slope * mean(a), r2: r * r }
 }
 
-/** Rough interpretation of |r| (Sugiyono's bands, common in Indonesian theses). */
+/** Rough interpretation of |r| (Sugiyono's bands, common in Indonesian theses), as [Indonesian, English]. */
 export function strength(r: number): [string, string] {
   const a = Math.abs(r)
   if (a < 0.2) return ['sangat lemah', 'very weak']

@@ -9,6 +9,7 @@ import { chiSquare, correlation, independent, oneSample, paired, strength, type 
 type Test = 'one' | 'ind' | 'pair' | 'chi' | 'cor'
 
 const pFmt = (p: number) => (p < 0.001 ? `< ${fmt(0.001, 3)}` : fmt(p, 4))
+const pEq = (p: number) => `p ${p < 0.001 ? '' : '= '}${pFmt(p)}`
 
 function Area({ label, value, onChange, rows = 6 }: { label: string; value: string; onChange: (v: string) => void; rows?: number }) {
   return (
@@ -26,7 +27,7 @@ export default function UjiStatistik() {
   const [a, setA] = useState('78 82 75 90 85 88 79 84 91 77 83 86')
   const [b, setB] = useState('72 75 70 80 78 74 69 76 81 73 71 77')
   const [mu, setMu] = useState('75')
-  const [grid, setGrid] = useState('\tSetuju\tNetral\tTidak\nLaki-laki\t20\t15\t5\nPerempuan\t10\t25\t25')
+  const [grid, setGrid] = useState(t('\tSetuju\tNetral\tTidak\nLaki-laki\t20\t15\t5\nPerempuan\t10\t25\t25', '\tAgree\tNeutral\tDisagree\nMen\t20\t15\t5\nWomen\t10\t25\t25'))
 
   const x = parseNumbers(a)
   const y = parseNumbers(b)
@@ -38,9 +39,10 @@ export default function UjiStatistik() {
 
   const tBlock = (r: TResult | null, h0: [string, string]) => {
     if (!r) return <Note>{t('Butuh minimal 2 angka di tiap kelompok.', 'Needs at least 2 numbers in each group.')}</Note>
+    if (Number.isNaN(r.t)) return <Note>{t('Semua nilai sama, jadi t tidak bisa dihitung.', 'All values are the same, so t cannot be calculated.')}</Note>
     const text = sig(r.p)
-      ? t(`t(${fmt(r.df)}) = ${fmt(r.t, 3)}, p = ${pFmt(r.p)} < ${alpha}: H₀ ditolak, ${h0[0]} berbeda signifikan.`, `t(${fmt(r.df)}) = ${fmt(r.t, 3)}, p = ${pFmt(r.p)} < ${alpha}: reject H₀, ${h0[1]} differ significantly.`)
-      : t(`t(${fmt(r.df)}) = ${fmt(r.t, 3)}, p = ${pFmt(r.p)} ≥ ${alpha}: H₀ diterima, ${h0[0]} tidak berbeda signifikan.`, `t(${fmt(r.df)}) = ${fmt(r.t, 3)}, p = ${pFmt(r.p)} ≥ ${alpha}: fail to reject H₀, ${h0[1]} do not differ significantly.`)
+      ? t(`t(${fmt(r.df)}) = ${fmt(r.t, 3)}, ${pEq(r.p)} (α = ${alpha}): H₀ ditolak, ${h0[0]} berbeda signifikan.`, `t(${fmt(r.df)}) = ${fmt(r.t, 3)}, ${pEq(r.p)} (α = ${alpha}): reject H₀, ${h0[1]} differ significantly.`)
+      : t(`t(${fmt(r.df)}) = ${fmt(r.t, 3)}, ${pEq(r.p)} (α = ${alpha}): H₀ diterima, ${h0[0]} tidak berbeda signifikan.`, `t(${fmt(r.df)}) = ${fmt(r.t, 3)}, ${pEq(r.p)} (α = ${alpha}): fail to reject H₀, ${h0[1]} do not differ significantly.`)
     return (
       <>
         <Stats cols={4}>
@@ -86,14 +88,13 @@ export default function UjiStatistik() {
         ) : r ? (
           <>
             <p className="text-sm">
-              {t('Uji Levene (kesamaan varians)', 'Levene’s test (equal variances)')}: F = {fmt(r.levene.f, 3)}, p = {pFmt(r.levene.p)} →{' '}
+              {t('Uji Levene (kesamaan varians)', 'Levene’s test (equal variances)')}: F = {fmt(r.levene.f, 3)}, {pEq(r.levene.p)} →{' '}
               <b>{r.levene.p < alpha ? t('varians berbeda, pakai Welch', 'variances differ, use Welch') : t('varians sama, pakai pooled', 'equal variances, use pooled')}</b>
             </p>
-            <p className="text-xs font-medium text-muted-foreground">{r.levene.p < alpha ? 'Welch (equal variances not assumed)' : t('Varians sama (pooled)', 'Equal variances assumed (pooled)')}</p>
+            <p className="text-xs font-medium text-muted-foreground">{r.levene.p < alpha ? t('Welch (varians tidak sama)', 'Welch (equal variances not assumed)') : t('Varians sama (pooled)', 'Equal variances assumed (pooled)')}</p>
             {tBlock(r.levene.p < alpha ? r.welch : r.pooled, ['rata-rata kedua kelompok', 'the two group means'])}
             <p className="text-xs text-muted-foreground">
-              {r.levene.p < alpha ? t('Varians sama', 'Pooled') : 'Welch'}: t = {fmt((r.levene.p < alpha ? r.pooled : r.welch).t, 3)}, df = {fmt((r.levene.p < alpha ? r.pooled : r.welch).df, 2)}, p ={' '}
-              {pFmt((r.levene.p < alpha ? r.pooled : r.welch).p)}
+              {r.levene.p < alpha ? t('Varians sama', 'Pooled') : 'Welch'}: t = {fmt((r.levene.p < alpha ? r.pooled : r.welch).t, 3)}, df = {fmt((r.levene.p < alpha ? r.pooled : r.welch).df, 2)}, {pEq((r.levene.p < alpha ? r.pooled : r.welch).p)}
             </p>
           </>
         ) : (
@@ -125,7 +126,7 @@ export default function UjiStatistik() {
               <Stat label="p" value={pFmt(r.p)} tone={sig(r.p) ? 'good' : undefined} />
               <Stat label="Cramér’s V" value={fmt(r.cramer, 3)} sub={`N = ${r.n}`} />
             </Stats>
-            {r.yates && <p className="text-xs text-muted-foreground">{t('Koreksi Yates (2×2)', 'Yates correction (2×2)')}: χ² = {fmt(r.yates.chi, 3)}, p = {pFmt(r.yates.p)}</p>}
+            {r.yates && <p className="text-xs text-muted-foreground">{t('Koreksi Yates (2×2)', 'Yates correction (2×2)')}: χ² = {fmt(r.yates.chi, 3)}, {pEq(r.yates.p)}</p>}
             {r.smallShare > 0.2 && (
               <Note>{t(`${Math.round(r.smallShare * 100)}% sel punya frekuensi harapan < 5 (batas 20%); hasil kurang dapat dipercaya, pertimbangkan uji Fisher atau gabungkan kategori.`, `${Math.round(r.smallShare * 100)}% of cells have expected counts < 5 (limit 20%); consider Fisher’s exact test or merging categories.`)}</Note>
             )}
@@ -145,8 +146,8 @@ export default function UjiStatistik() {
             </div>
             <Conclusion
               text={sig(r.p)
-                ? t(`χ²(${r.df}, N = ${r.n}) = ${fmt(r.chi, 3)}, p = ${pFmt(r.p)} < ${alpha}: ada hubungan yang signifikan antara kedua variabel (Cramér’s V = ${fmt(r.cramer, 2)}).`, `χ²(${r.df}, N = ${r.n}) = ${fmt(r.chi, 3)}, p = ${pFmt(r.p)} < ${alpha}: the two variables are significantly associated (Cramér’s V = ${fmt(r.cramer, 2)}).`)
-                : t(`χ²(${r.df}, N = ${r.n}) = ${fmt(r.chi, 3)}, p = ${pFmt(r.p)} ≥ ${alpha}: tidak ada hubungan yang signifikan antara kedua variabel.`, `χ²(${r.df}, N = ${r.n}) = ${fmt(r.chi, 3)}, p = ${pFmt(r.p)} ≥ ${alpha}: no significant association between the two variables.`)}
+                ? t(`χ²(${r.df}, N = ${r.n}) = ${fmt(r.chi, 3)}, ${pEq(r.p)} (α = ${alpha}): ada hubungan yang signifikan antara kedua variabel (Cramér’s V = ${fmt(r.cramer, 2)}).`, `χ²(${r.df}, N = ${r.n}) = ${fmt(r.chi, 3)}, ${pEq(r.p)} (α = ${alpha}): the two variables are significantly associated (Cramér’s V = ${fmt(r.cramer, 2)}).`)
+                : t(`χ²(${r.df}, N = ${r.n}) = ${fmt(r.chi, 3)}, ${pEq(r.p)} (α = ${alpha}): tidak ada hubungan yang signifikan antara kedua variabel.`, `χ²(${r.df}, N = ${r.n}) = ${fmt(r.chi, 3)}, ${pEq(r.p)} (α = ${alpha}): no significant association between the two variables.`)}
             />
           </>
         ) : (
@@ -165,16 +166,16 @@ export default function UjiStatistik() {
         {r ? (
           <>
             <Stats cols={4}>
-              <Stat label="Pearson r" value={fmt(r.pearson.r, 3)} sub={`p = ${pFmt(r.pearson.p)}`} tone={sig(r.pearson.p) ? 'good' : undefined} />
-              <Stat label="Spearman ρ" value={fmt(r.spearman.r, 3)} sub={`p = ${pFmt(r.spearman.p)}`} tone={sig(r.spearman.p) ? 'good' : undefined} />
+              <Stat label="Pearson r" value={fmt(r.pearson.r, 3)} sub={`${pEq(r.pearson.p)}`} tone={sig(r.pearson.p) ? 'good' : undefined} />
+              <Stat label="Spearman ρ" value={fmt(r.spearman.r, 3)} sub={`${pEq(r.spearman.p)}`} tone={sig(r.spearman.p) ? 'good' : undefined} />
               <Stat label="R²" value={fmt(r.r2, 3)} sub={`n = ${r.n}`} />
               <Stat label={t('Garis regresi', 'Regression line')} value={<span className="text-base">Y = {fmt(r.intercept, 3)} {r.slope < 0 ? '−' : '+'} {fmt(Math.abs(r.slope), 3)}X</span>} />
             </Stats>
             <Scatter x={x.slice(0, r.n)} y={y.slice(0, r.n)} a={r.intercept} b={r.slope} />
             <Conclusion
               text={t(
-                `r = ${fmt(r.pearson.r, 3)} (${strength(r.pearson.r)[0]}, ${r.pearson.r >= 0 ? 'positif' : 'negatif'}), p = ${pFmt(r.pearson.p)} ${sig(r.pearson.p) ? `< ${alpha}: korelasi signifikan.` : `≥ ${alpha}: korelasi tidak signifikan.`}`,
-                `r = ${fmt(r.pearson.r, 3)} (${strength(r.pearson.r)[1]}, ${r.pearson.r >= 0 ? 'positive' : 'negative'}), p = ${pFmt(r.pearson.p)} ${sig(r.pearson.p) ? `< ${alpha}: significant correlation.` : `≥ ${alpha}: not significant.`}`,
+                `r = ${fmt(r.pearson.r, 3)} (${strength(r.pearson.r)[0]}, ${r.pearson.r >= 0 ? 'positif' : 'negatif'}), ${pEq(r.pearson.p)} (α = ${alpha}): ${sig(r.pearson.p) ? 'korelasi signifikan.' : 'korelasi tidak signifikan.'}`,
+                `r = ${fmt(r.pearson.r, 3)} (${strength(r.pearson.r)[1]}, ${r.pearson.r >= 0 ? 'positive' : 'negative'}), ${pEq(r.pearson.p)} (α = ${alpha}): ${sig(r.pearson.p) ? 'significant correlation.' : 'not significant.'}`,
               )}
             />
           </>

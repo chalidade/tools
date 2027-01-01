@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { FileDown, Plus, Trash2 } from 'lucide-react'
-import { Field, Note, inputCls, num } from '@/components/tool/Form'
+import { Field, Note, dec, inputCls } from '@/components/tool/Form'
 import { Segmented } from '@/components/tool/Segmented'
 import { downloadBlob } from '@/lib/download'
 import { useSaved } from '@/lib/use-saved'
@@ -32,6 +32,21 @@ const FRONT_LABELS: [keyof Front, [string, string]][] = [
   ['figures', ['Daftar gambar', 'List of figures']],
   ['appendices', ['Daftar lampiran', 'List of appendices']],
 ]
+
+/** A margin in cm. Keeps the text as typed, so "3," can become "3,5". */
+function Cm({ label, value, onChange }: { label: string; value: number; onChange: (v: number) => void }) {
+  const [text, setText] = useState(() => String(value))
+  return (
+    <Field
+      label={label}
+      value={text}
+      onChange={(v) => {
+        setText(v)
+        onChange(Math.min(8, Math.max(0, dec(v))))
+      }}
+    />
+  )
+}
 
 export default function TemplateSkripsi() {
   const t = useT()
@@ -74,7 +89,7 @@ export default function TemplateSkripsi() {
           </label>
           <Field className="sm:col-span-2" label={t('Judul', 'Title')} value={s.info.title} onChange={(v) => info({ title: v })} numeric={false} />
           <Field label={t('Nama', 'Name')} value={s.info.name} onChange={(v) => info({ name: v })} numeric={false} />
-          <Field label="NIM" value={s.info.nim} onChange={(v) => info({ nim: v })} numeric={false} />
+          <Field label={t('NIM', 'Student ID (NIM)')} value={s.info.nim} onChange={(v) => info({ nim: v })} numeric={false} />
           <Field label={t('Tahun', 'Year')} value={s.info.year} onChange={(v) => info({ year: v })} />
           <Field label={t('Program studi', 'Study programme')} value={s.info.prodi} onChange={(v) => info({ prodi: v })} numeric={false} />
           <Field label={t('Fakultas', 'Faculty')} value={s.info.faculty} onChange={(v) => info({ faculty: v })} numeric={false} />
@@ -96,10 +111,10 @@ export default function TemplateSkripsi() {
         <div className="space-y-3">
           <h2 className="text-sm font-semibold">{t('Format (sesuaikan dengan pedoman kampus)', 'Format (match your campus guide)')}</h2>
           <div className="grid grid-cols-4 gap-3">
-            <Field label={t('Atas (cm)', 'Top (cm)')} value={String(s.fmt.top)} onChange={(v) => fmt({ top: num(v) })} />
-            <Field label={t('Kiri', 'Left')} value={String(s.fmt.left)} onChange={(v) => fmt({ left: num(v) })} />
-            <Field label={t('Bawah', 'Bottom')} value={String(s.fmt.bottom)} onChange={(v) => fmt({ bottom: num(v) })} />
-            <Field label={t('Kanan', 'Right')} value={String(s.fmt.right)} onChange={(v) => fmt({ right: num(v) })} />
+            <Cm label={t('Atas (cm)', 'Top (cm)')} value={s.fmt.top} onChange={(v) => fmt({ top: v })} />
+            <Cm label={t('Kiri', 'Left')} value={s.fmt.left} onChange={(v) => fmt({ left: v })} />
+            <Cm label={t('Bawah', 'Bottom')} value={s.fmt.bottom} onChange={(v) => fmt({ bottom: v })} />
+            <Cm label={t('Kanan', 'Right')} value={s.fmt.right} onChange={(v) => fmt({ right: v })} />
           </div>
           <div className="flex flex-wrap gap-4">
             <Segmented label="Font" value={s.fmt.font} onChange={(v) => fmt({ font: v })} options={['Times New Roman', 'Arial', 'Calibri'].map((v) => ({ value: v, label: v }))} />
@@ -174,7 +189,7 @@ export default function TemplateSkripsi() {
       <Note>
         {t(
           'Isi file: sampul, halaman awal bernomor romawi (i, ii, …), BAB I dst. bernomor 1, 2, …, daftar pustaka dan lampiran. Judul bab dan subbab memakai gaya Heading 1/2, jadi daftar isi terisi otomatis: saat Word menanyakan "update fields", pilih Yes (atau klik kanan daftar isi → Update Field).',
-          'The file has a cover, roman-numbered front matter (i, ii, …), chapters numbered 1, 2, …, references and appendices. Chapter and section titles use Heading 1/2, so the table of contents fills in by itself: when Word asks to update fields, choose Yes (or right-click the TOC → Update Field).',
+          'The file is in Indonesian, as Indonesian campuses require. It has a cover, roman-numbered front matter (i, ii, …), chapters numbered 1, 2, …, references and appendices. Chapter and section titles use Heading 1/2, so the table of contents fills in by itself: when Word asks to update fields, choose Yes (or right-click the TOC → Update Field).',
         )}
       </Note>
     </div>

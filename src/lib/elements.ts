@@ -129,14 +129,19 @@ export const ELEMENTS: ElementRow[] = [
 ]
 
 export interface Element {
+  /** Atomic number. */
   z: number
   symbol: string
+  /** [Indonesian, English] */
   name: [string, string]
   mass: number
+  /** Column 1–18. */
   x: number
+  /** Row 1–7; 9 and 10 are the lanthanides and actinides. */
   y: number
   category: ElementCategory
   config: string
+  /** Electrons per shell. */
   shells: number[]
 }
 
@@ -152,4 +157,4 @@ export const elements: Element[] = ELEMENTS.map(([z, symbol, en, id, mass, x, y,
   shells: shells.split('-').map(Number),
 }))
 
-export const bySymbol = new Map(elements.map((e) => [e.symbol, e]))
+export const bySymbol: Map<string, Element> = new Map(elements.map((e) => [e.symbol, e]))

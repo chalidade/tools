@@ -81,7 +81,7 @@ export default function BukuPrestasi() {
       return { pts, unit: t('ayat', 'verses') }
     }
     for (const e of mine) if (e.kind === 'iqro' && e.grade !== 'C') pts.push([e.date, iqroLevel(e)])
-    return { pts, unit: 'jilid' }
+    return { pts, unit: '' }
   })()
 
   const print = () => {
@@ -147,7 +147,7 @@ export default function BukuPrestasi() {
                       {SURAH_NAMES.map((nm, i) => <option key={i} value={i + 1}>{i + 1}. {nm} ({AYAT[i]})</option>)}
                     </select>
                   </label>
-                  <label className="text-xs text-muted-foreground">{t('Ayat', 'Verse')}<input className={`${inputCls} w-20`} inputMode="numeric" value={form.from} onChange={(e) => setForm({ ...form, from: Math.max(1, num(e.target.value)) })} /></label>
+                  <label className="text-xs text-muted-foreground">{t('Ayat', 'Verse')}<input className={`${inputCls} w-20`} inputMode="numeric" value={form.from} onChange={(e) => setForm({ ...form, from: Math.min(AYAT[form.surah - 1], Math.max(1, num(e.target.value))) })} /></label>
                   <label className="text-xs text-muted-foreground">{t('s.d.', 'to')}<input className={`${inputCls} w-20`} inputMode="numeric" value={form.to} onChange={(e) => setForm({ ...form, to: Math.min(AYAT[form.surah - 1], Math.max(1, num(e.target.value))) })} /></label>
                 </>
               )}
@@ -209,18 +209,19 @@ export default function BukuPrestasi() {
 }
 
 function Progress({ pts, unit }: { pts: [string, number][]; unit: string }) {
+  const t = useT()
   const W = 600
   const H = 180
   const P = 28
   const max = Math.max(...pts.map((p) => p[1]))
-  const min = unit === 'jilid' ? 1 : 0
+  const min = unit ? 0 : 1
   const X = (i: number) => P + (i / (pts.length - 1)) * (W - 2 * P)
   const Y = (v: number) => H - P - ((v - min) / (max - min || 1)) * (H - 2 * P)
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full rounded-xl border bg-background">
       <polyline points={pts.map((p, i) => `${X(i)},${Y(p[1])}`).join(' ')} className="fill-none stroke-brand-2" strokeWidth={2.5} />
       {pts.map((p, i) => <circle key={i} cx={X(i)} cy={Y(p[1])} r={3} className="fill-brand-2" />)}
-      <text x={P} y={16} className="fill-muted-foreground text-[11px]">{unit === 'jilid' ? `Jilid ${Math.floor(max)}` : `${max} ${unit}`}</text>
+      <text x={P} y={16} className="fill-muted-foreground text-[11px]">{unit ? `${max} ${unit}` : `${t('Jilid', 'Book')} ${Math.floor(max)}`}</text>
       <text x={P} y={H - 8} className="fill-muted-foreground text-[10px]">{pts[0][0]}</text>
       <text x={W - P} y={H - 8} textAnchor="end" className="fill-muted-foreground text-[10px]">{pts[pts.length - 1][0]}</text>
     </svg>

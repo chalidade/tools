@@ -3,8 +3,10 @@ import { bySymbol } from '@/lib/elements'
 // Formula → atom counts → molar mass. Handles nesting "Ca(OH)2", "[Fe(CN)6]",
 // and hydrates "CuSO4·5H2O" / "CuSO4.5H2O" / "CuSO4*5H2O".
 
+/** The formula could not be read; `message` is the part at fault. */
 export class FormulaError extends Error {}
 
+/** Atom counts: "Ca(OH)2" → Ca 1, O 2, H 2. */
 export function atoms(formula: string): Map<string, number> {
   const total = new Map<string, number>()
   const parts = formula.replace(/\s+/g, '').split(/[·.*•]/)
@@ -58,6 +60,7 @@ function parse(s: string): Map<string, number> {
   return r
 }
 
+/** Molar mass in g/mol, with each element's share. */
 export function molarMass(formula: string) {
   const a = atoms(formula)
   let m = 0
@@ -72,12 +75,17 @@ export function molarMass(formula: string) {
 
 export const AVOGADRO = 6.02214076e23
 
-/** pH of a solution. Strong: full dissociation of `n` H⁺/OH⁻; weak: √(K·C) (valid while it's small vs C). */
-export function ph(kind: 'strong-acid' | 'strong-base' | 'weak-acid' | 'weak-base', c: number, n = 1, k = 1.8e-5) {
+/**
+ * pH at 25 °C of a solution of `c` mol/L. Strong: full dissociation of `n`
+ * H⁺/OH⁻, plus what water itself gives (so 10⁻⁸ M acid stays below 7); weak:
+ * K = x²/(C − x) with `k` as Ka or Kb.
+ */
+export function ph(kind: 'strong-acid' | 'strong-base' | 'weak-acid' | 'weak-base', c: number, n = 1, k = 1.8e-5): number {
   if (!(c > 0)) return NaN
+  const withWater = (x: number) => (x + Math.sqrt(x * x + 4e-14)) / 2
   let h: number
-  if (kind === 'strong-acid') h = c * n
-  else if (kind === 'strong-base') h = 1e-14 / (c * n)
+  if (kind === 'strong-acid') h = withWater(c * n)
+  else if (kind === 'strong-base') h = 1e-14 / withWater(c * n)
   else if (kind === 'weak-acid') h = (-k + Math.sqrt(k * k + 4 * k * c)) / 2
   else {
     const oh = (-k + Math.sqrt(k * k + 4 * k * c)) / 2

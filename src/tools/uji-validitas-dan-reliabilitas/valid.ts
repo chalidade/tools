@@ -4,7 +4,8 @@ import { pearson, rCrit, sum, variance } from '@/lib/stats'
 // "Reliability Analysis"): r of each item with the total score against the
 // r table, corrected item-total r, Cronbach's alpha and alpha if deleted.
 
-export function cronbach(rows: number[][]) {
+/** Cronbach's alpha; one row per respondent, one column per item. */
+export function cronbach(rows: number[][]): number {
   const k = rows[0]?.length ?? 0
   if (k < 2 || rows.length < 2) return NaN
   const itemVar = sum(Array.from({ length: k }, (_, j) => variance(rows.map((r) => r[j]))))
@@ -13,13 +14,17 @@ export function cronbach(rows: number[][]) {
 }
 
 export interface ItemResult {
+  /** Correlation with the total score. */
   r: number
+  /** Correlation with the total of the other items. */
   corrected: number
   alphaIfDeleted: number
   mean: number
+  /** r above the critical r. */
   valid: boolean
 }
 
+/** Every item against the two-tailed critical r at `alpha`, plus Cronbach's alpha (all items, valid items only). */
 export function analyse(rows: number[][], alpha = 0.05) {
   const n = rows.length
   const k = Math.min(...rows.map((r) => r.length))
@@ -39,6 +44,7 @@ export function analyse(rows: number[][], alpha = 0.05) {
   return { n, k, rTable, items, alpha: cronbach(data), validAlpha: cronbach(data.map((row) => row.filter((_, j) => items[j].valid))) }
 }
 
+/** What an alpha value means, as [Indonesian, English]. */
 export function alphaLabel(a: number): [string, string] {
   if (!Number.isFinite(a)) return ['—', '—']
   if (a >= 0.9) return ['sangat tinggi', 'excellent']

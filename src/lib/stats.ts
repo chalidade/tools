@@ -190,10 +190,10 @@ export function parseNumbers(s: string): number[] {
     .filter((v) => Number.isFinite(v))
 }
 
-/** A grid of numbers from pasted Excel cells (rows × columns); a non-numeric first row is taken as the header. */
+/** A grid of numbers from pasted Excel cells (rows × columns; cells with spaces stay whole); a non-numeric first row is taken as the header. */
 export function parseGrid(s: string): { head: string[] | null; rows: number[][] } {
   const lines = s.split(/\r?\n/).filter((l) => l.trim())
-  const cells = lines.map((l) => l.split(/\t|;|,(?!\d)|\s{2,}|\s/).map((c) => c.trim()).filter((c) => c !== ''))
+  const cells = lines.map((l) => l.split(l.includes('\t') ? /\t/ : /;|,(?!\d)|\s+/).map((c) => c.trim()).filter((c) => c !== ''))
   const isNum = (c: string) => Number.isFinite(Number(c.replace(',', '.')))
   let head: string[] | null = null
   if (cells.length && cells[0].some((c) => !isNum(c))) head = cells.shift()!

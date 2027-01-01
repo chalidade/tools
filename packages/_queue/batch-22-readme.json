@@ -1,0 +1,50 @@
+{
+ "kalkulator-ukuran-sampel": {
+  "title": "Sample Size Calculator",
+  "intro": "A sample size calculator for any website: one `<script>` tag, one element. Slovin, Krejcie–Morgan and Cochran side by side, sample size for a mean, and a proportional split across strata.",
+  "code": "import { slovin, krejcie, cochran, forMean, allocate } from '@chalidade/kalkulator-ukuran-sampel'\n\nslovin(1200, 0.05)               // 300\nMath.round(krejcie(1200, 0.95))  // 291\nMath.ceil(cochran(0.95, 0.05).n) // 385, population unknown\nMath.ceil(forMean(0.95, 15, 2))  // 217, σ = 15, ±2\n\nallocate(300, [420, 400, 380])   // [105, 100, 95]",
+  "notes": "\nMargins of error and confidence levels are fractions (0.05, 0.95); `forMean` takes the margin in data units. Results are not rounded, except `allocate`, whose parts always add up to n.\n"
+ },
+ "uji-statistik-dasar": {
+  "title": "Basic Statistics Tests",
+  "intro": "Everyday statistics tests for any website: one `<script>` tag, one element. Paste numbers from a spreadsheet for one-sample, independent and paired t-tests, chi-square, and Pearson and Spearman correlation, with a conclusion to copy.",
+  "code": "import { parseNumbers, independent, chiSquare, correlation } from '@chalidade/uji-statistik-dasar'\n\nconst a = parseNumbers('78 82 75 90 85 88 79 84 91 77 83 86')\nconst b = parseNumbers('72 75 70 80 78 74 69 76 81 73 71 77')\n\nconst r = independent(a, b)\nr.levene.p.toFixed(3) // '0.324', equal variances: use pooled, else r.welch\nr.pooled.t.toFixed(3) // '4.562'\nr.pooled.p.toFixed(5) // '0.00015', two-tailed\n\nchiSquare([[20, 15, 5], [10, 25, 25]]).chi.toFixed(3) // '15.799'\ncorrelation(a, b).pearson.r.toFixed(3)                // '0.831'",
+  "notes": "\nLevene's test is centred on the mean. `oneSample(x, mu)` and `paired(x, y)` return the same shape as `pooled`. All of them return null when there is too little data.\n"
+ },
+ "uji-validitas-dan-reliabilitas": {
+  "title": "Cronbach's Alpha Calculator",
+  "intro": "A questionnaire validity and reliability check for any website: one `<script>` tag, one element. Paste answers from a spreadsheet for each item's correlation with the total, Cronbach's alpha and alpha if the item is deleted, with an Excel export.",
+  "code": "import { parseGrid, analyse, alphaLabel, rCrit } from '@chalidade/uji-validitas-dan-reliabilitas'\n\n// One row per respondent, one column per item.\nconst { head, rows } = parseGrid(`Item 1\\tItem 2\\tItem 3\n4\\t5\\t4\n3\\t4\\t3\n5\\t5\\t4\n2\\t3\\t2\n4\\t4\\t5\n3\\t3\\t3`)\n\nconst r = analyse(rows, 0.05)\nr.alpha.toFixed(3)            // '0.908'\nalphaLabel(r.alpha)[1]        // 'excellent'\nr.rTable.toFixed(3)           // '0.811', critical r for 6 respondents\nr.items[0].r.toFixed(3)       // '0.968'\nr.items[0].valid              // true\nrCrit(0.05, 30).toFixed(3)    // '0.361'",
+  "notes": "\nAn item counts as valid when its correlation with the total score exceeds the two-tailed critical r. Rows must hold numbers only.\n"
+ },
+ "template-skripsi": {
+  "title": "Thesis Template Maker",
+  "intro": "An Indonesian thesis (skripsi) template maker for any website: one `<script>` tag, one element. Set the margins, font, spacing and chapters your campus asks for and get a Word file with a cover, roman-numbered front matter and an automatic table of contents.",
+  "code": "import { buildDocx, PRESETS } from '@chalidade/template-skripsi'\n\nconst file = await buildDocx(\n  { kind: 'Skripsi', title: 'Pengaruh Media Digital', name: 'Budi', nim: '123', prodi: 'Informatika', faculty: 'Teknik', university: 'Universitas Contoh', city: 'Bandung', year: '2027', advisors: 'Dr. A\\nDr. B', purpose: '' },\n  { top: 4, left: 4, bottom: 3, right: 3, font: 'Times New Roman', size: 12, spacing: 2, indent: 1.25, pageNum: 'bottom-center', subStyle: 'decimal' },\n  { approval: true, statement: true, preface: true, abstractId: true, abstractEn: true, toc: true, tables: true, figures: true, appendices: true },\n  PRESETS.kuanti, // or kuali, ta, or your own [{ title, subs }]\n  null,           // campus logo: { data, type, w, h }\n) // Blob, .docx",
+  "notes": "\nThe document is in Indonesian (BAB I, DAFTAR ISI, …) whatever the UI language. Word fills in the table of contents when it opens the file and asks to update fields. The element keeps its content in the visitor's `localStorage`.\n"
+ },
+ "tabel-periodik-interaktif": {
+  "title": "Interactive Periodic Table",
+  "intro": "An interactive periodic table for any website: one `<script>` tag, one element. All 118 elements with atomic mass, group, period, block, electron configuration, electrons per shell and a Bohr model; search and filter by category.",
+  "code": "import { elements, bySymbol, findElement, periodOf, groupOf, blockOf } from '@chalidade/tabel-periodik-interaktif'\n\nconst fe = findElement('iron') // or 'Fe', '26', 'besi'\nfe.mass       // 55.845\nfe.config     // '[Ar] 3d6 4s2'\nfe.shells     // [2, 8, 14, 2]\nperiodOf(fe)  // 4\ngroupOf(fe)   // 8\nblockOf(fe)   // 'd'\n\nbySymbol.get('Au').name // ['Emas', 'Gold']\nelements.length         // 118",
+  "notes": "\nMasses are standard atomic weights; where none exists, `mass` is the mass number of a long-lived isotope and `isMassNumber(e)` is true.\n"
+ },
+ "kalkulator-kimia": {
+  "title": "Chemistry Calculator",
+  "intro": "A chemistry calculator for any website: one `<script>` tag, one element. Molar mass and mass percentages from a formula, moles, molarity, dilution (M₁V₁ = M₂V₂) and the pH of strong and weak acids and bases.",
+  "code": "import { atoms, molarMass, ph, FormulaError } from '@chalidade/kalkulator-kimia'\n\nmolarMass('CuSO4·5H2O').mass.toFixed(3) // '249.677'\natoms('Ca(OH)2').get('O')               // 2\n\nph('strong-acid', 0.01).toFixed(2)          // '2.00'\nph('strong-base', 0.01, 2).toFixed(2)       // '12.30', Ca(OH)2 gives 2 OH⁻\nph('weak-acid', 0.1, 1, 1.8e-5).toFixed(2)  // '2.88'\n\ntry { atoms('Xx2') } catch (e) { e instanceof FormulaError } // true",
+  "notes": "\nHydrates may be written with `·`, `.` or `*`. pH is for 25 °C; the weak acid and base formulas solve the equilibrium exactly instead of using √(K·C).\n"
+ },
+ "grafik-fungsi": {
+  "title": "Function Grapher",
+  "intro": "A function grapher for any website: one `<script>` tag, one element. Plot up to five functions, pan and zoom, and read off roots, intercepts, maxima, minima and intersections, then save a PNG.",
+  "code": "import { compile, zeros, extrema } from '@chalidade/grafik-fungsi'\n\nconst f = compile('x^2 - 4')\nf(3)                 // 5\nzeros(f, -10, 10)    // [-2, 2]\nextrema(f, -10, 10)  // [{ x: 0, y: -4, max: false }]\n\ncompile('sin 2x')(1) === Math.sin(2) // true\ncompile('2sin x cos x')(1).toFixed(4) // '0.9093'",
+  "notes": "\nFormulas are parsed, never passed to `eval`. Write them as in a textbook: `2x`, `3(x+1)`, `sin^2 x`, `√(x+1)`, `e^x`, `ln x`. A formula that cannot be read throws `FnError`.\n"
+ },
+ "buku-prestasi-iqro-tahfidz": {
+  "title": "Iqro & Quran Memorization Log",
+  "intro": "A Quran memorization log for any website: one `<script>` tag, one element. Record Iqro pages and memorized verses per student with a grade, see verses and juz completed and a progress chart, and print the progress book.",
+  "code": "import { memorized, juzOf, SURAH_NAMES, TOTAL_AYAT } from '@chalidade/buku-prestasi-iqro-tahfidz'\n\n// [surah, first verse, last verse]; overlaps count once.\nconst m = memorized([[78, 1, 40], [78, 30, 40], [112, 1, 4]])\nm.count                // 44 of TOTAL_AYAT (6236)\nm.surah[77]            // 1, An-Naba' is complete\nm.juz[29].toFixed(3)   // '0.078', share of juz 30\n\njuzOf(2, 255)          // 3\nSURAH_NAMES[77]        // \"An-Naba'\"",
+  "notes": "\nVerse counts follow the Hafs numbering. Some printed editions start a few juz one verse earlier or later. The element keeps its records in the visitor's `localStorage`.\n"
+ }
+}
