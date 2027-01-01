@@ -3644,6 +3644,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Activities → Research timeline',
     keywords: ['research gantt chart', 'research timeline', 'proposal schedule'],
   },
+  'parafrase-kutipan-checker': {
+    title: 'Paraphrase Checker',
+    description: 'Source text and paraphrase → share of words copied verbatim, the longest copied run, shared parts marked in both texts and sentences still too close. All in the browser.',
+    formats: 'Source vs paraphrase → Similarity',
+    keywords: ['paraphrase checker', 'text similarity', 'compare two texts'],
+  },
+  'hitung-jumlah-kata-skripsi-per-bab': {
+    title: 'Thesis Word Count by Chapter',
+    description: 'A word target per chapter and what is written (typed, pasted, or read from a .docx by chapter heading) → progress per chapter and in total, words left, words per day to the deadline.',
+    formats: 'Draft → Words per chapter',
+    keywords: ['thesis word count', 'chapter word target', 'docx word count'],
+  },
+  'kalkulator-nilai-minimal-uas': {
+    title: 'Final Exam Score Needed',
+    description: 'Weights and the scores you already have (assignments, quizzes, mid-term) → the minimum final exam score for your target, plus the score needed for each letter grade.',
+    formats: 'Target → Final exam needed',
+    keywords: ['final exam calculator', 'grade needed', 'what do I need on my final'],
+  },
+  'jadwal-belajar-ujian': {
+    title: 'Exam Study Planner',
+    description: 'Exam dates and topics per subject → a daily study plan: nearest exam first, a review the day before each exam, rest days, ticks, print.',
+    formats: 'Exams & topics → Daily plan',
+    keywords: ['study planner', 'exam revision timetable', 'study schedule'],
+  },
+  'kalkulator-biaya-kuliah': {
+    title: 'College Cost Calculator',
+    description: 'Tuition, one-off costs and living costs per day/week/month → cost per month, per semester and for the whole degree with yearly rises, and the monthly saving needed.',
+    formats: 'Tuition & living → Cost of study',
+    keywords: ['college cost', 'student budget', 'university living costs'],
+  },
+  'latihan-soal-utbk': {
+    title: 'UTBK Practice',
+    description: 'Random UTBK-style sets: number series, quantitative comparison, percentages, speed, work rate, syllogisms and implication; with a timer, score per topic and explanations.',
+    formats: 'Random set → Score & explanations',
+    keywords: ['utbk practice', 'reasoning test practice', 'number series quiz'],
+  },
+  'kartu-rumus': {
+    title: 'Formula Cards',
+    description: 'SMA maths, physics and chemistry formulas by chapter → a cheat sheet, flip-and-shuffle flashcards, or 8 printed cards per A4.',
+    formats: 'Chapters → Formula cards',
+    keywords: ['formula sheet', 'physics formulas', 'math flashcards'],
+  },
+  'kalkulator-fisika': {
+    title: 'Physics Calculator',
+    description: 'Linear motion, forces, work and energy, momentum, fluids, waves and electricity: pick the unknown → a full answer with given, asked, formula and substitution; plus series and parallel resistors.',
+    formats: 'Formula → Worked answer',
+    keywords: ['physics calculator', 'kinematics calculator', 'ohm law calculator'],
+  },
+  'kalkulator-matriks-dan-persamaan': {
+    title: 'Matrix & Equation Solver',
+    description: '2×2 to 4×4 matrices → determinant (Sarrus or row reduction), inverse and linear systems by Gauss–Jordan step by step in exact fractions.',
+    formats: 'Matrix → Determinant, inverse, system',
+    keywords: ['matrix calculator', 'determinant', 'system of linear equations'],
+  },
+  'kalkulator-statistika-tugas': {
+    title: 'Statistics Homework Helper',
+    description: 'Single data or a grouped frequency table → mean, median, mode, quartiles, range, variance and standard deviation, each with its formula filled in.',
+    formats: 'Data → Statistics with working',
+    keywords: ['grouped data median', 'statistics with steps', 'standard deviation steps'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.

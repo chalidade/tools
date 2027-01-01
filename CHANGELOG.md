@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-30 — Profesi 031: dosen, peneliti, pelajar & mahasiswa
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 566 tool):
+
+- **Cek Parafrase & Kutipan** — teks sumber vs parafrase → persentase kata yang sama persis, rangkaian terpanjang, bagian yang sama ditandai, kalimat yang masih terlalu mirip; semua di peramban.
+- **Hitung Kata Skripsi per Bab** — target kata per bab, jumlah dari ketikan, teks tempelan atau file .docx per judul bab → progres, sisa kata, kata per hari sampai tenggat.
+- **Kalkulator Nilai Minimal UAS** — bobot dan nilai yang sudah ada → nilai UAS minimal untuk target, plus tabel per huruf.
+- **Jadwal Belajar Ujian** — tanggal ujian dan materi → rencana harian dengan ujian terdekat didahulukan, sesi mengulang sehari sebelumnya, hari libur, centang, cetak.
+- **Kalkulator Biaya Kuliah** — UKT, biaya sekali dan biaya hidup → per bulan, per semester, total studi dengan kenaikan tahunan, tabungan per bulan.
+- **Latihan Soal UTBK** — set soal acak bergaya penalaran UTBK dengan timer, skor per topik dan pembahasan.
+- **Kartu Rumus** — rumus matematika, fisika, kimia SMA per bab → lembar rumus, kartu hafalan, cetak 8 kartu per A4.
+- **Kalkulator Fisika** — GLB/GLBB, gaya, energi, momentum, fluida, gelombang, listrik dengan diketahui–ditanya–rumus–substitusi; hambatan seri/paralel.
+- **Kalkulator Matriks & Persamaan** — determinan, invers dan SPL 2×2–4×4 dengan langkah Gauss–Jordan dalam pecahan eksak.
+- **Kalkulator Statistika Tugas** — data tunggal atau kelompok → mean, median, modus, kuartil, ragam, simpangan baku dengan cara pengerjaan.
+
 ## 2026-12-30 — Profesi 030: guru BK, dosen & peneliti
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 556 tool):
