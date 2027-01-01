@@ -213,12 +213,12 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
   },
   'pesangon': {
     title: 'Severance Pay Calculator (Indonesia)',
-    description: 'Work out severance pay, long-service award and entitlements under PP 35/2021 for each reason for termination, with the formula and article shown.',
+    description: 'Work out severance pay, long-service award and entitlements under Law 27/2026 (UU 27/2026) for each reason for termination, with the formula and article shown.',
     formats: 'Wage + Service → Severance',
-    keywords: ['severance', 'severance pay', 'layoff', 'termination', 'redundancy', 'retrenchment', 'pp 35/2021', 'dismissal', 'resign', 'retirement', 'indonesia labour', 'upmk'],
+    keywords: ['severance', 'severance pay', 'layoff', 'termination', 'redundancy', 'retrenchment', 'uu 27/2026', 'pp 35/2021', 'dismissal', 'resign', 'retirement', 'indonesia labour', 'upmk'],
     faq: [
-      { q: 'How is severance pay calculated in Indonesia?', a: 'Pick the reason for termination and enter the last monthly wage (base pay + fixed allowances) and years of service. You get severance + long-service award + entitlements under PP 35/2021 with the formula. It is an estimate; your contract or collective agreement may give more.' },
-      { q: 'Do I get severance if I resign?', a: 'Under PP 35/2021 an employee who resigns voluntarily is only entitled to the entitlements payment (e.g. unused leave); a separation payment applies only if the contract, company rules or collective agreement provide one.' },
+      { q: 'How is severance pay calculated in Indonesia?', a: 'Pick the reason for termination and enter the last monthly wage (base pay + fixed allowances) and years of service. You get severance + long-service award + entitlements under UU 27/2026 with the formula. It is an estimate; your contract or collective agreement may give more.' },
+      { q: 'Do I get severance if I resign?', a: 'No severance. Under UU 27/2026 an employee who resigns voluntarily gets the entitlements payment (e.g. unused leave) and separation pay (uang pisah), at least 1 month of wage when the company sets no amount.' },
     ],
   },
   'kurva-tumbuh': {

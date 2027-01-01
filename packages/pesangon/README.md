@@ -1,6 +1,6 @@
 # @chalidade/pesangon
 
-An Indonesian severance (pesangon) calculator for any website: one `<script>` tag, one element. Pick the reason for termination, enter the monthly wage, years of service and unused leave, and see the severance pay, long-service pay (UPMK) and compensation pay under PP 35/2021, with the article that applies. **Everything runs in the visitor's browser**; nothing is sent anywhere.
+An Indonesian severance (pesangon) calculator for any website: one `<script>` tag, one element. Pick the reason for termination, enter the monthly wage, years of service and unused leave, and see the severance pay, long-service pay (UPMK) and compensation pay under UU 27/2026, with the article that applies. **Everything runs in the visitor's browser**; nothing is sent anywhere.
 
 This is the [Severance Calculator](https://lab.covatom.com/pesangon/) tool from
 [chalidade/tools](https://github.com/chalidade/tools), packaged so you can drop
@@ -56,12 +56,12 @@ No UI, no React:
 ```js
 import { severance, REASONS } from '@chalidade/pesangon'
 
-const reason = REASONS.find((r) => r.id === 'efisiensi-rugi') // Pasal 43: 0.5 × pesangon, 1 × UPMK
+const reason = REASONS.find((r) => r.id === 'tutup-rugi') // Pasal 237: 1 × pesangon, 1 × UPMK
 severance(10_000_000, 7 * 12 + 2, reason, 4, 0)
-// { years: 7, pesangonBase: 8, upmkBase: 3, pesangon: 40000000, upmk: 30000000, leave: 1600000, other: 0, total: 71600000 }
+// { years: 7, pesangonBase: 8, upmkBase: 3, pesangon: 80000000, upmk: 30000000, pisah: 0, leave: 1600000, other: 0, total: 111600000 }
 ```
 
-`severance(wage, serviceMonths, reason, leaveDays, other)`: leave is paid at wage ÷ 25 per day, `other` is any further entitlement you add. `REASONS` (13 cases, each with Indonesian and English labels and its article) sets the multipliers; resignation and absence get only the entitlements payment. Rules as of `RULES_AS_OF` (PP 35/2021).
+`severance(wage, serviceMonths, reason, leaveDays, other)`: leave is paid at wage ÷ 25 per day, `other` is any further entitlement you add. `REASONS` (15 cases, each with Indonesian and English labels and its article) sets the multipliers; resignation, absence and detention that caused a loss get entitlements plus `pisah`, the 1-month legal minimum of separation pay. Rules as of `RULES_AS_OF` (UU 27/2026), for terminations from `RULES_SINCE`; earlier ones follow PP 35/2021.
 
 ## License
 

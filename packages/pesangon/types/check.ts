@@ -8,6 +8,7 @@ type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false
 const assert = <T extends true>() => undefined as unknown as T
 
 assert<Same<typeof Public.RULES_AS_OF, typeof Source.RULES_AS_OF>>()
+assert<Same<typeof Public.RULES_SINCE, typeof Source.RULES_SINCE>>()
 assert<Same<typeof Public.RULES_SOURCE, typeof Source.RULES_SOURCE>>()
 assert<Same<typeof Public.PESANGON_TABLE, typeof Source.PESANGON_TABLE>>()
 assert<Same<typeof Public.UPMK_TABLE, typeof Source.UPMK_TABLE>>()

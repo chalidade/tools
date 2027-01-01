@@ -18,6 +18,8 @@ export interface Severance {
   upmkBase: number
   pesangon: number
   upmk: number
+  /** Uang pisah (minimum) */
+  pisah: number
   leave: number
   other: number
   total: number
@@ -30,7 +32,8 @@ export function severance(wage: number, serviceMonths: number, r: Reason, leaveD
   const upmkBase = upmkMonths(years)
   const pesangon = pesangonBase * r.pesangon * wage
   const upmk = upmkBase * r.upmk * wage
+  const pisah = (r.pisah ?? 0) * wage
   const leave = (Math.max(0, leaveDays) * wage) / LEAVE_DIVISOR
   const o = Math.max(0, other)
-  return { years, pesangonBase, upmkBase, pesangon, upmk, leave, other: o, total: pesangon + upmk + leave + o }
+  return { years, pesangonBase, upmkBase, pesangon, upmk, pisah, leave, other: o, total: pesangon + upmk + pisah + leave + o }
 }
