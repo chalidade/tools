@@ -81,9 +81,9 @@ function makeFft(size: number) {
 /* ---- Tempo ---- */
 
 const ONSET_FFT = 1024
-const ONSET_HOP = 256
+export const ONSET_HOP = 256
 
-function onsetEnvelope(samples: Float32Array) {
+export function onsetEnvelope(samples: Float32Array) {
   const fft = makeFft(ONSET_FFT)
   const frames = Math.max(0, Math.floor((samples.length - ONSET_FFT) / ONSET_HOP))
   const env = new Float64Array(frames)
@@ -114,7 +114,7 @@ function onsetEnvelope(samples: Float32Array) {
   return out
 }
 
-function tempo(env: Float64Array): { bpm: number; confidence: number } {
+export function tempo(env: Float64Array): { bpm: number; confidence: number } {
   const fps = RATE / ONSET_HOP
   const COMB = 4
   const FINE = 16

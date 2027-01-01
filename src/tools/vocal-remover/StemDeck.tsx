@@ -2,9 +2,10 @@
 // separated, a card per stem (volume, solo, mute, save) that all follow it.
 
 import { memo, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { AudioLines, Download, Drum, Guitar, Headphones, Loader2, Mic2, Music2, Pause, Play, Volume2, VolumeX, type LucideIcon } from 'lucide-react'
+import { AudioLines, Download, Drum, Guitar, Headphones, Loader2, Mic2, Music2, Volume2, VolumeX, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Waveform } from '@/components/tool/MediaRange'
+import { PlayerBar, useTransport } from '@/components/tool/PlayerBar'
 import { useT } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import { stemLabel, type Stem } from './stems'
@@ -14,14 +15,6 @@ const ICONS: Record<Stem, LucideIcon> = { vocals: Mic2, instrumental: Music2, dr
 
 /** The clock redraws the deck many times a second; the waveforms only change with their stem. */
 const Wave = memo(Waveform)
-
-/** m:ss, or h:mm:ss for an hour and more. */
-function clock(s: number) {
-  const n = Math.floor(s)
-  const mm = Math.floor(n / 60) % 60
-  const ss = String(n % 60).padStart(2, '0')
-  return n >= 3600 ? `${Math.floor(n / 3600)}:${String(mm).padStart(2, '0')}:${ss}` : `${mm}:${ss}`
-}
 
 /** Before separating: which parts will come out. */
 export function StemPreview({ stems }: { stems: Stem[] }) {
@@ -66,14 +59,11 @@ interface DeckProps {
 export function StemDeck({ title, info, tracks, saving = null, onSaveStem, onSaveMix, onSaveAll, format, children }: DeckProps) {
   const t = useT()
   const [mixer] = useState(() => new StemMixer(tracks))
-  const [playing, setPlaying] = useState(false)
-  const [time, setTime] = useState(0)
+  const { playing, time, toggle, seek } = useTransport(mixer)
   const [levels, setLevels] = useState<Record<string, Level>>(() => Object.fromEntries(tracks.map((x) => [x.id, FULL])))
   const duration = mixer.duration
   const stems = tracks.filter((x): x is Track & { stem: Stem } => !!x.stem)
   const peaks = useMemo(() => Object.fromEntries(tracks.map((x) => [x.id, x.stem ? peaksOf(x.buffer, 96) : []])), [tracks])
-
-  useEffect(() => () => mixer.dispose(), [mixer])
 
   const anySolo = Object.values(levels).some((l) => l.solo)
   const heard = (id: string) => {
@@ -84,75 +74,13 @@ export function StemDeck({ title, info, tracks, saving = null, onSaveStem, onSav
     for (const { id } of tracks) mixer.setLevel(id, heard(id))
   })
 
-  useEffect(() => {
-    if (!playing) return
-    let frame = 0
-    const tick = () => {
-      const now = mixer.time
-      setTime(now)
-      if (now >= duration) {
-        mixer.pause()
-        mixer.seek(0)
-        setTime(0)
-        return setPlaying(false)
-      }
-      frame = requestAnimationFrame(tick)
-    }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
-  }, [playing, mixer, duration])
-
-  function toggle() {
-    if (playing) {
-      mixer.pause()
-      setPlaying(false)
-    } else {
-      setPlaying(true)
-      mixer.play().catch(() => setPlaying(false))
-    }
-  }
-
-  function seek(to: number) {
-    mixer.seek(to)
-    setTime(mixer.time)
-  }
-
   const change = (id: string, part: Partial<Level>) => setLevels((all) => ({ ...all, [id]: { ...all[id], ...part } }))
   const silent = tracks.every((x) => heard(x.id) === 0)
   const untouched = tracks.every((x) => heard(x.id) === 1)
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center gap-4 rounded-2xl border bg-background p-3 pl-4 sm:p-4">
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-medium">{title}</p>
-          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
-            <span className="font-mono text-xs tabular-nums">
-              {clock(time)} / {clock(duration)}
-            </span>
-            {info}
-          </div>
-          <input
-            type="range"
-            min={0}
-            max={duration}
-            step={0.1}
-            value={time}
-            aria-label={t('Posisi lagu', 'Song position')}
-            aria-valuetext={clock(time)}
-            onChange={(e) => seek(Number(e.target.value))}
-            className="mt-3 block w-full accent-[var(--brand-2)]"
-          />
-        </div>
-        <button
-          type="button"
-          onClick={toggle}
-          aria-label={playing ? t('Jeda', 'Pause') : t('Putar', 'Play')}
-          className="grid size-12 shrink-0 place-items-center rounded-full bg-gradient-brand text-brand-ink transition-transform outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-95"
-        >
-          {playing ? <Pause className="size-5 fill-current" /> : <Play className="size-5 translate-x-px fill-current" />}
-        </button>
-      </div>
+      <PlayerBar title={title} info={info} playing={playing} time={time} duration={duration} onToggle={toggle} onSeek={seek} />
 
       {stems.length > 0 && (
         <div className="grid gap-3 sm:grid-cols-2">
