@@ -3,6 +3,111 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2027-01-01 — Profesi 034: dokter umum & perawat
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 596 tool):
+
+- **Kalkulator Anion Gap & Osmolalitas** — anion gap (dengan/tanpa K), koreksi albumin, rasio delta dengan tafsirannya, osmolalitas hitung dan efektif, gap osmolal, Na koreksi glukosa.
+- **Kalkulator Koreksi Natrium & Kalium** — Adrogué–Madias per jenis cairan, volume dan mL/jam menuju target dengan batas aman 24 jam, defisit natrium/air bebas; perkiraan defisit kalium dan cek infus KCl.
+- **Diagram Anatomi Interaktif** — ketuk tubuh depan/belakang untuk menandai keluhan dengan skala dan catatan, nama area dan sisi pasien otomatis, PNG atau cetak.
+- **Edukasi Pasien Siap Cetak** — 8 lembar edukasi (diabetes, hipertensi, kolesterol, asam urat, maag, diare anak, DBD, TBC) dengan kop klinik, pesan dokter, jadwal kontrol dan huruf besar.
+- **Kalkulator Hari Rawat & Klaim** — hari rawat dari tanggal/jam masuk-keluar, pindah ruang dengan tarif masing-masing, visite dan biaya lain, selisih terhadap tarif paket/INA-CBG.
+- **Skala Braden** — enam aspek dengan deskripsi ringkas kami sendiri, kategori risiko luka tekan, intervensi dan lembar cetak.
+- **Kalkulator MAP** — MAP terhadap target, tekanan nadi, indeks syok dan CPP.
+- **Kalkulator Dosis Obat Injeksi** — dosis tetap atau per kg dengan batas maksimal, sediaan cairan/serbuk, pengenceran → mL, ukuran spuit, jumlah vial.
+- **Kalkulator Syringe Pump** — mcg/kg/menit, mcg/menit, mg/jam, unit/jam ⇄ mL/jam, tabel titrasi, lama spuit habis.
+- **Skala Nyeri** — skala 0–10 dengan wajah gambar sendiri untuk ditunjukkan ke pasien (layar penuh), FLACC, catatan skor per jam.
+
+## 2027-01-01 — Profesi 033: pustakawan, pelatih & trainer korporat, dokter umum
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 586 tool):
+
+- **Kalkulator Nomor DDC** — cari nomor dari subjek (termasuk notasi 2X Islam), telusuri 10 kelas dan 100 divisi, rakit nomor dengan subdivisi standar dan wilayah, plus nomor panggil.
+- **Kartu Anggota Perpustakaan** — kartu 85,6 × 54 mm dengan barcode Code 128 nomor anggota, 10 per A4; anggota bisa diambil dari Peminjaman Buku.
+- **Evaluasi Pelatihan** — skala 1–5 per aspek, respons diketuk atau ditempel dari Google Form, rata-rata, persen puas, grafik sebaran, komentar, laporan cetak dan Excel.
+- **Ice Breaking Generator** — 30 permainan pembuka (ditulis sendiri) disaring menurut waktu, jumlah peserta, tempat dan energi, dengan pilihan acak dan daftar cetak.
+- **Sertifikat Pelatihan Instan** — tiga gaya, logo, dua penanda tangan, nomor otomatis → satu PDF A4 mendatar berisi sertifikat tiap peserta.
+- **Timer Aktivitas Kelompok** — timer besar per kelompok (hitung mundur atau lomba dengan urutan juara), layar penuh untuk proyektor.
+- **Kalkulator Klinis Ginjal** — eGFR CKD-EPI 2021 dengan kategori KDIGO, eGFR non-indeks untuk dosis, CrCl Cockcroft–Gault dengan BB aktual/ideal/disesuaikan.
+- **Kalkulator BSA & Dosis per m²** — LPT Mosteller, Du Bois dan Haycock, dosis dari mg/m² protokol dengan batas LPT, persen dosis dan pembulatan.
+- **Kalkulator Risiko Kardiovaskular** — risiko 10 tahun Framingham 2008, pita risiko, usia jantung, efek memperbaiki faktor yang bisa diubah.
+- **Kalkulator Usia Kehamilan USG** — CRL (Robinson) atau BPD/HC/AC/FL (Hadlock) → usia kehamilan, HPL, dan saran redating menurut batas ACOG.
+
+## 2026-12-31 — Profesi 032: guru les, guru ngaji & TPQ, pustakawan
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 576 tool):
+
+- **Tagihan SPP Les** — tagihan bulanan per murid (paket atau per pertemuan, tambahan, potongan), kwitansi dengan terbilang, pesan WhatsApp, status lunas per bulan, Excel; jumlah pertemuan bisa diambil dari Jadwal & Absen Murid Les.
+- **Laporan Progres Murid** — grafik nilai per pertemuan dengan garis KKM dan tren, ringkasan otomatis, catatan guru, cetak dan salin untuk WhatsApp.
+- **Rate Card Guru Privat** — gambar daftar harga les 1080×1350 atau 1080×1920 dengan foto, empat tema, unduh PNG.
+- **Jadwal Setoran Hafalan** — juz/surah, ayat per setoran atau tanggal khatam target → jadwal rentang ayat per hari, hari murojaah pekanan, centang, cetak.
+- **Kartu Huruf Hijaiyah** — 30 huruf dengan harakat dan tanwin, tabel bentuk sambung, kuis, cetak 12 kartu per A4.
+- **Rapor TPQ** — nilai per aspek (bisa diubah), predikat mumtaz sampai maqbul, peringkat, rapor A4 per santri, Excel.
+- **Syahriah & Infaq Santri** — iuran Juli–Juni per santri (tarif khusus atau dibebaskan), tunggakan, kwitansi, catatan infaq, rekap cetak dan Excel.
+- **Tajwid Interaktif** — hukum nun/mim mati, alif lam, mad, qalqalah, ra dan lafaz Allah dengan contoh Arab, plus latihan acak dengan pembahasan.
+- **Katalog Buku Sederhana** — data buku dengan cek ISBN dan kelas DDC → nomor panggil, cari, tempel/ekspor Excel, cetak label punggung per eksemplar.
+- **Peminjaman Buku** — anggota dan buku dari katalog, jatuh tempo, batas pinjam, denda per hari saat kembali, daftar terlambat, riwayat, Excel.
+
+## 2026-12-30 — Profesi 031: dosen, peneliti, pelajar & mahasiswa
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 566 tool):
+
+- **Cek Parafrase & Kutipan** — teks sumber vs parafrase → persentase kata yang sama persis, rangkaian terpanjang, bagian yang sama ditandai, kalimat yang masih terlalu mirip; semua di peramban.
+- **Hitung Kata Skripsi per Bab** — target kata per bab, jumlah dari ketikan, teks tempelan atau file .docx per judul bab → progres, sisa kata, kata per hari sampai tenggat.
+- **Kalkulator Nilai Minimal UAS** — bobot dan nilai yang sudah ada → nilai UAS minimal untuk target, plus tabel per huruf.
+- **Jadwal Belajar Ujian** — tanggal ujian dan materi → rencana harian dengan ujian terdekat didahulukan, sesi mengulang sehari sebelumnya, hari libur, centang, cetak.
+- **Kalkulator Biaya Kuliah** — UKT, biaya sekali dan biaya hidup → per bulan, per semester, total studi dengan kenaikan tahunan, tabungan per bulan.
+- **Latihan Soal UTBK** — set soal acak bergaya penalaran UTBK dengan timer, skor per topik dan pembahasan.
+- **Kartu Rumus** — rumus matematika, fisika, kimia SMA per bab → lembar rumus, kartu hafalan, cetak 8 kartu per A4.
+- **Kalkulator Fisika** — GLB/GLBB, gaya, energi, momentum, fluida, gelombang, listrik dengan diketahui–ditanya–rumus–substitusi; hambatan seri/paralel.
+- **Kalkulator Matriks & Persamaan** — determinan, invers dan SPL 2×2–4×4 dengan langkah Gauss–Jordan dalam pecahan eksak.
+- **Kalkulator Statistika Tugas** — data tunggal atau kelompok → mean, median, modus, kuartil, ragam, simpangan baku dengan cara pengerjaan.
+
+## 2026-12-30 — Profesi 030: guru BK, dosen & peneliti
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 556 tool):
+
+- **Kalkulator Peluang SNBP** — akreditasi, e-Rapor, jumlah siswa dan peringkat paralel → masuk kuota eligible SNBP 2027 atau tidak, plus keketatan prodi pilihan.
+- **Pohon Karier** — rumpun ilmu → jurusan → pekerjaan dengan kode Holland, bekal dan mapel pendukung; cari, saring kode, cetak.
+- **Statistik Deskriptif** — mean, median, modus, SD, kuartil, skewness, kurtosis, CI 95%, pencilan, histogram dan box plot untuk beberapa kolom.
+- **Skala Likert ke Skor** — jawaban angket → skor dengan butir negatif dibalik, skor dimensi, kategori dan rata-rata butir, Excel.
+- **Format Tabel APA** — tabel dari Excel/SPSS → gaya APA 7, salin ke Word atau unduh .docx.
+- **Pengatur Jadwal Bimbingan** — mahasiswa bimbingan, sesi, tugas bertenggat → agenda, tugas terlambat, file kalender, kartu bimbingan.
+- **Rekap Nilai Kuliah** — komponen berbobot → nilai akhir, huruf dari skala yang bisa diubah, sebaran huruf, Excel dan daftar nilai.
+- **Pembuat Poster Ilmiah** — poster A0/A1/A2 dalam 2–4 kolom, dicetak pada ukuran asli untuk PDF siap cetak.
+- **Kalkulator h-index** — sitasi → h, i10, g-index, m-quotient, sitasi untuk h + 1, kurva sitasi.
+- **Gantt Penelitian** — tahap dan kegiatan → tabel jadwal penelitian berarsir, salin ke Word, .docx, PNG, cetak.
+
+## 2026-12-29 — Profesi 029: guru SD/SMP/SMA & guru BK
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 546 tool):
+
+- **Penilaian Sikap & Karakter** — ceklis observasi 8 dimensi profil lulusan (Permendikdasmen 13/2025) atau 6 dimensi P5, BB/MB/BSH/SB dan catatan anekdot → deskripsi sikap otomatis, rekap kelas.
+- **Jadwal Piket Guru** — piket harian merata dengan hari berhalangan, atau pengawas ujian per sesi dan ruang tanpa bentrok; beban tiap guru, acak ulang.
+- **Kartu Peserta Ujian** — nomor peserta, pembagian ruang dengan kelas diselang-seling, kartu dengan kotak foto dan tanda tangan kepala sekolah 8 per A4, daftar per ruang di Excel.
+- **Denah Ruang Ujian** — memakai daftar yang sama: denah meja per ruang (1/2 per meja, baris atau zig-zag), warna per kelas, satu halaman per ruang.
+- **Kalender Pendidikan** — Juli–Juni dengan libur nasional dan cuti bersama, agenda sekolah, hari efektif per bulan dan semester, cetak satu A4 lanskap.
+- **Surat untuk Orang Tua** — undangan rapat, pemberitahuan, izin dengan surat balasan, panggilan, libur; berkop sekolah, satu surat bernama per siswa.
+- **Hitung Nilai Akhir Berbobot** — formatif, sumatif lingkup materi, sumatif akhir semester, proyek sekelas → nilai akhir, predikat, ketuntasan, Excel.
+- **Catatan Konseling** — catatan sesi BK per siswa terenkripsi AES-GCM dengan kata sandi, terkunci otomatis, cadangan terenkripsi.
+- **Sosiogram Kelas** — pilihan dan penolakan teman → indeks pemilihan, bintang, terisolasi, pasangan saling pilih, kelompok, gambar sosiogram melingkar.
+- **Daftar Cek Masalah (DCM)** — 64 pernyataan buatan sendiri dalam 8 bidang; siswa mengirim kode, guru BK merekap per bidang dan prioritas siswa.
+
+## 2026-12-29 — Profesi 028: guru SD/SMP/SMA
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 536 tool):
+
+- **Jurnal Mengajar** — catatan tiap selesai mengajar (kelas, mapel, JP, materi, kegiatan, siswa tidak hadir, refleksi) → rekap pertemuan dan JP per kelas tiap bulan, cetak dengan tanda tangan atau Excel.
+- **Lampu Kebisingan Kelas** — mikrofon → lampu hijau/kuning/merah atau wajah layar penuh, batas bisa diatur, lonceng bila terlalu ramai, porsi waktu tiap warna; suara tidak direkam.
+- **Kisi-kisi Soal** — TP/KD, materi, indikator, level C1–C6 atau L1–L3, bentuk dan jumlah soal → nomor soal otomatis (bisa per bentuk), sebaran LOTS/MOTS/HOTS, cetak lanskap dan Excel.
+- **Rubrik Penilaian** — kriteria berbobot × level berdeskriptor (contoh presentasi, laporan, proyek), nilai 0–100 dan predikat per siswa, cetak rubrik dan lembar nilai.
+- **Leger Nilai** — tempel nilai dari Excel → jumlah, rata-rata, peringkat (nilai sama peringkat sama), nilai di bawah KKM per mapel, statistik tiap mapel, Excel dan cetak.
+- **Remedial & Pengayaan** — nilai dan KKM → daftar remedial terurut dan pengayaan, jadwal dan materi tiap kelompok, nilai remedial dengan aturan nilai akhir sekolah.
+- **Timer Kelas Visual** — lingkaran menyusut, jam pasir atau batang, layar penuh, kuning dan merah menjelang habis, lonceng di akhir.
+- **Pemilih Siswa Acak** — daftar per kelas, nama keluar tanpa ulang sampai semua dapat giliran, 1–4 sekaligus, animasi dan layar penuh.
+- **Kartu Pelajar & Nametag** — kartu pelajar ukuran KTP dengan kotak foto dan QR NIS, nametag dada, atau papan nama meja lipat, dicetak massal.
+- **Absensi QR Siswa** — kartu QR per siswa, scan kamera atau scanner USB untuk hadir dengan jam, S/I/A sekali ketuk, rekap bulanan dan Excel.
+
 ## 2026-12-28 — Paket batch 21: guru
 
 - Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Lembar Menebalkan Huruf, Pembuat Soal & Paket Acak, Analisis Butir Soal, Deskripsi Rapor Otomatis, Modul Ajar / RPP, Lembar Kerja Matematika Acak, Pre-test & Post-test, Jadwal & Absen Murid Les.
@@ -20,6 +125,36 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 - Perbaikan Lembar Periksa: hitungan di kolom jam yang dihapus tidak muncul lagi saat kolom baru ditambah.
 - Contoh isian delapan tool ini berbahasa Inggris di halaman Inggris.
 
+## 2026-12-28 — Profesi 027: gudang & logistik, guru TK & PAUD
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 526 tool):
+
+- **Kalkulator FIFO/FEFO** — batch dengan tanggal masuk dan kedaluwarsa → urutan ambil dan jumlah per batch, batch kedaluwarsa ditahan, peringatan yang segera habis.
+- **Kalkulator Reorder Point** — pemakaian dan lead time (cara terburuk atau tingkat layanan) → stok pengaman, ROP, EOQ, stok maksimum, status stok.
+- **Surat Jalan** — nomor otomatis SJ/tahun/bulan/urut, daftar barang, kendaraan dan sopir; cetak 2–4 rangkap berlabel Asli/Copy.
+- **Label Rak & Lokasi Gudang** — rentang zona-rak-tingkat-bin atau daftar sendiri → label dengan barcode Code 128 dan panah tingkat.
+- **Kalkulator Kubikasi CBM** — CBM, berat volumetrik udara/kurir/laut, berat ditagih, ongkos, isi kontainer 20/40/40 HC.
+- **Kartu Huruf & Angka** — flashcard A–Z bergambar (kata Indonesia atau Inggris) dan angka 1–20, berwarna atau garis untuk diwarnai.
+- **Laporan Perkembangan Anak** — ceklis BB/MB/BSH/BSB per elemen Kurikulum Merdeka atau aspek K13 → narasi rapor otomatis, cetak per anak atau sekelas.
+- **Jadwal Kegiatan Harian PAUD** — rutinitas bergambar → poster A4 kartu atau daftar, kegiatan sekarang ditandai.
+- **Lagu & Tepuk Anak** — tepuk yang ditulis khusus (bisa ditambah), metronom berkedip dan timer kegiatan.
+- **Papan Bintang Hadiah** — reward chart layar penuh dengan tombol tambah bintang dan suara, atau papan kosong untuk dicetak.
+
+## 2026-12-28 — Profesi 026: maintenance, alat berat & gudang
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 516 tool):
+
+- **Kalkulator Pelumas** — titik pelumasan dengan interval jam dan HM terakhir → yang lewat jadwal, sisa jam, perkiraan tanggal, pelumas yang disiapkan; takaran grease bearing.
+- **Kalkulator Pompa & Head** — debit, tinggi hisap/buang, pipa (Hazen–Williams) → head total, kecepatan aliran, daya hidrolik dan poros, ukuran motor.
+- **Kalkulator Produktivitas Excavator** — bucket, faktor isi, waktu siklus, efisiensi, faktor pengembangan → LCM/BCM per jam, hari, bulan dan jam alat untuk target.
+- **Kalkulator Kebutuhan Dump Truck** — siklus excavator dan truk → bucket per truk, jumlah truk, match factor, produksi armada.
+- **Konsumsi BBM Alat Berat** — jam kerja dan L/jam per unit (atau perkiraan dari HP) → solar dan biaya per hari/bulan, cek pemakaian nyata.
+- **Logbook Hour Meter** — HM harian → jam per hari, rata-rata, servis berkala berikutnya dengan perkiraan tanggal; Excel.
+- **Kalkulator Stripping Ratio** — OB (BCM) : batubara (ton) → SR, biaya dan margin per ton, SR impas.
+- **Checklist P2H Unit** — LV, dump truck, excavator, dozer: OK/rusak/N/A, butir kritis menentukan layak operasi, tanda tangan, cetak A4.
+- **Kalkulator Palet** — ukuran palet dan kardus → pola susun terbaik (satu arah atau campuran), lapis, kardus per palet, tampak atas.
+- **Stock Opname** — stok sistem dari Excel/CSV, hitung dengan scanner barcode, kamera HP atau ketik → selisih dan nilainya, kode di luar sistem, berita acara dan Excel.
+
 ## 2026-12-27 — Paket batch 19: teknik
 
 - Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Hukum Ohm & Daya, Ukuran Kabel & MCB, Kode Warna Resistor, Tabel Tekanan Freon, Kalkulator Berat Plat & Pipa Besi, Optimasi Potong Plywood, Kalkulator Kapasitas Kontainer, Kalkulator Pengenceran Larutan.
@@ -33,10 +168,119 @@ terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 - Perbaikan Konversi UTM: "48S" di daftar titik dibaca sebagai zona 48 belahan selatan, sama dengan yang ditulis tool ini.
 - Contoh isian tool konstruksi ikut berbahasa Inggris di halaman Inggris, begitu juga format angka di laporan cetak.
 
+## 2026-12-27 — Profesi 025: operator produksi, QC & teknisi maintenance
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 506 tool):
+
+- **Takt Time & Cycle Time** — waktu kerja dan permintaan → takt time; waktu siklus per proses → bottleneck, operator minimum, efisiensi lini, kapasitas harian.
+- **Kalkulator Sampling AQL** — ukuran lot, level inspeksi, AQL kritis/mayor/minor → huruf kode, jumlah sampel, Ac/Re (tabel ISO 2859-1 inspeksi normal) dan hasil diterima/ditolak.
+- **Laporan Produksi Shift** — target, aktual, reject per produk dan downtime → capaian dan persen reject; cetak A4, Excel atau teks WhatsApp.
+- **Papan Andon / Target Produksi** — layar penuh untuk TV line: target, rencana saat ini, aktual dengan tombol +1 besar (atau spasi), selisih, tabel per jam, lampu status.
+- **Kartu Kanban** — data part → kartu pengambilan/produksi bernomor 1/N dengan QR, 4 atau 8 per A4.
+- **Checklist 5S / 5R** — 25 butir skor 0–4, catatan dan foto per R → skor, grafik radar, temuan, laporan A4.
+- **Kalkulator MTBF & MTTR** — catatan kerusakan → MTBF, MTTR, ketersediaan, laju kerusakan, keandalan R(t), penyebab terbesar.
+- **Work Order Perbaikan** — WO bernomor: waktu berhenti/mulai/selesai, tindakan, sparepart dan biaya, tanda tangan teknisi dan peminta; cetak atau PDF.
+- **Kalkulator Belt & Pulley** — rasio, RPM, kecepatan belt, panjang belt atau jarak sumbu, sudut lilit, pulley untuk RPM target.
+- **Kalkulator Bearing** — kode seperti 6205-2RS C3 → ukuran (seri 60/62/63/68/69, ISO 15) dan arti akhiran, bearing untuk ukuran as, umur L10.
+
+## 2026-12-27 — Profesi 024: K3 & QC produksi
+
+Sembilan tool baru dari roadmap "Tool per profesi" (total 496 tool):
+
+- **Label GHS Bahan Kimia** — cari frasa H dan P dari daftar, piktogram dan kata sinyal terpilih otomatis; cetak 1/2/4/8 label per A4.
+- **Lembar Data Bahan (SDS) Ringkas** — isi pokok SDS → ringkasan satu halaman untuk ditempel, lengkap dengan label GHS.
+- **Inspeksi Scaffolding Tag** — tag hijau/kuning/merah dengan daftar periksa dan catatan inspeksi, 2 atau 4 per A4.
+- **Kalkulator Ventilasi Ruang Terbatas** — volume kotak/tangki dan blower → pertukaran udara per jam, waktu purging, blower yang dibutuhkan.
+- **Rekap Medical Check Up** — tempel atau buka data MCU → rekap kesimpulan, per bagian, temuan IMT/tensi/gula/kolesterol, daftar tindak lanjut; data tidak disimpan. Hanya di web.
+- **Program Kerja K3 Tahunan** — kegiatan per bulan, ketuk untuk rencana/terlaksana → realisasi per kegiatan, bulan dan tahun; cetak A4 mendatar atau Excel.
+- **Peta Kendali (Control Chart)** — X̄-R, I-MR dan p-chart dengan batas 3 sigma; titik di luar batas dan 7 berturut di satu sisi ditandai.
+- **Kalkulator Cp & Cpk** — Cp, Cpk, Pp, Ppk, perkiraan ppm di luar spek, histogram dengan kurva normal.
+- **Kalkulator OEE** — ketersediaan × performa × kualitas, dan menit yang hilang di tiap kerugian.
+
+Dilewati: **Penilaian SMK3 Mandiri**, karena butuh 166 kriteria PP 50/2012 Lampiran II yang belum ada di repo.
+
+## 2026-12-27 — Profesi 023: safety officer / ahli K3
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 487 tool):
+
+- **Beban Angkat NIOSH** — posisi tangan awal dan akhir, frekuensi, lama kerja, pegangan → enam pengali, batas beban aman (RWL) dan indeks angkat (LI).
+- **Izin Kerja (Permit to Work)** — kerja panas, ketinggian, ruang terbatas, listrik/LOTO, galian, pengangkatan → daftar periksa, uji gas, APD, kolom persetujuan; cetak atau PDF.
+- **Safety Talk / Toolbox Meeting** — topik, pokok bahasan, peserta tanda tangan langsung di layar, foto → satu catatan PDF.
+- **Pengingat Masa Berlaku** — APAR, SIO, SILO/SIA, kalibrasi, P3K, sertifikat → status kedaluwarsa, tombol sudah diperbarui, cetak, CSV, kalender .ics.
+- **Laporan Kecelakaan / Nearmiss** — kronologi, foto, 5 Why, akar masalah, tindakan perbaikan dengan PIC → laporan PDF.
+- **Investigasi Insiden Fishbone** — diagram tulang ikan 6M yang langsung tergambar, 5 Why untuk penyebab terpilih; PNG, SVG atau cetak.
+- **Matriks APD per Pekerjaan** — pekerjaan × APD dengan contoh umum → matriks A4 atau poster "Wajib memakai APD".
+- **Kalkulator Pencahayaan Tempat Kerja** — standar lux Permenaker 5/2018, titik ukur SNI 7062:2019, hasil lux meter → rata-rata, minimum, keseragaman.
+- **Jalur Evakuasi** — denah ruang, pintu darurat, titik kumpul, APAR, P3K, alarm dan jalur berpanah → poster A4 atau PNG.
+- **Simulasi Drill Timer** — alarm mulai, catat tiba dan jumlah hadir per regu → waktu terhadap target, yang belum terhitung, laporan dan CSV.
+
 ## 2026-12-26 — Paket batch 17: tes dan psikotes
 
 - Tujuh tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Tes Waktu Reaksi & Daya Ingat, Tes Kecepatan Membaca, Tes Gaya Belajar, Latihan Tes Kraepelin / Pauli, Latihan Soal Psikotes, Tes Kepribadian Big Five, Angket Minat Bakat (RIASEC).
 - Perbaikan: setelah menekan "Lihat hasil" di Tes Gaya Belajar dan Angket Minat Bakat, halaman kembali ke atas hasil. Di situs lain, ketiga kuesioner panjang (termasuk Big Five) kembali ke awal tool, bukan ke puncak halaman situs itu.
+
+## 2026-12-26 — Profesi 022: tukang ledeng, desainer interior & ahli K3
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 477 tool):
+
+- **Kapasitas Toren & Pompa** — jenis bangunan dan penghuni → kebutuhan air harian, toren atas dan tandon bawah ukuran pasaran, debit, head dan daya pompa.
+- **Kalkulator Septic Tank** — penghuni, air limbah, jadwal kuras → volume cair dan lumpur, ukuran tangki dua ruang, galian, bidang atau sumur resapan (cara SNI 2398:2017).
+- **Kalkulator Talang Air** — luas dan kemiringan atap, intensitas hujan → debit, ukuran talang setengah lingkaran/kotak dan pipa tegak.
+- **Kalkulator Wallpaper** — lebar dinding, tinggi, bukaan, ukuran roll, motif lurus atau half-drop → panjang lembar, lembar per roll, jumlah roll, biaya.
+- **Kalkulator Gorden** — tiap jendela, model smokering/lipit/wave, kain 280 atau 150 cm, vitrase → meter kain, rel, ring/hook, ongkos jahit.
+- **Kalkulator Karpet & Vinyl** — ruang-ruang, vinyl/SPC/laminate per box, karpet tile atau roll (arah bentang paling hemat) → jumlah beli, plint, biaya.
+- **Penawaran Desain Interior** — item per ruang dengan spesifikasi, jasa desain persen atau per m², diskon, PPN, termin → cetak/PDF dan ringkasan WhatsApp.
+- **Papan Hari Tanpa Kecelakaan** — layar penuh untuk TV pabrik: hari aman yang bertambah sendiri, jam kerja aman, rekor dan target.
+- **Dosis Kebisingan** — paparan dBA × lama → batas waktu, dosis, TWA 8 jam vs NAB 85 dBA (Permenaker 5/2018).
+- **Heat Stress ISBB/WBGT** — suhu basah alami, bola, kering → ISBB dan pengaturan waktu kerja-istirahat per beban kerja (Permenaker 5/2018).
+
+## 2026-12-26 — Profesi 021: tukang las, bubut, kayu & ledeng
+
+Sembilan tool baru dari roadmap "Tool per profesi" (total 467 tool):
+
+- **Kalkulator Kawat Las** — sambungan fillet/kampuh V/tumpul, tebal dan panjang → berat logam las, batang elektroda per diameter, dus, ampere, waktu dan biaya.
+- **Kecepatan Potong & RPM Bubut** — material, pahat HSS/karbida, diameter → RPM bubut/bor/frais, putaran terdekat di mesin, feeding, waktu potong.
+- **Ukuran Mur Baut & Ulir** — ulir metrik kasar/halus dan UNC/UNF: kisar, mata bor tap, lubang lolos, kunci pas ISO/DIN, kunci L.
+- **Konversi Kekerasan Material** — HRC ⇄ HV ⇄ HB untuk baja, perkiraan kuat tarik, tabel kekerasan.
+- **Nota & Penawaran Bengkel Las** — bahan, jasa, untung bahan → surat penawaran atau nota dengan uang muka, terbilang, cetak A4, WhatsApp.
+- **Kalkulator Lemari & Rak** — ukuran, ambalan, pintu, laci → daftar potong, lembar papan, edging, engsel, rel laci, biaya; cetak daftar potong.
+- **Kalkulator Finishing Kayu** — melamin, NC/duco, plitur, PU, water-based, cat → liter dan kaleng per lapis, thinner, amplas, biaya.
+- **Katalog & Penawaran Furnitur** — foto produk, ukuran, bahan, harga → katalog PDF dengan sampul dan daftar harga.
+- **Kalkulator Pipa Air** — titik air atau debit, PVC/PPR/galvanis → ukuran pipa, kecepatan, kehilangan tekanan (Hazen–Williams), head pompa.
+
+Kode Error AC belum dibuat: butuh data kode error per merek yang belum ada di repo.
+
+## 2026-12-26 — Profesi 020: teknisi listrik & teknisi AC
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 458 tool):
+
+- **RAB Instalasi Listrik** — titik lampu, sakelar, stop kontak, AC → kabel NYM, pipa, dus, MCB dan box, grounding, jasa per titik; cetak atau Excel.
+- **Kalkulator Panel Surya** — beban harian → jumlah panel, kWp, baterai Ah, MPPT, inverter, luas atap, produksi, biaya dan balik modal.
+- **Kalkulator Genset & UPS** — daya jalan dan lonjakan start motor → kVA genset, BBM per jam, VA UPS, lama backup aki.
+- **Kalkulator Kapasitor (cos φ)** — kVAR, µF per fasa, bank bertahap, arus sebelum-sesudah, hemat denda kVARh.
+- **Kalkulator Grounding** — resistivitas tanah, batang arde → tahanan, jumlah batang untuk target ohm, tabel per jumlah batang.
+- **Hitung Lilitan Trafo** — VA dan tegangan (bisa CT) → lilit per volt, lilitan primer/sekunder, diameter kawat email.
+- **Kode Warna Kabel** — PUIL 2011/IEC, PUIL lama, NEC, DC, peta warna lama ke baru, jenis kabel NYA/NYM/NYY/NYAF/NYMHY/BC.
+- **Nota Servis AC** — pekerjaan dengan harga cepat → nota 58/80 mm, garansi, jadwal cuci berikutnya, kirim WhatsApp.
+- **Pengingat Servis Pelanggan** — jatuh tempo berurutan, yang terlewat, pengingat WhatsApp, ekspor CSV dan kalender .ics.
+- **Kalkulator Pipa AC** — ukuran dan panjang pipa, tambahan freon per gram, kabel, selang, oil trap, batas umum, biaya.
+
+## 2026-12-25 — Profesi 019: arsitek & insinyur sipil
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 448 tool):
+
+- **Estimasi Biaya Bangun per m²** — tipe bangunan, wilayah, lantai, luas → kisaran biaya, nilai tengah, jasa desain, pembagian per kelompok pekerjaan; harga bisa diganti.
+- **Template Presentasi Desain** — moodboard, denah, render dengan judul dan keterangan → PDF presentasi klien A4 landscape dengan sampul, tema gelap/terang.
+- **Hitung Poligon & Luas Koordinat** — X/Y meter atau lintang/bujur GPS → luas, keliling, jarak, azimut, sudut dalam, gambar berskala, Excel/SVG.
+- **Kalkulator Kemiringan & Elevasi** — %, derajat, 1:n, beda tinggi, tabel elevasi patok, cek batas ramp, saluran dan jalan.
+- **Kalkulator Volume Cut & Fill** — grid elevasi vs rencana datar/miring → galian, timbunan, sisa tanah, rit truk, elevasi seimbang, peta.
+- **Kalkulator Balok Sederhana** — beban terpusat/merata → reaksi, diagram lintang, momen, lendutan, tegangan lentur, cek L/240 dan L/360 (edukasi).
+- **Hitung Debit Saluran** — Manning untuk persegi, trapesium, segitiga, pipa → kecepatan, debit, Froude, tinggi air untuk debit rencana.
+- **Kalkulator Kuat Tekan Beton** — silinder/kubus, koreksi umur → fc′ 28 hari, simpangan baku, karakteristik, penerimaan SNI 2847, konversi K ⇄ fc′.
+- **Logbook Lapangan Surveyor** — titik dengan GPS ponsel, akurasi, elevasi, catatan, foto → ekspor CSV dan KML.
+- **Kalkulator Aspal & Jalan** — AC-WC, AC-BC, AC-Base, agregat kelas A → tonase, rit truk, prime/tack coat, biaya per m².
+
+`dec()` baru di `Form.tsx` membaca angka ukur seperti 0,013 atau 100,125 apa adanya (`num()` membaca tiga digit sebagai ribuan).
 
 ## 2026-12-25 — Profesi 018: kontraktor & arsitek
 
@@ -386,13 +630,6 @@ Kategori baru **Hiburan & Permainan** (`fun`); Panggilan Palsu dan Hitung Weton 
 - **Kartu Bingo & Pemanggil** (`/bingo/`): kartu bingo angka 1–75 atau kata sendiri, dua kartu per halaman A4 dalam PDF (jsPDF, dimuat saat dipakai), plus pemanggil angka tanpa pengulangan.
 - **Sudoku, TTS & Cari Kata** (`/teka-teki/`): sudoku berjawaban tunggal (mudah/sedang/sulit), teka-teki silang dari daftar kata + petunjuk, dan cari kata; PDF berisi soal dan halaman solusi. Semua dibangkitkan di browser.
 
-## 2026-12-11 — Ucapan & hitung mundur: hitung mundur acara, kartu ucapan
-
-Dua tool baru; total sekarang **239 tools**.
-
-- **Hitung Mundur Acara** (`/hitung-mundur/`): hari, jam, menit, dan detik menuju acara. Tambah acara sendiri (nama, tanggal, jam) atau pilih yang siap pakai: Tahun Baru, Awal Ramadan, Idulfitri, Iduladha (kalender Umm al-Qura dari tool Hijriah, bisa beda sehari dengan Kemenag), Natal, 17 Agustus. Acara tersimpan di perangkat, tampilan layar penuh (`Stage`), bagikan lewat link (data acara ada di alamat `?n=…&at=…`, tanpa server) atau unduh gambar PNG. Acara yang sudah lewat dihitung mundur sejak kejadian.
-- **Kartu Ucapan & Undangan** (`/kartu-ucapan/`): kartu ulang tahun, nikah, Lebaran, Natal, tahun baru, dan undangan acara dengan bentuk dan huruf digambar sendiri (tanpa aset berhak cipta). Isi nama, pesan, tanggal, jam, tempat, peta (teks/link), dan foto sendiri (bulat); ukuran story 9:16 atau feed 4:5, warna bisa diubah. Unduh PNG atau PDF, plus salin teks siap tempel ke WhatsApp.
-
 ## 2026-12-12 — Perbaikan kecil: nama file, teks, durasi rekaman layar
 
 - Nama file hasil di halaman Inggris kini berbahasa Inggris (`-images.zip`, `-grayscale.pdf`, `-black-white.pdf`, `-redacted.pdf`, `-music.mp4`, `kept-photos.zip`, `book.pdf`).
@@ -437,10 +674,18 @@ Tiga tool baru, tampilan bulan di Kalender, dan satu halaman varian; total sekar
 - **Stopwatch & Timer** (`/stopwatch/`, varian `timer`): lap dengan tercepat dan terlambat, beberapa timer sekaligus dengan preset, semuanya dihitung dari `Date.now()` agar tetap tepat di tab latar.
 - **Timer Pomodoro** (`/pomodoro/`): fokus/istirahat pendek/panjang yang bisa diatur, mulai otomatis, bunyi dan notifikasi, Wake Lock, grafik fokus 7 hari.
 - `src/lib/alarm.ts` baru: nada (Web Audio), dering sampai dihentikan dengan getar, notifikasi, Wake Lock, `useNow`, format durasi.
+
 ## 2026-12-12 — Panduan: 10 panduan audio, dokumen & foto sosmed (total 73)
 
 - Panduan baru: Perekam Suara (`/guides/voice-recorder/`), Teks ke Suara (`/guides/text-to-speech/`), Kompres Audio (`/guides/compress-audio/`), Scan Dokumen (`/guides/document-scanner/`), OCR Foto ke Teks (`/guides/photo-to-text-ocr/`), Potong Video untuk Status WA (`/guides/split-video-whatsapp-status/`), Kolase Foto (`/guides/photo-collage/`), Foto ke Video (`/guides/photos-to-video/`), Grid & Carousel Instagram (`/guides/split-photo-instagram-grid/`), Watermark Foto Massal (`/guides/bulk-watermark-photos/`). Hasil dicek: WAV 30,3 MB → MP3 1,4 MB (ffprobe), video 1:15 → 3 bagian 25 detik 9,2 MB H.264 720×1280, PDF scan terbaca, hasil watermark tanpa EXIF.
 - Watermark Foto Massal: teks bawaan di halaman bahasa Inggris sekarang "© My Shop" (sebelumnya selalu "© Toko Saya").
+
+## 2026-12-11 — Ucapan & hitung mundur: hitung mundur acara, kartu ucapan
+
+Dua tool baru; total sekarang **239 tools**.
+
+- **Hitung Mundur Acara** (`/hitung-mundur/`): hari, jam, menit, dan detik menuju acara. Tambah acara sendiri (nama, tanggal, jam) atau pilih yang siap pakai: Tahun Baru, Awal Ramadan, Idulfitri, Iduladha (kalender Umm al-Qura dari tool Hijriah, bisa beda sehari dengan Kemenag), Natal, 17 Agustus. Acara tersimpan di perangkat, tampilan layar penuh (`Stage`), bagikan lewat link (data acara ada di alamat `?n=…&at=…`, tanpa server) atau unduh gambar PNG. Acara yang sudah lewat dihitung mundur sejak kejadian.
+- **Kartu Ucapan & Undangan** (`/kartu-ucapan/`): kartu ulang tahun, nikah, Lebaran, Natal, tahun baru, dan undangan acara dengan bentuk dan huruf digambar sendiri (tanpa aset berhak cipta). Isi nama, pesan, tanggal, jam, tempat, peta (teks/link), dan foto sendiri (bulat); ukuran story 9:16 atau feed 4:5, warna bisa diubah. Unduh PNG atau PDF, plus salin teks siap tempel ke WhatsApp.
 
 ## 2026-12-11 — Ucapan & hitung mundur: hitung mundur acara, kartu ucapan
 
@@ -680,13 +925,6 @@ Dua tool baru; total sekarang **161 tools**.
 - **Edit Video Ringan** (`/edit-video/`): putar 90°/180°/270°, crop bagian tengah ke rasio 1:1, 16:9, 9:16, 4:3, atau 4:5, hapus suara, dan gabung beberapa klip berurutan jadi satu MP4. Frame dibaca Mediabunny (`CanvasSink`), digambar ke satu canvas lalu di-encode (`CanvasSource`), jadi klip yang ukuran atau orientasinya beda tetap bisa digabung (tanpa crop, klip diberi pinggiran hitam). Suara tiap klip dialirkan ke satu encoder AAC, dengan jeda senyap bila ada klip tanpa suara supaya tetap sinkron.
 - **Ubah Nada Lagu** (`/ubah-nada/`): naik atau turunkan kunci −12 sampai +12 semiton tanpa mengubah tempo, memakai ulang `TimeStretch` dan `Resample` dari Ubah Kecepatan (regangkan waktu sebesar rasio nada, lalu resample dengan rasio yang sama). Pratinjau 20 detik dari bagian tengah lagu sebelum disimpan; kunci asal dan kunci baru ditampilkan bila Deteksi BPM & Kunci Lagu cukup yakin. Hasil MP3, M4A, atau WAV.
 
-## 2026-11-29 — Dokumen kantor
-
-Dua tool baru; total sekarang **153 tools**.
-
-- **Kompres Word & PowerPoint** (`/compress-office/`): mengecilkan gambar JPG/PNG di folder `media/` dalam `.docx`, `.pptx`, dan `.xlsx` (JSZip, dimuat saat dipakai). Pilih Ringan/Sedang/Kuat atau atur sendiri kualitas JPEG dan sisi terpanjang maksimum; gambar hanya diganti kalau hasilnya lebih kecil, PNG hanya diperkecil bila melebihi batas, dan semua bagian dokumen lain tidak diubah. Ukuran sebelum/sesudah ditampilkan dengan `SizeResult`.
-- **Hapus Metadata PDF & Office** (`/strip-metadata/`): menampilkan penulis, perusahaan, software, tanggal, nomor revisi, properti kustom, dan gambar mini, lalu menghapusnya. PDF lewat pdf-lib (kamus Info dan XMP dibuang, bukan hanya dikosongkan); Office dengan menyunting `docProps/` di ZIP-nya (termasuk `[Content_Types].xml` dan `_rels/.rels`). Komentar dokumen dan track changes tidak dihapus, tetapi ditandai agar pengguna tahu. Pasangan Hapus Metadata Foto.
-
 ## 2026-11-30 — Pasang satu tool sebagai aplikasi, bagikan hasil, 77 halaman landing
 
 - **Pasang satu tool saja**: di halaman tool, tombol "Pasang aplikasi" (dan menu "⋯" di HP) sekarang punya dua pilihan: "Pasang <nama tool> saja" atau "Pasang toowl (semua tool)". Build menulis `manifest.webmanifest` di samping tiap halaman tool (nama tool, `id` sendiri supaya terpasang berdampingan dengan toowl, `start_url` ke tool itu dengan `?app=1`, scope tetap seluruh situs) dan ikon 192/512 dari ikon registry (lime di atas hitam, dirender `sharp`). Memilih satu tool menukar `<link rel="manifest">`; kalau browser tidak menawarkan lagi, halaman dimuat ulang dengan `?app=1` (skrip di `index.html` memasang manifest tool sejak awal) dan muncul tombol "Pasang sekarang". iPhone: judul dan ikon layar utama ikut diganti sebelum langkah "Tambahkan ke Layar Utama". Hanya di web; aplikasi Play/App Store tidak berubah.
@@ -720,6 +958,13 @@ Dua tool baru; total sekarang **153 tools**.
 - **Kompres PDF → Target ukuran**: pilih maksimal 100 KB, 200 KB, 300 KB, 500 KB, 1 MB, 2 MB, atau isi sendiri. Foto di dalam PDF dikecilkan bertahap (pencarian biner dari tajam ke kasar) dan dipilih kualitas tertinggi yang masih muat, jadi teks tetap bisa diseleksi. Kalau belum cukup, halaman bisa dirender jadi gambar JPEG seperti hasil scan (opsional, tercentang default, dan diberi tahu di hasil). `compressToSize` di `src/tools/compress-pdf/compress.ts`, `rasterize.ts`; `compressPdf` sekarang juga menerima `{ maxSide, quality }`.
 - Halaman landing baru (`variantOf`): **Kompres PDF ke 100 KB / 200 KB / 300 KB / 500 KB / 1 MB** (`compress-pdf-<n>kb`, target sudah terpilih), **Putar PDF** (`rotate-pdf`), **Hapus Halaman PDF** (`delete-pdf-pages`), dan **Ekstrak Halaman PDF** (`extract-pdf-pages`, dari Pisah PDF).
 - **Atur Halaman PDF**: tombol **Putar semua kiri/kanan**.
+
+## 2026-11-29 — Dokumen kantor
+
+Dua tool baru; total sekarang **153 tools**.
+
+- **Kompres Word & PowerPoint** (`/compress-office/`): mengecilkan gambar JPG/PNG di folder `media/` dalam `.docx`, `.pptx`, dan `.xlsx` (JSZip, dimuat saat dipakai). Pilih Ringan/Sedang/Kuat atau atur sendiri kualitas JPEG dan sisi terpanjang maksimum; gambar hanya diganti kalau hasilnya lebih kecil, PNG hanya diperkecil bila melebihi batas, dan semua bagian dokumen lain tidak diubah. Ukuran sebelum/sesudah ditampilkan dengan `SizeResult`.
+- **Hapus Metadata PDF & Office** (`/strip-metadata/`): menampilkan penulis, perusahaan, software, tanggal, nomor revisi, properti kustom, dan gambar mini, lalu menghapusnya. PDF lewat pdf-lib (kamus Info dan XMP dibuang, bukan hanya dikosongkan); Office dengan menyunting `docProps/` di ZIP-nya (termasuk `[Content_Types].xml` dan `_rels/.rels`). Komentar dokumen dan track changes tidak dihapus, tetapi ditandai agar pengguna tahu. Pasangan Hapus Metadata Foto.
 
 ## 2026-11-29 — toowl Pro di app iOS (1.1)
 
@@ -757,6 +1002,7 @@ Dua tool baru; total sekarang **151 tools**.
 ## 2026-11-28 — Actor Apify untuk 4 tool AI baru
 
 - Empat tool AI terbaru sekarang juga ada sebagai **Actor Apify** berbayar di `apify/`, dengan engine dan model yang sama persis dengan versi browsernya: **Speech to Text & Subtitles** (Whisper, 99 bahasa, hasil TXT/SRT/VTT/JSON, $0.02 per menit audio), **AI Vocal Remover & Stem Splitter** (SCNet, vokal + instrumental atau 4 stem, $0.07 per menit), **Text to Speech MP3** (suara neural Joe + eSpeak 100+ bahasa, $0.02 per 1.000 karakter), dan **AI Object Remover** (MI-GAN, lewat mask atau kotak, $0.01 per gambar). Model tidak disalin: Dockerfile mengambilnya dari `src/tools/` saat build dengan cek SHA-256. Twibbon sengaja tidak dibuat Actor, karena pasang bingkai massal sudah tercakup Bulk Image Watermark.
+
 ## 2026-11-28 — Transkrip suara ke teks
 
 Satu tool baru; total sekarang **149 tools**.
@@ -806,13 +1052,6 @@ Dua tool baru; total sekarang **144 tools**.
 - **Kalkulator Pesangon** (`/pesangon/`): uang pesangon, uang penghargaan masa kerja, dan uang penggantian hak menurut PP 35/2021 untuk tiap alasan PHK (efisiensi, tutup, pailit, merger, pelanggaran, pensiun, sakit, meninggal, resign, mangkir). Isi upah sebulan terakhir, masa kerja, sisa cuti, dan hak lain; layar menunjukkan rumus per baris (tabel Pasal 40 × faktor alasan), pasalnya, dan catatan bahwa perjanjian kerja atau PKB bisa memberi lebih, kontrak PKWT mendapat kompensasi (bukan pesangon), dan ini bukan nasihat hukum. Tabel, faktor, pasal, dan tanggal berlakunya ada di `rules.ts` supaya mudah diperbarui.
 - **Cek Stunting & Kurva Tumbuh Anak** (`/kurva-tumbuh/`): dari tanggal lahir, jenis kelamin, berat, panjang/tinggi, dan lingkar kepala, hitung z-score BB/U, TB/U, BB/TB, IMT/U, dan LK/U dengan metode LMS Standar Pertumbuhan Anak WHO 0–5 tahun (dasar Permenkes 2/2020), lengkap dengan kategorinya, persentil, koreksi 0,7 cm berbaring/berdiri, dan peringatan angka yang tidak wajar. Ada grafik kurva (−3, −2, median, +2, +3 SD) dengan titik pengukuran dan riwayat yang hanya tersimpan di perangkat. Tabel LMS WHO (dijarangkan, selisih < 0,01 SD) ada di satu berkas `data.ts`. Ditandai tool khusus web seperti Hitung HPL; tertulis jelas bahwa ini skrining, bukan diagnosis.
 
-## 2026-11-26 — Foto produk & barcode
-
-Dua tool baru; total sekarang **142 tools**.
-
-- **Watermark Foto Massal** (`/watermark-foto/`): logo (PNG transparan) atau teks toko dipasang di banyak foto produk sekaligus. Pilih salah satu dari sembilan posisi atau pola berulang yang memenuhi foto (jarak dan sudut bisa diatur), ukuran relatif terhadap lebar foto, dan opasitas. Pratinjau satu foto langsung berubah saat pengaturan digeser, lalu semua foto diproses satu per satu di Web Worker (OffscreenCanvas) dan diunduh sebagai ZIP. Foto dibaca dengan `decodeImage`-nya (rotasi EXIF diterapkan), bisa diperkecil ke 2048/1200/800 px, dan metadata (GPS, kamera) tidak ikut ke hasil.
-- **Generator Barcode** (`/barcode/`): EAN-13, EAN-8, UPC-A, Code 128 (set B, otomatis set C untuk deretan angka), dan Code 39, ditulis sendiri tanpa library. Digit cek EAN/UPC dihitung otomatis atau divalidasi bila diisi, dengan pesan jelas untuk panjang atau karakter yang salah. Atur lebar modul, tinggi batang, dan teks di bawahnya; unduh PNG atau SVG. Tulis satu nomor per baris untuk membuat **lembar label A4** (2×5, 3×8, atau 4×10, dengan jumlah salinan per baris) sebagai PDF vektor lewat pdf-lib. Semua pola sudah diuji dengan membaca ulang hasilnya memakai pembaca zxing.
-
 ## 2026-11-27 — Halaman API untuk developer
 
 - Halaman baru **/api/** ([toowl.my.id/en/api/](https://toowl.my.id/en/api/)): semua API toowl di Apify dalam satu tempat, dengan harga per 1.000 file, link ke tool gratis yang sama, contoh kode cURL/Python/JavaScript dan FAQ (termasuk penjelasan jujur bahwa lewat API file diproses di server Apify). Ditulis juga sebagai halaman statis untuk mesin pencari, masuk sitemap.
@@ -846,6 +1085,7 @@ Dua tool baru; total sekarang **142 tools**.
 - Menu **klik kanan**: QR code untuk halaman, link, atau teks terpilih; dan di gambar: kompres, ubah format, hapus latar, atau baca QR-nya. Gambar dari situs yang menolak diambil meminta izin untuk situs itu saja.
 - toowl Pro dibuka dengan kunci **Gumroad** atau **Lemon Squeezy** (kunci All-Access yang sudah ada ikut berlaku), dicek seminggu sekali. ZIP 14 MB, plus screenshot 1280×800 (EN/ID), promo tile, dan teks listing Chrome Web Store.
 - Hapus Latar: teks di samping tombol AI tidak lagi terjepit di layar sempit.
+
 ## 2026-11-27 — IndexNow
 
 - Setiap deploy sekarang mengirim semua halaman di `sitemap.xml` ke **IndexNow** (Bing, Yandex, dan lainnya) lewat `scripts/indexnow.mjs`, jadi tool baru cepat masuk mesin pencari. Kuncinya ada di `public/<kunci>.txt`. Google tidak memakai IndexNow; Google membaca sitemap dari Search Console.
@@ -867,6 +1107,13 @@ Dua tool baru; total sekarang **142 tools**.
 - Halaman baru **toowl untuk WordPress** (`/wordpress/`): gratis vs Pro, harga semua lisensi, tombol beli ke Gumroad, dan FAQ, dalam bahasa Inggris dan Indonesia. Plugin gratis dan Pro menautkan ke sini.
 - Plugin gratis menunjukkan Pro dengan cara yang diizinkan WordPress.org: satu bagian "More tools: toowl Pro" di halaman pengaturannya sendiri dan satu tautan di baris plugin, tanpa notice dan tanpa fitur terkunci.
 - **toowl Pro sekarang memberi tahu kalau ada versi baru** di halaman Plugins, lengkap dengan changelog, dan menunjukkan bahwa ZIP-nya ada di library Gumroad. Datanya dari `/wordpress/toowl-pro.json`. Kebijakan privasi menyebut pengecekan ini.
+
+## 2026-11-26 — Foto produk & barcode
+
+Dua tool baru; total sekarang **142 tools**.
+
+- **Watermark Foto Massal** (`/watermark-foto/`): logo (PNG transparan) atau teks toko dipasang di banyak foto produk sekaligus. Pilih salah satu dari sembilan posisi atau pola berulang yang memenuhi foto (jarak dan sudut bisa diatur), ukuran relatif terhadap lebar foto, dan opasitas. Pratinjau satu foto langsung berubah saat pengaturan digeser, lalu semua foto diproses satu per satu di Web Worker (OffscreenCanvas) dan diunduh sebagai ZIP. Foto dibaca dengan `decodeImage`-nya (rotasi EXIF diterapkan), bisa diperkecil ke 2048/1200/800 px, dan metadata (GPS, kamera) tidak ikut ke hasil.
+- **Generator Barcode** (`/barcode/`): EAN-13, EAN-8, UPC-A, Code 128 (set B, otomatis set C untuk deretan angka), dan Code 39, ditulis sendiri tanpa library. Digit cek EAN/UPC dihitung otomatis atau divalidasi bila diisi, dengan pesan jelas untuk panjang atau karakter yang salah. Atur lebar modul, tinggi batang, dan teks di bawahnya; unduh PNG atau SVG. Tulis satu nomor per baris untuk membuat **lembar label A4** (2×5, 3×8, atau 4×10, dengan jumlah salinan per baris) sebagai PDF vektor lewat pdf-lib. Semua pola sudah diuji dengan membaca ulang hasilnya memakai pembaca zxing.
 
 ## 2026-11-26 — Template website gereja
 
@@ -974,6 +1221,7 @@ Hapus Latar Gambar (`#/remove-background`) kini punya mode sekali ketuk; jumlah 
 
 - **Hapus latar otomatis (AI)**: tombol baru memakai model segmentasi U²-Net-P (Apache-2.0, 4,6 MB) lewat ONNX Runtime Web — WebGPU bila ada, WebAssembly sebagai cadangan. Model dan mesinnya di-host sendiri dan baru diunduh saat tombol ditekan (ukurannya, ±12 MB, ditulis di halaman). Hasilnya jadi mask yang bisa langsung dirapikan dengan tongkat, lasso, kuas, kikis, dan haluskan; Urungkan mengembalikan mask sebelumnya.
 - **Blur latar**: pilihan latar baru selain transparan/putih/merah/biru/warna lain, dengan penggeser kekuatan blur; berlaku juga di unduhan PNG/JPG.
+
 ## 2026-11-20 — Sebelas tool developer
 
 Seluruh batch developer dari roadmap (Hari 52 sampai 55) dirilis sekaligus; total sekarang **126 tools**.
