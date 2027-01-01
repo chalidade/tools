@@ -3884,6 +3884,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Point → Pain score',
     keywords: ['pain scale', 'numeric rating scale', 'flacc'],
   },
+  'catatan-serah-terima-sbar': {
+    title: 'SBAR Handover Notes',
+    description: 'Per-patient shift handover in the SBAR format (Situation, Background, Assessment, Recommendation) with vital signs and pending tasks; copy as text for a group chat or print one handover sheet.',
+    formats: 'Patients → SBAR handover sheet',
+    keywords: ['sbar handover', 'nursing handover', 'shift report'],
+  },
+  'timer-obat-pasien': {
+    title: 'Patient Medication Timer',
+    description: 'Each patient with drugs, first time and interval → today due times, an alarm when one is due, mark as given with the time, and print the daily schedule.',
+    formats: 'Drugs & interval → Round alarm',
+    keywords: ['medication timer', 'medication round', 'nurse drug schedule'],
+  },
+  'kalkulator-kebutuhan-cairan-anak': {
+    title: 'Paediatric Fluid Calculator',
+    description: 'Weight → Holliday–Segar maintenance fluid per day and per hour (4-2-1), fever increase, 70% restriction, dehydration deficit over 24 h and micro/macro drip rates.',
+    formats: 'Weight → Maintenance fluid',
+    keywords: ['holliday segar', '4-2-1 rule', 'pediatric maintenance fluids'],
+  },
+  'logbook-kompetensi': {
+    title: 'Competency Logbook',
+    description: 'Log procedures, training and seminars with the verifier and SKP credits; totals per category and year, an SKP target, Excel export and print for a portfolio or licence renewal.',
+    formats: 'Procedures → Logbook & credits',
+    keywords: ['nursing logbook', 'clinical competency log', 'cpd log'],
+  },
+  'kalkulator-taksiran-berat-janin': {
+    title: 'Estimated Fetal Weight (Johnson)',
+    description: 'Fundal height → estimated fetal weight (Johnson–Toshach) by head descent, correction for a mother over 91 kg, a ±15% range and how the fundal height fits the gestational age.',
+    formats: 'Fundal height → Fetal weight',
+    keywords: ['johnson formula', 'estimated fetal weight', 'fundal height'],
+  },
+  'kalkulator-kenaikan-bb-hamil': {
+    title: 'Pregnancy Weight Gain Calculator',
+    description: 'Height and pre-pregnancy weight → BMI, total and weekly gain target (IOM 2009), the expected gain this week, and a chart of logged weigh-ins; singleton or twins.',
+    formats: 'Starting BMI → Gain target',
+    keywords: ['pregnancy weight gain', 'iom weight gain', 'weight gain chart pregnancy'],
+  },
+  'skor-poedji-rochjati': {
+    title: 'Poedji Rochjati Risk Score',
+    description: 'Tick the risk factors of the Poedji Rochjati score card → total score, low/high/very high risk group, recommended birth attendant and place; printable card.',
+    formats: 'Risk factors → KSPR score',
+    keywords: ['poedji rochjati', 'pregnancy risk screening', 'kspr'],
+  },
+  'partograf-digital-sederhana': {
+    title: 'Simple Digital Partograph',
+    description: 'Record dilatation, head descent, fetal heart rate, contractions, liquor and moulding → a partograph with alert and action lines, automatic warnings and print.',
+    formats: 'Observations → Partograph',
+    keywords: ['partograph', 'labour chart', 'alert line'],
+  },
+  'buku-kia-digital': {
+    title: 'Digital Mother & Child Book',
+    description: 'Antenatal visit records (gestational age from the LMP, flags for low MUAC, anaemia and high BP), child immunisations on the national schedule and growth measurements; backup file and print.',
+    formats: 'Mother & child → KIA record',
+    keywords: ['mother child health book', 'antenatal record', 'immunisation record'],
+  },
+  'jadwal-kunjungan-anc-dan-nifas': {
+    title: 'Antenatal & Postnatal Visit Schedule',
+    description: 'LMP/due date and birth date → six antenatal visits (K1–K6, doctor visits marked), postnatal KF1–KF4 and newborn KN1–KN3 windows; add to calendar, print or copy for WhatsApp.',
+    formats: 'LMP/due date → Visit schedule',
+    keywords: ['antenatal visit schedule', 'postnatal visits', 'anc schedule indonesia'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
