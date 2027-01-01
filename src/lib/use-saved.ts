@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 
+export { rowId } from './row-id'
+
 // useState that is kept in localStorage on this device, for tools whose
 // inputs should still be there on the next visit (a cost estimate, a week of
 // attendance). `fix` merges a stored value onto the defaults, so an older
@@ -30,6 +32,3 @@ export function useSaved<T>(key: string, initial: () => T, fix?: (stored: unknow
   }, [key, value])
   return [value, setValue] as const
 }
-
-/** A short random id for list rows. */
-export const rowId = () => Math.random().toString(36).slice(2, 10)

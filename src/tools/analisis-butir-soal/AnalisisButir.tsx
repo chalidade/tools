@@ -21,7 +21,7 @@ Joko\tB\tD\tA\tC\tC`
 
 export default function AnalisisButir() {
   const t = useT()
-  const [text, setText] = useState(SAMPLE)
+  const [text, setText] = useState(t(SAMPLE, SAMPLE.replace('Nama', 'Name').replace('Kunci', 'Key')))
   const parsed = parseSheet(text)
   const ok = parsed.answers.length >= 3 && parsed.items > 0
   const r = ok ? analyse(parsed) : null
@@ -92,7 +92,7 @@ export default function AnalisisButir() {
           <button
             type="button"
             onClick={() =>
-              void saveXlsx('analisis-butir-soal.xlsx', [
+              void saveXlsx(`${t('analisis-butir-soal', 'item-analysis')}.xlsx`, [
                 {
                   name: t('Butir', 'Items'),
                   rows: [[t('Soal', 'Item'), 'p', t('Kesukaran', 'Difficulty'), 'D', t('Daya beda', 'Discrimination'), 'r pbis', t('Saran', 'Verdict')], ...r.items.map((it, j) => [j + 1, +it.p.toFixed(3), DIFF[difficulty(it.p)], +it.d.toFixed(3), DISC[discrimination(it.d)], +it.rpb.toFixed(3), verdict(it.p, it.d)]), [], ['KR-20', +r.kr20.toFixed(3)]],

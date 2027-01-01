@@ -108,6 +108,15 @@ Sepuluh tool baru dari roadmap "Tool per profesi" (total 536 tool):
 - **Kartu Pelajar & Nametag** — kartu pelajar ukuran KTP dengan kotak foto dan QR NIS, nametag dada, atau papan nama meja lipat, dicetak massal.
 - **Absensi QR Siswa** — kartu QR per siswa, scan kamera atau scanner USB untuk hadir dengan jam, S/I/A sekali ketuk, rekap bulanan dan Excel.
 
+## 2026-12-28 — Paket batch 21: guru
+
+- Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: Lembar Menebalkan Huruf, Pembuat Soal & Paket Acak, Analisis Butir Soal, Deskripsi Rapor Otomatis, Modul Ajar / RPP, Lembar Kerja Matematika Acak, Pre-test & Post-test, Jadwal & Absen Murid Les.
+- Perbaikan Pembuat Soal: soal dengan opsi seperti "A dan B benar" tidak lagi diacak opsinya, karena maknanya ikut berubah.
+- Perbaikan Pre-test & Post-test: nilai desimal seperti "55,5" yang ditempel dari Excel dibaca utuh, pre-test yang sudah maksimal tidak lagi dicap N-gain "rendah", dan judul pelatihan ikut masuk Excel.
+- Perbaikan Deskripsi Rapor: singkatan di awal TP (misalnya "IPA") tetap huruf besar, dan dua murid bernama sama tidak lagi bermasalah.
+- Perbaikan Lembar Kerja Matematika: kode set dan judul diketik dengan keyboard biasa di HP, dan kolom soal di pratinjau tidak lagi bertumpuk.
+- Modul Ajar kini mengikuti bahasa halaman, dan contoh isian delapan tool ini berbahasa Inggris di halaman Inggris.
+
 ## 2026-12-28 — Paket batch 20: K3 dan mutu
 
 - Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: HIRADC / JSA Builder, Checklist Inspeksi K3, Statistik Kecelakaan Kerja, Kalkulator APAR, Rambu & Poster K3, Lembar Periksa (Check Sheet), Diagram Pareto, Jadwal Perawatan Preventif.

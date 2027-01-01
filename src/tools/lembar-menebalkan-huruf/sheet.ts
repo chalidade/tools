@@ -13,13 +13,14 @@ export interface SheetOpts {
   repeat: number
   title: string
   showName: boolean
+  /** CSS font family. */
   font: string
   labels: { name: string; date: string }
 }
 
 const MM = PAGE_W / 210
 
-/** Pages of rows; returns one canvas per page. */
+/** Draws the sheets, one A4 canvas per page. Needs a browser. */
 export function drawSheets(o: SheetOpts): HTMLCanvasElement[] {
   const pages: HTMLCanvasElement[] = []
   const margin = 15 * MM

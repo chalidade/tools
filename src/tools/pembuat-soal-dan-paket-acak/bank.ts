@@ -12,6 +12,7 @@ export interface Question {
   answer: number
 }
 
+/** Reads "1. question" lines, each followed by "A. option" lines; * marks the right option. */
 export function parseBank(src: string): Question[] {
   const out: Question[] = []
   let cur: Question | null = null
@@ -45,6 +46,7 @@ export function rng(seed: number) {
   }
 }
 
+/** A 32-bit seed from text (FNV-1a). */
 export function hash(s: string) {
   let h = 2166136261
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619)
@@ -60,9 +62,12 @@ function shuffle<T>(a: T[], r: () => number) {
   return x
 }
 
-/** Options like "Semua benar" / "A dan B benar" refer to positions and must stay last. */
-const PINNED = /^(semua|tidak ada|all of|none of|[a-e] dan [a-e]|[a-e] and [a-e])/i
+/** Options like "Semua benar" refer to the others and must stay last. */
+const PINNED = /^(semua|tidak ada|all of|none of)/i
+/** "A dan B benar" names other options by letter: moving any of them would change its meaning. */
+const BY_LETTER = /^(hanya |only |baik |both |jawaban |answers? )?[a-e](\s*,\s*[a-e])*,?\s*(dan|and|serta|atau|or|&)\s*[a-e]\b/i
 
+/** One shuffled version: multiple choice first, then essays. The same seed gives the same version. */
 export function makePackage(bank: Question[], seed: number, shuffleQ: boolean, shuffleO: boolean): Question[] {
   const r = rng(seed)
   // Multiple choice first, essays after, each group shuffled on its own.
@@ -70,7 +75,7 @@ export function makePackage(bank: Question[], seed: number, shuffleQ: boolean, s
   const essay = bank.filter((q) => !q.options.length)
   const qs = shuffleQ ? [...shuffle(mc, r), ...shuffle(essay, r)] : [...mc, ...essay]
   return qs.map((q) => {
-    if (!shuffleO || q.options.length < 2) return q
+    if (!shuffleO || q.options.length < 2 || q.options.some((o) => BY_LETTER.test(o))) return q
     const idx = q.options.map((_, i) => i)
     const free = idx.filter((i) => !PINNED.test(q.options[i]))
     const pinned = idx.filter((i) => PINNED.test(q.options[i]))

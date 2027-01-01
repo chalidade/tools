@@ -34,6 +34,7 @@ export const LEVELS: { id: string; label: [string, string]; s: Omit<Settings, 'c
   { id: 'k6', label: ['Kelas 5–6 · bilangan bulat', 'Grade 5–6 · integers'], s: { ops: ['+', '-', '×', ':'], addMax: 1000, mulA: 25, mulB: 25, negative: true } },
 ]
 
+/** Problems for a set code; the same settings and code always give the same ones. */
 export function generate(s: Settings, seed: string): Problem[] {
   const r = rng(hash(seed || 'A'))
   const int = (lo: number, hi: number) => lo + Math.floor(r() * (hi - lo + 1))
@@ -75,9 +76,11 @@ export function generate(s: Settings, seed: string): Problem[] {
 const n = (x: number) => (x < 0 ? `(${x})` : String(x))
 const BOX = '____'
 
-export function show(p: Problem, withAnswer = false): string {
+/** The problem as text; `divide` is the division sign to print. */
+export function show(p: Problem, withAnswer = false, divide = ':'): string {
   const part = (i: 0 | 1 | 2, v: number) => (p.blank === i && !withAnswer ? BOX : i === 2 ? String(v) : n(v))
-  return `${part(0, p.a)} ${p.op === '-' ? '−' : p.op} ${part(1, p.b)} = ${part(2, p.c)}`.replace(/-(\d)/g, '−$1')
+  return `${part(0, p.a)} ${p.op === '-' ? '−' : p.op === ':' ? divide : p.op} ${part(1, p.b)} = ${part(2, p.c)}`.replace(/-(\d)/g, '−$1')
 }
 
-export const answer = (p: Problem) => (p.blank === 0 ? p.a : p.blank === 1 ? p.b : p.c)
+/** The number that goes in the blank. */
+export const answer = (p: Problem): number => (p.blank === 0 ? p.a : p.blank === 1 ? p.b : p.c)

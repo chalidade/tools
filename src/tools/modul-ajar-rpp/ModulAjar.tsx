@@ -4,116 +4,23 @@ import { Field, Note, inputCls } from '@/components/tool/Form'
 import { Segmented } from '@/components/tool/Segmented'
 import { downloadBlob } from '@/lib/download'
 import { useT } from '@/lib/i18n'
-import { docxBlob, printBlocks, type Block } from '@/lib/simple-doc'
+import { docxBlob, printBlocks } from '@/lib/simple-doc'
 import { useSaved } from '@/lib/use-saved'
 import { cn } from '@/lib/utils'
-
-// Dimensions to tick. Profil Pelajar Pancasila (Kurikulum Merdeka, 2022) and
-// the eight "dimensi profil lulusan" of Pembelajaran Mendalam
-// (Kemendikdasmen, 2025).
-const P5 = ['Beriman, bertakwa kepada Tuhan YME, dan berakhlak mulia', 'Berkebinekaan global', 'Bergotong royong', 'Mandiri', 'Bernalar kritis', 'Kreatif']
-const PL = ['Keimanan dan ketakwaan terhadap Tuhan YME', 'Kewargaan', 'Penalaran kritis', 'Kreativitas', 'Kolaborasi', 'Kemandirian', 'Kesehatan', 'Komunikasi']
-
-interface State {
-  frame: 'pm' | 'km'
-  author: string
-  school: string
-  phase: string
-  subject: string
-  topic: string
-  time: string
-  year: string
-  cp: string
-  tp: string
-  dims: string[]
-  meaning: string
-  questions: string
-  start: string
-  core: string
-  close: string
-  assess: string
-  media: string
-  reflect: string
-}
-
-const blank = (): State => ({
-  frame: 'pm',
-  author: '',
-  school: '',
-  phase: 'Fase B / Kelas 4',
-  subject: 'IPAS',
-  topic: 'Siklus air',
-  time: '2 × 35 menit',
-  year: '2026/2027',
-  cp: 'Peserta didik menyelidiki bagaimana hubungan saling ketergantungan antarkomponen biotik-abiotik dapat memengaruhi kestabilan suatu ekosistem di lingkungan sekitarnya.',
-  tp: 'Menjelaskan tahapan siklus air\nMembuat model sederhana siklus air\nMenyebutkan upaya menjaga ketersediaan air bersih',
-  dims: ['Penalaran kritis', 'Kolaborasi'],
-  meaning: 'Air yang kita pakai setiap hari terus berputar di alam; menjaganya berarti menjaga kehidupan.',
-  questions: 'Dari mana asal air hujan?\nMengapa sumur bisa kering saat kemarau?',
-  start: 'Salam, doa, presensi.\nApersepsi: menunjukkan gelas berisi es yang berembun.\nMenyampaikan tujuan pembelajaran.',
-  core: 'Peserta didik mengamati video siklus air.\nBerkelompok membuat model siklus air dari plastik dan air hangat.\nPresentasi hasil pengamatan tiap kelompok.',
-  close: 'Menyimpulkan bersama.\nRefleksi: hal baru yang dipelajari hari ini.\nDoa penutup.',
-  assess: 'Diagnostik: tanya jawab awal tentang hujan.\nFormatif: lembar pengamatan model dan presentasi.\nSumatif: 5 soal pilihan ganda dan 1 uraian.',
-  media: 'Video siklus air, plastik bening, air hangat, es batu, buku siswa IPAS kelas 4.',
-  reflect: 'Bagian mana yang paling sulit dipahami?\nApa yang akan kamu lakukan untuk menghemat air?',
-})
-
-const lines = (s: string) => s.split('\n').map((x) => x.trim()).filter(Boolean)
+import { DIMENSIONS, blank, planBlocks, type Plan } from './plan'
 
 export default function ModulAjar() {
   const t = useT()
-  const [d, setD] = useSaved<State>('modul-ajar-rpp', blank)
+  const [d, setD] = useSaved<Plan>('modul-ajar-rpp', blank)
   const [busy, setBusy] = useState(false)
-  const dims = d.frame === 'pm' ? PL : P5
-  const area = (key: keyof State, label: string, rows = 3, hint?: string) => (
+  const dims = DIMENSIONS[d.frame]
+  const area = (key: keyof Plan, label: string, rows = 3, hint?: string) => (
     <label className="block space-y-1 text-xs font-medium text-muted-foreground">
       {label}
       <textarea value={d[key] as string} onChange={(e) => setD({ ...d, [key]: e.target.value })} rows={rows} className={inputCls + ' text-sm'} />
       {hint && <span className="block text-[11px] font-normal">{hint}</span>}
     </label>
   )
-
-  const blocks = (): Block[] => [
-    { kind: 'title', text: `MODUL AJAR ${d.subject.toUpperCase()}${d.topic ? ` — ${d.topic.toUpperCase()}` : ''}` },
-    { kind: 'h', text: 'A. Informasi Umum' },
-    {
-      kind: 'table',
-      widths: [1, 2],
-      rows: [
-        ['Penyusun', d.author],
-        ['Satuan pendidikan', d.school],
-        ['Fase / kelas', d.phase],
-        ['Mata pelajaran', d.subject],
-        ['Topik / materi', d.topic],
-        ['Alokasi waktu', d.time],
-        ['Tahun ajaran', d.year],
-      ],
-    },
-    { kind: 'h', text: 'B. Capaian Pembelajaran' },
-    { kind: 'p', text: d.cp },
-    { kind: 'h', text: 'C. Tujuan Pembelajaran' },
-    { kind: 'list', ordered: true, items: lines(d.tp) },
-    { kind: 'h', text: d.frame === 'pm' ? 'D. Dimensi Profil Lulusan' : 'D. Profil Pelajar Pancasila' },
-    { kind: 'list', items: d.dims.filter((x) => dims.includes(x)) },
-    { kind: 'h', text: 'E. Pemahaman Bermakna' },
-    { kind: 'p', text: d.meaning },
-    { kind: 'h', text: 'F. Pertanyaan Pemantik' },
-    { kind: 'list', items: lines(d.questions) },
-    { kind: 'h', text: 'G. Kegiatan Pembelajaran' },
-    { kind: 'p', text: d.frame === 'pm' ? 'Pendahuluan (memahami)' : 'Pendahuluan', bold: true },
-    { kind: 'list', ordered: true, items: lines(d.start) },
-    { kind: 'p', text: d.frame === 'pm' ? 'Inti (mengaplikasi)' : 'Inti', bold: true },
-    { kind: 'list', ordered: true, items: lines(d.core) },
-    { kind: 'p', text: d.frame === 'pm' ? 'Penutup (merefleksi)' : 'Penutup', bold: true },
-    { kind: 'list', ordered: true, items: lines(d.close) },
-    { kind: 'h', text: 'H. Asesmen' },
-    { kind: 'list', items: lines(d.assess) },
-    { kind: 'h', text: 'I. Media dan Sumber Belajar' },
-    { kind: 'p', text: d.media },
-    { kind: 'h', text: 'J. Refleksi Peserta Didik' },
-    { kind: 'list', items: lines(d.reflect) },
-    { kind: 'p', text: '\n\nMengetahui,\nKepala Sekolah\n\n\n\n(.................................)' },
-  ]
 
   return (
     <div className="space-y-5">
@@ -140,9 +47,9 @@ export default function ModulAjar() {
       <div className="space-y-1">
         <p className="text-xs font-medium text-muted-foreground">{d.frame === 'pm' ? t('Dimensi profil lulusan', 'Graduate profile dimensions') : 'Profil Pelajar Pancasila'}</p>
         <div className="flex flex-wrap gap-1">
-          {dims.map((x) => (
+          {dims.map(([x, en]) => (
             <button key={x} type="button" aria-pressed={d.dims.includes(x)} onClick={() => setD({ ...d, dims: d.dims.includes(x) ? d.dims.filter((y) => y !== x) : [...d.dims, x] })} className={cn('rounded-lg border px-2 py-1 text-xs', d.dims.includes(x) ? 'bg-brand-fill text-brand-ink' : 'hover:bg-muted')}>
-              {x}
+              {t(x, en)}
             </button>
           ))}
         </div>
@@ -164,7 +71,7 @@ export default function ModulAjar() {
           onClick={async () => {
             setBusy(true)
             try {
-              downloadBlob(await docxBlob(blocks()), `modul-ajar-${(d.topic || d.subject).toLowerCase().replace(/[^a-z0-9]+/g, '-')}.docx`)
+              downloadBlob(await docxBlob(planBlocks(d)), `${t('modul-ajar', 'lesson-plan')}-${(d.topic || d.subject).toLowerCase().replace(/[^a-z0-9]+/g, '-')}.docx`)
             } finally {
               setBusy(false)
             }
@@ -173,7 +80,7 @@ export default function ModulAjar() {
         >
           <FileDown className="size-4" /> Word (DOCX)
         </button>
-        <button type="button" onClick={() => printBlocks(`Modul Ajar ${d.topic}`, blocks())} className="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium hover:bg-muted">
+        <button type="button" onClick={() => printBlocks(`${t('Modul Ajar', 'Lesson Plan')} ${d.topic}`, planBlocks(d))} className="inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium hover:bg-muted">
           <Printer className="size-4" /> {t('Cetak / PDF', 'Print / PDF')}
         </button>
         <button type="button" onClick={() => window.confirm(t('Kembalikan ke contoh?', 'Reset to the example?')) && setD(blank())} className="rounded-xl border px-4 py-2 text-sm text-muted-foreground hover:bg-muted">

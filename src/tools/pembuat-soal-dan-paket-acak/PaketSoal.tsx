@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { FileDown, Printer } from 'lucide-react'
 import { Field, Note, inputCls, num } from '@/components/tool/Form'
 import { downloadBlob } from '@/lib/download'
-import { useT } from '@/lib/i18n'
+import { tr, useT } from '@/lib/i18n'
 import { docxBlob, printBlocks, type Block } from '@/lib/simple-doc'
 import { useSaved } from '@/lib/use-saved'
 import { LETTERS, hash, makePackage, parseBank, type Question } from './bank'
 
-const SAMPLE = `1. Ibu kota provinsi Jawa Timur adalah ...
+const SAMPLE_ID = `1. Ibu kota provinsi Jawa Timur adalah ...
 A. Semarang
 *B. Surabaya
 C. Malang
@@ -23,6 +23,22 @@ B. Venus
 C. Mars
 D. Bumi
 4. Sebutkan tiga contoh hewan herbivora!`
+const SAMPLE_EN = `1. The capital of Australia is ...
+A. Sydney
+*B. Canberra
+C. Melbourne
+D. Perth
+2. 12 × 8 equals ...
+A. 86
+B. 94
+*C. 96
+D. 106
+3. The planet closest to the Sun is ...
+*A. Mercury
+B. Venus
+C. Mars
+D. Earth
+4. Name three herbivores.`
 
 interface State {
   bank: string
@@ -36,7 +52,7 @@ interface State {
 
 export default function PaketSoal() {
   const t = useT()
-  const [s, setS] = useSaved<State>('pembuat-soal-dan-paket-acak', () => ({ bank: SAMPLE, school: '', subject: 'Penilaian Harian', count: '3', shuffleQ: true, shuffleO: true, seed: 1 }))
+  const [s, setS] = useSaved<State>('pembuat-soal-dan-paket-acak', () => ({ bank: tr(SAMPLE_ID, SAMPLE_EN), school: '', subject: tr('Penilaian Harian', 'Weekly test'), count: '3', shuffleQ: true, shuffleO: true, seed: 1 }))
   const [busy, setBusy] = useState(false)
   const bank = parseBank(s.bank)
   const n = Math.min(10, Math.max(1, Math.floor(num(s.count)) || 1))
@@ -107,7 +123,7 @@ export default function PaketSoal() {
               onClick={async () => {
                 setBusy(true)
                 try {
-                  downloadBlob(await docxBlob(blocks()), `paket-soal-${n}.docx`)
+                  downloadBlob(await docxBlob(blocks()), `${t('paket-soal', 'test-versions')}-${n}.docx`)
                 } finally {
                   setBusy(false)
                 }
@@ -168,7 +184,7 @@ export default function PaketSoal() {
           )}
         </div>
       </div>
-      <Note>{t('Pilihan seperti "Semua benar" atau "A dan B benar" tetap di posisi terakhir. Pengacakan memakai benih tetap, jadi paket yang sama bisa dibuat ulang selama bank soal tidak berubah; tekan "Acak ulang" untuk susunan lain. Tersimpan di perangkat ini.', 'Options such as "All of the above" stay last. Shuffling is seeded, so the same versions come back while the bank is unchanged; press Reshuffle for a new set. Saved on this device.')}</Note>
+      <Note>{t('Pilihan seperti "Semua benar" tetap di posisi terakhir, dan soal dengan pilihan "A dan B benar" tidak diacak pilihannya. Pengacakan memakai benih tetap, jadi paket yang sama bisa dibuat ulang selama bank soal tidak berubah; tekan "Acak ulang" untuk susunan lain. Tersimpan di perangkat ini.', 'Options such as "All of the above" stay last, and a question with "A and B are correct" keeps its option order. Shuffling is seeded, so the same versions come back while the bank is unchanged; press Reshuffle for a new set. Saved on this device.')}</Note>
     </div>
   )
 }

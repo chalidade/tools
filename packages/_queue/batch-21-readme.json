@@ -1,0 +1,51 @@
+{
+ "lembar-menebalkan-huruf": {
+  "title": "Letter Tracing Worksheet Maker",
+  "intro": "A letter tracing worksheet maker for any website: one `<script>` tag, one element. Letters, numbers, words or a child's name become dotted outlines on guide lines, ready as an A4 PDF.",
+  "code": "import { drawSheets } from '@chalidade/lembar-menebalkan-huruf'\n\nconst pages = drawSheets({\n  lines: ['A a', 'B b'],\n  sizeMm: 14,        // letter height\n  repeat: 3,         // rows per line\n  title: 'Letters',\n  showName: true,\n  font: 'Arial',\n  labels: { name: 'Name', date: 'Date' },\n}) // one canvas per A4 page, 1240 × 1754 px (150 dpi)\ndocument.body.append(...pages)",
+  "notes": "\n`drawSheets` draws on canvas, so it needs a browser. Items of one to three characters repeat along the row; longer words and names appear once per row.\n"
+ },
+ "pembuat-soal-dan-paket-acak": {
+  "title": "Test Version Maker",
+  "intro": "A test version maker for any website: one `<script>` tag, one element. Paste a numbered question bank and get shuffled versions A, B, C with an answer key, as a Word file or a printout.",
+  "code": "import { parseBank, makePackage, hash, LETTERS } from '@chalidade/pembuat-soal-dan-paket-acak'\n\nconst bank = parseBank(`1. The capital of Australia is ...\nA. Sydney\n*B. Canberra\nC. Melbourne\n2. Which are prime?\nA. 2\nB. 3\nC. 4\n*D. A and B\n3. Name three herbivores.`)\n\nconst version = makePackage(bank, hash('week 1') + 1, true, true)\nversion[0].options // ['Sydney', 'Melbourne', 'Canberra']\nversion.map((q) => (q.answer < 0 ? 'essay' : LETTERS[q.answer])) // ['C', 'D', 'essay']",
+  "notes": "\nMark the right option with `*`; a question without options is an essay and goes last. The same seed always gives the same version. \"All of the above\" stays last, and a question with an option like \"A and B\" keeps its option order. The element keeps its content in the visitor's `localStorage`.\n"
+ },
+ "analisis-butir-soal": {
+  "title": "Test Item Analysis",
+  "intro": "A test item analysis tool for any website: one `<script>` tag, one element. Paste students' answers from a spreadsheet to get difficulty, discrimination, point-biserial, distractor counts and KR-20, with an Excel export.",
+  "code": "import { parseSheet, analyse, difficulty, discrimination } from '@chalidade/analisis-butir-soal'\n\nconst r = analyse(parseSheet(`Name\\t1\\t2\\t3\nKey\\tA\\tC\\tB\nAnn\\tA\\tC\\tB\nBen\\tA\\tC\\tD\nCara\\tA\\tB\\tB\nDan\\tB\\tA\\tD`))\n\nr.totals // [3, 2, 2, 0]\nr.kr20   // 0.6315789473684212\nconst item = r.items[1]\nitem.p                 // 0.5\ndifficulty(item.p)     // 'medium'\nitem.d                 // 1\ndiscrimination(item.d) // 'excellent'\nitem.opts.C            // { all: 2, upper: 1, lower: 0 }",
+  "notes": "\nDifficulty: below 0.30 hard, above 0.70 easy. Discrimination compares the upper and lower 27% (pass another share as the second argument) on Ebel's bands. Without a key row, use 1 and 0 for right and wrong.\n"
+ },
+ "deskripsi-rapor-otomatis": {
+  "title": "Report Card Comment Generator",
+  "intro": "A report card comment generator for any website: one `<script>` tag, one element. Learning objectives and a table of scores become two sentences per student, ready to copy or save to Excel.",
+  "code": "import { describe } from '@chalidade/deskripsi-rapor-otomatis'\n\ndescribe(\n  'Emma',\n  ['Finding the main idea', 'Writing descriptions', 'IPA spelling.'],\n  [92, 70, 80],\n  { kktp: 75, high: 90, prefix: true, lang: 'en' },\n)\n// 'Emma shows very good mastery in finding the main idea. Needs support in writing descriptions.'",
+  "notes": "\nThe strongest objective is praised and the weakest named as needing support (below the pass mark `kktp`) or room to improve, the pattern of Indonesia's Kurikulum Merdeka reports. `lang` is `en` or `id`. Use NaN for a missing score.\n"
+ },
+ "modul-ajar-rpp": {
+  "title": "Lesson Plan Maker",
+  "intro": "A lesson plan maker for any website: one `<script>` tag, one element. Fill in the objectives, activities and assessment and get a tidy lesson plan (Indonesian modul ajar / RPP) as a Word file or a printout.",
+  "code": "import { blank, planBlocks, docxBlob } from '@chalidade/modul-ajar-rpp'\n\nconst plan = {\n  ...blank(),                // an example plan\n  subject: 'Maths',\n  topic: 'Fractions',\n  dims: ['Kolaborasi'],      // Indonesian names, see DIMENSIONS\n}\nconst blocks = planBlocks(plan)\nblocks[0] // { kind: 'title', text: 'LESSON PLAN: MATHS — FRACTIONS' }\n\nconst file = await docxBlob(blocks) // Blob, .docx",
+  "notes": "\nFrames: `pm` (Pembelajaran Mendalam, 2025) and `km` (Kurikulum Merdeka). Text comes in Indonesian when the browser prefers Indonesian or Malay, otherwise in English. The element keeps its content in the visitor's `localStorage`.\n"
+ },
+ "lembar-kerja-matematika-acak": {
+  "title": "Math Worksheet Generator",
+  "intro": "A math worksheet generator for any website: one `<script>` tag, one element. Random addition, subtraction, multiplication and division by grade level, several sets per class, printed with an answer key.",
+  "code": "import { LEVELS, generate, show, answer } from '@chalidade/lembar-kerja-matematika-acak'\n\nconst problems = generate({ ...LEVELS[2].s, count: 4, missing: true }, 'A')\nproblems.map((p) => show(p, false, '÷'))\n// ['242 − 154 = ____', '759 − ____ = 38', '138 + 213 = ____', '30 ÷ 5 = ____']\nproblems.map(answer) // [88, 721, 351, 6]",
+  "notes": "\nThe same settings and set code always give the same problems, so a key can be printed again later. Divisions always come out whole. The division sign is `:` unless you pass another one.\n"
+ },
+ "pre-test-dan-post-test": {
+  "title": "Pre-test and Post-test Analysis",
+  "intro": "A pre-test and post-test analysis tool for any website: one `<script>` tag, one element. Paste scores before and after a training to get the N-gain, pass counts and a paired t-test, with an Excel export.",
+  "code": "import { parseScores, evaluate, nGain, gainBand } from '@chalidade/pre-test-dan-post-test'\n\nconst rows = parseScores(`Andi\\t55\\t80\nBudi\\t60\\t75\nCitra\\t45\\t85\nDewi\\t70\\t90\nEko\\t65\\t70\nFajar\\t50\\t78\nGita\\t40\\t72\nHana\\t75\\t95`)\n\nconst r = evaluate(rows, 100, 70) // maximum score, pass mark\nr.meanPre     // 57.5\nr.meanPost    // 80.625\nr.g           // 0.5441176470588235\ngainBand(r.g) // 'medium'\nr.passedPost  // 8\nr.t           // { t: 6.099742979826362, df: 7, p: 0.0004912059362140193 }\n\nnGain(100, 100, 100) // null: nothing left to gain",
+  "notes": "\nN-gain follows Hake (1998): 0.7 and up is high, 0.3 to 0.7 medium, below 0.3 low. Decimal commas are fine in tab- or semicolon-separated rows.\n"
+ },
+ "jadwal-dan-absen-murid-les": {
+  "title": "Tutoring Schedule & Attendance",
+  "intro": "A tutoring schedule and attendance tracker for any website: one `<script>` tag, one element. Weekly slots per student, one-tap attendance, prepaid sessions left and a monthly summary in Excel.",
+  "code": "import { scheduled, setMark, remaining, monthSummary } from '@chalidade/jadwal-dan-absen-murid-les'\n\nlet data = {\n  students: [{\n    id: 'r', name: 'Raka', subject: 'Maths', phone: '', fee: 75000,\n    slots: [{ day: 1, time: '16:00' }], // 0 = Sunday\n    paid: 8,\n  }],\n  marks: [],\n  alpaCounts: true, // an unexcused absence uses up a session\n}\ndata = setMark(data, 'r', '2026-12-28', 'hadir') // present\ndata = setMark(data, 'r', '2026-12-21', 'alpa')  // absent\n\nscheduled(data, '2026-12-28')[0].time   // '16:00'\nremaining(data, data.students[0])       // 6\nmonthSummary(data, '2026-12')[0].amount // 150000",
+  "notes": "\nStatuses: `hadir` (present), `izin` (excused), `alpa` (absent) and `libur` (day off). The element shows fees in rupiah and keeps students and attendance in the visitor's `localStorage`.\n",
+  "privacy": "**Everything runs in the visitor's browser**; nothing is sent anywhere, except that the optional \"Remind on WhatsApp\" link opens wa.me with the message when it is clicked."
+ }
+}

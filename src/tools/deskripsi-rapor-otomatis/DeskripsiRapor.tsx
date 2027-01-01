@@ -1,7 +1,7 @@
 import { FileSpreadsheet } from 'lucide-react'
 import { CopyButton } from '@/components/tool/CopyButton'
 import { Field, Note, fmt, inputCls, num } from '@/components/tool/Form'
-import { useLang, useT } from '@/lib/i18n'
+import { tr, useLang, useT } from '@/lib/i18n'
 import { saveXlsx } from '@/lib/ledger'
 import { useSaved } from '@/lib/use-saved'
 import { describe } from './desc'
@@ -15,7 +15,7 @@ interface State {
 }
 
 const blank = (): State => ({
-  tps: 'Menentukan ide pokok paragraf\nMenulis teks deskripsi dengan ejaan yang tepat\nMenyampaikan pendapat secara lisan\nMembaca nyaring dengan lafal yang jelas',
+  tps: tr('Menentukan ide pokok paragraf\nMenulis teks deskripsi dengan ejaan yang tepat\nMenyampaikan pendapat secara lisan\nMembaca nyaring dengan lafal yang jelas', 'Finding the main idea of a paragraph\nWriting descriptions with correct spelling\nSharing opinions aloud\nReading aloud with clear pronunciation'),
   scores: 'Ahmad\t88\t72\t80\t91\nBunga\t95\t90\t86\t88\nCandra\t70\t65\t78\t74',
   kktp: '75',
   high: '90',
@@ -52,7 +52,7 @@ export default function DeskripsiRapor() {
         </label>
       </div>
       <div className="flex flex-wrap items-end gap-3">
-        <Field className="w-28" label="KKTP" value={s.kktp} onChange={(v) => setS({ ...s, kktp: v })} />
+        <Field className="w-28" label={t('KKTP', 'Pass mark')} value={s.kktp} onChange={(v) => setS({ ...s, kktp: v })} />
         <Field className="w-40" label={t('"Sangat baik" mulai', '"Very good" from')} value={s.high} onChange={(v) => setS({ ...s, high: v })} />
         <label className="flex items-center gap-2 pb-2 text-sm">
           <input type="checkbox" checked={s.prefix} onChange={(e) => setS({ ...s, prefix: e.target.checked })} className="size-4" />
@@ -61,8 +61,8 @@ export default function DeskripsiRapor() {
       </div>
       {tps.length === 0 && <p className="text-sm text-muted-foreground">{t('Isi daftar TP dulu.', 'Add the objectives first.')}</p>}
       <ul className="space-y-2">
-        {rows.map((r) => (
-          <li key={r.name} className="space-y-1 rounded-xl border p-3">
+        {rows.map((r, i) => (
+          <li key={i} className="space-y-1 rounded-xl border p-3">
             <div className="flex items-center justify-between gap-2">
               <b>{r.name}</b>
               <span className="flex items-center gap-2 text-xs text-muted-foreground tabular-nums">
@@ -79,7 +79,7 @@ export default function DeskripsiRapor() {
           <CopyButton text={all} />
           <button
             type="button"
-            onClick={() => void saveXlsx('deskripsi-rapor.xlsx', [{ name: t('Deskripsi', 'Descriptions'), rows: [[t('Nama', 'Name'), t('Rata-rata', 'Average'), t('Deskripsi', 'Description')], ...rows.map((r) => [r.name, +r.avg.toFixed(1), r.text])] }])}
+            onClick={() => void saveXlsx(`${t('deskripsi-rapor', 'report-comments')}.xlsx`, [{ name: t('Deskripsi', 'Descriptions'), rows: [[t('Nama', 'Name'), t('Rata-rata', 'Average'), t('Deskripsi', 'Description')], ...rows.map((r) => [r.name, +r.avg.toFixed(1), r.text])] }])}
             className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
           >
             <FileSpreadsheet className="size-4" /> Excel
@@ -89,7 +89,7 @@ export default function DeskripsiRapor() {
       <Note>
         {t(
           'Pola dua kalimat sesuai panduan rapor Kurikulum Merdeka: TP dengan nilai tertinggi disebut dikuasai, TP terendah disebut perlu bimbingan (di bawah KKTP) atau perlu ditingkatkan (sudah tuntas). Tulis TP sebagai frasa kerja ("menentukan ide pokok") supaya kalimatnya alami; periksa dan sesuaikan sebelum dimasukkan ke e-Rapor.',
-          'Two-sentence pattern from the Indonesian Kurikulum Merdeka report guidance: the highest objective is named as mastered, the lowest as needing support (below the criterion) or room to improve. Write objectives as verb phrases; review before pasting into the report system.',
+          'Two-sentence pattern from the Indonesian Kurikulum Merdeka report guidance: the highest objective is named as mastered, the lowest as needing support (below the criterion) or room to improve. Write objectives as "-ing" phrases ("finding the main idea"); review before pasting into the report system.',
         )}
       </Note>
     </div>

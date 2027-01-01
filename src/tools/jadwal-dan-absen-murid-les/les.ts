@@ -1,5 +1,7 @@
-import { rowId } from '@/lib/use-saved'
+import { tr } from '@/lib/i18n'
+import { rowId } from '@/lib/row-id'
 
+/** Present, excused, absent without notice, day off. */
 export type Status = 'hadir' | 'izin' | 'alpa' | 'libur'
 export interface Slot {
   day: number // 0 = Sunday
@@ -31,16 +33,19 @@ export interface LesData {
 
 export const blank = (): LesData => ({
   students: [
-    { id: rowId(), name: 'Raka', subject: 'Matematika SD', phone: '', fee: 75000, slots: [{ day: 1, time: '16:00' }, { day: 4, time: '16:00' }], paid: 8 },
-    { id: rowId(), name: 'Nadia', subject: 'Bahasa Inggris', phone: '', fee: 90000, slots: [{ day: 2, time: '15:30' }], paid: 4 },
+    { id: rowId(), name: 'Raka', subject: tr('Matematika SD', 'Primary maths'), phone: '', fee: 75000, slots: [{ day: 1, time: '16:00' }, { day: 4, time: '16:00' }], paid: 8 },
+    { id: rowId(), name: 'Nadia', subject: tr('Bahasa Inggris', 'English'), phone: '', fee: 90000, slots: [{ day: 2, time: '15:30' }], paid: 4 },
   ],
   marks: [],
   alpaCounts: true,
 })
 
+/** Sessions a student has used up. */
 export const used = (d: LesData, s: string) => d.marks.filter((m) => m.student === s && (m.status === 'hadir' || (d.alpaCounts && m.status === 'alpa'))).length
+/** Paid sessions left; negative when more were held than paid for. */
 export const remaining = (d: LesData, s: Student) => s.paid - used(d, s.id)
 
+/** Marks a student on a date; null clears the mark. */
 export function setMark(d: LesData, student: string, date: string, status: Status | null): LesData {
   const rest = d.marks.filter((m) => !(m.student === student && m.date === date))
   return { ...d, marks: status ? [...rest, { id: rowId(), student, date, status }] : rest }
@@ -67,6 +72,7 @@ export function scheduled(d: LesData, date: string) {
     .sort((a, b) => a.time.localeCompare(b.time))
 }
 
+/** Attendance and amount per student for a month (YYYY-MM). */
 export function monthSummary(d: LesData, month: string) {
   return d.students.map((s) => {
     const ms = d.marks.filter((m) => m.student === s.id && m.date.startsWith(month))
