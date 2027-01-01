@@ -5,6 +5,9 @@ import { CITY_PAGES, IMSAKIYAH_PAGES, cityName } from './jadwal-sholat/city-page
 import { bridgeText, holidayListText, longWeekendText, YEARS as HOLIDAY_YEARS } from './kalender/holidays'
 import {
   MessageSquareWarning,
+  Backpack,
+  RadioTower,
+  CloudLightning,
   LocateFixed,
   Layers,
   Hourglass,
@@ -3544,6 +3547,51 @@ const ALL_TOOLS: Tool[] = [
     component: lazy(() => import('./kembali-ke-titik/KembaliKeTitik')),
     faq: [
       { q: 'Apakah ini bekerja tanpa sinyal?', a: 'GPS HP umumnya tetap bekerja tanpa sinyal seluler, dan titik tersimpan di perangkat. Buka halaman ini sekali saat masih online agar bisa dibuka lagi.' },
+    ],
+  },
+  {
+    slug: 'tas-siaga',
+    category: 'emergency',
+    keywords: ['tas siaga', 'tas siaga bencana', 'tas darurat', 'checklist bencana', 'persiapan bencana', 'gempa', 'banjir', 'evakuasi', 'bnpb', 'kedaluwarsa', 'obat kedaluwarsa', 'go bag', 'bug out bag', 'emergency kit', 'disaster checklist', 'earthquake kit', 'preparedness'],
+    title: 'Checklist Tas Siaga Bencana',
+    description: 'Daftar isi tas siaga bencana yang bisa dicentang dan ditambah, dengan tanggal kedaluwarsa untuk obat, makanan, dan baterai — yang hampir kedaluwarsa ditandai. Tersimpan di perangkat dan bisa dicetak.',
+    icon: Backpack,
+    formats: 'Checklist → Cetak',
+    badge: 'Baru',
+    component: lazy(() => import('./tas-siaga/TasSiaga')),
+    faq: [
+      { q: 'Dari mana daftar isinya?', a: 'Ringkasan dari panduan Tas Siaga Bencana BNPB dan daftar kesiapsiagaan umum. Cek panduan resmi terbaru di bnpb.go.id dan sesuaikan dengan kebutuhan keluargamu.' },
+      { q: 'Apakah datanya dikirim ke server?', a: 'Tidak. Centang, tanggal, dan barang tambahan disimpan di perangkat ini saja.' },
+    ],
+  },
+  {
+    slug: 'morse',
+    category: 'emergency',
+    keywords: ['morse', 'kode morse', 'sandi morse', 'sandi pramuka', 'teks ke morse', 'morse ke teks', 'terjemah morse', 'kedip senter', 'sinyal cahaya', 'bunyi morse', 'morse code', 'morse translator', 'morse decoder', 'flashlight morse', 'signal'],
+    title: 'Kode Morse',
+    description: 'Ubah teks jadi kode morse dan sebaliknya, lalu kirim sebagai bunyi, kedipan layar, atau kedipan senter HP dengan kecepatan yang bisa diatur (WPM).',
+    icon: RadioTower,
+    formats: 'Teks ⇄ Morse',
+    badge: 'Baru',
+    component: lazy(() => import('./morse/KodeMorse')),
+    faq: [
+      { q: 'Apakah senter HP bisa berkedip?', a: 'Di Chrome Android bisa. iPhone tidak mengizinkan senter dari browser, jadi pakai kedip layar atau bunyi.' },
+      { q: 'Bagaimana menulis morse untuk diterjemahkan?', a: 'Pisahkan huruf dengan spasi dan kata dengan garis miring (/). Titik boleh “.” atau “·”, garis boleh “-” atau “—”.' },
+    ],
+  },
+  {
+    slug: 'jarak-petir',
+    category: 'emergency',
+    keywords: ['jarak petir', 'hitung petir', 'jarak kilat', 'kilat guntur', 'guntur', 'petir', 'badai', 'aturan 30-30', 'berlindung petir', 'hujan petir', 'lightning distance', 'thunder', 'flash to bang', 'storm distance', '30-30 rule', 'lightning safety'],
+    title: 'Jarak Petir',
+    description: 'Ketuk saat melihat kilat dan ketuk lagi saat guntur terdengar: jarak petir (≈ 343 m/s) dan saran berlindung bila dalam ±10 km. Hitungan terakhir disimpan untuk melihat badai mendekat atau menjauh.',
+    icon: CloudLightning,
+    formats: 'Ketuk → Jarak',
+    badge: 'Baru',
+    component: lazy(() => import('./jarak-petir/JarakPetir')),
+    faq: [
+      { q: 'Bagaimana cara hitungnya?', a: 'Cahaya sampai seketika, suara menempuh ±343 m per detik. Jeda kilat–guntur dalam detik × 343 = jarak dalam meter (sekitar 3 detik per kilometer).' },
+      { q: 'Kapan harus berlindung?', a: 'Aturan 30-30: bila jedanya 30 detik atau kurang, berlindung di bangunan tertutup atau mobil, dan tunggu 30 menit setelah guntur terakhir sebelum keluar.' },
     ],
   },
   {

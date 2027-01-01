@@ -3,6 +3,13 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2027-01-01 — Hari 58: Darurat, siaga
+
+- Tiga tool baru di kategori Darurat; total kini 492 tool.
+- **Checklist Tas Siaga Bencana** (`/tas-siaga/`): daftar isi tas siaga (dokumen, air & makanan, obat & P3K, alat, pakaian, kebersihan) yang bisa dicentang, ditambah barang sendiri, dan diberi tanggal kedaluwarsa untuk obat, makanan, dan baterai; yang sudah atau hampir kedaluwarsa (30 hari) ditandai dan dirangkum di atas. Tersimpan di perangkat, bisa dicetak. Daftar adalah ringkasan dari panduan BNPB dan daftar kesiapsiagaan umum; tanggal rujukan belum diverifikasi online, jadi halaman mengarahkan ke bnpb.go.id.
+- **Kode Morse** (`/morse/`): teks ⇄ morse, lalu kirim sebagai bunyi, kedipan layar penuh, atau kedipan senter HP (Chrome Android) dengan kecepatan 5–30 WPM. Tabel dan pewaktuan morse dipindah ke `src/lib/morse.ts` dan dipakai bersama SOS & Senter; senter tetap lewat `src/lib/torch.ts`.
+- **Jarak Petir** (`/jarak-petir/`): ketuk saat kilat dan saat guntur → jarak (≈ 343 m/s), saran berlindung bila dalam ±10 km (aturan 30-30), dan penanda badai mendekat/menjauh dari hitungan terakhir (disimpan di perangkat).
+
 ## 2026-12-31 — Hari 57: Darurat, arah & pesan
 
 - Dua tool baru di kategori Darurat; total kini 489 tool.

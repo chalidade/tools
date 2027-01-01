@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **489 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **492 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -330,6 +330,9 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Panggilan Palsu | [`/panggilan-palsu/`](https://lab.covatom.com/id/panggilan-palsu/) | Layar telepon masuk tiruan: nama penelepon bisa diatur, nada dering Web Audio dan getar, langsung atau dengan timer, layar penuh + Wake Lock dan durasi panggilan berjalan. |
 | Papan Pesan Darurat | [`/papan-pesan/`](https://lab.covatom.com/id/papan-pesan/) | Teks raksasa satu layar penuh untuk ditunjukkan ke orang lain, frasa siap pakai dalam 8 bahasa yang dibacakan dengan suara bawaan perangkat (Web Speech), frasa sendiri, kontras tinggi, dan Wake Lock. |
 | Kembali ke Titik | [`/kembali-ke-titik/`](https://lab.covatom.com/id/kembali-ke-titik/) | Lokasi bernama disimpan di perangkat, lalu panah kompas dan jarak kembali ke titik itu, lengkap dengan akurasi GPS dan pengingat kalibrasi. |
+| Checklist Tas Siaga Bencana | [`/tas-siaga/`](https://lab.covatom.com/id/tas-siaga/) | Daftar isi tas siaga yang bisa dicentang dan ditambah, tanggal kedaluwarsa dengan penanda, bisa dicetak, tersimpan di perangkat. |
+| Kode Morse | [`/morse/`](https://lab.covatom.com/id/morse/) | Teks ⇄ morse, dimainkan sebagai bunyi, kedip layar, atau senter HP dengan kecepatan (WPM) yang bisa diatur. |
+| Jarak Petir | [`/jarak-petir/`](https://lab.covatom.com/id/jarak-petir/) | Ketuk saat kilat dan guntur untuk jarak petir, saran berlindung aturan 30-30, dan tren dari hitungan terakhir. |
 | Link WhatsApp | [`/link-wa/`](https://lab.covatom.com/id/link-wa/) | Link chat `wa.me` dari nomor (08…, +62…) dan pesan opsional, tombol salin, dan QR-nya; chat tanpa simpan kontak. |
 | Kalkulator Persen & Diskon | [`/persen/`](https://lab.covatom.com/id/persen/) | X% dari Y, berapa persen, naik/turun, dan diskon bertingkat dengan tabel langkah (50% + 20% = 60%). |
 | Mana Lebih Murah | [`/mana-lebih-murah/`](https://lab.covatom.com/id/mana-lebih-murah/) | Bandingkan kemasan lewat harga per satuan (g/kg/ml/L/pcs, isi per kemasan); termurah ditandai beserta selisihnya. |

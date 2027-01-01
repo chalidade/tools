@@ -1480,14 +1480,14 @@ bermain anak.
 
 ## Hari 58 — 2026-12-14 · Darurat: siaga
 
-- [ ] **Checklist Tas Siaga Bencana** (`#/tas-siaga`): daftar isi tas siaga
+- [x] **Checklist Tas Siaga Bencana** (`#/tas-siaga`): daftar isi tas siaga
   mengikuti panduan BNPB (sebut sumber dan tanggalnya), bisa dicentang,
   ditambah, dan diberi tanggal kedaluwarsa (obat, makanan, baterai) — yang
   hampir kedaluwarsa ditandai. Tersimpan di perangkat, bisa dicetak.
-- [ ] **Kode Morse** (`#/morse`): teks ⇄ morse, kirim lewat bunyi, kedipan
+- [x] **Kode Morse** (`#/morse`): teks ⇄ morse, kirim lewat bunyi, kedipan
   layar, atau senter (fungsi torch yang sama dengan SOS — taruh di satu
   modul bersama), kecepatan bisa diatur (WPM).
-- [ ] **Jarak Petir** (`#/jarak-petir`): ketuk saat kilat, ketuk lagi saat
+- [x] **Jarak Petir** (`#/jarak-petir`): ketuk saat kilat, ketuk lagi saat
   guntur → jarak (≈ 343 m/s) dan saran berlindung bila di bawah ±10 km
   (aturan 30-30). Simpan beberapa hitungan terakhir untuk melihat badai
   mendekat atau menjauh.

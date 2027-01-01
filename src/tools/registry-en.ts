@@ -155,6 +155,36 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'Are the phrases I add sent to a server?', a: 'No. Your phrases and choices stay on this device.' },
     ],
   },
+  'tas-siaga': {
+    title: 'Disaster Go-Bag Checklist',
+    description: 'A disaster go-bag list you can tick off and extend, with expiry dates for medicine, food and batteries — items close to expiry are flagged. Kept on your device and printable.',
+    formats: 'Checklist → Print',
+    keywords: ['go bag', 'emergency kit', 'disaster checklist', 'earthquake kit', 'flood', 'evacuation', 'preparedness', 'expiry date', 'bnpb', 'bug out bag'],
+    faq: [
+      { q: 'Where does the list come from?', a: 'A summary of BNPB’s Tas Siaga Bencana guidance and common preparedness lists. Check the latest official guidance at bnpb.go.id and adapt it to your family.' },
+      { q: 'Is my data sent to a server?', a: 'No. Ticks, dates and added items stay on this device.' },
+    ],
+  },
+  morse: {
+    title: 'Morse Code',
+    description: 'Turn text into Morse code and back, then send it as sound, screen flashes or the phone torch at an adjustable speed (WPM).',
+    formats: 'Text ⇄ Morse',
+    keywords: ['morse code', 'morse translator', 'morse decoder', 'text to morse', 'morse to text', 'flashlight morse', 'light signal', 'morse sound'],
+    faq: [
+      { q: 'Can the phone torch blink?', a: 'On Chrome for Android, yes. iPhone does not allow the torch from a browser, so use the screen flash or sound.' },
+      { q: 'How do I write Morse to decode?', a: 'Separate letters with a space and words with a slash (/). Dots can be “.” or “·”, dashes “-” or “—”.' },
+    ],
+  },
+  'jarak-petir': {
+    title: 'Lightning Distance',
+    description: 'Tap at the flash and again at the thunder: the distance of the lightning (≈ 343 m/s) and a shelter hint within about 10 km. Your latest readings are kept to show whether the storm is closing in or leaving.',
+    formats: 'Tap → Distance',
+    keywords: ['lightning distance', 'thunder', 'flash to bang', 'storm distance', '30-30 rule', 'lightning safety', 'how far is the lightning', 'count seconds'],
+    faq: [
+      { q: 'How is it calculated?', a: 'Light arrives instantly while sound travels about 343 m per second. Seconds between flash and thunder × 343 = metres (about 3 seconds per kilometre).' },
+      { q: 'When should I take shelter?', a: '30-30 rule: if the gap is 30 seconds or less, get into a closed building or a car, and wait 30 minutes after the last thunder before going out.' },
+    ],
+  },
   'kembali-ke-titik': {
     title: 'Return to Point',
     description: 'Save several named spots (family meeting point, car, tent) on your device, then see a compass arrow and the distance back to one, with the GPS accuracy shown.',

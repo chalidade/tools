@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-489 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+492 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -321,6 +321,9 @@ Each reader opens the other three formats too.
 - [Fake Call](https://lab.covatom.com/panggilan-palsu/): mock incoming-call screen with custom caller name, Web Audio ringtone and vibration, instant or timed, full screen with Wake Lock and a running call timer
 - [Emergency Message Board](https://lab.covatom.com/papan-pesan/): giant full-screen text to show someone, ready-made phrases in 8 languages read aloud with the device’s own voices (Web Speech), your own phrases, high contrast, Wake Lock
 - [Return to Point](https://lab.covatom.com/kembali-ke-titik/): named spots kept on the device, then a compass arrow and distance back to one, with GPS accuracy and a calibration reminder
+- [Disaster Go-Bag Checklist](https://lab.covatom.com/tas-siaga/): go-bag items to tick and extend, expiry dates with warnings, printable, kept on the device
+- [Morse Code](https://lab.covatom.com/morse/): text ⇄ Morse, played as sound, screen flashes or the phone torch at an adjustable speed
+- [Lightning Distance](https://lab.covatom.com/jarak-petir/): tap at the flash and the thunder for the distance, 30-30 shelter hint and a trend over the latest readings
 
 The [Indonesian README](README.id.md) has a longer per-tool table with every option and limitation.
 
