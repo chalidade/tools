@@ -3584,6 +3584,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Checklist → Problems per area',
     keywords: ['problem checklist', 'student needs assessment', 'counselling survey'],
   },
+  'kalkulator-peluang-snbp': {
+    title: 'SNBP Chance Calculator',
+    description: 'School accreditation, e-Rapor, number of students and school-wide rank → whether the student falls inside the SNBP 2027 eligible quota, plus how tight each chosen programme is from seats and applicants.',
+    formats: 'Rank → Eligible & programme odds',
+    keywords: ['snbp', 'university admission indonesia', 'eligible quota'],
+  },
+  'pohon-karier': {
+    title: 'Career Tree',
+    description: 'Fields → majors → careers, with Holland (RIASEC) codes, the skills needed and supporting school subjects; search a job or major, filter by code, print a career sheet.',
+    formats: 'Interests → Majors → Careers',
+    keywords: ['career tree', 'career map', 'choosing a major'],
+  },
+  'statistik-deskriptif': {
+    title: 'Descriptive Statistics',
+    description: 'Paste one or more columns → n, mean, median, mode, standard deviation, variance, quartiles, IQR, skewness, kurtosis, standard error, 95% CI, outliers, histogram and box plot.',
+    formats: 'Data → Statistics, histogram, box plot',
+    keywords: ['descriptive statistics', 'standard deviation calculator', 'box plot'],
+  },
+  'skala-likert-ke-skor': {
+    title: 'Likert Scale Scorer',
+    description: 'Questionnaire answers (SA/A/N/D/SD words or numbers) → a score per respondent with reversed items flipped, dimension scores, low/medium/high categories and item means, Excel.',
+    formats: 'Answers → Scores & categories',
+    keywords: ['likert scale', 'questionnaire scoring', 'reverse scoring'],
+  },
+  'format-tabel-apa': {
+    title: 'APA Table Formatter',
+    description: 'Paste a table from Excel or SPSS → an APA 7 table: bold number, italic title, horizontal rules only, consistent decimals, no leading zero for r and p, note; copy to Word or download .docx.',
+    formats: 'Table → APA 7 style',
+    keywords: ['apa table', 'apa 7 format', 'research table'],
+  },
+  'pengatur-jadwal-bimbingan': {
+    title: 'Thesis Supervision Planner',
+    description: 'Supervisees with title and stage, sessions with notes and due tasks → agenda, overdue tasks, students gone quiet, calendar file, printable supervision log card.',
+    formats: 'Sessions → Agenda & log card',
+    keywords: ['thesis supervision', 'supervision log', 'advisor schedule'],
+  },
+  'rekap-nilai-kuliah': {
+    title: 'Course Grade Book',
+    description: 'Weighted components (attendance, assignments, quiz, mid-term, final) and student scores from Excel → final score, letter and point from an editable scale, letter distribution, pass/fail, Excel and a printed grade sheet.',
+    formats: 'Components → Final score & letter',
+    keywords: ['grade book', 'letter grade calculator', 'course grades'],
+  },
+  'pembuat-poster-ilmiah': {
+    title: 'Scientific Poster Maker',
+    description: 'Title, authors, affiliation, logos and sections with text and pictures → an A0, A1 or A2 portrait/landscape poster in 2–4 columns, printed at its real size for a print-ready PDF.',
+    formats: 'Content → Print-ready poster',
+    keywords: ['scientific poster', 'research poster', 'conference poster'],
+  },
+  'kalkulator-h-index': {
+    title: 'h-index Calculator',
+    description: 'Publications and citation counts (copied from Google Scholar or Excel) → h-index, i10-index, g-index, total and mean citations, m-quotient, citations needed for h + 1 and the citation curve.',
+    formats: 'Citations → h, i10, g-index',
+    keywords: ['h-index calculator', 'i10 index', 'citation metrics'],
+  },
+  'gantt-penelitian': {
+    title: 'Research Gantt Chart',
+    description: 'Phases and activities with start month/week and length → a shaded research timeline table for proposals, copied to Word, .docx or PNG, printed.',
+    formats: 'Activities → Research timeline',
+    keywords: ['research gantt chart', 'research timeline', 'proposal schedule'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
