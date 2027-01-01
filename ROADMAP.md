@@ -1960,213 +1960,213 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Arah Matahari & Bayangan** (`#/arah-matahari-dan-bayangan`): Posisi matahari per jam di lokasi untuk orientasi bangunan. _Untuk: Arsitek & drafter._
 - [x] **Hitung Luas Bangunan Bertingkat** (`#/hitung-luas-bangunan-bertingkat`): Luas per lantai, teras setengah, total untuk IMB/PBG. _Untuk: Arsitek & drafter._
 
-## Profesi 019 · Fase 2 · Konstruksi & Teknik: Arsitek & drafter, Insinyur sipil & surveyor
+## Profesi 019 · 2026-12-25 · Fase 2 · Konstruksi & Teknik: Arsitek & drafter, Insinyur sipil & surveyor
 
-- [ ] **Estimasi Biaya per m²** (`#/estimasi-biaya-per-m`): Tipe bangunan & kota → kisaran biaya bangun. _Untuk: Arsitek & drafter._
-- [ ] **Template Presentasi Desain** (`#/template-presentasi-desain`): Moodboard + denah + render jadi PDF presentasi klien. _Untuk: Arsitek & drafter._
-- [ ] **Hitung Poligon & Luas Koordinat** (`#/hitung-poligon-dan-luas-koordinat`): Daftar koordinat → luas, keliling, gambar. _Untuk: Insinyur sipil & surveyor._
-- [ ] **Kalkulator Kemiringan & Elevasi** (`#/kalkulator-kemiringan-dan-elevasi`): Beda tinggi, jarak → kemiringan %, derajat. _Untuk: Insinyur sipil & surveyor._
-- [ ] **Kalkulator Volume Cut & Fill** (`#/kalkulator-volume-cut-dan-fill`): Grid elevasi → volume galian dan timbunan. _Untuk: Insinyur sipil & surveyor._
-- [ ] **Kalkulator Balok Sederhana** (`#/kalkulator-balok-sederhana`): Momen & lendutan balok tumpuan sederhana (edukasi). _Untuk: Insinyur sipil & surveyor._
-- [ ] **Hitung Debit Saluran** (`#/hitung-debit-saluran`): Dimensi saluran & kemiringan → debit (Manning). _Untuk: Insinyur sipil & surveyor._
-- [ ] **Kalkulator Kuat Tekan Beton** (`#/kalkulator-kuat-tekan-beton`): Hasil uji silinder/kubus → konversi mutu K ⇄ fc'. _Untuk: Insinyur sipil & surveyor._
-- [ ] **Logbook Lapangan Surveyor** (`#/logbook-lapangan-surveyor`): Catatan titik, foto, koordinat, ekspor CSV/KML. _Untuk: Insinyur sipil & surveyor._
-- [ ] **Kalkulator Aspal & Jalan** (`#/kalkulator-aspal-dan-jalan`): Panjang × lebar × tebal → tonase aspal. _Untuk: Insinyur sipil & surveyor._
+- [x] **Estimasi Biaya per m²** (`#/estimasi-biaya-per-m`): Tipe bangunan & kota → kisaran biaya bangun. _Untuk: Arsitek & drafter._
+- [x] **Template Presentasi Desain** (`#/template-presentasi-desain`): Moodboard + denah + render jadi PDF presentasi klien. _Untuk: Arsitek & drafter._
+- [x] **Hitung Poligon & Luas Koordinat** (`#/hitung-poligon-dan-luas-koordinat`): Daftar koordinat → luas, keliling, gambar. _Untuk: Insinyur sipil & surveyor._
+- [x] **Kalkulator Kemiringan & Elevasi** (`#/kalkulator-kemiringan-dan-elevasi`): Beda tinggi, jarak → kemiringan %, derajat. _Untuk: Insinyur sipil & surveyor._
+- [x] **Kalkulator Volume Cut & Fill** (`#/kalkulator-volume-cut-dan-fill`): Grid elevasi → volume galian dan timbunan. _Untuk: Insinyur sipil & surveyor._
+- [x] **Kalkulator Balok Sederhana** (`#/kalkulator-balok-sederhana`): Momen & lendutan balok tumpuan sederhana (edukasi). _Untuk: Insinyur sipil & surveyor._
+- [x] **Hitung Debit Saluran** (`#/hitung-debit-saluran`): Dimensi saluran & kemiringan → debit (Manning). _Untuk: Insinyur sipil & surveyor._
+- [x] **Kalkulator Kuat Tekan Beton** (`#/kalkulator-kuat-tekan-beton`): Hasil uji silinder/kubus → konversi mutu K ⇄ fc'. _Untuk: Insinyur sipil & surveyor._
+- [x] **Logbook Lapangan Surveyor** (`#/logbook-lapangan-surveyor`): Catatan titik, foto, koordinat, ekspor CSV/KML. _Untuk: Insinyur sipil & surveyor._
+- [x] **Kalkulator Aspal & Jalan** (`#/kalkulator-aspal-dan-jalan`): Panjang × lebar × tebal → tonase aspal. _Untuk: Insinyur sipil & surveyor._
 
-## Profesi 020 · Fase 2 · Konstruksi & Teknik: Teknisi listrik, Teknisi AC & kulkas
+## Profesi 020 · 2026-12-26 · Fase 2 · Konstruksi & Teknik: Teknisi listrik, Teknisi AC & kulkas
 
-- [ ] **RAB Instalasi Listrik** (`#/rab-instalasi-listrik`): Titik lampu, stop kontak, panel → bahan & jasa. _Untuk: Teknisi listrik._
-- [ ] **Kalkulator Panel Surya** (`#/kalkulator-panel-surya`): Beban harian → kapasitas panel, baterai, inverter. _Untuk: Teknisi listrik._
-- [ ] **Kalkulator Genset & UPS** (`#/kalkulator-genset-dan-ups`): Beban → kapasitas genset/UPS dan lama backup. _Untuk: Teknisi listrik._
-- [ ] **Kalkulator Kapasitor** (`#/kalkulator-kapasitor`): Perbaikan cos φ → nilai kVAR yang dibutuhkan. _Untuk: Teknisi listrik._
-- [ ] **Kalkulator Grounding** (`#/kalkulator-grounding`): Resistivitas tanah → panjang/jumlah batang arde. _Untuk: Teknisi listrik._
-- [ ] **Hitung Lilitan Trafo** (`#/hitung-lilitan-trafo`): Tegangan primer/sekunder → jumlah lilitan dan kawat. _Untuk: Teknisi listrik._
-- [ ] **Kode Warna Kabel** (`#/kode-warna-kabel`): Standar warna kabel PUIL/IEC untuk fasa, netral, arde. _Untuk: Teknisi listrik._
-- [ ] **Nota Servis AC** (`#/nota-servis-ac`): Cuci, isi freon, bongkar pasang → nota & garansi. _Untuk: Teknisi AC & kulkas._
-- [ ] **Pengingat Servis Pelanggan** (`#/pengingat-servis-pelanggan`): Daftar pelanggan dan jadwal cuci AC berikutnya. _Untuk: Teknisi AC & kulkas._
-- [ ] **Kalkulator Pipa AC** (`#/kalkulator-pipa-ac`): Jarak indoor-outdoor → panjang pipa, tambahan freon. _Untuk: Teknisi AC & kulkas._
+- [x] **RAB Instalasi Listrik** (`#/rab-instalasi-listrik`): Titik lampu, stop kontak, panel → bahan & jasa. _Untuk: Teknisi listrik._
+- [x] **Kalkulator Panel Surya** (`#/kalkulator-panel-surya`): Beban harian → kapasitas panel, baterai, inverter. _Untuk: Teknisi listrik._
+- [x] **Kalkulator Genset & UPS** (`#/kalkulator-genset-dan-ups`): Beban → kapasitas genset/UPS dan lama backup. _Untuk: Teknisi listrik._
+- [x] **Kalkulator Kapasitor** (`#/kalkulator-kapasitor`): Perbaikan cos φ → nilai kVAR yang dibutuhkan. _Untuk: Teknisi listrik._
+- [x] **Kalkulator Grounding** (`#/kalkulator-grounding`): Resistivitas tanah → panjang/jumlah batang arde. _Untuk: Teknisi listrik._
+- [x] **Hitung Lilitan Trafo** (`#/hitung-lilitan-trafo`): Tegangan primer/sekunder → jumlah lilitan dan kawat. _Untuk: Teknisi listrik._
+- [x] **Kode Warna Kabel** (`#/kode-warna-kabel`): Standar warna kabel PUIL/IEC untuk fasa, netral, arde. _Untuk: Teknisi listrik._
+- [x] **Nota Servis AC** (`#/nota-servis-ac`): Cuci, isi freon, bongkar pasang → nota & garansi. _Untuk: Teknisi AC & kulkas._
+- [x] **Pengingat Servis Pelanggan** (`#/pengingat-servis-pelanggan`): Daftar pelanggan dan jadwal cuci AC berikutnya. _Untuk: Teknisi AC & kulkas._
+- [x] **Kalkulator Pipa AC** (`#/kalkulator-pipa-ac`): Jarak indoor-outdoor → panjang pipa, tambahan freon. _Untuk: Teknisi AC & kulkas._
 
-## Profesi 021 · Fase 2 · Konstruksi & Teknik: Teknisi AC & kulkas, Tukang las & bengkel bubut, Tukang kayu & furnitur +1
+## Profesi 021 · 2026-12-26 · Fase 2 · Konstruksi & Teknik: Teknisi AC & kulkas, Tukang las & bengkel bubut, Tukang kayu & furnitur +1
 
 - [ ] **Kode Error AC** (`#/kode-error-ac`): Cari arti kode error per merek AC. _Untuk: Teknisi AC & kulkas._
-- [ ] **Kalkulator Kawat Las** (`#/kalkulator-kawat-las`): Panjang sambungan & tebal → kebutuhan elektroda. _Untuk: Tukang las & bengkel bubut._
-- [ ] **Kecepatan Potong & RPM Bubut** (`#/kecepatan-potong-dan-rpm-bubut`): Diameter & material → RPM dan feeding. _Untuk: Tukang las & bengkel bubut._
-- [ ] **Ukuran Mur Baut & Ulir** (`#/ukuran-mur-baut-dan-ulir`): Tabel metrik/inci, mata bor tap. _Untuk: Tukang las & bengkel bubut._
-- [ ] **Konversi Kekerasan Material** (`#/konversi-kekerasan-material`): HRC, HB, HV. _Untuk: Tukang las & bengkel bubut._
-- [ ] **Nota & Penawaran Bengkel Las** (`#/nota-dan-penawaran-bengkel-las`): Jenis pekerjaan, bahan, ongkos → nota. _Untuk: Tukang las & bengkel bubut._
-- [ ] **Kalkulator Lemari & Rak** (`#/kalkulator-lemari-dan-rak`): Ukuran lemari → kebutuhan papan, engsel, rel. _Untuk: Tukang kayu & furnitur._
-- [ ] **Kalkulator Finishing Kayu** (`#/kalkulator-finishing-kayu`): Luas → plitur/cat duco/melamin. _Untuk: Tukang kayu & furnitur._
-- [ ] **Katalog & Penawaran Furnitur** (`#/katalog-dan-penawaran-furnitur`): Foto produk + ukuran + harga → katalog PDF. _Untuk: Tukang kayu & furnitur._
-- [ ] **Kalkulator Pipa Air** (`#/kalkulator-pipa-air`): Debit & panjang → diameter pipa, kehilangan tekanan. _Untuk: Tukang ledeng & sanitasi._
+- [x] **Kalkulator Kawat Las** (`#/kalkulator-kawat-las`): Panjang sambungan & tebal → kebutuhan elektroda. _Untuk: Tukang las & bengkel bubut._
+- [x] **Kecepatan Potong & RPM Bubut** (`#/kecepatan-potong-dan-rpm-bubut`): Diameter & material → RPM dan feeding. _Untuk: Tukang las & bengkel bubut._
+- [x] **Ukuran Mur Baut & Ulir** (`#/ukuran-mur-baut-dan-ulir`): Tabel metrik/inci, mata bor tap. _Untuk: Tukang las & bengkel bubut._
+- [x] **Konversi Kekerasan Material** (`#/konversi-kekerasan-material`): HRC, HB, HV. _Untuk: Tukang las & bengkel bubut._
+- [x] **Nota & Penawaran Bengkel Las** (`#/nota-dan-penawaran-bengkel-las`): Jenis pekerjaan, bahan, ongkos → nota. _Untuk: Tukang las & bengkel bubut._
+- [x] **Kalkulator Lemari & Rak** (`#/kalkulator-lemari-dan-rak`): Ukuran lemari → kebutuhan papan, engsel, rel. _Untuk: Tukang kayu & furnitur._
+- [x] **Kalkulator Finishing Kayu** (`#/kalkulator-finishing-kayu`): Luas → plitur/cat duco/melamin. _Untuk: Tukang kayu & furnitur._
+- [x] **Katalog & Penawaran Furnitur** (`#/katalog-dan-penawaran-furnitur`): Foto produk + ukuran + harga → katalog PDF. _Untuk: Tukang kayu & furnitur._
+- [x] **Kalkulator Pipa Air** (`#/kalkulator-pipa-air`): Debit & panjang → diameter pipa, kehilangan tekanan. _Untuk: Tukang ledeng & sanitasi._
 
-## Profesi 022 · Fase 2 · Konstruksi & Teknik / K3 & Industri: Tukang ledeng & sanitasi, Desainer interior, Safety officer / Ahli K3
+## Profesi 022 · 2026-12-26 · Fase 2 · Konstruksi & Teknik / K3 & Industri: Tukang ledeng & sanitasi, Desainer interior, Safety officer / Ahli K3
 
-- [ ] **Kapasitas Toren & Pompa** (`#/kapasitas-toren-dan-pompa`): Jumlah penghuni → ukuran toren, daya pompa. _Untuk: Tukang ledeng & sanitasi._
-- [ ] **Kalkulator Septic Tank** (`#/kalkulator-septic-tank`): Jumlah penghuni → dimensi septic tank. _Untuk: Tukang ledeng & sanitasi._
-- [ ] **Kalkulator Talang Air** (`#/kalkulator-talang-air`): Luas atap & curah hujan → ukuran talang. _Untuk: Tukang ledeng & sanitasi._
-- [ ] **Kalkulator Wallpaper** (`#/kalkulator-wallpaper`): Ukuran dinding → jumlah roll dengan motif repeat. _Untuk: Desainer interior._
-- [ ] **Kalkulator Gorden** (`#/kalkulator-gorden`): Lebar jendela → kain, rel, ring, ongkos jahit. _Untuk: Desainer interior._
-- [ ] **Kalkulator Karpet & Vinyl** (`#/kalkulator-karpet-dan-vinyl`): Luas lantai → box vinyl/roll karpet. _Untuk: Desainer interior._
-- [ ] **Penawaran Desain Interior** (`#/penawaran-desain-interior`): Item furnitur & jasa → penawaran PDF. _Untuk: Desainer interior._
-- [ ] **Papan Hari Tanpa Kecelakaan** (`#/papan-hari-tanpa-kecelakaan`): Layar penuh "X hari tanpa kecelakaan" untuk TV pabrik. _Untuk: Safety officer / Ahli K3._
-- [ ] **Dosis Kebisingan** (`#/dosis-kebisingan`): Paparan dB × durasi → dosis vs NAB 85 dBA (Permenaker 5/2018). _Untuk: Safety officer / Ahli K3._
-- [ ] **Heat Stress ISBB/WBGT** (`#/heat-stress-isbb-wbgt`): Suhu basah, kering, radiasi → ISBB dan rasio kerja-istirahat. _Untuk: Safety officer / Ahli K3._
+- [x] **Kapasitas Toren & Pompa** (`#/kapasitas-toren-dan-pompa`): Jumlah penghuni → ukuran toren, daya pompa. _Untuk: Tukang ledeng & sanitasi._
+- [x] **Kalkulator Septic Tank** (`#/kalkulator-septic-tank`): Jumlah penghuni → dimensi septic tank. _Untuk: Tukang ledeng & sanitasi._
+- [x] **Kalkulator Talang Air** (`#/kalkulator-talang-air`): Luas atap & curah hujan → ukuran talang. _Untuk: Tukang ledeng & sanitasi._
+- [x] **Kalkulator Wallpaper** (`#/kalkulator-wallpaper`): Ukuran dinding → jumlah roll dengan motif repeat. _Untuk: Desainer interior._
+- [x] **Kalkulator Gorden** (`#/kalkulator-gorden`): Lebar jendela → kain, rel, ring, ongkos jahit. _Untuk: Desainer interior._
+- [x] **Kalkulator Karpet & Vinyl** (`#/kalkulator-karpet-dan-vinyl`): Luas lantai → box vinyl/roll karpet. _Untuk: Desainer interior._
+- [x] **Penawaran Desain Interior** (`#/penawaran-desain-interior`): Item furnitur & jasa → penawaran PDF. _Untuk: Desainer interior._
+- [x] **Papan Hari Tanpa Kecelakaan** (`#/papan-hari-tanpa-kecelakaan`): Layar penuh "X hari tanpa kecelakaan" untuk TV pabrik. _Untuk: Safety officer / Ahli K3._
+- [x] **Dosis Kebisingan** (`#/dosis-kebisingan`): Paparan dB × durasi → dosis vs NAB 85 dBA (Permenaker 5/2018). _Untuk: Safety officer / Ahli K3._
+- [x] **Heat Stress ISBB/WBGT** (`#/heat-stress-isbb-wbgt`): Suhu basah, kering, radiasi → ISBB dan rasio kerja-istirahat. _Untuk: Safety officer / Ahli K3._
 
-## Profesi 023 · Fase 2 · K3 & Industri: Safety officer / Ahli K3
+## Profesi 023 · 2026-12-27 · Fase 2 · K3 & Industri: Safety officer / Ahli K3
 
-- [ ] **Beban Angkat NIOSH** (`#/beban-angkat-niosh`): Rumus NIOSH → batas beban angkat yang aman. _Untuk: Safety officer / Ahli K3._
-- [ ] **Izin Kerja (Permit to Work)** (`#/izin-kerja-permit-to-work`): Kerja panas, ketinggian, ruang terbatas → formulir PDF. _Untuk: Safety officer / Ahli K3._
-- [ ] **Safety Talk / Toolbox Meeting** (`#/safety-talk-toolbox-meeting`): Topik, hadir, foto, tanda tangan → satu PDF. _Untuk: Safety officer / Ahli K3._
-- [ ] **Pengingat Masa Berlaku** (`#/pengingat-masa-berlaku`): APAR, sertifikat, SIO/SILO alat, dengan status kedaluwarsa. _Untuk: Safety officer / Ahli K3._
-- [ ] **Laporan Kecelakaan / Nearmiss** (`#/laporan-kecelakaan-nearmiss`): Kronologi, foto, 5 Why, tindakan perbaikan → PDF. _Untuk: Safety officer / Ahli K3._
-- [ ] **Investigasi Insiden Fishbone** (`#/investigasi-insiden-fishbone`): Diagram tulang ikan dan 5 Why interaktif. _Untuk: Safety officer / Ahli K3._
-- [ ] **Matriks APD per Pekerjaan** (`#/matriks-apd-per-pekerjaan`): Pekerjaan → APD wajib, cetak poster. _Untuk: Safety officer / Ahli K3._
-- [ ] **Kalkulator Pencahayaan Tempat Kerja** (`#/kalkulator-pencahayaan-tempat-kerja`): Jenis pekerjaan → standar lux vs hasil ukur. _Untuk: Safety officer / Ahli K3._
-- [ ] **Jalur Evakuasi** (`#/jalur-evakuasi`): Denah sederhana + titik kumpul + jalur, cetak poster. _Untuk: Safety officer / Ahli K3._
-- [ ] **Simulasi Drill Timer** (`#/simulasi-drill-timer`): Timer evakuasi dengan catatan waktu per regu. _Untuk: Safety officer / Ahli K3._
+- [x] **Beban Angkat NIOSH** (`#/beban-angkat-niosh`): Rumus NIOSH → batas beban angkat yang aman. _Untuk: Safety officer / Ahli K3._
+- [x] **Izin Kerja (Permit to Work)** (`#/izin-kerja-permit-to-work`): Kerja panas, ketinggian, ruang terbatas → formulir PDF. _Untuk: Safety officer / Ahli K3._
+- [x] **Safety Talk / Toolbox Meeting** (`#/safety-talk-toolbox-meeting`): Topik, hadir, foto, tanda tangan → satu PDF. _Untuk: Safety officer / Ahli K3._
+- [x] **Pengingat Masa Berlaku** (`#/pengingat-masa-berlaku`): APAR, sertifikat, SIO/SILO alat, dengan status kedaluwarsa. _Untuk: Safety officer / Ahli K3._
+- [x] **Laporan Kecelakaan / Nearmiss** (`#/laporan-kecelakaan-nearmiss`): Kronologi, foto, 5 Why, tindakan perbaikan → PDF. _Untuk: Safety officer / Ahli K3._
+- [x] **Investigasi Insiden Fishbone** (`#/investigasi-insiden-fishbone`): Diagram tulang ikan dan 5 Why interaktif. _Untuk: Safety officer / Ahli K3._
+- [x] **Matriks APD per Pekerjaan** (`#/matriks-apd-per-pekerjaan`): Pekerjaan → APD wajib, cetak poster. _Untuk: Safety officer / Ahli K3._
+- [x] **Kalkulator Pencahayaan Tempat Kerja** (`#/kalkulator-pencahayaan-tempat-kerja`): Jenis pekerjaan → standar lux vs hasil ukur. _Untuk: Safety officer / Ahli K3._
+- [x] **Jalur Evakuasi** (`#/jalur-evakuasi`): Denah sederhana + titik kumpul + jalur, cetak poster. _Untuk: Safety officer / Ahli K3._
+- [x] **Simulasi Drill Timer** (`#/simulasi-drill-timer`): Timer evakuasi dengan catatan waktu per regu. _Untuk: Safety officer / Ahli K3._
 
-## Profesi 024 · Fase 2 · K3 & Industri: Safety officer / Ahli K3, Operator produksi & QC
+## Profesi 024 · 2026-12-27 · Fase 2 · K3 & Industri: Safety officer / Ahli K3, Operator produksi & QC
 
-- [ ] **Lembar Data Bahan (SDS) Ringkas** (`#/lembar-data-bahan-sds-ringkas`): Ringkasan SDS jadi label tempel GHS. _Untuk: Safety officer / Ahli K3._
-- [ ] **Label GHS Bahan Kimia** (`#/label-ghs-bahan-kimia`): Piktogram GHS, kata sinyal, frasa H/P → label cetak. _Untuk: Safety officer / Ahli K3._
-- [ ] **Inspeksi Scaffolding Tag** (`#/inspeksi-scaffolding-tag`): Tag hijau/kuning/merah siap cetak dengan tanggal. _Untuk: Safety officer / Ahli K3._
-- [ ] **Kalkulator Ventilasi Ruang Terbatas** (`#/kalkulator-ventilasi-ruang-terbatas`): Volume ruang → laju udara dan waktu purging. _Untuk: Safety officer / Ahli K3._
-- [ ] **Rekap Medical Check Up** (`#/rekap-medical-check-up`): Data MCU karyawan → rekap per kategori. _Untuk: Safety officer / Ahli K3._
-- [ ] **Program Kerja K3 Tahunan** (`#/program-kerja-k3-tahunan`): Kegiatan K3 per bulan → kalender & persentase realisasi. _Untuk: Safety officer / Ahli K3._
+- [x] **Lembar Data Bahan (SDS) Ringkas** (`#/lembar-data-bahan-sds-ringkas`): Ringkasan SDS jadi label tempel GHS. _Untuk: Safety officer / Ahli K3._
+- [x] **Label GHS Bahan Kimia** (`#/label-ghs-bahan-kimia`): Piktogram GHS, kata sinyal, frasa H/P → label cetak. _Untuk: Safety officer / Ahli K3._
+- [x] **Inspeksi Scaffolding Tag** (`#/inspeksi-scaffolding-tag`): Tag hijau/kuning/merah siap cetak dengan tanggal. _Untuk: Safety officer / Ahli K3._
+- [x] **Kalkulator Ventilasi Ruang Terbatas** (`#/kalkulator-ventilasi-ruang-terbatas`): Volume ruang → laju udara dan waktu purging. _Untuk: Safety officer / Ahli K3._
+- [x] **Rekap Medical Check Up** (`#/rekap-medical-check-up`): Data MCU karyawan → rekap per kategori. _Untuk: Safety officer / Ahli K3._
+- [x] **Program Kerja K3 Tahunan** (`#/program-kerja-k3-tahunan`): Kegiatan K3 per bulan → kalender & persentase realisasi. _Untuk: Safety officer / Ahli K3._
 - [ ] **Penilaian SMK3 Mandiri** (`#/penilaian-smk3-mandiri`): Checklist kriteria PP 50/2012 → skor capaian. _Untuk: Safety officer / Ahli K3._
-- [ ] **Peta Kendali (Control Chart)** (`#/peta-kendali-control-chart`): X̄-R, p-chart dari data ukur. _Untuk: Operator produksi & QC._
-- [ ] **Kalkulator Cp & Cpk** (`#/kalkulator-cp-dan-cpk`): Data ukur & batas spesifikasi → kapabilitas proses. _Untuk: Operator produksi & QC._
-- [ ] **Kalkulator OEE** (`#/kalkulator-oee`): Availability × performance × quality. _Untuk: Operator produksi & QC._
+- [x] **Peta Kendali (Control Chart)** (`#/peta-kendali-control-chart`): X̄-R, p-chart dari data ukur. _Untuk: Operator produksi & QC._
+- [x] **Kalkulator Cp & Cpk** (`#/kalkulator-cp-dan-cpk`): Data ukur & batas spesifikasi → kapabilitas proses. _Untuk: Operator produksi & QC._
+- [x] **Kalkulator OEE** (`#/kalkulator-oee`): Availability × performance × quality. _Untuk: Operator produksi & QC._
 
-## Profesi 025 · Fase 2 · K3 & Industri: Operator produksi & QC, Teknisi maintenance
+## Profesi 025 · 2026-12-27 · Fase 2 · K3 & Industri: Operator produksi & QC, Teknisi maintenance
 
-- [ ] **Takt Time & Cycle Time** (`#/takt-time-dan-cycle-time`): Permintaan & waktu kerja → takt time, jumlah operator. _Untuk: Operator produksi & QC._
-- [ ] **Kalkulator Sampling AQL** (`#/kalkulator-sampling-aql`): Ukuran lot & level → jumlah sampel dan batas terima. _Untuk: Operator produksi & QC._
-- [ ] **Laporan Produksi Shift** (`#/laporan-produksi-shift`): Target vs aktual, downtime, reject → laporan harian. _Untuk: Operator produksi & QC._
-- [ ] **Papan Andon / Target Produksi** (`#/papan-andon-target-produksi`): Layar TV target vs aktual per jam. _Untuk: Operator produksi & QC._
-- [ ] **Kartu Kanban** (`#/kartu-kanban`): Buat dan cetak kartu kanban. _Untuk: Operator produksi & QC._
-- [ ] **Checklist 5S / 5R** (`#/checklist-5s-5r`): Audit 5R dengan skor dan foto. _Untuk: Operator produksi & QC._
-- [ ] **Kalkulator MTBF & MTTR** (`#/kalkulator-mtbf-dan-mttr`): Data kerusakan → keandalan mesin. _Untuk: Teknisi maintenance._
-- [ ] **Work Order Perbaikan** (`#/work-order-perbaikan`): Laporan kerusakan → WO, sparepart, waktu, tanda tangan. _Untuk: Teknisi maintenance._
-- [ ] **Kalkulator Belt & Pulley** (`#/kalkulator-belt-dan-pulley`): Diameter pulley → rasio, RPM, panjang belt. _Untuk: Teknisi maintenance._
-- [ ] **Kalkulator Bearing** (`#/kalkulator-bearing`): Kode bearing → ukuran, umur L10. _Untuk: Teknisi maintenance._
+- [x] **Takt Time & Cycle Time** (`#/takt-time-dan-cycle-time`): Permintaan & waktu kerja → takt time, jumlah operator. _Untuk: Operator produksi & QC._
+- [x] **Kalkulator Sampling AQL** (`#/kalkulator-sampling-aql`): Ukuran lot & level → jumlah sampel dan batas terima. _Untuk: Operator produksi & QC._
+- [x] **Laporan Produksi Shift** (`#/laporan-produksi-shift`): Target vs aktual, downtime, reject → laporan harian. _Untuk: Operator produksi & QC._
+- [x] **Papan Andon / Target Produksi** (`#/papan-andon-target-produksi`): Layar TV target vs aktual per jam. _Untuk: Operator produksi & QC._
+- [x] **Kartu Kanban** (`#/kartu-kanban`): Buat dan cetak kartu kanban. _Untuk: Operator produksi & QC._
+- [x] **Checklist 5S / 5R** (`#/checklist-5s-5r`): Audit 5R dengan skor dan foto. _Untuk: Operator produksi & QC._
+- [x] **Kalkulator MTBF & MTTR** (`#/kalkulator-mtbf-dan-mttr`): Data kerusakan → keandalan mesin. _Untuk: Teknisi maintenance._
+- [x] **Work Order Perbaikan** (`#/work-order-perbaikan`): Laporan kerusakan → WO, sparepart, waktu, tanda tangan. _Untuk: Teknisi maintenance._
+- [x] **Kalkulator Belt & Pulley** (`#/kalkulator-belt-dan-pulley`): Diameter pulley → rasio, RPM, panjang belt. _Untuk: Teknisi maintenance._
+- [x] **Kalkulator Bearing** (`#/kalkulator-bearing`): Kode bearing → ukuran, umur L10. _Untuk: Teknisi maintenance._
 
-## Profesi 026 · Fase 2 · K3 & Industri: Teknisi maintenance, Operator alat berat & tambang, Petugas gudang & logistik
+## Profesi 026 · 2026-12-28 · Fase 2 · K3 & Industri: Teknisi maintenance, Operator alat berat & tambang, Petugas gudang & logistik
 
-- [ ] **Kalkulator Pelumas** (`#/kalkulator-pelumas`): Kapasitas & interval → jadwal ganti oli/grease. _Untuk: Teknisi maintenance._
-- [ ] **Kalkulator Pompa & Head** (`#/kalkulator-pompa-dan-head`): Debit & head → daya pompa. _Untuk: Teknisi maintenance._
-- [ ] **Kalkulator Produktivitas Excavator** (`#/kalkulator-produktivitas-excavator`): Kapasitas bucket, cycle time → m³/jam. _Untuk: Operator alat berat & tambang._
-- [ ] **Kalkulator Kebutuhan Dump Truck** (`#/kalkulator-kebutuhan-dump-truck`): Produksi excavator & jarak → jumlah truk. _Untuk: Operator alat berat & tambang._
-- [ ] **Konsumsi BBM Alat Berat** (`#/konsumsi-bbm-alat-berat`): HM & konsumsi/jam → solar per hari/bulan. _Untuk: Operator alat berat & tambang._
-- [ ] **Logbook Hour Meter** (`#/logbook-hour-meter`): Catat HM harian, jadwal servis per jam operasi. _Untuk: Operator alat berat & tambang._
-- [ ] **Kalkulator Stripping Ratio** (`#/kalkulator-stripping-ratio`): Volume OB : tonase batubara. _Untuk: Operator alat berat & tambang._
-- [ ] **Checklist P2H Unit** (`#/checklist-p2h-unit`): Pemeriksaan harian unit sebelum operasi → PDF. _Untuk: Operator alat berat & tambang._
-- [ ] **Kalkulator Palet** (`#/kalkulator-palet`): Ukuran kardus → susunan per palet dan per layer. _Untuk: Petugas gudang & logistik._
-- [ ] **Stock Opname** (`#/stock-opname`): Scan barcode, hitung fisik vs sistem, selisih. _Untuk: Petugas gudang & logistik._
+- [x] **Kalkulator Pelumas** (`#/kalkulator-pelumas`): Kapasitas & interval → jadwal ganti oli/grease. _Untuk: Teknisi maintenance._
+- [x] **Kalkulator Pompa & Head** (`#/kalkulator-pompa-dan-head`): Debit & head → daya pompa. _Untuk: Teknisi maintenance._
+- [x] **Kalkulator Produktivitas Excavator** (`#/kalkulator-produktivitas-excavator`): Kapasitas bucket, cycle time → m³/jam. _Untuk: Operator alat berat & tambang._
+- [x] **Kalkulator Kebutuhan Dump Truck** (`#/kalkulator-kebutuhan-dump-truck`): Produksi excavator & jarak → jumlah truk. _Untuk: Operator alat berat & tambang._
+- [x] **Konsumsi BBM Alat Berat** (`#/konsumsi-bbm-alat-berat`): HM & konsumsi/jam → solar per hari/bulan. _Untuk: Operator alat berat & tambang._
+- [x] **Logbook Hour Meter** (`#/logbook-hour-meter`): Catat HM harian, jadwal servis per jam operasi. _Untuk: Operator alat berat & tambang._
+- [x] **Kalkulator Stripping Ratio** (`#/kalkulator-stripping-ratio`): Volume OB : tonase batubara. _Untuk: Operator alat berat & tambang._
+- [x] **Checklist P2H Unit** (`#/checklist-p2h-unit`): Pemeriksaan harian unit sebelum operasi → PDF. _Untuk: Operator alat berat & tambang._
+- [x] **Kalkulator Palet** (`#/kalkulator-palet`): Ukuran kardus → susunan per palet dan per layer. _Untuk: Petugas gudang & logistik._
+- [x] **Stock Opname** (`#/stock-opname`): Scan barcode, hitung fisik vs sistem, selisih. _Untuk: Petugas gudang & logistik._
 
-## Profesi 027 · Fase 2 · K3 & Industri / Pendidikan: Petugas gudang & logistik, Guru TK & PAUD
+## Profesi 027 · 2026-12-28 · Fase 2 · K3 & Industri / Pendidikan: Petugas gudang & logistik, Guru TK & PAUD
 
-- [ ] **Kalkulator FIFO/FEFO** (`#/kalkulator-fifo-fefo`): Daftar batch & ED → urutan keluar barang. _Untuk: Petugas gudang & logistik._
-- [ ] **Kalkulator Reorder Point** (`#/kalkulator-reorder-point`): Pemakaian & lead time → titik pesan ulang, safety stock. _Untuk: Petugas gudang & logistik._
-- [ ] **Surat Jalan** (`#/surat-jalan`): Surat jalan/DO dengan nomor otomatis, cetak rangkap. _Untuk: Petugas gudang & logistik._
-- [ ] **Label Rak & Lokasi Gudang** (`#/label-rak-dan-lokasi-gudang`): Kode lokasi + barcode → label rak cetak. _Untuk: Petugas gudang & logistik._
-- [ ] **Kalkulator Kubikasi CBM** (`#/kalkulator-kubikasi-cbm`): P × L × T × jumlah → CBM dan berat volumetrik. _Untuk: Petugas gudang & logistik._
-- [ ] **Kartu Huruf & Angka** (`#/kartu-huruf-dan-angka`): Flashcard bergambar siap cetak. _Untuk: Guru TK & PAUD._
-- [ ] **Laporan Perkembangan Anak** (`#/laporan-perkembangan-anak`): Ceklis STPPA per aspek → rapor naratif PAUD. _Untuk: Guru TK & PAUD._
-- [ ] **Jadwal Kegiatan Harian PAUD** (`#/jadwal-kegiatan-harian-paud`): Rutinitas harian bergambar untuk ditempel. _Untuk: Guru TK & PAUD._
-- [ ] **Lagu & Tepuk Anak** (`#/lagu-dan-tepuk-anak`): Kumpulan lirik tepuk dengan timer & metronom. _Untuk: Guru TK & PAUD._
-- [ ] **Papan Bintang Hadiah** (`#/papan-bintang-hadiah`): Reward chart per anak, cetak atau layar. _Untuk: Guru TK & PAUD._
+- [x] **Kalkulator FIFO/FEFO** (`#/kalkulator-fifo-fefo`): Daftar batch & ED → urutan keluar barang. _Untuk: Petugas gudang & logistik._
+- [x] **Kalkulator Reorder Point** (`#/kalkulator-reorder-point`): Pemakaian & lead time → titik pesan ulang, safety stock. _Untuk: Petugas gudang & logistik._
+- [x] **Surat Jalan** (`#/surat-jalan`): Surat jalan/DO dengan nomor otomatis, cetak rangkap. _Untuk: Petugas gudang & logistik._
+- [x] **Label Rak & Lokasi Gudang** (`#/label-rak-dan-lokasi-gudang`): Kode lokasi + barcode → label rak cetak. _Untuk: Petugas gudang & logistik._
+- [x] **Kalkulator Kubikasi CBM** (`#/kalkulator-kubikasi-cbm`): P × L × T × jumlah → CBM dan berat volumetrik. _Untuk: Petugas gudang & logistik._
+- [x] **Kartu Huruf & Angka** (`#/kartu-huruf-dan-angka`): Flashcard bergambar siap cetak. _Untuk: Guru TK & PAUD._
+- [x] **Laporan Perkembangan Anak** (`#/laporan-perkembangan-anak`): Ceklis STPPA per aspek → rapor naratif PAUD. _Untuk: Guru TK & PAUD._
+- [x] **Jadwal Kegiatan Harian PAUD** (`#/jadwal-kegiatan-harian-paud`): Rutinitas harian bergambar untuk ditempel. _Untuk: Guru TK & PAUD._
+- [x] **Lagu & Tepuk Anak** (`#/lagu-dan-tepuk-anak`): Kumpulan lirik tepuk dengan timer & metronom. _Untuk: Guru TK & PAUD._
+- [x] **Papan Bintang Hadiah** (`#/papan-bintang-hadiah`): Reward chart per anak, cetak atau layar. _Untuk: Guru TK & PAUD._
 
-## Profesi 028 · Fase 2 · Pendidikan: Guru SD/SMP/SMA
+## Profesi 028 · 2026-12-29 · Fase 2 · Pendidikan: Guru SD/SMP/SMA
 
-- [ ] **Jurnal Mengajar** (`#/jurnal-mengajar`): Catatan harian per kelas, rekap bulanan. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Lampu Kebisingan Kelas** (`#/lampu-kebisingan-kelas`): Mikrofon → hijau/kuning/merah layar penuh. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Kisi-kisi Soal** (`#/kisi-kisi-soal`): Tabel KD/TP, indikator, level kognitif, nomor soal. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Rubrik Penilaian** (`#/rubrik-penilaian`): Buat rubrik kriteria × level, hitung skor. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Leger Nilai** (`#/leger-nilai`): Rekap semua mapel per siswa dengan peringkat, ekspor Excel. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Remedial & Pengayaan** (`#/remedial-dan-pengayaan`): Daftar siswa di bawah KKM dan jadwal remedial. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Timer Kelas Visual** (`#/timer-kelas-visual`): Timer besar dengan visual pasir/lingkaran untuk aktivitas. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Pemilih Siswa Acak** (`#/pemilih-siswa-acak`): Nama keluar satu per satu tanpa ulang. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Kartu Pelajar & Nametag** (`#/kartu-pelajar-dan-nametag`): Data siswa → kartu nama meja/kartu pelajar massal. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Absensi QR Siswa** (`#/absensi-qr-siswa`): QR per siswa, scan untuk hadir. _Untuk: Guru SD/SMP/SMA._
+- [x] **Jurnal Mengajar** (`#/jurnal-mengajar`): Catatan harian per kelas, rekap bulanan. _Untuk: Guru SD/SMP/SMA._
+- [x] **Lampu Kebisingan Kelas** (`#/lampu-kebisingan-kelas`): Mikrofon → hijau/kuning/merah layar penuh. _Untuk: Guru SD/SMP/SMA._
+- [x] **Kisi-kisi Soal** (`#/kisi-kisi-soal`): Tabel KD/TP, indikator, level kognitif, nomor soal. _Untuk: Guru SD/SMP/SMA._
+- [x] **Rubrik Penilaian** (`#/rubrik-penilaian`): Buat rubrik kriteria × level, hitung skor. _Untuk: Guru SD/SMP/SMA._
+- [x] **Leger Nilai** (`#/leger-nilai`): Rekap semua mapel per siswa dengan peringkat, ekspor Excel. _Untuk: Guru SD/SMP/SMA._
+- [x] **Remedial & Pengayaan** (`#/remedial-dan-pengayaan`): Daftar siswa di bawah KKM dan jadwal remedial. _Untuk: Guru SD/SMP/SMA._
+- [x] **Timer Kelas Visual** (`#/timer-kelas-visual`): Timer besar dengan visual pasir/lingkaran untuk aktivitas. _Untuk: Guru SD/SMP/SMA._
+- [x] **Pemilih Siswa Acak** (`#/pemilih-siswa-acak`): Nama keluar satu per satu tanpa ulang. _Untuk: Guru SD/SMP/SMA._
+- [x] **Kartu Pelajar & Nametag** (`#/kartu-pelajar-dan-nametag`): Data siswa → kartu nama meja/kartu pelajar massal. _Untuk: Guru SD/SMP/SMA._
+- [x] **Absensi QR Siswa** (`#/absensi-qr-siswa`): QR per siswa, scan untuk hadir. _Untuk: Guru SD/SMP/SMA._
 
-## Profesi 029 · Fase 2 · Pendidikan: Guru SD/SMP/SMA, Guru BK
+## Profesi 029 · 2026-12-29 · Fase 2 · Pendidikan: Guru SD/SMP/SMA, Guru BK
 
-- [ ] **Penilaian Sikap & Karakter** (`#/penilaian-sikap-dan-karakter`): Ceklis observasi P5 per siswa. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Jadwal Piket Guru** (`#/jadwal-piket-guru`): Rotasi piket dan pengawas ujian. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Kartu Peserta Ujian** (`#/kartu-peserta-ujian`): Nomor, ruang, foto → kartu ujian massal. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Denah Ruang Ujian** (`#/denah-ruang-ujian`): Nomor peserta per meja dan per ruang. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Kalender Pendidikan** (`#/kalender-pendidikan`): Kalender akademik semester siap cetak. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Surat untuk Orang Tua** (`#/surat-untuk-orang-tua`): Templat undangan rapat, pemberitahuan, izin kegiatan. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Hitung Nilai Akhir Berbobot** (`#/hitung-nilai-akhir-berbobot`): Formatif, sumatif, proyek → nilai akhir. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Catatan Konseling** (`#/catatan-konseling`): Catatan sesi per siswa terkunci di perangkat. _Untuk: Guru BK._
-- [ ] **Sosiogram Kelas** (`#/sosiogram-kelas`): Pilihan teman → peta hubungan sosial kelas. _Untuk: Guru BK._
-- [ ] **Daftar Cek Masalah (DCM)** (`#/daftar-cek-masalah-dcm`): Angket masalah siswa → rekap per bidang. _Untuk: Guru BK._
+- [x] **Penilaian Sikap & Karakter** (`#/penilaian-sikap-dan-karakter`): Ceklis observasi P5 per siswa. _Untuk: Guru SD/SMP/SMA._
+- [x] **Jadwal Piket Guru** (`#/jadwal-piket-guru`): Rotasi piket dan pengawas ujian. _Untuk: Guru SD/SMP/SMA._
+- [x] **Kartu Peserta Ujian** (`#/kartu-peserta-ujian`): Nomor, ruang, foto → kartu ujian massal. _Untuk: Guru SD/SMP/SMA._
+- [x] **Denah Ruang Ujian** (`#/denah-ruang-ujian`): Nomor peserta per meja dan per ruang. _Untuk: Guru SD/SMP/SMA._
+- [x] **Kalender Pendidikan** (`#/kalender-pendidikan`): Kalender akademik semester siap cetak. _Untuk: Guru SD/SMP/SMA._
+- [x] **Surat untuk Orang Tua** (`#/surat-untuk-orang-tua`): Templat undangan rapat, pemberitahuan, izin kegiatan. _Untuk: Guru SD/SMP/SMA._
+- [x] **Hitung Nilai Akhir Berbobot** (`#/hitung-nilai-akhir-berbobot`): Formatif, sumatif, proyek → nilai akhir. _Untuk: Guru SD/SMP/SMA._
+- [x] **Catatan Konseling** (`#/catatan-konseling`): Catatan sesi per siswa terkunci di perangkat. _Untuk: Guru BK._
+- [x] **Sosiogram Kelas** (`#/sosiogram-kelas`): Pilihan teman → peta hubungan sosial kelas. _Untuk: Guru BK._
+- [x] **Daftar Cek Masalah (DCM)** (`#/daftar-cek-masalah-dcm`): Angket masalah siswa → rekap per bidang. _Untuk: Guru BK._
 
-## Profesi 030 · Fase 2 · Pendidikan: Guru BK, Dosen & peneliti
+## Profesi 030 · 2026-12-30 · Fase 2 · Pendidikan: Guru BK, Dosen & peneliti
 
-- [ ] **Kalkulator Peluang SNBP** (`#/kalkulator-peluang-snbp`): Nilai rapor & peringkat → gambaran peluang. _Untuk: Guru BK._
-- [ ] **Pohon Karier** (`#/pohon-karier`): Jurusan → profesi dan kebutuhan keterampilan. _Untuk: Guru BK._
-- [ ] **Statistik Deskriptif** (`#/statistik-deskriptif`): Mean, median, SD, kuartil, histogram. _Untuk: Dosen & peneliti._
-- [ ] **Skala Likert ke Skor** (`#/skala-likert-ke-skor`): Jawaban kuesioner → skor dan kategori. _Untuk: Dosen & peneliti._
-- [ ] **Format Tabel APA** (`#/format-tabel-apa`): Tempel data → tabel gaya APA siap salin. _Untuk: Dosen & peneliti._
-- [ ] **Pengatur Jadwal Bimbingan** (`#/pengatur-jadwal-bimbingan`): Jadwal bimbingan mahasiswa dan catatan per sesi. _Untuk: Dosen & peneliti._
-- [ ] **Rekap Nilai Kuliah** (`#/rekap-nilai-kuliah`): Bobot tugas/UTS/UAS → nilai huruf per mahasiswa. _Untuk: Dosen & peneliti._
-- [ ] **Pembuat Poster Ilmiah** (`#/pembuat-poster-ilmiah`): Templat poster A0/A1 dari teks dan gambar. _Untuk: Dosen & peneliti._
-- [ ] **Kalkulator H-Index** (`#/kalkulator-h-index`): Daftar sitasi → h-index, i10. _Untuk: Dosen & peneliti._
-- [ ] **Gantt Penelitian** (`#/gantt-penelitian`): Jadwal penelitian per bulan siap tempel di proposal. _Untuk: Dosen & peneliti._
+- [x] **Kalkulator Peluang SNBP** (`#/kalkulator-peluang-snbp`): Nilai rapor & peringkat → gambaran peluang. _Untuk: Guru BK._
+- [x] **Pohon Karier** (`#/pohon-karier`): Jurusan → profesi dan kebutuhan keterampilan. _Untuk: Guru BK._
+- [x] **Statistik Deskriptif** (`#/statistik-deskriptif`): Mean, median, SD, kuartil, histogram. _Untuk: Dosen & peneliti._
+- [x] **Skala Likert ke Skor** (`#/skala-likert-ke-skor`): Jawaban kuesioner → skor dan kategori. _Untuk: Dosen & peneliti._
+- [x] **Format Tabel APA** (`#/format-tabel-apa`): Tempel data → tabel gaya APA siap salin. _Untuk: Dosen & peneliti._
+- [x] **Pengatur Jadwal Bimbingan** (`#/pengatur-jadwal-bimbingan`): Jadwal bimbingan mahasiswa dan catatan per sesi. _Untuk: Dosen & peneliti._
+- [x] **Rekap Nilai Kuliah** (`#/rekap-nilai-kuliah`): Bobot tugas/UTS/UAS → nilai huruf per mahasiswa. _Untuk: Dosen & peneliti._
+- [x] **Pembuat Poster Ilmiah** (`#/pembuat-poster-ilmiah`): Templat poster A0/A1 dari teks dan gambar. _Untuk: Dosen & peneliti._
+- [x] **Kalkulator H-Index** (`#/kalkulator-h-index`): Daftar sitasi → h-index, i10. _Untuk: Dosen & peneliti._
+- [x] **Gantt Penelitian** (`#/gantt-penelitian`): Jadwal penelitian per bulan siap tempel di proposal. _Untuk: Dosen & peneliti._
 
-## Profesi 031 · Fase 2 · Pendidikan: Dosen & peneliti, Pelajar & mahasiswa
+## Profesi 031 · 2026-12-30 · Fase 2 · Pendidikan: Dosen & peneliti, Pelajar & mahasiswa
 
-- [ ] **Parafrase Kutipan Checker** (`#/parafrase-kutipan-checker`): Bandingkan dua teks untuk kemiripan (lokal). _Untuk: Dosen & peneliti._
-- [ ] **Hitung Jumlah Kata Skripsi per Bab** (`#/hitung-jumlah-kata-skripsi-per-bab`): Target kata per bab dan progres. _Untuk: Pelajar & mahasiswa._
-- [ ] **Kalkulator Nilai Minimal UAS** (`#/kalkulator-nilai-minimal-uas`): Target nilai akhir → nilai UAS yang dibutuhkan. _Untuk: Pelajar & mahasiswa._
-- [ ] **Jadwal Belajar Ujian** (`#/jadwal-belajar-ujian`): Tanggal ujian & materi → rencana belajar harian. _Untuk: Pelajar & mahasiswa._
-- [ ] **Kalkulator Biaya Kuliah** (`#/kalkulator-biaya-kuliah`): UKT, kos, makan, transport → biaya per semester. _Untuk: Pelajar & mahasiswa._
-- [ ] **Latihan Soal UTBK** (`#/latihan-soal-utbk`): Soal penalaran umum dan kuantitatif acak. _Untuk: Pelajar & mahasiswa._
-- [ ] **Kartu Rumus** (`#/kartu-rumus`): Rumus matematika/fisika/kimia per bab siap cetak. _Untuk: Pelajar & mahasiswa._
-- [ ] **Kalkulator Fisika** (`#/kalkulator-fisika`): GLB/GLBB, gaya, energi, listrik dengan langkah. _Untuk: Pelajar & mahasiswa._
-- [ ] **Kalkulator Matriks & Persamaan** (`#/kalkulator-matriks-dan-persamaan`): Determinan, invers, SPL dengan langkah. _Untuk: Pelajar & mahasiswa._
-- [ ] **Kalkulator Statistika Tugas** (`#/kalkulator-statistika-tugas`): Mean, modus, simpangan dengan cara pengerjaan. _Untuk: Pelajar & mahasiswa._
+- [x] **Parafrase Kutipan Checker** (`#/parafrase-kutipan-checker`): Bandingkan dua teks untuk kemiripan (lokal). _Untuk: Dosen & peneliti._
+- [x] **Hitung Jumlah Kata Skripsi per Bab** (`#/hitung-jumlah-kata-skripsi-per-bab`): Target kata per bab dan progres. _Untuk: Pelajar & mahasiswa._
+- [x] **Kalkulator Nilai Minimal UAS** (`#/kalkulator-nilai-minimal-uas`): Target nilai akhir → nilai UAS yang dibutuhkan. _Untuk: Pelajar & mahasiswa._
+- [x] **Jadwal Belajar Ujian** (`#/jadwal-belajar-ujian`): Tanggal ujian & materi → rencana belajar harian. _Untuk: Pelajar & mahasiswa._
+- [x] **Kalkulator Biaya Kuliah** (`#/kalkulator-biaya-kuliah`): UKT, kos, makan, transport → biaya per semester. _Untuk: Pelajar & mahasiswa._
+- [x] **Latihan Soal UTBK** (`#/latihan-soal-utbk`): Soal penalaran umum dan kuantitatif acak. _Untuk: Pelajar & mahasiswa._
+- [x] **Kartu Rumus** (`#/kartu-rumus`): Rumus matematika/fisika/kimia per bab siap cetak. _Untuk: Pelajar & mahasiswa._
+- [x] **Kalkulator Fisika** (`#/kalkulator-fisika`): GLB/GLBB, gaya, energi, listrik dengan langkah. _Untuk: Pelajar & mahasiswa._
+- [x] **Kalkulator Matriks & Persamaan** (`#/kalkulator-matriks-dan-persamaan`): Determinan, invers, SPL dengan langkah. _Untuk: Pelajar & mahasiswa._
+- [x] **Kalkulator Statistika Tugas** (`#/kalkulator-statistika-tugas`): Mean, modus, simpangan dengan cara pengerjaan. _Untuk: Pelajar & mahasiswa._
 
-## Profesi 032 · Fase 2 · Pendidikan: Guru les & bimbel, Guru ngaji & TPQ, Pustakawan
+## Profesi 032 · 2026-12-31 · Fase 2 · Pendidikan: Guru les & bimbel, Guru ngaji & TPQ, Pustakawan
 
-- [ ] **Tagihan SPP Les** (`#/tagihan-spp-les`): Paket pertemuan → tagihan dan kwitansi bulanan. _Untuk: Guru les & bimbel._
-- [ ] **Laporan Progres Murid** (`#/laporan-progres-murid`): Nilai latihan per sesi → grafik dan laporan ke ortu. _Untuk: Guru les & bimbel._
-- [ ] **Rate Card Guru Privat** (`#/rate-card-guru-privat`): Paket harga per jenjang, gambar untuk promosi. _Untuk: Guru les & bimbel._
-- [ ] **Jadwal Setoran Hafalan** (`#/jadwal-setoran-hafalan`): Target juz → jadwal setoran harian. _Untuk: Guru ngaji & TPQ._
-- [ ] **Kartu Huruf Hijaiyah** (`#/kartu-huruf-hijaiyah`): Flashcard hijaiyah dan harakat siap cetak. _Untuk: Guru ngaji & TPQ._
-- [ ] **Rapor TPQ** (`#/rapor-tpq`): Nilai bacaan, hafalan, adab → rapor PDF. _Untuk: Guru ngaji & TPQ._
-- [ ] **Syahriah & Infaq Santri** (`#/syahriah-dan-infaq-santri`): Iuran bulanan per santri dan rekap. _Untuk: Guru ngaji & TPQ._
-- [ ] **Tajwid Interaktif** (`#/tajwid-interaktif`): Hukum bacaan dengan contoh dan latihan. _Untuk: Guru ngaji & TPQ._
-- [ ] **Katalog Buku Sederhana** (`#/katalog-buku-sederhana`): Data buku, nomor panggil, label punggung cetak. _Untuk: Pustakawan._
-- [ ] **Peminjaman Buku** (`#/peminjaman-buku`): Pinjam/kembali, denda keterlambatan. _Untuk: Pustakawan._
+- [x] **Tagihan SPP Les** (`#/tagihan-spp-les`): Paket pertemuan → tagihan dan kwitansi bulanan. _Untuk: Guru les & bimbel._
+- [x] **Laporan Progres Murid** (`#/laporan-progres-murid`): Nilai latihan per sesi → grafik dan laporan ke ortu. _Untuk: Guru les & bimbel._
+- [x] **Rate Card Guru Privat** (`#/rate-card-guru-privat`): Paket harga per jenjang, gambar untuk promosi. _Untuk: Guru les & bimbel._
+- [x] **Jadwal Setoran Hafalan** (`#/jadwal-setoran-hafalan`): Target juz → jadwal setoran harian. _Untuk: Guru ngaji & TPQ._
+- [x] **Kartu Huruf Hijaiyah** (`#/kartu-huruf-hijaiyah`): Flashcard hijaiyah dan harakat siap cetak. _Untuk: Guru ngaji & TPQ._
+- [x] **Rapor TPQ** (`#/rapor-tpq`): Nilai bacaan, hafalan, adab → rapor PDF. _Untuk: Guru ngaji & TPQ._
+- [x] **Syahriah & Infaq Santri** (`#/syahriah-dan-infaq-santri`): Iuran bulanan per santri dan rekap. _Untuk: Guru ngaji & TPQ._
+- [x] **Tajwid Interaktif** (`#/tajwid-interaktif`): Hukum bacaan dengan contoh dan latihan. _Untuk: Guru ngaji & TPQ._
+- [x] **Katalog Buku Sederhana** (`#/katalog-buku-sederhana`): Data buku, nomor panggil, label punggung cetak. _Untuk: Pustakawan._
+- [x] **Peminjaman Buku** (`#/peminjaman-buku`): Pinjam/kembali, denda keterlambatan. _Untuk: Pustakawan._
 
-## Profesi 033 · Fase 2 · Pendidikan / Kesehatan: Pustakawan, Pelatih & trainer korporat, Dokter umum
+## Profesi 033 · 2027-01-01 · Fase 2 · Pendidikan / Kesehatan: Pustakawan, Pelatih & trainer korporat, Dokter umum
 
-- [ ] **Kalkulator Nomor DDC** (`#/kalkulator-nomor-ddc`): Panduan klasifikasi DDC ringkas. _Untuk: Pustakawan._
-- [ ] **Kartu Anggota Perpustakaan** (`#/kartu-anggota-perpustakaan`): Kartu anggota dengan barcode massal. _Untuk: Pustakawan._
-- [ ] **Evaluasi Pelatihan** (`#/evaluasi-pelatihan`): Formulir kepuasan peserta → rekap grafik. _Untuk: Pelatih & trainer korporat._
-- [ ] **Ice Breaking Generator** (`#/ice-breaking-generator`): Ide permainan pembuka sesi per durasi. _Untuk: Pelatih & trainer korporat._
-- [ ] **Sertifikat Pelatihan Instan** (`#/sertifikat-pelatihan-instan`): Daftar peserta → sertifikat PDF. _Untuk: Pelatih & trainer korporat._
-- [ ] **Timer Aktivitas Kelompok** (`#/timer-aktivitas-kelompok`): Timer besar per kelompok. _Untuk: Pelatih & trainer korporat._
-- [ ] **Kalkulator Klinis Ginjal** (`#/kalkulator-klinis-ginjal`): eGFR CKD-EPI, Cockcroft-Gault. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Kalkulator BSA & Dosis per m²** (`#/kalkulator-bsa-dan-dosis-per-m`): Luas permukaan tubuh (Mosteller). _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Kalkulator Risiko Kardiovaskular** (`#/kalkulator-risiko-kardiovaskular`): Skor Framingham/Globorisk ringkas. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Kalkulator Usia Kehamilan USG** (`#/kalkulator-usia-kehamilan-usg`): CRL/BPD → usia kehamilan. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Kalkulator Nomor DDC** (`#/kalkulator-nomor-ddc`): Panduan klasifikasi DDC ringkas. _Untuk: Pustakawan._
+- [x] **Kartu Anggota Perpustakaan** (`#/kartu-anggota-perpustakaan`): Kartu anggota dengan barcode massal. _Untuk: Pustakawan._
+- [x] **Evaluasi Pelatihan** (`#/evaluasi-pelatihan`): Formulir kepuasan peserta → rekap grafik. _Untuk: Pelatih & trainer korporat._
+- [x] **Ice Breaking Generator** (`#/ice-breaking-generator`): Ide permainan pembuka sesi per durasi. _Untuk: Pelatih & trainer korporat._
+- [x] **Sertifikat Pelatihan Instan** (`#/sertifikat-pelatihan-instan`): Daftar peserta → sertifikat PDF. _Untuk: Pelatih & trainer korporat._
+- [x] **Timer Aktivitas Kelompok** (`#/timer-aktivitas-kelompok`): Timer besar per kelompok. _Untuk: Pelatih & trainer korporat._
+- [x] **Kalkulator Klinis Ginjal** (`#/kalkulator-klinis-ginjal`): eGFR CKD-EPI, Cockcroft-Gault. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Kalkulator BSA & Dosis per m²** (`#/kalkulator-bsa-dan-dosis-per-m`): Luas permukaan tubuh (Mosteller). _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Kalkulator Risiko Kardiovaskular** (`#/kalkulator-risiko-kardiovaskular`): Skor Framingham/Globorisk ringkas. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Kalkulator Usia Kehamilan USG** (`#/kalkulator-usia-kehamilan-usg`): CRL/BPD → usia kehamilan. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
 
-## Profesi 034 · Fase 2 · Kesehatan: Dokter umum, Perawat
+## Profesi 034 · 2027-01-01 · Fase 2 · Kesehatan: Dokter umum, Perawat
 
-- [ ] **Kalkulator Anion Gap & Osmolalitas** (`#/kalkulator-anion-gap-dan-osmolalitas`): Dari elektrolit. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Kalkulator Koreksi Natrium & Kalium** (`#/kalkulator-koreksi-natrium-dan-kalium`): Defisit dan kecepatan koreksi. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Diagram Anatomi Interaktif** (`#/diagram-anatomi-interaktif`): Penanda lokasi keluhan untuk edukasi pasien. _Untuk: Dokter umum._
-- [ ] **Edukasi Pasien Siap Cetak** (`#/edukasi-pasien-siap-cetak`): Lembar edukasi diabetes, hipertensi, dll. _Untuk: Dokter umum._
-- [ ] **Kalkulator Hari Rawat & Klaim** (`#/kalkulator-hari-rawat-dan-klaim`): Tanggal masuk/keluar → hari rawat. _Untuk: Dokter umum._
-- [ ] **Skala Braden** (`#/skala-braden`): Risiko luka tekan. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Kalkulator MAP** (`#/kalkulator-map`): Tekanan arteri rata-rata dari sistol/diastol. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Kalkulator Dosis Obat Injeksi** (`#/kalkulator-dosis-obat-injeksi`): Dosis, sediaan, pengenceran → mL. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Kalkulator Syringe Pump** (`#/kalkulator-syringe-pump`): mcg/kg/menit ⇄ mL/jam. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Skala Nyeri** (`#/skala-nyeri`): NRS, Wong-Baker, FLACC untuk ditunjukkan ke pasien. _Untuk: Perawat._
+- [x] **Kalkulator Anion Gap & Osmolalitas** (`#/kalkulator-anion-gap-dan-osmolalitas`): Dari elektrolit. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Kalkulator Koreksi Natrium & Kalium** (`#/kalkulator-koreksi-natrium-dan-kalium`): Defisit dan kecepatan koreksi. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Diagram Anatomi Interaktif** (`#/diagram-anatomi-interaktif`): Penanda lokasi keluhan untuk edukasi pasien. _Untuk: Dokter umum._
+- [x] **Edukasi Pasien Siap Cetak** (`#/edukasi-pasien-siap-cetak`): Lembar edukasi diabetes, hipertensi, dll. _Untuk: Dokter umum._
+- [x] **Kalkulator Hari Rawat & Klaim** (`#/kalkulator-hari-rawat-dan-klaim`): Tanggal masuk/keluar → hari rawat. _Untuk: Dokter umum._
+- [x] **Skala Braden** (`#/skala-braden`): Risiko luka tekan. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Kalkulator MAP** (`#/kalkulator-map`): Tekanan arteri rata-rata dari sistol/diastol. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Kalkulator Dosis Obat Injeksi** (`#/kalkulator-dosis-obat-injeksi`): Dosis, sediaan, pengenceran → mL. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Kalkulator Syringe Pump** (`#/kalkulator-syringe-pump`): mcg/kg/menit ⇄ mL/jam. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Skala Nyeri** (`#/skala-nyeri`): NRS, Wong-Baker, FLACC untuk ditunjukkan ke pasien. _Untuk: Perawat._
 
 ## Profesi 035 · Fase 2 · Kesehatan: Perawat, Bidan
 
