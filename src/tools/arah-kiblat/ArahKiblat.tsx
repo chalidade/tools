@@ -1,70 +1,19 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Compass } from 'lucide-react'
 import { useT } from '@/lib/i18n'
+import { norm360, useCompass } from '@/lib/compass'
 import { ErrorNote } from '@/components/tool/ErrorNote'
 import { DEFAULT_SPOT, LocationPicker, type Spot } from '../jadwal-sholat/Location'
 import { qibla } from '../jadwal-sholat/prayer'
 
-interface IOSOrientation {
-  requestPermission?: () => Promise<'granted' | 'denied'>
-}
-type OrientationEvt = DeviceOrientationEvent & { webkitCompassHeading?: number; webkitCompassAccuracy?: number }
-
-const norm = (a: number) => ((a % 360) + 360) % 360
-
 export default function ArahKiblat() {
   const t = useT()
   const [spot, setSpot] = useState<Spot>(DEFAULT_SPOT)
-  const [heading, setHeading] = useState<number | null>(null)
-  const [accuracy, setAccuracy] = useState<number | null>(null)
-  const [live, setLive] = useState(false)
-  const [error, setError] = useState('')
-  const stop = useRef<(() => void) | null>(null)
+  const { heading, live, error, start, poorAccuracy } = useCompass()
 
   const { bearing, km } = qibla(spot.lat, spot.lng)
-  useEffect(() => () => stop.current?.(), [])
 
-  const start = async () => {
-    setError('')
-    const Ctor = window.DeviceOrientationEvent as unknown as IOSOrientation | undefined
-    if (!Ctor) {
-      setError(t('Perangkat ini tidak punya sensor arah. Pakai sudut di atas dengan kompas lain.', 'This device has no orientation sensor. Use the bearing above with another compass.'))
-      return
-    }
-    if (typeof Ctor.requestPermission === 'function') {
-      try {
-        if ((await Ctor.requestPermission()) !== 'granted') {
-          setError(t('Izin sensor ditolak. Izinkan "Gerak & Orientasi" di pengaturan Safari.', 'Sensor permission denied. Allow "Motion & Orientation" in Safari settings.'))
-          return
-        }
-      } catch {
-        setError(t('Izin sensor tidak bisa diminta.', 'Could not ask for sensor permission.'))
-        return
-      }
-    }
-    stop.current?.()
-    const onEvent = (e: Event) => {
-      const o = e as OrientationEvt
-      if (typeof o.webkitCompassHeading === 'number') {
-        setHeading(norm(o.webkitCompassHeading))
-        setAccuracy(o.webkitCompassAccuracy ?? null)
-      } else if (o.alpha !== null && (o.absolute || e.type === 'deviceorientationabsolute')) {
-        setHeading(norm(360 - o.alpha))
-        setAccuracy(null)
-      }
-    }
-    window.addEventListener('deviceorientationabsolute', onEvent, true)
-    window.addEventListener('deviceorientation', onEvent, true)
-    stop.current = () => {
-      window.removeEventListener('deviceorientationabsolute', onEvent, true)
-      window.removeEventListener('deviceorientation', onEvent, true)
-    }
-    setLive(true)
-    setTimeout(() => setHeading((h) => { if (h === null) setError(t('Tidak ada data kompas dari perangkat. Coba di HP, bukan komputer.', 'No compass data from the device. Try on a phone, not a computer.')); return h }), 3000)
-  }
-
-  const poorAccuracy = accuracy !== null && (accuracy < 0 || accuracy > 25)
-  const turn = heading === null ? null : norm(bearing - heading)
+  const turn = heading === null ? null : norm360(bearing - heading)
   const aligned = turn !== null && (turn < 4 || turn > 356)
   // The dial rotates opposite to the phone so N stays on the real north.
   const dialRot = heading === null ? 0 : -heading
