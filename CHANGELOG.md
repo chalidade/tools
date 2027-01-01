@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2026-12-31 — Profesi 032: guru les, guru ngaji & TPQ, pustakawan
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 576 tool):
+
+- **Tagihan SPP Les** — tagihan bulanan per murid (paket atau per pertemuan, tambahan, potongan), kwitansi dengan terbilang, pesan WhatsApp, status lunas per bulan, Excel; jumlah pertemuan bisa diambil dari Jadwal & Absen Murid Les.
+- **Laporan Progres Murid** — grafik nilai per pertemuan dengan garis KKM dan tren, ringkasan otomatis, catatan guru, cetak dan salin untuk WhatsApp.
+- **Rate Card Guru Privat** — gambar daftar harga les 1080×1350 atau 1080×1920 dengan foto, empat tema, unduh PNG.
+- **Jadwal Setoran Hafalan** — juz/surah, ayat per setoran atau tanggal khatam target → jadwal rentang ayat per hari, hari murojaah pekanan, centang, cetak.
+- **Kartu Huruf Hijaiyah** — 30 huruf dengan harakat dan tanwin, tabel bentuk sambung, kuis, cetak 12 kartu per A4.
+- **Rapor TPQ** — nilai per aspek (bisa diubah), predikat mumtaz sampai maqbul, peringkat, rapor A4 per santri, Excel.
+- **Syahriah & Infaq Santri** — iuran Juli–Juni per santri (tarif khusus atau dibebaskan), tunggakan, kwitansi, catatan infaq, rekap cetak dan Excel.
+- **Tajwid Interaktif** — hukum nun/mim mati, alif lam, mad, qalqalah, ra dan lafaz Allah dengan contoh Arab, plus latihan acak dengan pembahasan.
+- **Katalog Buku Sederhana** — data buku dengan cek ISBN dan kelas DDC → nomor panggil, cari, tempel/ekspor Excel, cetak label punggung per eksemplar.
+- **Peminjaman Buku** — anggota dan buku dari katalog, jatuh tempo, batas pinjam, denda per hari saat kembali, daftar terlambat, riwayat, Excel.
+
 ## 2026-12-30 — Profesi 031: dosen, peneliti, pelajar & mahasiswa
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 566 tool):

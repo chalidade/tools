@@ -3704,6 +3704,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Data → Statistics with working',
     keywords: ['grouped data median', 'statistics with steps', 'standard deviation steps'],
   },
+  'tagihan-spp-les': {
+    title: 'Tutoring Fee Invoices',
+    description: 'Students and rates (monthly or per session) → bills for the month, receipts with the amount in words, ready WhatsApp messages, paid status per month and an Excel recap. Session counts can come from the tutoring attendance tool.',
+    formats: 'Students & rates → Invoices & receipts',
+    keywords: ['tutoring invoice', 'tuition fee bill', 'private lesson receipt'],
+  },
+  'laporan-progres-murid': {
+    title: 'Student Progress Report',
+    description: 'Scores per lesson or try-out → a progress chart with the pass line and trend, up/down summary and teacher notes; print it or send it to parents on WhatsApp.',
+    formats: 'Scores → Chart & report',
+    keywords: ['student progress report', 'score chart', 'parent report'],
+  },
+  'rate-card-guru-privat': {
+    title: 'Tutor Rate Card',
+    description: 'Name, photo, subjects, levels and price packages → a rate card image for an Instagram feed or story, four colour themes, PNG download.',
+    formats: 'Packages → Rate card image',
+    keywords: ['tutor rate card', 'lesson price list', 'tutoring flyer'],
+  },
+  'jadwal-setoran-hafalan': {
+    title: 'Quran Memorisation Schedule',
+    description: 'Pick a juz or surah and verses per session or a target date → a daily schedule of verse ranges, a weekly review day, ticks and print.',
+    formats: 'Target → Memorisation schedule',
+    keywords: ['quran memorization schedule', 'hifz plan', 'tahfidz schedule'],
+  },
+  'kartu-huruf-hijaiyah': {
+    title: 'Hijaiyah Letter Cards',
+    description: 'The 30 Arabic letters with fathah, kasrah, dammah, tanwin and sukun; a table of initial, middle and final forms; a letter quiz; 12 printed cards per A4.',
+    formats: 'Letters → Cards, table & quiz',
+    keywords: ['arabic alphabet cards', 'hijaiyah', 'harakat'],
+  },
+  'rapor-tpq': {
+    title: 'Quran School Report Card',
+    description: 'Student scores per aspect (reading, tajwid, memorisation, prayers, worship practice, manners…) → average, mumtaz/jayyid jiddan/jayyid/maqbul grade, ranking and an A4 report per student; aspects are editable.',
+    formats: 'Scores → Report cards',
+    keywords: ['quran school report card', 'tpq report', 'madrasa grades'],
+  },
+  'syahriah-dan-infaq-santri': {
+    title: 'Quran School Fees & Donations',
+    description: 'Monthly student fees July–June (rate per student, 0 = exempt) → paid ticks, arrears, receipts, donation records, printed recap and Excel.',
+    formats: 'Student fees → Recap & arrears',
+    keywords: ['quran school fees', 'madrasa fee tracker', 'student arrears'],
+  },
+  'tajwid-interaktif': {
+    title: 'Interactive Tajwid',
+    description: 'Tajwid rules (nun sakinah & tanwin, mim sakinah, alif lam, mad, qalqalah, ra and the name Allah) with Arabic examples, then random practice naming the rule with explanations and a score.',
+    formats: 'Rules → Learn & practise',
+    keywords: ['learn tajwid', 'tajweed rules', 'tajweed quiz'],
+  },
+  'katalog-buku-sederhana': {
+    title: 'Simple Book Catalogue',
+    description: 'Book details (title, author, publisher, year, checked ISBN, DDC class, copies, shelf) → call numbers, search, Excel in and out, and spine labels to print, one per copy.',
+    formats: 'Books → Catalogue & spine labels',
+    keywords: ['library catalogue', 'call number', 'spine labels'],
+  },
+  'peminjaman-buku': {
+    title: 'Library Loans',
+    description: 'Members and books from the Simple Book Catalogue → loans with due dates, a loan limit, returns with a daily fine, a printable overdue list, history and Excel.',
+    formats: 'Loans → Due dates & fines',
+    keywords: ['library loans', 'book circulation', 'overdue fines'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
