@@ -2155,18 +2155,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Kalkulator Risiko Kardiovaskular** (`#/kalkulator-risiko-kardiovaskular`): Skor Framingham/Globorisk ringkas. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
 - [x] **Kalkulator Usia Kehamilan USG** (`#/kalkulator-usia-kehamilan-usg`): CRL/BPD → usia kehamilan. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
 
-## Profesi 034 · Fase 2 · Kesehatan: Dokter umum, Perawat
+## Profesi 034 · 2027-01-01 · Fase 2 · Kesehatan: Dokter umum, Perawat
 
-- [ ] **Kalkulator Anion Gap & Osmolalitas** (`#/kalkulator-anion-gap-dan-osmolalitas`): Dari elektrolit. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Kalkulator Koreksi Natrium & Kalium** (`#/kalkulator-koreksi-natrium-dan-kalium`): Defisit dan kecepatan koreksi. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Diagram Anatomi Interaktif** (`#/diagram-anatomi-interaktif`): Penanda lokasi keluhan untuk edukasi pasien. _Untuk: Dokter umum._
-- [ ] **Edukasi Pasien Siap Cetak** (`#/edukasi-pasien-siap-cetak`): Lembar edukasi diabetes, hipertensi, dll. _Untuk: Dokter umum._
-- [ ] **Kalkulator Hari Rawat & Klaim** (`#/kalkulator-hari-rawat-dan-klaim`): Tanggal masuk/keluar → hari rawat. _Untuk: Dokter umum._
-- [ ] **Skala Braden** (`#/skala-braden`): Risiko luka tekan. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Kalkulator MAP** (`#/kalkulator-map`): Tekanan arteri rata-rata dari sistol/diastol. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Kalkulator Dosis Obat Injeksi** (`#/kalkulator-dosis-obat-injeksi`): Dosis, sediaan, pengenceran → mL. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Kalkulator Syringe Pump** (`#/kalkulator-syringe-pump`): mcg/kg/menit ⇄ mL/jam. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Skala Nyeri** (`#/skala-nyeri`): NRS, Wong-Baker, FLACC untuk ditunjukkan ke pasien. _Untuk: Perawat._
+- [x] **Kalkulator Anion Gap & Osmolalitas** (`#/kalkulator-anion-gap-dan-osmolalitas`): Dari elektrolit. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Kalkulator Koreksi Natrium & Kalium** (`#/kalkulator-koreksi-natrium-dan-kalium`): Defisit dan kecepatan koreksi. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Diagram Anatomi Interaktif** (`#/diagram-anatomi-interaktif`): Penanda lokasi keluhan untuk edukasi pasien. _Untuk: Dokter umum._
+- [x] **Edukasi Pasien Siap Cetak** (`#/edukasi-pasien-siap-cetak`): Lembar edukasi diabetes, hipertensi, dll. _Untuk: Dokter umum._
+- [x] **Kalkulator Hari Rawat & Klaim** (`#/kalkulator-hari-rawat-dan-klaim`): Tanggal masuk/keluar → hari rawat. _Untuk: Dokter umum._
+- [x] **Skala Braden** (`#/skala-braden`): Risiko luka tekan. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Kalkulator MAP** (`#/kalkulator-map`): Tekanan arteri rata-rata dari sistol/diastol. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Kalkulator Dosis Obat Injeksi** (`#/kalkulator-dosis-obat-injeksi`): Dosis, sediaan, pengenceran → mL. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Kalkulator Syringe Pump** (`#/kalkulator-syringe-pump`): mcg/kg/menit ⇄ mL/jam. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Skala Nyeri** (`#/skala-nyeri`): NRS, Wong-Baker, FLACC untuk ditunjukkan ke pasien. _Untuk: Perawat._
 
 ## Profesi 035 · Fase 2 · Kesehatan: Perawat, Bidan
 

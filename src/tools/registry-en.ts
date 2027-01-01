@@ -3824,6 +3824,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'CRL/biometry → GA & due date',
     keywords: ['gestational age ultrasound', 'crl calculator', 'hadlock'],
   },
+  'kalkulator-anion-gap-dan-osmolalitas': {
+    title: 'Anion Gap & Osmolality Calculator',
+    description: 'Na, K, Cl, HCO₃, albumin, glucose and BUN → anion gap (with or without K), albumin-corrected gap, delta ratio with its reading, calculated and effective osmolality, osmolal gap and glucose-corrected sodium.',
+    formats: 'Electrolytes → Anion gap & osmolality',
+    keywords: ['anion gap calculator', 'osmolal gap', 'delta ratio'],
+  },
+  'kalkulator-koreksi-natrium-dan-kalium': {
+    title: 'Sodium & Potassium Correction',
+    description: 'Sodium: total body water, Na change per litre of fluid (Adrogué–Madias), volume and mL/h to a target within a safe 24-hour limit, sodium or free-water deficit. Potassium: estimated deficit and a KCl infusion rate and concentration check.',
+    formats: 'Electrolytes → Fluid & rate',
+    keywords: ['hyponatremia correction', 'adrogue madias', 'potassium replacement'],
+  },
+  'diagram-anatomi-interaktif': {
+    title: 'Interactive Body Diagram',
+    description: 'Tap a front and back body figure to mark complaint sites (pain, swelling, wound, rash…) with a level and note; area names and left and right sides are named for the patient; PNG or print.',
+    formats: 'Tap the body → Complaint map',
+    keywords: ['body chart', 'pain location diagram', 'patient body map'],
+  },
+  'edukasi-pasien-siap-cetak': {
+    title: 'Printable Patient Leaflets',
+    description: 'One-page leaflets (diabetes, high blood pressure, cholesterol, gout, indigestion, childhood diarrhoea, dengue, TB) with the clinic name, patient name, doctor advice and next visit; large print option.',
+    formats: 'Topic → Patient leaflet',
+    keywords: ['patient education leaflet', 'health handout', 'printable patient information'],
+  },
+  'kalkulator-hari-rawat-dan-klaim': {
+    title: 'Length of Stay & Claim Calculator',
+    description: 'Admission and discharge date/time, room moves with their rates, visits and other charges → length of stay, estimated cost and the difference from a package/INA-CBG rate; printable summary.',
+    formats: 'Admit/discharge → LOS & cost',
+    keywords: ['length of stay calculator', 'hospital bill estimate', 'ina-cbg'],
+  },
+  'skala-braden': {
+    title: 'Braden Scale',
+    description: 'Six areas (sensory perception, moisture, activity, mobility, nutrition, friction) → Braden score, pressure-injury risk band and prevention steps; printable form.',
+    formats: '6 areas → Pressure-injury risk',
+    keywords: ['braden scale', 'pressure ulcer risk', 'bedsore risk'],
+  },
+  'kalkulator-map': {
+    title: 'MAP Calculator',
+    description: 'Systolic and diastolic → mean arterial pressure against a goal, pulse pressure, shock index when heart rate is given, and cerebral perfusion pressure when ICP is given.',
+    formats: 'Blood pressure → MAP',
+    keywords: ['mean arterial pressure', 'map calculator', 'shock index'],
+  },
+  'kalkulator-dosis-obat-injeksi': {
+    title: 'Injection Dose Calculator',
+    description: 'Dose (fixed or per kg with a maximum), liquid stock or reconstituted powder, and dilution → mL to draw up, syringe size, vials needed and final concentration.',
+    formats: 'Dose & stock → mL',
+    keywords: ['injection dose calculator', 'reconstitution', 'drug volume calculation'],
+  },
+  'kalkulator-syringe-pump': {
+    title: 'Syringe Pump Calculator',
+    description: 'Drug amount and made-up volume → concentration, then mcg/kg/min, mcg/min, mg/h or units/h ⇄ mL/h, a titration table and how long the syringe lasts.',
+    formats: 'Dose ⇄ mL/h',
+    keywords: ['syringe pump calculator', 'mcg/kg/min to ml/h', 'infusion rate'],
+  },
+  'skala-nyeri': {
+    title: 'Pain Scale',
+    description: 'A 0–10 numeric scale with faces to show the patient (full screen), and FLACC for children or patients who cannot speak; log scores with the time.',
+    formats: 'Point → Pain score',
+    keywords: ['pain scale', 'numeric rating scale', 'flacc'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.
