@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2027-01-01 — Profesi 034: dokter umum & perawat
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 596 tool):
+
+- **Kalkulator Anion Gap & Osmolalitas** — anion gap (dengan/tanpa K), koreksi albumin, rasio delta dengan tafsirannya, osmolalitas hitung dan efektif, gap osmolal, Na koreksi glukosa.
+- **Kalkulator Koreksi Natrium & Kalium** — Adrogué–Madias per jenis cairan, volume dan mL/jam menuju target dengan batas aman 24 jam, defisit natrium/air bebas; perkiraan defisit kalium dan cek infus KCl.
+- **Diagram Anatomi Interaktif** — ketuk tubuh depan/belakang untuk menandai keluhan dengan skala dan catatan, nama area dan sisi pasien otomatis, PNG atau cetak.
+- **Edukasi Pasien Siap Cetak** — 8 lembar edukasi (diabetes, hipertensi, kolesterol, asam urat, maag, diare anak, DBD, TBC) dengan kop klinik, pesan dokter, jadwal kontrol dan huruf besar.
+- **Kalkulator Hari Rawat & Klaim** — hari rawat dari tanggal/jam masuk-keluar, pindah ruang dengan tarif masing-masing, visite dan biaya lain, selisih terhadap tarif paket/INA-CBG.
+- **Skala Braden** — enam aspek dengan deskripsi ringkas kami sendiri, kategori risiko luka tekan, intervensi dan lembar cetak.
+- **Kalkulator MAP** — MAP terhadap target, tekanan nadi, indeks syok dan CPP.
+- **Kalkulator Dosis Obat Injeksi** — dosis tetap atau per kg dengan batas maksimal, sediaan cairan/serbuk, pengenceran → mL, ukuran spuit, jumlah vial.
+- **Kalkulator Syringe Pump** — mcg/kg/menit, mcg/menit, mg/jam, unit/jam ⇄ mL/jam, tabel titrasi, lama spuit habis.
+- **Skala Nyeri** — skala 0–10 dengan wajah gambar sendiri untuk ditunjukkan ke pasien (layar penuh), FLACC, catatan skor per jam.
+
 ## 2027-01-01 — Profesi 033: pustakawan, pelatih & trainer korporat, dokter umum
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 586 tool):
