@@ -108,6 +108,14 @@ Sepuluh tool baru dari roadmap "Tool per profesi" (total 536 tool):
 - **Kartu Pelajar & Nametag** — kartu pelajar ukuran KTP dengan kotak foto dan QR NIS, nametag dada, atau papan nama meja lipat, dicetak massal.
 - **Absensi QR Siswa** — kartu QR per siswa, scan kamera atau scanner USB untuk hadir dengan jam, S/I/A sekali ketuk, rekap bulanan dan Excel.
 
+## 2026-12-28 — Penghapus Vokal: tampilan baru dan mixer stem
+
+- **Penghapus Vokal AI** kini dua panel: pengaturan di kiri, pemutar di kanan. Semua stem diputar serempak lewat satu pemutar; tiap stem punya gelombang suara, volume, solo, dan bisukan.
+- Unduh satu stem, semua stem dalam ZIP, atau campuran sendiri (misalnya lagu tanpa drum untuk latihan).
+- BPM, kunci lagu, dan kode Camelot muncul otomatis saat lagu dibuka.
+- Halaman baru **Pemisah Stem Lagu AI** (`/stem-splitter/`): tool yang sama, langsung di mode 4 stem.
+- **Deteksi BPM & Kunci Lagu**: tombol "Ketuk sendiri" untuk mengoreksi tempo dengan ketukan.
+
 ## 2026-12-28 — Paket batch 20: K3 dan mutu
 
 - Delapan tool kini punya paket (elemen + API headless) dan ikut plugin WordPress Pro: HIRADC / JSA Builder, Checklist Inspeksi K3, Statistik Kecelakaan Kerja, Kalkulator APAR, Rambu & Poster K3, Lembar Periksa (Check Sheet), Diagram Pareto, Jadwal Perawatan Preventif.

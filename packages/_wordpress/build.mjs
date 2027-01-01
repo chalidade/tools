@@ -176,9 +176,9 @@ const inlineWorker = {
   name: 'wp-inline-worker',
   enforce: 'pre',
   transform(code, id) {
-    if (!id.endsWith('/tools/bpm-key/BpmKey.tsx')) return
+    if (!id.endsWith('/tools/bpm-key/names.ts')) return
     const call = "new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })"
-    if (!code.includes(call)) this.error('BpmKey.tsx no longer starts its worker as expected')
+    if (!code.includes(call)) this.error('names.ts no longer starts its worker as expected')
     return `import AnalysisWorker from './worker.ts?worker&inline'\n${code.replace(call, 'new AnalysisWorker()')}`
   },
 }

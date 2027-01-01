@@ -149,7 +149,10 @@ picture; the rules that matter when editing:
   STFT is the model's own (`stft.ts`: n_fft 4096, hop 1024, rectangular
   window, normalized, reflect-centered); `separate.ts` normalizes, cuts 11 s
   segments with demix()-style fades and overlap-adds. Instrumental = mix −
-  vocals. Re-check against PyTorch (stems ≥ 50 dB SNR) if any of it changes.
+  vocals. Playback is `mixer.ts` (`StemMixer`: every stem an AudioBufferSource
+  started at the same instant of one AudioContext, never separate `<audio>`
+  elements, which drift); `StemDeck.tsx` is the player bar plus stem cards.
+  `/stem-splitter/` is a `VARIANTS` page of it that starts in 4-stem mode. Re-check against PyTorch (stems ≥ 50 dB SNR) if any of it changes.
 - Music tools (`guitar-tuner`, `metronome`, `chords`, `bpm-key`, `piano`, `guitar`, `drums`) use only the
   Web Audio API plus in-house DSP; shared note/frequency helpers and the
   Karplus–Strong `pluck()` live in `src/lib/music.ts`. Heavy analysis runs in a

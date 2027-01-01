@@ -260,7 +260,11 @@ export function analyze(samples: Float32Array): Analysis {
 /** Decodes any audio (or a video's soundtrack) the browser can play, as mono at RATE. */
 export async function decodeToMono(file: File): Promise<Float32Array> {
   const data = await file.arrayBuffer()
-  const decoded = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(data)
+  return toMono(await new OfflineAudioContext(1, 1, 44100).decodeAudioData(data))
+}
+
+/** Already decoded audio, as mono at RATE. */
+export async function toMono(decoded: AudioBuffer): Promise<Float32Array> {
   // Enough for a reliable answer; analysing a 60-minute mix would just take long.
   const seconds = Math.min(decoded.duration, 8 * 60)
   const offline = new OfflineAudioContext(1, Math.ceil(seconds * RATE), RATE)
