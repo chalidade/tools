@@ -2090,18 +2090,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Kartu Pelajar & Nametag** (`#/kartu-pelajar-dan-nametag`): Data siswa → kartu nama meja/kartu pelajar massal. _Untuk: Guru SD/SMP/SMA._
 - [x] **Absensi QR Siswa** (`#/absensi-qr-siswa`): QR per siswa, scan untuk hadir. _Untuk: Guru SD/SMP/SMA._
 
-## Profesi 029 · Fase 2 · Pendidikan: Guru SD/SMP/SMA, Guru BK
+## Profesi 029 · 2026-12-29 · Fase 2 · Pendidikan: Guru SD/SMP/SMA, Guru BK
 
-- [ ] **Penilaian Sikap & Karakter** (`#/penilaian-sikap-dan-karakter`): Ceklis observasi P5 per siswa. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Jadwal Piket Guru** (`#/jadwal-piket-guru`): Rotasi piket dan pengawas ujian. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Kartu Peserta Ujian** (`#/kartu-peserta-ujian`): Nomor, ruang, foto → kartu ujian massal. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Denah Ruang Ujian** (`#/denah-ruang-ujian`): Nomor peserta per meja dan per ruang. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Kalender Pendidikan** (`#/kalender-pendidikan`): Kalender akademik semester siap cetak. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Surat untuk Orang Tua** (`#/surat-untuk-orang-tua`): Templat undangan rapat, pemberitahuan, izin kegiatan. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Hitung Nilai Akhir Berbobot** (`#/hitung-nilai-akhir-berbobot`): Formatif, sumatif, proyek → nilai akhir. _Untuk: Guru SD/SMP/SMA._
-- [ ] **Catatan Konseling** (`#/catatan-konseling`): Catatan sesi per siswa terkunci di perangkat. _Untuk: Guru BK._
-- [ ] **Sosiogram Kelas** (`#/sosiogram-kelas`): Pilihan teman → peta hubungan sosial kelas. _Untuk: Guru BK._
-- [ ] **Daftar Cek Masalah (DCM)** (`#/daftar-cek-masalah-dcm`): Angket masalah siswa → rekap per bidang. _Untuk: Guru BK._
+- [x] **Penilaian Sikap & Karakter** (`#/penilaian-sikap-dan-karakter`): Ceklis observasi P5 per siswa. _Untuk: Guru SD/SMP/SMA._
+- [x] **Jadwal Piket Guru** (`#/jadwal-piket-guru`): Rotasi piket dan pengawas ujian. _Untuk: Guru SD/SMP/SMA._
+- [x] **Kartu Peserta Ujian** (`#/kartu-peserta-ujian`): Nomor, ruang, foto → kartu ujian massal. _Untuk: Guru SD/SMP/SMA._
+- [x] **Denah Ruang Ujian** (`#/denah-ruang-ujian`): Nomor peserta per meja dan per ruang. _Untuk: Guru SD/SMP/SMA._
+- [x] **Kalender Pendidikan** (`#/kalender-pendidikan`): Kalender akademik semester siap cetak. _Untuk: Guru SD/SMP/SMA._
+- [x] **Surat untuk Orang Tua** (`#/surat-untuk-orang-tua`): Templat undangan rapat, pemberitahuan, izin kegiatan. _Untuk: Guru SD/SMP/SMA._
+- [x] **Hitung Nilai Akhir Berbobot** (`#/hitung-nilai-akhir-berbobot`): Formatif, sumatif, proyek → nilai akhir. _Untuk: Guru SD/SMP/SMA._
+- [x] **Catatan Konseling** (`#/catatan-konseling`): Catatan sesi per siswa terkunci di perangkat. _Untuk: Guru BK._
+- [x] **Sosiogram Kelas** (`#/sosiogram-kelas`): Pilihan teman → peta hubungan sosial kelas. _Untuk: Guru BK._
+- [x] **Daftar Cek Masalah (DCM)** (`#/daftar-cek-masalah-dcm`): Angket masalah siswa → rekap per bidang. _Untuk: Guru BK._
 
 ## Profesi 030 · Fase 2 · Pendidikan: Guru BK, Dosen & peneliti
 
