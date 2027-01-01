@@ -3,10 +3,18 @@
   "version": "0.1.0",
   "description": "IP subnet calculator: IPv4 network, broadcast, host range, host count and wildcard from CIDR or a netmask, splitting into smaller subnets, and IPv6 expand/compress and prefix ranges: a drop-in <subnet-calculator> element plus a headless API.",
   "keywords": [
+    "subnet",
+    "subnet calculator",
+    "cidr",
+    "ipv4",
+    "ipv6",
+    "netmask",
+    "network",
+    "ip",
     "web component",
     "custom element"
   ],
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "author": "Chalid Ade Rahman",
   "homepage": "https://lab.covatom.com/subnet/",
   "repository": {

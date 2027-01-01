@@ -11,7 +11,7 @@ tax: annual progressive brackets of 5–35% after a 5% job-expense deduction and
 the *PTKP* non-taxable allowance for the family status) and the employee's
 **BPJS** social-security contributions (health 1%, old-age savings JHT 2%,
 pension JP 1%, each with its wage ceiling). Rates were last reviewed on
-2025-03-01.
+2026-12-22.
 
 **This is an estimate, not tax advice.** It averages the full-year tax per
 month; the monthly withholding on a payslip uses the TER tables and only meets
@@ -78,7 +78,7 @@ netSalary({ gross: 10_000_000, married: false, dependents: 0, bpjs: true })
 //   effectivePct: 2.73, takeHome: 9326900 }   (effectivePct rounded here)
 
 Math.round(netSalary({ gross: 15_000_000, married: true, dependents: 2, bpjs: true }).takeHome)
-// 13619951
+// 13615375
 ```
 
 - Employer-paid premiums (BPJS health 4%, JKK, JKM) count as taxable income, as
@@ -90,5 +90,5 @@ Math.round(netSalary({ gross: 15_000_000, married: true, dependents: 2, bpjs: tr
 
 ## License
 
-AGPL-3.0-only © Chalid Ade Rahman (a commercial licence is available, see the [main repository](https://github.com/chalidade/tools#license)). The element bundles third-party libraries, see
+MIT © Chalid Ade Rahman. The element bundles third-party libraries, see
 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).

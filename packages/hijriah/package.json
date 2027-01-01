@@ -3,6 +3,13 @@
   "version": "0.1.0",
   "description": "Convert Gregorian dates to the Hijri (Islamic) calendar and back, with a year of Islamic holidays: a drop-in <hijri-calendar> element plus a headless API.",
   "keywords": [
+    "hijri",
+    "hijriah",
+    "hijri calendar",
+    "islamic calendar",
+    "gregorian to hijri",
+    "kalender hijriah",
+    "islam",
     "web component",
     "custom element"
   ],

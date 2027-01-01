@@ -424,3 +424,7 @@ ketiga berlisensi GPL, yaitu LibreDWG di tool DWG ke PDF.
 [43c1e4a](https://github.com/chalidade/tools/commit/43c1e4a) (19 November 2026)
 dirilis dengan lisensi MIT dan tetap berlaku MIT; perubahan sesudahnya
 AGPL-3.0-only.
+
+**Paket npm berlisensi MIT.** Paket berikut, seperti yang terbit di npm, berlisensi MIT
+(lihat `packages/<nama>/LICENSE`): `cek-nik`, `gaji-bersih`, `thr-lembur`, `pajak-umkm`, `kalkulator-waris`, `weton`, `curl`, `json-to-types`, `cron`, `subnet`, `kontras-warna`, `meta-tag`.
+Sisa repo ini, termasuk kode sumber tool yang dipakai paket itu, tetap AGPL-3.0-only.

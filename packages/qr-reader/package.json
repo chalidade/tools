@@ -3,6 +3,13 @@
   "version": "0.1.0",
   "description": "Scan QR codes and barcodes from an image, screenshot or camera, in the browser (ZXing WebAssembly). Wi-Fi, contacts and links shown neatly.",
   "keywords": [
+    "qr reader",
+    "qr scanner",
+    "barcode scanner",
+    "qr code",
+    "barcode",
+    "zxing",
+    "camera",
     "web component",
     "custom element"
   ],

@@ -475,6 +475,10 @@ AGPL's obligations, a commercial licence is available; contact me through
 [43c1e4a](https://github.com/chalidade/tools/commit/43c1e4a) (19 November 2026) was released under
 the MIT licence and stays available under MIT; later changes are AGPL-3.0-only.
 
+**MIT npm packages.** These packages, as published on npm, are MIT-licensed (see each
+`packages/<name>/LICENSE`): `cek-nik`, `gaji-bersih`, `thr-lembur`, `pajak-umkm`, `kalkulator-waris`, `weton`, `curl`, `json-to-types`, `cron`, `subnet`, `kontras-warna`, `meta-tag`.
+The rest of this repository, including the tool source they are built from, stays AGPL-3.0-only.
+
 Bundled third-party pieces keep their own licences: the DWG/DXF reader used by DWG to PDF is
 [LibreDWG](https://www.gnu.org/software/libredwg/) via `@mlightcad/libredwg-web` (GPL-3.0), and
 Upscale Image runs Real-ESRGAN's `realesr-general-x4v3` model (BSD-3-Clause). Remove Background's one-tap mode runs U²-Net-P (`u2netp.onnx`, Apache-2.0, from the rembg release). Text to Speech bundles [eSpeak NG](https://github.com/espeak-ng/espeak-ng) (GPL-3.0-or-later, via the `espeak-ng` npm package) and Piper's `en_US-joe-medium` voice (CC0, int8-quantized).

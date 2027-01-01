@@ -1,8 +1,10 @@
 // Rules for THR and overtime. Sources: Permenaker 6/2016 (THR) and
-// PP 35/2021 articles 31–33 (overtime). A change is a one-file edit.
+// PP 35/2021 articles 31–33 (overtime). UU 27/2026 (in force 28 Oct 2026,
+// articles 116 and 125) keeps the same overtime rates and limits; its
+// implementing regulations are due by 28 Oct 2027. A change is a one-file edit.
 
-export const RULES_AS_OF = '2025-03-01'
-export const RULES_SOURCE = 'Permenaker 6/2016, PP 35/2021'
+export const RULES_AS_OF = '2026-12-22'
+export const RULES_SOURCE = 'Permenaker 6/2016, UU 27/2026, PP 35/2021'
 
 /** Divisor turning monthly wage into hourly wage (PP 35/2021 art. 31 ayat 3). */
 export const HOURLY_DIVISOR = 173

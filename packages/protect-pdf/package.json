@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "description": "Lock a PDF with a password (AES-256) and restrict printing, copying or editing, in the browser. Nothing is uploaded.",
   "keywords": [
+    "protect pdf",
+    "encrypt pdf",
+    "pdf password",
+    "aes-256",
+    "pdf",
+    "lock pdf",
     "web component",
     "custom element"
   ],

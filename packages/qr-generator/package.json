@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "description": "Make QR codes for links, text, Wi-Fi, WhatsApp, contacts or email, with a logo and colors. PNG and SVG, all in the browser.",
   "keywords": [
+    "qr code",
+    "qr generator",
+    "qrcode",
+    "wifi qr",
+    "vcard",
+    "whatsapp",
     "web component",
     "custom element"
   ],

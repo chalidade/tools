@@ -405,7 +405,7 @@ picture; the rules that matter when editing:
   `/v1/borderpay/status`. Trakteer stays as a plain link. Never load a payment
   provider's `<script>`. The store apps and embeds never ask
   (`canAskSupport`). Keep the privacy page's donation lines in step.
-- The repo is AGPL-3.0-only (`LICENSE`), packages included; releases up to commit 43c1e4a (2026-11-19) were MIT. The owner also sells commercial licences, so keep every new dependency AGPL-compatible (MIT, BSD, Apache-2.0, GPL-3.0 are fine).
+- The repo is AGPL-3.0-only (`LICENSE`), packages included; releases up to commit 43c1e4a (2026-11-19) were MIT. Exception: the 12 npm packages listed under "MIT npm packages" in README.md are published as MIT. The owner also sells commercial licences, so keep every new dependency AGPL-compatible (MIT, BSD, Apache-2.0, GPL-3.0 are fine).
 - `App.tsx` only composes sections; each section lives in
   `src/components/<Section>.tsx`. Style with the semantic shadcn tokens in
   `src/index.css`, not hard-coded colors. Prefer plain CSS transitions; there is no animation

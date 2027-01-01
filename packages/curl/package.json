@@ -3,10 +3,17 @@
   "version": "0.1.0",
   "description": "cURL converter: parse a cURL command (e.g. copied from DevTools) into fetch, axios, Python requests, Go or PHP code, and build a cURL command back from a request: a drop-in <curl-converter> element plus a headless API.",
   "keywords": [
+    "curl",
+    "curl converter",
+    "curl to fetch",
+    "curl to axios",
+    "curl to python",
+    "curl parser",
+    "http",
     "web component",
     "custom element"
   ],
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "author": "Chalid Ade Rahman",
   "homepage": "https://lab.covatom.com/curl/",
   "repository": {

@@ -63,9 +63,9 @@ overtimeDay(5_190_000, 'weekday', 5, 3)
 // { steps: [{ hours: 1, mult: 1.5, pay: 45000 }, { hours: 2, mult: 2, pay: 120000 }], pay: 165000 }
 ```
 
-`DayType` is `weekday`, `holiday` (rest day or public holiday) or `holidayShort` (a public holiday on the short day of a 6-day week). `tiers(day, weekDays)` gives the multiplier steps. Rules from Permenaker 6/2016 and PP 35/2021 as of `RULES_AS_OF`; a company agreement may give more.
+`DayType` is `weekday`, `holiday` (rest day or public holiday) or `holidayShort` (a public holiday on the short day of a 6-day week). `tiers(day, weekDays)` gives the multiplier steps. Rules from Permenaker 6/2016, UU 27/2026 and PP 35/2021 as of `RULES_AS_OF`; a company agreement may give more.
 
 ## License
 
-AGPL-3.0-only © Chalid Ade Rahman (a commercial licence is available, see the [main repository](https://github.com/chalidade/tools#license)). The element bundles third-party libraries, see
+MIT © Chalid Ade Rahman. The element bundles third-party libraries, see
 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).

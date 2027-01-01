@@ -3,10 +3,17 @@
   "version": "0.1.0",
   "description": "Meta tag generator: title, description, Open Graph and Twitter card tags with Google and social previews and length warnings, plus robots.txt and sitemap.xml builders: a drop-in <meta-tag-generator> element plus a headless API.",
   "keywords": [
+    "meta tags",
+    "meta tag generator",
+    "open graph",
+    "twitter card",
+    "seo",
+    "sitemap",
+    "robots.txt",
     "web component",
     "custom element"
   ],
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "author": "Chalid Ade Rahman",
   "homepage": "https://lab.covatom.com/meta-tag/",
   "repository": {

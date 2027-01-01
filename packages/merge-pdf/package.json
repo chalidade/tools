@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "description": "Combine several PDFs into one file in the browser, drag to set the order. Nothing is uploaded.",
   "keywords": [
+    "merge pdf",
+    "combine pdf",
+    "join pdf",
+    "pdf",
+    "gabung pdf",
     "web component",
     "custom element"
   ],

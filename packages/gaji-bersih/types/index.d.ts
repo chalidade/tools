@@ -45,7 +45,7 @@ export declare function progressiveTax(taxable: number): number
 export declare function netSalary(i: Input): Result
 
 /** Date the rates below were last reviewed. */
-export declare const RATES_AS_OF = '2025-03-01'
+export declare const RATES_AS_OF = '2026-12-22'
 export declare const PTKP_SELF = 54_000_000
 export declare const PTKP_MARRIED = 4_500_000
 export declare const PTKP_DEPENDENT = 4_500_000
@@ -62,7 +62,7 @@ export declare const BPJS_KES_EMPLOYER = 0.04
 /** BPJS Ketenagakerjaan: JHT 2% and JP 1% from the employee; JP wage ceiling per month. */
 export declare const JHT_EMPLOYEE = 0.02
 export declare const JP_EMPLOYEE = 0.01
-export declare const JP_CAP = 10_547_400
+export declare const JP_CAP = 11_086_300
 /** Employer-paid premiums counted as taxable benefit: JKK (lowest risk class) and JKM. */
 export declare const JKK_EMPLOYER = 0.0024
 export declare const JKM_EMPLOYER = 0.003

@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "description": "Shrink a PDF in the browser by downsizing the photos inside; text stays sharp. Nothing is uploaded.",
   "keywords": [
+    "compress pdf",
+    "shrink pdf",
+    "reduce pdf size",
+    "pdf",
+    "kompres pdf",
     "web component",
     "custom element"
   ],

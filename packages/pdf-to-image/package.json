@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "description": "Save PDF pages as PNG or JPG images, up to 300 dpi, in the browser. Nothing is uploaded.",
   "keywords": [
+    "pdf to image",
+    "pdf to jpg",
+    "pdf to png",
+    "pdf",
+    "convert pdf",
     "web component",
     "custom element"
   ],

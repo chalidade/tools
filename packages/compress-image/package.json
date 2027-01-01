@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "description": "Compress many images at once to JPEG or WebP on any website, with metadata removed: a ready-made <compress-image> element plus a small headless API. Nothing is uploaded.",
   "keywords": [
+    "compress image",
+    "image compression",
+    "jpeg",
+    "webp",
+    "resize",
+    "kompres gambar",
     "web component",
     "custom element"
   ],

@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "description": "A precise Web Audio metronome as a web component: 30-300 BPM, accents, time signatures, subdivisions and tap tempo.",
   "keywords": [
+    "metronome",
+    "bpm",
+    "tempo",
+    "music",
+    "web audio",
+    "practice",
     "web component",
     "custom element"
   ],

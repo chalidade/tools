@@ -3,10 +3,17 @@
   "version": "0.1.0",
   "description": "Read an Indonesian NIK (KTP number): region, sex, birth date and age, offline with the official region table: a drop-in <nik-checker> element plus a headless API.",
   "keywords": [
+    "nik",
+    "ktp",
+    "nik parser",
+    "nik validator",
+    "nomor induk kependudukan",
+    "indonesia",
+    "indonesian id card",
     "web component",
     "custom element"
   ],
-  "license": "AGPL-3.0-only",
+  "license": "MIT",
   "author": "Chalid Ade Rahman",
   "homepage": "https://lab.covatom.com/cek-nik/",
   "repository": {

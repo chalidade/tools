@@ -3,6 +3,13 @@
   "version": "0.1.0",
   "description": "Read and remove photo metadata (EXIF, GPS, XMP, IPTC) on any website, losslessly for JPEG, PNG and WebP: a <strip-exif> element plus a headless API. Nothing is uploaded.",
   "keywords": [
+    "exif",
+    "remove exif",
+    "metadata",
+    "gps",
+    "privacy",
+    "photo",
+    "image",
     "web component",
     "custom element"
   ],
