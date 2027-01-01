@@ -16,6 +16,16 @@ export function num(s: string, allowNegative = false): number {
   return allowNegative || n >= 0 ? n : 0
 }
 
+/**
+ * A measurement typed with a decimal point or comma, negatives allowed:
+ * "0.013" is 0.013 and "100.125" is 100.125 (num() would read a three-digit
+ * group as thousands). Use it for engineering inputs, num() for money.
+ */
+export function dec(s: string): number {
+  const v = parseFloat(s.trim().replace(',', '.'))
+  return Number.isFinite(v) ? v : 0
+}
+
 export const rp = (n: number) => `Rp ${Math.round(n).toLocaleString(locale())}`
 export const fmt = (n: number, digits = 2) => n.toLocaleString(locale(), { maximumFractionDigits: digits })
 
