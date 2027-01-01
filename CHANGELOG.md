@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2027-01-02 — Profesi 035: perawat & bidan
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 606 tool):
+
+- **Catatan Serah Terima SBAR** — operan per pasien dengan format SBAR, tanda vital dan tindakan tertunda; salin teks untuk grup atau cetak satu lembar operan.
+- **Timer Obat Pasien** — obat tiap pasien dengan jam pertama dan interval → jam pemberian, alarm saat waktunya, tandai sudah diberikan, cetak jadwal harian.
+- **Kalkulator Kebutuhan Cairan Anak** — Holliday–Segar per hari dan 4-2-1 per jam, tambahan demam, pembatasan 70%, defisit dehidrasi dalam 24 jam, tetesan infus.
+- **Logbook Kompetensi** — catat tindakan, pelatihan dan seminar dengan verifikator dan SKP; ringkasan per kategori/tahun, target SKP, Excel dan cetak.
+- **Kalkulator Taksiran Berat Janin** — TFU → TBJ Johnson–Toshach menurut penurunan kepala, koreksi berat ibu > 91 kg, kesesuaian TFU dengan usia kehamilan.
+- **Kalkulator Kenaikan BB Hamil** — IMT awal → target total dan per minggu (IOM 2009), kenaikan yang seharusnya di minggu ini, grafik timbangan; tunggal atau kembar.
+- **Skor Poedji Rochjati** — faktor risiko KSPR → skor, KRR/KRT/KRST, penolong dan tempat persalinan, cetak kartu.
+- **Partograf Digital Sederhana** — pembukaan, penurunan kepala, DJJ, his, ketuban, molase → grafik dengan garis waspada/bertindak dan peringatan otomatis.
+- **Buku KIA Digital** — catatan ANC (usia kehamilan otomatis, tanda KEK/anemia/hipertensi), imunisasi anak sesuai jadwal nasional, penimbangan; cadangan file.
+- **Jadwal Kunjungan ANC & Nifas** — K1–K6 (kunjungan dokter ditandai), KF1–KF4 dan KN1–KN3 dari HPHT/HPL dan tanggal lahir; kalender .ics, cetak, salin WhatsApp.
+
 ## 2027-01-01 — Profesi 034: dokter umum & perawat
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 596 tool):

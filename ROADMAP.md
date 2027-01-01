@@ -2168,18 +2168,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Kalkulator Syringe Pump** (`#/kalkulator-syringe-pump`): mcg/kg/menit ⇄ mL/jam. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
 - [x] **Skala Nyeri** (`#/skala-nyeri`): NRS, Wong-Baker, FLACC untuk ditunjukkan ke pasien. _Untuk: Perawat._
 
-## Profesi 035 · Fase 2 · Kesehatan: Perawat, Bidan
+## Profesi 035 · 2027-01-02 · Fase 2 · Kesehatan: Perawat, Bidan
 
-- [ ] **Catatan Serah Terima SBAR** (`#/catatan-serah-terima-sbar`): Templat operan pasien SBAR. _Untuk: Perawat._
-- [ ] **Timer Obat Pasien** (`#/timer-obat-pasien`): Jadwal pemberian obat per pasien dengan alarm. _Untuk: Perawat._
-- [ ] **Kalkulator Kebutuhan Cairan Anak** (`#/kalkulator-kebutuhan-cairan-anak`): Holliday-Segar. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Logbook Kompetensi** (`#/logbook-kompetensi`): Catat tindakan untuk STR/SKP. _Untuk: Perawat._
-- [ ] **Kalkulator Taksiran Berat Janin** (`#/kalkulator-taksiran-berat-janin`): Tinggi fundus → TBJ (Johnson-Toshach). _Untuk: Bidan._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Kalkulator Kenaikan BB Hamil** (`#/kalkulator-kenaikan-bb-hamil`): BMI awal → target kenaikan per minggu. _Untuk: Bidan._
-- [ ] **Skor Poedji Rochjati** (`#/skor-poedji-rochjati`): Skrining risiko kehamilan. _Untuk: Bidan._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Partograf Digital Sederhana** (`#/partograf-digital-sederhana`): Pembukaan, DJJ, kontraksi → grafik. _Untuk: Bidan._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Buku KIA Digital** (`#/buku-kia-digital`): Catatan kunjungan ANC, imunisasi, tumbuh kembang. _Untuk: Bidan._
-- [ ] **Jadwal Kunjungan ANC & Nifas** (`#/jadwal-kunjungan-anc-dan-nifas`): Jadwal K1–K6 dan KF. _Untuk: Bidan._
+- [x] **Catatan Serah Terima SBAR** (`#/catatan-serah-terima-sbar`): Templat operan pasien SBAR. _Untuk: Perawat._
+- [x] **Timer Obat Pasien** (`#/timer-obat-pasien`): Jadwal pemberian obat per pasien dengan alarm. _Untuk: Perawat._
+- [x] **Kalkulator Kebutuhan Cairan Anak** (`#/kalkulator-kebutuhan-cairan-anak`): Holliday-Segar. _Untuk: Perawat._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Logbook Kompetensi** (`#/logbook-kompetensi`): Catat tindakan untuk STR/SKP. _Untuk: Perawat._
+- [x] **Kalkulator Taksiran Berat Janin** (`#/kalkulator-taksiran-berat-janin`): Tinggi fundus → TBJ (Johnson-Toshach). _Untuk: Bidan._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Kalkulator Kenaikan BB Hamil** (`#/kalkulator-kenaikan-bb-hamil`): BMI awal → target kenaikan per minggu. _Untuk: Bidan._
+- [x] **Skor Poedji Rochjati** (`#/skor-poedji-rochjati`): Skrining risiko kehamilan. _Untuk: Bidan._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Partograf Digital Sederhana** (`#/partograf-digital-sederhana`): Pembukaan, DJJ, kontraksi → grafik. _Untuk: Bidan._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Buku KIA Digital** (`#/buku-kia-digital`): Catatan kunjungan ANC, imunisasi, tumbuh kembang. _Untuk: Bidan._
+- [x] **Jadwal Kunjungan ANC & Nifas** (`#/jadwal-kunjungan-anc-dan-nifas`): Jadwal K1–K6 dan KF. _Untuk: Bidan._
 
 ## Profesi 036 · Fase 2 · Kesehatan: Bidan, Apoteker & toko obat, Ahli gizi
 
