@@ -1099,41 +1099,41 @@ Data dari Excel/CSV dibaca dengan `merge-excel/io.ts` (`readFile`); kolom
 dipetakan ke isian templat; hasil banyak file diunduh sebagai ZIP atau satu
 PDF gabungan.
 
-- [ ] **Sertifikat & Surat Massal** (`#/mail-merge`): desain sertifikat
+- [x] **Sertifikat & Surat Massal** (`#/mail-merge`): desain sertifikat
   (gambar/PDF latar sendiri atau templat buatan sendiri) dengan kotak teks
   yang ditaruh di posisinya (nama, peran, nomor, tanggal, QR verifikasi
   opsional berisi teks) + daftar dari Excel → satu PDF per baris. Mode surat:
   templat teks/DOCX dengan `{{kolom}}`. Pratinjau per baris, nama file dari
   kolom, font disematkan (pdf-lib). Halaman varian `sertifikat-massal`.
-- [ ] **Slip Gaji Massal** (`#/slip-gaji`): Excel gaji (templat bisa
+- [x] **Slip Gaji Massal** (`#/slip-gaji`): Excel gaji (templat bisa
   diunduh) → slip PDF per karyawan dengan logo dan data perusahaan,
   pendapatan dan potongan (BPJS, PPh 21 dihitung dengan `gaji-bersih/
   payroll.ts` atau diisi dari Excel), terbilang, dan tanda tangan; ZIP atau
   satu PDF. Opsi kata sandi per slip (qpdf) dari kolom, mis. tanggal lahir.
-- [ ] **ID Card & Kartu Nama Massal** (`#/id-card`): templat depan/belakang
+- [x] **ID Card & Kartu Nama Massal** (`#/id-card`): templat depan/belakang
   (CR80 dan kartu nama 9×5,5 cm), foto dicocokkan dari nama file di kolom,
   QR/barcode dari kolom (pakai `qr`/`barcode`), disusun di A4 dengan garis
   potong, atau satu kartu per halaman untuk percetakan.
 
 ## Hari 45w — 2026-12-23 · Kantor: data & dokumen
 
-- [ ] **Bersihkan & Olah Data Excel** (`#/olah-excel`): hapus duplikat
+- [x] **Bersihkan & Olah Data Excel** (`#/olah-excel`): hapus duplikat
   (per kolom pilihan), rapikan spasi dan huruf besar/kecil, format nomor HP
   (08… ⇄ +62…), NIK/angka panjang tetap teks, pecah/gabung kolom, isi sel
   kosong, saring baris, dan "VLOOKUP tanpa rumus": gabung dua tabel dari
   kolom kunci (kiri/dalam, laporan baris yang tidak cocok). Tiap langkah
   berpratinjau dan bisa dibatalkan; unduh XLSX/CSV.
-- [ ] **Bandingkan Dokumen** (`#/bandingkan-dokumen`): dua versi DOCX, PDF,
+- [x] **Bandingkan Dokumen** (`#/bandingkan-dokumen`): dua versi DOCX, PDF,
   atau teks → perbedaan disorot berdampingan atau menyatu (per kata, per
   paragraf), ringkasan jumlah perubahan, ekspor laporan PDF. Teks PDF dari
   `src/lib/pdf-text.ts`, DOCX lewat pembaca `doc-to-pdf`; algoritme diff dari
   Bandingkan Teks. PDF hasil scan diarahkan ke OCR dulu.
-- [ ] **Cap PDF** (`#/cap-pdf`): stempel teks (LUNAS, RAHASIA, COPY, DRAFT,
+- [x] **Cap PDF** (`#/cap-pdf`): stempel teks (LUNAS, RAHASIA, COPY, DRAFT,
   DISETUJUI + tanggal/nama) dengan bingkai, warna, kemiringan; stempel gambar
   milik sendiri; penomoran dokumen berurutan (awalan + nomor per halaman
   atau per file). Lewat `src/lib/pdf-doc.ts`. Tidak menyediakan templat cap
   instansi atau meterai.
-- [ ] **Form Reimburse & Perjalanan Dinas** (`#/reimburse`): daftar biaya
+- [x] **Form Reimburse & Perjalanan Dinas** (`#/reimburse`): daftar biaya
   (tanggal, kategori, keterangan, jumlah) dengan foto nota dan OCR dari
   Catatan Keuangan, uang harian dan transport perjalanan dinas, → satu PDF
   rekap + lampiran nota, kolom tanda tangan pemohon/atasan/keuangan.

@@ -2,7 +2,7 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
-Kotak perkakas file sehari-hari: **261 tools gratis** untuk PDF, Office, gambar
+Kotak perkakas file sehari-hari: **327 tools gratis** untuk PDF, Office, gambar
 CAD, foto, video, audio, musik, dan hitungan sehari-hari yang jalan **sepenuhnya
 di browser**. File diproses di perangkat pengguna: tidak di-upload ke server dan
 tidak disimpan di mana pun.
@@ -244,6 +244,13 @@ dan mengirim event berisi file rekaman. Ada juga API tanpa UI untuk developer.
 | Watermark Foto Massal | [`/watermark-foto/`](https://lab.covatom.com/id/watermark-foto/) | Logo atau teks toko di banyak foto produk sekaligus: posisi atau pola berulang, ukuran, opasitas; diproses di Web Worker, metadata dibuang, unduh ZIP. |
 | Generator Barcode | [`/barcode/`](https://lab.covatom.com/id/barcode/) | EAN-13, EAN-8, UPC-A, Code 128, Code 39 dengan digit cek otomatis, unduh PNG/SVG, dan lembar label A4 siap cetak (pdf-lib). |
 | Kwitansi & Invoice | [`/kwitansi/`](https://lab.covatom.com/id/kwitansi/) | Kwitansi atau invoice PDF dengan item, diskon, pajak, dan nominal terbilang otomatis; data terakhir tersimpan di perangkat (pdf-lib). |
+| Sertifikat & Surat Massal | [`/mail-merge/`](https://lab.covatom.com/id/mail-merge/) | Sertifikat atau surat untuk tiap baris daftar Excel/CSV: kotak teks di atas latar sendiri, QR verifikasi opsional, ZIP berisi PDF atau satu PDF (pdf-lib). |
+| Slip Gaji Massal | [`/slip-gaji/`](https://lab.covatom.com/id/slip-gaji/) | Satu slip gaji PDF per karyawan dari Excel, BPJS dan PPh 21 dihitung, terbilang, kata sandi PDF per slip (pdf-lib, qpdf). |
+| ID Card & Kartu Nama Massal | [`/id-card/`](https://lab.covatom.com/id/id-card/) | ID card atau kartu nama dari Excel, foto dicocokkan dari nama file, QR atau Code 128 dari kolom, A4 dengan garis potong (pdf-lib). |
+| Bersihkan & Olah Data Excel | [`/olah-excel/`](https://lab.covatom.com/id/olah-excel/) | Hapus duplikat, rapikan spasi dan huruf, format nomor HP, NIK jadi teks, pecah/gabung kolom, isi sel kosong, saring baris, dan gabung dua tabel ala VLOOKUP; tiap langkah bisa dibatalkan (ExcelJS). |
+| Bandingkan Dokumen | [`/bandingkan-dokumen/`](https://lab.covatom.com/id/bandingkan-dokumen/) | Dua versi DOCX/PDF/teks disorot per kata atau paragraf, berdampingan atau menyatu, ringkasan perubahan dan laporan PDF (pdf.js, pdf-lib). |
+| Cap PDF | [`/cap-pdf/`](https://lab.covatom.com/id/cap-pdf/) | Cap teks (LUNAS, DRAFT, DISETUJUI + tanggal) atau gambar sendiri dengan bingkai, kemiringan, pilihan halaman, dan penomoran berurutan per halaman/file; banyak PDF sekaligus jadi ZIP (pdf-lib). |
+| Form Reimburse & Perjalanan Dinas | [`/reimburse/`](https://lab.covatom.com/id/reimburse/) | Daftar biaya dengan foto nota (OCR opsional), uang harian, uang muka dan selisih, satu PDF rekap + lampiran nota + kolom tanda tangan (pdf-lib, Tesseract). |
 | Kalkulator Cicilan | [`/cicilan/`](https://lab.covatom.com/id/cicilan/) | Cicilan bunga flat atau anuitas (efektif), tabel angsuran per bulan, total bunga, dan ekspor CSV. |
 | Kalkulator Pinjaman & Bunga Asli | [`/bunga-pinjaman/`](https://lab.covatom.com/id/bunga-pinjaman/) | Bunga flat dan biaya admin jadi bunga efektif (APR), bandingkan dua tawaran, peringatan batas bunga harian OJK. |
 | Kalkulator BBM & Pajak Kendaraan | [`/bbm-kendaraan/`](https://lab.covatom.com/id/bbm-kendaraan/) | Biaya bensin per perjalanan dibagi beberapa orang, perkiraan pajak STNK tahunan dan ganti pelat 5 tahunan. |
