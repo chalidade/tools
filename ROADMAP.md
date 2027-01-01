@@ -1099,18 +1099,18 @@ Data dari Excel/CSV dibaca dengan `merge-excel/io.ts` (`readFile`); kolom
 dipetakan ke isian templat; hasil banyak file diunduh sebagai ZIP atau satu
 PDF gabungan.
 
-- [ ] **Sertifikat & Surat Massal** (`#/mail-merge`): desain sertifikat
+- [x] **Sertifikat & Surat Massal** (`#/mail-merge`): desain sertifikat
   (gambar/PDF latar sendiri atau templat buatan sendiri) dengan kotak teks
   yang ditaruh di posisinya (nama, peran, nomor, tanggal, QR verifikasi
   opsional berisi teks) + daftar dari Excel → satu PDF per baris. Mode surat:
   templat teks/DOCX dengan `{{kolom}}`. Pratinjau per baris, nama file dari
   kolom, font disematkan (pdf-lib). Halaman varian `sertifikat-massal`.
-- [ ] **Slip Gaji Massal** (`#/slip-gaji`): Excel gaji (templat bisa
+- [x] **Slip Gaji Massal** (`#/slip-gaji`): Excel gaji (templat bisa
   diunduh) → slip PDF per karyawan dengan logo dan data perusahaan,
   pendapatan dan potongan (BPJS, PPh 21 dihitung dengan `gaji-bersih/
   payroll.ts` atau diisi dari Excel), terbilang, dan tanda tangan; ZIP atau
   satu PDF. Opsi kata sandi per slip (qpdf) dari kolom, mis. tanggal lahir.
-- [ ] **ID Card & Kartu Nama Massal** (`#/id-card`): templat depan/belakang
+- [x] **ID Card & Kartu Nama Massal** (`#/id-card`): templat depan/belakang
   (CR80 dan kartu nama 9×5,5 cm), foto dicocokkan dari nama file di kolom,
   QR/barcode dari kolom (pakai `qr`/`barcode`), disusun di A4 dengan garis
   potong, atau satu kartu per halaman untuk percetakan.
