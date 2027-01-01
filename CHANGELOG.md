@@ -3,6 +3,21 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2027-01-01 — Profesi 033: pustakawan, pelatih & trainer korporat, dokter umum
+
+Sepuluh tool baru dari roadmap "Tool per profesi" (total 586 tool):
+
+- **Kalkulator Nomor DDC** — cari nomor dari subjek (termasuk notasi 2X Islam), telusuri 10 kelas dan 100 divisi, rakit nomor dengan subdivisi standar dan wilayah, plus nomor panggil.
+- **Kartu Anggota Perpustakaan** — kartu 85,6 × 54 mm dengan barcode Code 128 nomor anggota, 10 per A4; anggota bisa diambil dari Peminjaman Buku.
+- **Evaluasi Pelatihan** — skala 1–5 per aspek, respons diketuk atau ditempel dari Google Form, rata-rata, persen puas, grafik sebaran, komentar, laporan cetak dan Excel.
+- **Ice Breaking Generator** — 30 permainan pembuka (ditulis sendiri) disaring menurut waktu, jumlah peserta, tempat dan energi, dengan pilihan acak dan daftar cetak.
+- **Sertifikat Pelatihan Instan** — tiga gaya, logo, dua penanda tangan, nomor otomatis → satu PDF A4 mendatar berisi sertifikat tiap peserta.
+- **Timer Aktivitas Kelompok** — timer besar per kelompok (hitung mundur atau lomba dengan urutan juara), layar penuh untuk proyektor.
+- **Kalkulator Klinis Ginjal** — eGFR CKD-EPI 2021 dengan kategori KDIGO, eGFR non-indeks untuk dosis, CrCl Cockcroft–Gault dengan BB aktual/ideal/disesuaikan.
+- **Kalkulator BSA & Dosis per m²** — LPT Mosteller, Du Bois dan Haycock, dosis dari mg/m² protokol dengan batas LPT, persen dosis dan pembulatan.
+- **Kalkulator Risiko Kardiovaskular** — risiko 10 tahun Framingham 2008, pita risiko, usia jantung, efek memperbaiki faktor yang bisa diubah.
+- **Kalkulator Usia Kehamilan USG** — CRL (Robinson) atau BPD/HC/AC/FL (Hadlock) → usia kehamilan, HPL, dan saran redating menurut batas ACOG.
+
 ## 2026-12-31 — Profesi 032: guru les, guru ngaji & TPQ, pustakawan
 
 Sepuluh tool baru dari roadmap "Tool per profesi" (total 576 tool):

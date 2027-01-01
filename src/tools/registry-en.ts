@@ -3764,6 +3764,66 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
     formats: 'Loans → Due dates & fines',
     keywords: ['library loans', 'book circulation', 'overdue fines'],
   },
+  'kalkulator-nomor-ddc': {
+    title: 'DDC Number Finder',
+    description: 'Find a DDC number by subject (Indonesian or English, including the 2X notation for Islam), browse 10 classes and 100 divisions, and build a number with a standard subdivision and area (370 + 09 + 598 = 370.959 8) plus its call number.',
+    formats: 'Subject → DDC number',
+    keywords: ['dewey decimal', 'ddc number', 'library classification'],
+  },
+  'kartu-anggota-perpustakaan': {
+    title: 'Library Membership Cards',
+    description: 'A member list (typed, pasted from Excel, or taken from Library Loans) → ID-card size 85.6 × 54 mm cards with a Code 128 barcode of the member number, 10 per A4.',
+    formats: 'Members → Barcoded cards',
+    keywords: ['library card', 'membership card', 'member barcode'],
+  },
+  'evaluasi-pelatihan': {
+    title: 'Training Evaluation',
+    description: '1–5 statements per aspect (content, facilitator, logistics, usefulness), responses tapped in or pasted from Google Forms → averages, % satisfied, distribution chart, comments, printed report and Excel.',
+    formats: 'Responses → Summary & chart',
+    keywords: ['training evaluation', 'participant feedback', 'likert survey summary'],
+  },
+  'ice-breaking-generator': {
+    title: 'Ice-breaker Generator',
+    description: 'Time available, group size, in person or online, and energy level → matching warm-up activities with goal, materials and steps, a random pick and a printable list.',
+    formats: 'Time & group → Activity ideas',
+    keywords: ['ice breaker ideas', 'energizer games', 'workshop warm-up'],
+  },
+  'sertifikat-pelatihan-instan': {
+    title: 'Instant Training Certificates',
+    description: 'A participant list and one template (three styles, colour, logo, two signers, automatic numbers) → one A4-landscape PDF with a certificate per participant, made in the browser.',
+    formats: 'Participants → Certificate PDF',
+    keywords: ['certificate generator', 'bulk certificates', 'training certificate pdf'],
+  },
+  'timer-aktivitas-kelompok': {
+    title: 'Group Activity Timer',
+    description: 'Big timers, one per group: each counts down on its own (start all or one by one, bell when done) or race mode with finishing places; full screen for the projector.',
+    formats: 'Groups → Big-screen timers',
+    keywords: ['group timer', 'workshop timer', 'team race stopwatch'],
+  },
+  'kalkulator-klinis-ginjal': {
+    title: 'Kidney Function Calculator',
+    description: 'Serum creatinine, age, sex, weight and height → CKD-EPI 2021 eGFR with the KDIGO category, non-indexed eGFR for drug dosing, and Cockcroft–Gault CrCl with actual, ideal or adjusted weight.',
+    formats: 'Creatinine → eGFR & CrCl',
+    keywords: ['egfr calculator', 'ckd-epi 2021', 'cockcroft gault'],
+  },
+  'kalkulator-bsa-dan-dosis-per-m': {
+    title: 'BSA & Dose per m² Calculator',
+    description: 'Height and weight → body surface area (Mosteller, Du Bois, Haycock), then the dose of each drug from the mg/m² in the protocol with a BSA cap, dose level and rounding.',
+    formats: 'Height & weight → BSA & doses',
+    keywords: ['bsa calculator', 'mosteller', 'dose per m2'],
+  },
+  'kalkulator-risiko-kardiovaskular': {
+    title: 'Cardiovascular Risk Calculator',
+    description: 'Age, total cholesterol, HDL, systolic BP, BP treatment, smoking and diabetes → 10-year cardiovascular risk (Framingham 2008), risk band, heart age, and the effect of improving modifiable factors.',
+    formats: 'Risk factors → 10-year risk',
+    keywords: ['framingham risk score', '10 year cvd risk', 'heart age'],
+  },
+  'kalkulator-usia-kehamilan-usg': {
+    title: 'Ultrasound Gestational Age',
+    description: 'CRL (Robinson) or BPD/HC/AC/FL (Hadlock) → gestational age at the scan, due date, GA today, and whether to redate from the LMP under ACOG limits.',
+    formats: 'CRL/biometry → GA & due date',
+    keywords: ['gestational age ultrasound', 'crl calculator', 'hadlock'],
+  },
 }
 
 // Landing pages added with `landing()` in registry.ts.

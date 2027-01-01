@@ -2142,18 +2142,18 @@ Mesin yang dipakai banyak tool profesi; bangun sekali di `src/lib/`.
 - [x] **Katalog Buku Sederhana** (`#/katalog-buku-sederhana`): Data buku, nomor panggil, label punggung cetak. _Untuk: Pustakawan._
 - [x] **Peminjaman Buku** (`#/peminjaman-buku`): Pinjam/kembali, denda keterlambatan. _Untuk: Pustakawan._
 
-## Profesi 033 · Fase 2 · Pendidikan / Kesehatan: Pustakawan, Pelatih & trainer korporat, Dokter umum
+## Profesi 033 · 2027-01-01 · Fase 2 · Pendidikan / Kesehatan: Pustakawan, Pelatih & trainer korporat, Dokter umum
 
-- [ ] **Kalkulator Nomor DDC** (`#/kalkulator-nomor-ddc`): Panduan klasifikasi DDC ringkas. _Untuk: Pustakawan._
-- [ ] **Kartu Anggota Perpustakaan** (`#/kartu-anggota-perpustakaan`): Kartu anggota dengan barcode massal. _Untuk: Pustakawan._
-- [ ] **Evaluasi Pelatihan** (`#/evaluasi-pelatihan`): Formulir kepuasan peserta → rekap grafik. _Untuk: Pelatih & trainer korporat._
-- [ ] **Ice Breaking Generator** (`#/ice-breaking-generator`): Ide permainan pembuka sesi per durasi. _Untuk: Pelatih & trainer korporat._
-- [ ] **Sertifikat Pelatihan Instan** (`#/sertifikat-pelatihan-instan`): Daftar peserta → sertifikat PDF. _Untuk: Pelatih & trainer korporat._
-- [ ] **Timer Aktivitas Kelompok** (`#/timer-aktivitas-kelompok`): Timer besar per kelompok. _Untuk: Pelatih & trainer korporat._
-- [ ] **Kalkulator Klinis Ginjal** (`#/kalkulator-klinis-ginjal`): eGFR CKD-EPI, Cockcroft-Gault. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Kalkulator BSA & Dosis per m²** (`#/kalkulator-bsa-dan-dosis-per-m`): Luas permukaan tubuh (Mosteller). _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Kalkulator Risiko Kardiovaskular** (`#/kalkulator-risiko-kardiovaskular`): Skor Framingham/Globorisk ringkas. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
-- [ ] **Kalkulator Usia Kehamilan USG** (`#/kalkulator-usia-kehamilan-usg`): CRL/BPD → usia kehamilan. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Kalkulator Nomor DDC** (`#/kalkulator-nomor-ddc`): Panduan klasifikasi DDC ringkas. _Untuk: Pustakawan._
+- [x] **Kartu Anggota Perpustakaan** (`#/kartu-anggota-perpustakaan`): Kartu anggota dengan barcode massal. _Untuk: Pustakawan._
+- [x] **Evaluasi Pelatihan** (`#/evaluasi-pelatihan`): Formulir kepuasan peserta → rekap grafik. _Untuk: Pelatih & trainer korporat._
+- [x] **Ice Breaking Generator** (`#/ice-breaking-generator`): Ide permainan pembuka sesi per durasi. _Untuk: Pelatih & trainer korporat._
+- [x] **Sertifikat Pelatihan Instan** (`#/sertifikat-pelatihan-instan`): Daftar peserta → sertifikat PDF. _Untuk: Pelatih & trainer korporat._
+- [x] **Timer Aktivitas Kelompok** (`#/timer-aktivitas-kelompok`): Timer besar per kelompok. _Untuk: Pelatih & trainer korporat._
+- [x] **Kalkulator Klinis Ginjal** (`#/kalkulator-klinis-ginjal`): eGFR CKD-EPI, Cockcroft-Gault. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Kalkulator BSA & Dosis per m²** (`#/kalkulator-bsa-dan-dosis-per-m`): Luas permukaan tubuh (Mosteller). _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Kalkulator Risiko Kardiovaskular** (`#/kalkulator-risiko-kardiovaskular`): Skor Framingham/Globorisk ringkas. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
+- [x] **Kalkulator Usia Kehamilan USG** (`#/kalkulator-usia-kehamilan-usg`): CRL/BPD → usia kehamilan. _Untuk: Dokter umum._ Medis: disclaimer, sumber rumus, tandai `webOnly`.
 
 ## Profesi 034 · Fase 2 · Kesehatan: Dokter umum, Perawat
 
