@@ -1494,11 +1494,11 @@ bermain anak.
 
 ## Hari 59 — 2026-12-15 · Darurat: lokasi & posko
 
-- [ ] **Koordinat Saya** (`#/koordinat`): lokasi dalam desimal, DMS, UTM,
+- [x] **Koordinat Saya** (`#/koordinat`): lokasi dalam desimal, DMS, UTM,
   dan Plus Code sekaligus, plus ketinggian dan akurasi GPS, masing-masing
   bisa disalin, dengan cara membacanya lewat telepon ke petugas SAR. Konversi
   dihitung sendiri (tanpa library peta). Tautkan dari Info Darurat.
-- [ ] **Kalkulator Logistik Pengungsian** (`#/logistik-pengungsian`): jumlah
+- [x] **Kalkulator Logistik Pengungsian** (`#/logistik-pengungsian`): jumlah
   orang (dengan bayi, lansia, perempuan) × hari → kebutuhan air, pangan,
   selimut, pembalut, popok, dan lainnya menurut standar Sphere / BNPB (sumber
   dan angka di satu file data). Hasil bisa dicetak atau disalin sebagai daftar

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { CopyButton } from '@/components/tool/CopyButton'
 import { ErrorNote } from '@/components/tool/ErrorNote'
 import { getLang, useT } from '@/lib/i18n'
+import { pageUrl } from '@/lib/route'
 import { CHECKED_ON, NUMBERS } from './data'
 import { locationText, whatsappUrl } from './location'
 
@@ -91,6 +92,11 @@ export default function Darurat() {
             </div>
           </div>
         )}
+        <p className="text-sm">
+          <a className="underline underline-offset-2" href={pageUrl('koordinat', getLang())}>
+            {t('Koordinat lengkap (UTM, Plus Code, cara membacakan) →', 'Full coordinates (UTM, Plus Code, how to read them out) →')}
+          </a>
+        </p>
       </section>
     </div>
   )

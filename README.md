@@ -3,7 +3,7 @@
 **English** · [Bahasa Indonesia](README.id.md)
 
 **My everyday file toolbox, built for the file work I do every day and published free for everyone.**
-630 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
+632 tools for PDF, Office files, CAD drawings, images, video, audio, music and everyday calculations, and every one of them runs entirely in your browser.
 Your files are never uploaded.
 
 [![Live demo](https://img.shields.io/badge/live-lab.covatom.com-c8f031)](https://lab.covatom.com/)
@@ -324,6 +324,8 @@ Each reader opens the other three formats too.
 - [Disaster Go-Bag Checklist](https://lab.covatom.com/tas-siaga/): go-bag items to tick and extend, expiry dates with warnings, printable, kept on the device
 - [Morse Code](https://lab.covatom.com/morse/): text ⇄ Morse, played as sound, screen flashes or the phone torch at an adjustable speed
 - [Lightning Distance](https://lab.covatom.com/jarak-petir/): tap at the flash and the thunder for the distance, 30-30 shelter hint and a trend over the latest readings
+- [My Coordinates](https://lab.covatom.com/koordinat/): your location as decimal, DMS, UTM and Plus Code with altitude and GPS accuracy, copyable, with how to read it to a rescue operator
+- [Shelter Supplies Calculator](https://lab.covatom.com/logistik-pengungsian/): head counts × days → water, food, blankets, pads, diapers by Sphere/BNPB guidance, printable or copyable needs list
 
 The [Indonesian README](README.id.md) has a longer per-tool table with every option and limitation.
 

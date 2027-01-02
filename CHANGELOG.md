@@ -3,6 +3,12 @@
 Catatan harian apa yang berubah di [tools](https://lab.covatom.com/),
 terbaru di atas. Rencana hari berikutnya ada di [ROADMAP.md](ROADMAP.md).
 
+## 2027-01-02 — Hari 59: Darurat, lokasi & posko
+
+- Dua tool baru di kategori Darurat; total kini 632 tool.
+- **Koordinat Saya** (`/koordinat/`): lokasi dari GPS dalam desimal, derajat-menit-detik, UTM, dan Plus Code sekaligus (masing-masing bisa disalin), plus ketinggian dan akurasi GPS, dan panduan membacakannya lewat telepon ke petugas SAR (angka dieja satu per satu). UTM memakai `konversi-koordinat-utm-lat-long/utm.ts`; Plus Code dihitung sendiri (`koordinat/plus.ts`, diuji dengan contoh resmi spesifikasi). Ditautkan dari Info Darurat.
+- **Kalkulator Logistik Pengungsian** (`/logistik-pengungsian/`): jumlah dewasa, perempuan usia subur, lansia, bayi/balita × hari → kebutuhan air, pangan, selimut, pembalut, popok, jamban, dan lainnya. Semua angka ada di satu berkas (`data.ts`) dengan acuan Sphere Handbook dan BNPB; bisa dicetak atau disalin sebagai daftar donasi. Angka acuan belum diverifikasi online.
+
 ## 2027-01-01 — Hari 58: Darurat, siaga
 
 - Tiga tool baru di kategori Darurat; total kini 630 tool.

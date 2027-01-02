@@ -185,6 +185,26 @@ export const TOOLS_EN: Record<string, { title: string; description: string; form
       { q: 'When should I take shelter?', a: '30-30 rule: if the gap is 30 seconds or less, get into a closed building or a car, and wait 30 minutes after the last thunder before going out.' },
     ],
   },
+  koordinat: {
+    title: 'My Coordinates',
+    description: 'Your location as decimal degrees, degrees-minutes-seconds, UTM and Plus Code at once, with altitude and GPS accuracy, each one copyable, plus how to read it out to a rescue operator over the phone.',
+    formats: 'GPS → Decimal · DMS · UTM · Plus Code',
+    keywords: ['my coordinates', 'my location', 'gps coordinates', 'latitude longitude', 'plus code', 'open location code', 'utm', 'dms', 'altitude', 'rescue', 'search and rescue', 'report location'],
+    faq: [
+      { q: 'Which format should I tell the rescue operator?', a: 'WGS84 decimal degrees (latitude and longitude) is the most common; also say north/south and east/west. Some crews use UTM, so have both ready.' },
+      { q: 'Is my location sent to a server?', a: 'No. Your device’s GPS is read and the conversion happens in the browser; nothing is sent anywhere.' },
+    ],
+  },
+  'logistik-pengungsian': {
+    title: 'Shelter Supplies Calculator',
+    description: 'Head counts (with babies, elderly, women) × days → water, food, blankets, sanitary pads, diapers and more by Sphere/BNPB guidance, printable or copyable as a donation-drive needs list.',
+    formats: 'People × days → Needs list',
+    keywords: ['shelter supplies', 'evacuee needs', 'relief supplies', 'disaster relief calculator', 'donation list', 'sphere standards', 'camp supplies', 'humanitarian', 'refugee camp', 'public kitchen'],
+    faq: [
+      { q: 'Where do the figures come from?', a: 'The Sphere Handbook minimum standards and BNPB guidance (e.g. 15 litres of water per person per day, 2,100 kcal, at most 20 people per latrine). They sit in one data file; they are planning guidance, not a replacement for a BNPB/BPBD assessment.' },
+      { q: 'Is the head-count data sent to a server?', a: 'No. The numbers you enter stay on this device.' },
+    ],
+  },
   'kembali-ke-titik': {
     title: 'Return to Point',
     description: 'Save several named spots (family meeting point, car, tent) on your device, then see a compass arrow and the distance back to one, with the GPS accuracy shown.',
